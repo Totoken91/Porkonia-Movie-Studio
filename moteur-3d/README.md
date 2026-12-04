@@ -8,7 +8,7 @@ Les règles de fond (ton, canon, ce que Kenny a validé) sont dans la compétenc
 
 ## Installer et compiler
 
-Les scripts de montage attendent les outils de la chaîne dans `/home/claude/channelpork/` (pork_look, pork_vhs2, pork_vhs3, pork_intro, pork_tape_audio : voir la compétence `channel-pork-video`) et la police Poppins dans `/usr/share/fonts/truetype/google-fonts/`.
+Les scripts de montage attendent les outils de la chaîne dans `/home/claude/channelpork/` : ce sont ceux du dossier [habillage-canal-pork/](../habillage-canal-pork/README.md) du dépôt (copier ou lier ce dossier à cet endroit) (pork_look, pork_vhs2, pork_vhs3, pork_intro, pork_tape_audio : voir la compétence `channel-pork-video`) et la police Poppins dans `/usr/share/fonts/truetype/google-fonts/`.
 
 ```sh
 cp -r moteur-3d /home/claude/porkonia3d && cd /home/claude/porkonia3d

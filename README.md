@@ -34,6 +34,10 @@ Cette commande conserve la piste audio du brut ; pour un mix final séparé, emp
 
 Le script historique à la racine reste disponible ; scripts/render-vhs.cjs est la copie organisée identique. La bible et les médias originaux ne sont pas inclus dans ce dépôt.
 
+## Habillage Canal Pork
+
+Le dossier [habillage-canal-pork/](habillage-canal-pork/README.md) contient tout ce qui donne aux vidéos de la chaîne leur allure : l'intro « banc-titre fanfare » et son jingle, le logo Canal Pork, les titrages avec le cochon qui tourne, le Porko Effect v3, le son cassette, le filtre étoile et la fin NO SIGNAL au ralenti vinyle, avec les règles validées par Kenny. Toute vidéo publiée sous Canal Pork passe par là. Le VHS PorkOS ci-dessus reste la finition des courts Seedance.
+
 ## Moteur 3D (images de synthèse)
 
-Le dossier [moteur-3d/](moteur-3d/README.md) contient le moteur de rendu écrit en C du film « 24 heures à Porkonia » : citoyens articulés, porc de marche, sept décors, montage et musique synthétisée. Il sert aux films et clips en images de synthèse, sans rapport avec la filière Seedance décrite plus haut.
+Le dossier [moteur-3d/](moteur-3d/README.md) contient le moteur de rendu écrit en C : le film « 24 heures à Porkonia », le clip « Sous la neige de Douzi City » (Bal des Neiges, Douzi City sous la neige, les Ranga Boyz, la foule), le Danseur (Martin Plaisir et la bibliothèque de corps), les Porko citoyens, et `moteur-3d/p3d/` pour les clips courts. Il sert aux films et clips en images de synthèse, sans rapport avec la filière Seedance décrite plus haut.

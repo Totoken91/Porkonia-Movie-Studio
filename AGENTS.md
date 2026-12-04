@@ -2,6 +2,8 @@
 
 Lire avant toute production :
 
+0. **Vidéo publiée sous Canal Pork** (intro de la chaîne, jingle, logo, titrages, Porko Effect, NO SIGNAL) : utiliser [habillage-canal-pork/](habillage-canal-pork/README.md), ses scripts et ses règles. Ne jamais refaire une intro, un jingle, des titrages ou un effet magnétoscope à sa façon : ils existent déjà et sont validés par Kenny. Les films et clips en images de synthèse se font avec [moteur-3d/](moteur-3d/README.md) ; le montage le plus complet est `moteur-3d/clip/clip_post.py`.
+
 1. README.md et docs/workflow-production.md : méthode retenue et statut réel.
 2. skills/porkonia-video-direction/SKILL.md puis ses références : direction, voix, tarifs datés et erreurs à éviter.
 3. docs/guide-realisation.md et la fiche de préparation : causalité, storyboard, animatique, timing et contrôle du film assemblé.
