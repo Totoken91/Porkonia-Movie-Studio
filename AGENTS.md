@@ -4,6 +4,8 @@ Lire avant toute production :
 
 0. **Vidéo publiée sous Canal Pork** (intro de la chaîne, jingle, logo, titrages, Porko Effect, NO SIGNAL) : utiliser [habillage-canal-pork/](habillage-canal-pork/README.md), ses scripts et ses règles. Ne jamais refaire une intro, un jingle, des titrages ou un effet magnétoscope à sa façon : ils existent déjà et sont validés par Kenny. Les films et clips en images de synthèse se font avec [moteur-3d/](moteur-3d/README.md) ; le montage le plus complet est `moteur-3d/clip/clip_post.py`.
 
+0 bis. **Animations 3D Porko** (Martin Plaisir, les Ranga Boyz, Kevin Ranga, John Pork, les Porko citoyens, le porc de marche couronné, la chope de Douzi Ambrée) : ce sont des **modèles 3D calculés par le code de [moteur-3d/](moteur-3d/PERSONNAGES.md)**, pas des personnages à dessiner ni à générer en image ou en vidéo IA. Quand Kenny demande « Martin Plaisir qui danse » ou « les Ranga Boyz », lire `moteur-3d/PERSONNAGES.md`, compiler et lancer le moteur (`moteur-3d/danse.sh martin` ou `ranga`), et comparer le résultat aux références de `moteur-3d/personnages/`. Ne jamais livrer à la place une image ou une vidéo générée d'un humain ou d'un cochon quelconque.
+
 1. README.md et docs/workflow-production.md : méthode retenue et statut réel.
 2. skills/porkonia-video-direction/SKILL.md puis ses références : direction, voix, tarifs datés et erreurs à éviter.
 3. docs/guide-realisation.md et la fiche de préparation : causalité, storyboard, animatique, timing et contrôle du film assemblé.

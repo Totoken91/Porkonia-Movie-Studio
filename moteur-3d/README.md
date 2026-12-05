@@ -6,6 +6,8 @@ Le moteur d'images de synthèse du film « 24 heures à Porkonia » (novembre 20
 
 Les règles de fond (ton, canon, ce que Kenny a validé) sont dans la compétence personnelle `porkonia-3d`. Ce dossier ne contient que le moteur et son mode d'emploi.
 
+**Les personnages (Martin Plaisir, Ranga Boyz...) et une danse en une commande : [PERSONNAGES.md](PERSONNAGES.md).**
+
 ## Installer et compiler
 
 Les scripts de montage attendent les outils de la chaîne dans `/home/claude/channelpork/` : ce sont ceux du dossier [habillage-canal-pork/](../habillage-canal-pork/README.md) du dépôt (copier ou lier ce dossier à cet endroit) (pork_look, pork_vhs2, pork_vhs3, pork_intro, pork_tape_audio : voir la compétence `channel-pork-video`) et la police Poppins dans `/usr/share/fonts/truetype/google-fonts/`.
