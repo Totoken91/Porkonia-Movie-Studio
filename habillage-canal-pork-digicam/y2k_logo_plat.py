@@ -1,5 +1,5 @@
 """Le logo « Canal Pork 2004 » à plat (2D) : « Canal » et « Pork » en chrome, la bulle de verre avec le cochon chrome entre
-les deux. C'était le logo de la première intro digicam (remplacée le 18 déc. 2026 par l'intro 3D, y2k_intro.py) ;
+les deux. C'était le logo de la première intro digicam (remplacée le 18 déc. 2026, aujourd'hui en Frutiger Aero, y2k_intro.py) ;
 l'interlude « économiseur d'écran » (y2k_interlude.py) s'en sert encore.
     L = Logo(W, H)                                   # le logo dessiné pour une image W x H (centré en L.cx, L.cy)
     logo_on(L, frame, x, y, ang, alpha, glint)       # le pose centré en (x, y) ; ang : rotation du cochon ; glint : reflet (0-1)

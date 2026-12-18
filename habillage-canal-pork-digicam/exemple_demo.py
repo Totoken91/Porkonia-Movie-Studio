@@ -5,7 +5,7 @@ et musique de Kenny, pas dans le dépôt : chemins IMAGES et MUSIQUE ci-dessous)
   intro Y2K (5,6 s)
   écran titre « CASA DÉRAILLE » sur l'image floutée → refrain sur le toit, en plein jour :
      l'appareil démarre l'enregistrement (● REC, cadre d'autofocus qui se verrouille avec son bip-bip),
-     titrage au cochon chrome, noms incrustés, logo de la chaîne avec son reflet,
+     titrage (en Frutiger Aero depuis le 18 déc. 2026), noms incrustés, logo de la chaîne avec son reflet,
      les six transitions (déclic photo au premier temps du refrain, swoosh, zoom numérique jusqu'aux pavés,
      bulle, étoile) et un plan en zoom numérique (barre de zoom orange)
   interlude écran de veille (6 s, le logo touche le coin)

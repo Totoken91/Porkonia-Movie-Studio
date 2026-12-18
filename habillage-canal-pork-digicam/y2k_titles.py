@@ -1,21 +1,15 @@
-"""Titrages Y2K du rendu Canal Pork digicam (le pendant de pork_titles.py, le titrage Canal+ années 80 du rendu VHS).
+"""Titrages du rendu Canal Pork digicam : la boîte à outils (calques, texte chrome, éclats ✦, cochon chrome) et les titrages.
 
-La télé des années 2000 : tout est en chrome, ça brille, ça glisse avec un flou de mouvement, ça scintille.
-  - le cochon standard en CHROME (couronne d'or) arrive en vrille avec un petit rebond et une gerbe d'éclats ✦,
-    puis tourne doucement en trottinant tant que le titre est là (même geste que le cochon rose du titrage VHS) ;
-  - un SWOOSH bordeaux → or (les couleurs de la chaîne, version 2004) se dessine sous le texte depuis le cochon,
-    avec un reflet glossy sur le dessus ;
-  - l'intitulé en capitales larges (Michroma), blanc bleuté avec une lueur cyan ;
-  - le titre en CHROME (M PLUS Rounded Black) : ciel bleu en haut, ligne d'horizon blanche, puis bordeaux qui remonte
-    vers l'or en bas — le même chrome que le cochon —, contour bleu nuit, biseau clair, lueur cyan, ombre portée ;
-    il arrive par la droite avec un flou de mouvement, puis un REFLET passe dessus et deux éclats scintillent ;
-  - sortie : le texte file vers la gauche (flou), le swoosh se rétracte, le cochon repart en vrille.
+Les titrages sont en FRUTIGER AERO depuis le 18 déc. 2026 (y2k_aero.py) : la première version (cochon chrome qui tourne,
+texte chrome, swoosh bordeaux → or) ressemblait trop au titrage VHS (Kenny). Petite orbe de verre qui gonfle, capitales
+fines (Hind), titre en gel nacré qui sort lettre par lettre en rebondissant, ruban de lumière derrière, reflet.
 Pas de bandeau ni de boîte derrière le texte (règle de Kenny, gardée ici aussi).
 
-    title(frame, t, a, b, "PORKOPÉDIA · FIGURE HISTORIQUE", "KEVIN RANGA")    # pose le titrage sur frame (RGB uint8) ; visible de a à b
-    name_tag(frame, t, a, b, "Guitare", "SOFIANE", x, y)                    # un nom (sans cochon), coin haut gauche (x, y) en pixels
-    card(frame, t, a, b, "CASA DÉRAILLE", "LE CLIP")                         # titre plein écran (chapitre, titre de clip)
-Le titrage se pose APRÈS l'effet Porko Digicam : c'est l'habillage de la chaîne, net, par-dessus l'image de l'appareil.
+    title(frame, t, a, b, "PORKOPÉDIA · FIGURE HISTORIQUE", "KEVIN RANGA")    # chapitre ou lieu, visible de a à b (au moins 2 s)
+    name_tag(frame, t, a, b, "Guitare", "SOFIANE", x, y)                    # un nom (x, y : coin haut gauche, en pixels)
+    card(frame, t, a, b, "CASA DÉRAILLE", "LE CLIP", bg)                     # écran titre plein cadre
+    credits(frame, t, a, b, "Casa déraille", "Artiste · Artiste", "mention") # le générique d'un clip, une seule fois au début
+Les titrages se posent APRÈS l'effet Porko Digicam : c'est l'habillage de la chaîne, net, par-dessus l'image de l'appareil.
 Toutes les tailles sont données pour une image 768 x 576 et suivent la taille de l'image (1440 x 1080, Short vertical...).
 """
 import os, gzip, numpy as np, cv2
@@ -179,39 +173,7 @@ def put_pig(frame, cx, feet_y, k, ang, scale=1.0, alpha=1.0):
     put(frame, L, cx - L.w / 2, feet_y - feet * scale, alpha)
 
 
-# ------------------------------------------------------------------------------------------------ le swoosh -----
-_sw = {}
-def swoosh_layer(length, k):
-    """le swoosh bordeaux → or : un croissant effilé qui remonte au bout, reflet glossy sur le dessus."""
-    key = (int(length), round(k, 3))
-    if key in _sw: return _sw[key]
-    ss = 3; th = 12 * k; rise = 24 * k; pad = int(20 * k)
-    w, h = int(length + 2 * pad), int(rise + th * 2 + 2 * pad)
-    s = np.linspace(0, 1, 400)
-    cyl = pad + rise + th - rise * s ** 2.2                                              # la ligne médiane remonte vers le bout
-    thick = th * np.sin(np.pi * np.clip(s * 0.92 + 0.04, 0, 1)) ** 0.7 * (0.35 + 0.65 * (1 - s) ** 0.5 + 0.25 * s)
-    xs = pad + s * length
-    top = [(x * ss, (y - t / 2) * ss) for x, y, t in zip(xs, cyl, thick)]; bot = [(x * ss, (y + t / 2) * ss) for x, y, t in zip(xs[::-1], cyl[::-1], thick[::-1])]
-    im = Image.new("L", (w * ss, h * ss), 0); ImageDraw.Draw(im).polygon(top + bot, fill=255)
-    m = cv2.resize(np.array(im).astype(F32) / 255, (w, h), interpolation=cv2.INTER_AREA)
-    # couleur le long du swoosh : bordeaux profond → framboise → or → blanc au bout
-    gx = _grad([(0, (96, 10, 34)), (0.35, (176, 28, 64)), (0.72, (236, 176, 74)), (1.0, (255, 246, 214))], w)[None]
-    col = np.repeat(gx, h, 0)
-    yy = np.arange(h, dtype=F32)[:, None]; cy_full = np.interp(np.arange(w), xs, cyl)[None, :]
-    gloss = np.clip(1 - (yy - (cy_full - th * 0.55)) / (th * 0.55), 0, 1) * (yy < cy_full)  # le haut du croissant brille
-    col = col * (1 - gloss[..., None] * 0.55) + gloss[..., None] * 0.55
-    ring = np.clip(cv2.dilate(m, np.ones((3, 3), np.uint8)) - m, 0, 1) * 0.9
-    glow = np.clip(cv2.GaussianBlur(m, (0, 0), 4 * k) * 0.8, 0, 1)
-    P = np.zeros((h, w, 3), F32); A = np.zeros((h, w), F32)
-    P, A = over(P, A, np.array([1.0, 0.75, 0.45], F32) * (glow * 0.45)[..., None], glow * 0.45)
-    P, A = over(P, A, NAVY * ring[..., None], ring)
-    P, A = over(P, A, col * m[..., None], m)
-    L = Layer(P, A); L.pad = pad; L.xs, L.cy = xs, cyl; L.y_start = pad + rise + th
-    _sw[key] = L
-    return L
-
-
-# ------------------------------------------------------------------------------------------------ titrage ------
+# ------------------------------------------------------------------------------------------------ reflet -------
 def _glint(L, u, width=0.35):
     """un reflet blanc en biais qui traverse le remplissage du texte (u de 0 à 1)."""
     if L.fill is None or u <= 0 or u >= 1: return None
@@ -220,124 +182,20 @@ def _glint(L, u, width=0.35):
     band = np.exp(-(((xx + yy * 0.45) - pos) / (width * h)) ** 2)
     return band * L.fill * 0.9
 
-def _moving(L, dx_px, alpha=1.0):
-    """flou de mouvement horizontal proportionnel à la vitesse (le texte qui glisse)."""
-    k = int(abs(dx_px)) | 1
-    if k < 3: return L
-    k = min(k, 151)
-    return Layer(cv2.blur(L.rgb, (k, 1)), cv2.blur(L.a, (k, 1)), L.fill)
 
+# ------------------------------------------------------------------------------------------------ les titrages ---
 def title(frame, t, a, b, lab, tit, x=None, y=None):
-    """le titrage Y2K, visible de a à b (au moins 2 s) : entrée sur ~0,8 s, sortie sur les 0,6 dernières secondes.
-    Par défaut en bas à gauche (repère 768 x 576 : cochon centré en x = 74, pattes à y = 462) ; x, y : coin du repère."""
-    if t < a or t > b: return frame
-    H, W = frame.shape[:2]; k = min(W / 768, H / 576)
-    ti, to = t - a, t - (b - 0.6)
-    px = (34 * k if x is None else x) + 40 * k; feet = (H - 114 * k) if y is None else y + 82 * k
-    TL = text_layer(tit, 40 * k, "chrome"); LL = text_layer(lab.upper(), 12.5 * k, "label", tracking=0.20)
-    x_txt = px + 54 * k
-    y_tit = feet - 50 * k                                                               # haut des capitales du titre
-    y_lab = y_tit - 7 * k - (LL.y1 - LL.y0)                                             # l'intitulé juste au-dessus
-    # le swoosh, dessiné depuis les pattes du cochon jusqu'après la fin du titre
-    SW = swoosh_layer(TL.adv + 92 * k, k)
-    u = _eout((ti - 0.16) / 0.45) * (1 - _ease((to - 0.10) / 0.35))
-    if u > 0:
-        cut = int(SW.pad + u * (SW.w - 2 * SW.pad)) + SW.pad
-        sub = Layer(SW.rgb[:, :cut], SW.a[:, :cut]); put(frame, sub, px - 10 * k - SW.pad, feet - 3 * k - SW.y_start)
-    # l'intitulé : glisse depuis la gauche, s'en va vers la droite
-    la = _ease((ti - 0.28) / 0.30) * (1 - _ease(to / 0.25))
-    if la > 0:
-        dx = (1 - _eout((ti - 0.28) / 0.30)) * -40 * k + _ein(to / 0.25) * 60 * k
-        put(frame, LL, x_txt + 14 * k - LL.pad + dx, y_lab - LL.y0, la)
-        put_sparkle(frame, x_txt + 4 * k + dx, y_lab + (LL.y1 - LL.y0) / 2, 6 * k * (0.75 + 0.25 * np.sin(t * 7)), la, warm=True)
-    # le titre : arrive par la droite (flou de mouvement, léger dépassement), reflet, éclats ; repart vers la gauche
-    if ti > 0.32 and to < 0.45:
-        e = _back((ti - 0.32) / 0.42, 1.2); x_in = (1 - e) * (W * 0.55)
-        v_in = abs((1 - _back((ti - 0.30) / 0.42, 1.2)) - (1 - e)) * W * 0.55 * 2.2
-        x_out = -_ein(to / 0.40) * W * 0.8; v_out = abs(_ein((to + 0.02) / 0.40) - _ein(to / 0.40)) * W * 0.8 * 2.2
-        L = _moving(TL, max(v_in, v_out))
-        gl = _glint(TL, (ti - 0.85) / 0.55) if (v_in + v_out) < 2 else None
-        al = 1 - _ease((to - 0.25) / 0.20)
-        put(frame, L, x_txt - TL.pad + x_in + x_out, y_tit - TL.y0, al, add=gl)
-        if (v_in + v_out) < 2 and to < 0:                                              # deux éclats qui scintillent sur le titre
-            tw1 = max(0.0, np.sin(t * 5.3)) ** 3; tw2 = max(0.0, np.sin(t * 4.1 + 2.0)) ** 3
-            put_sparkle(frame, x_txt + TL.adv * 0.94, y_tit + 2 * k, 9 * k * (0.4 + 0.6 * tw1), tw1)
-            put_sparkle(frame, x_txt + TL.adv * 0.20, y_tit + (TL.y1 - TL.y0) * 0.85, 7 * k * (0.4 + 0.6 * tw2), tw2)
-    # le cochon chrome : vrille + rebond, gerbe d'éclats, puis il tourne en trottinant ; repart en vrille
-    s_in = _back(ti / 0.45); s_out = 1 - _ease((to - 0.25) / 0.35)
-    if s_in > 0.02 and s_out > 0.02:
-        ang = (1 - _eout(ti / 0.7)) * 4 * np.pi + 1.4 * ti + _ease((to - 0.25) / 0.35) * 3 * np.pi
-        put_pig(frame, px, feet, k, ang, max(s_in * s_out, 0.02))
-    if 0.25 < ti < 0.80:                                                               # la gerbe d'éclats à l'atterrissage
-        u = (ti - 0.25) / 0.55
-        for i in range(7):
-            ang = i / 7 * 2 * np.pi + 0.4; r = (14 + 46 * _eout(u)) * k
-            put_sparkle(frame, px + np.cos(ang) * r, feet - 30 * k + np.sin(ang) * r * 0.8, 7 * k * (1 - u), 1 - u, warm=i % 2 == 0)
-    return frame
+    """le titrage de chapitre ou de lieu, version Frutiger Aero (y2k_aero.titre)."""
+    import y2k_aero as AE; return AE.titre(frame, t, a, b, lab, tit, x, y)
 
 def name_tag(frame, t, a, b, lab, name, x, y):
-    """un nom incrusté (sans cochon) : petite étiquette lumineuse + le nom en chrome, reflet à l'arrivée."""
-    if t < a or t > b: return frame
-    H, W = frame.shape[:2]; k = min(W / 768, H / 576); ti, to = t - a, t - (b - 0.4)
-    NL = text_layer(name, 26 * k, "chrome"); LL = text_layer(lab.upper(), 12 * k, "label", tracking=0.20)
-    al = _ease(ti / 0.25) * (1 - _ease(to / 0.4)); dy = (1 - _eout(ti / 0.35)) * 14 * k
-    y_name = y + (LL.y1 - LL.y0) + 5 * k
-    put(frame, LL, x - LL.pad, y - LL.y0 + dy, al)
-    put(frame, NL, x - NL.pad, y_name - NL.y0 + dy, al, add=_glint(NL, (ti - 0.3) / 0.5))
-    put_sparkle(frame, x + NL.adv + 9 * k, y_name + (NL.y1 - NL.y0) * 0.3 + dy, 6 * k * (0.6 + 0.4 * np.sin(t * 6)), al)
-    return frame
+    """un nom incrusté, version Frutiger Aero (y2k_aero.nom)."""
+    import y2k_aero as AE; return AE.nom(frame, t, a, b, lab, name, x, y)
 
-
-# ------------------------------------------------------------------------------------------------ écran titre ---
-def _rays(W, H, t, cx, cy, col=(0.55, 0.85, 1.0), n=14):
-    yy, xx = np.mgrid[0:H, 0:W].astype(F32); ang = np.arctan2(yy - cy, xx - cx)
-    r = np.hypot(xx - cx, yy - cy) / max(W, H)
-    v = (0.5 + 0.5 * np.cos(ang * n + t * 0.6)) ** 6 * np.exp(-r * 2.2)
-    return v[..., None] * np.array(col, F32)
-
-_bg = {}
 def card(frame, t, a, b, tit, sub="", bg=None):
-    """écran titre plein cadre Y2K : fond (l'image figée floutée et bleuie, ou le ciel numérique de la chaîne), rayons qui
-    tournent, titre en chrome qui arrive en zoom avec un éclair, son reflet au sol, reflet qui passe, éclats, sous-titre."""
-    if t < a or t > b: return frame
-    H, W = frame.shape[:2]; k = min(W / 768, H / 576); ti, to = t - a, t - (b - 0.45)
-    src = frame if bg is None else bg
-    if bg is None or bg is True:
-        key = (W, H)
-        if key not in _bg:
-            yy = np.linspace(0, 1, H, dtype=F32)[:, None, None]
-            _bg[key] = (np.array([0.02, 0.05, 0.22], F32) * (1 - yy) + np.array([0.01, 0.01, 0.05], F32) * yy) * np.ones((1, W, 1), F32)
-        base = _bg[key].copy()
-    else:
-        small = cv2.resize(src, (W // 8, H // 8), interpolation=cv2.INTER_AREA)
-        base = cv2.resize(cv2.GaussianBlur(small, (0, 0), 3), (W, H), interpolation=cv2.INTER_LINEAR).astype(F32) / 255
-        base = base * 0.45 * np.array([0.7, 0.85, 1.2], F32)
-    base = base + _rays(W, H, t, W / 2, H * 0.45) * 0.35
-    fade = _ease(ti / 0.2) * (1 - _ease(to / 0.45))
-    out = (frame.astype(F32) / 255) * (1 - fade) + np.clip(base, 0, 1) * fade
-    out = (np.clip(out, 0, 1) * 255).astype(np.uint8)
-    TL = text_layer(tit, 78 * k, "chrome")
-    if TL.adv > W * 0.86: TL = text_layer(tit, 78 * k * W * 0.86 / TL.adv, "chrome")
-    sc = 1 + 0.45 * (1 - _eout((ti - 0.15) / 0.45)); al = _ease((ti - 0.15) / 0.25) * (1 - _ease(to / 0.35))
-    L = TL
-    if abs(sc - 1) > 0.01:
-        w, h = int(TL.w * sc), int(TL.h * sc); L = Layer(cv2.resize(TL.rgb, (w, h)), cv2.resize(TL.a, (w, h)), cv2.resize(TL.fill, (w, h)))
-    cx, cy = W / 2, H * 0.47
-    x0, y0 = cx - L.w / 2, cy - (TL.y0 + TL.y1) / 2 * sc
-    # le reflet au sol : le titre retourné, qui s'efface vers le bas
-    ref = Layer(L.rgb[::-1].copy(), L.a[::-1].copy())
-    fadev = np.clip(1 - (np.arange(ref.h) - (ref.h - 1 - TL.y1 * sc)) / ((TL.y1 - TL.y0) * sc * 0.9), 0, 1).astype(F32) ** 1.6
-    ref.rgb *= fadev[:, None, None] * 0.35; ref.a *= fadev[:, None] * 0.35
-    ys1 = TL.y1 * sc; put(out, ref, x0, (y0 + ys1 + 4 * k) - (L.h - 1 - ys1), al)
-    put(out, L, x0, y0, al, add=_glint(L, (ti - 0.75) / 0.6))
-    if 0.15 < ti < 0.45:                                                                # éclair d'arrivée
-        f = 1 - (ti - 0.15) / 0.30; out = np.clip(out.astype(F32) + 255 * 0.55 * f ** 2, 0, 255).astype(np.uint8)
-    if sub:
-        SL = text_layer(sub.upper(), 14 * k, "label", tracking=0.35); sa = _ease((ti - 0.55) / 0.3) * (1 - _ease(to / 0.3))
-        put(out, SL, cx - SL.adv / 2 - SL.pad, cy + 112 * k - SL.y0, sa)
-        for sgn in (-1, 1): put_sparkle(out, cx + sgn * (SL.adv / 2 + 18 * k), cy + 112 * k + (SL.y1 - SL.y0) / 2, 7 * k, sa, warm=True)
-    for i, (fx, fy, ph) in enumerate([(0.18, 0.30, 0.0), (0.84, 0.26, 1.7), (0.74, 0.70, 3.1), (0.24, 0.72, 4.4), (0.52, 0.18, 2.4)]):
-        tw = max(0.0, np.sin(t * 3.1 + ph)) ** 4 * al
-        put_sparkle(out, W * fx, H * fy, 12 * k * (0.5 + 0.5 * tw), tw, warm=i % 2 == 1)
-    frame[:] = out
-    return frame
+    """l'écran titre plein cadre, version Frutiger Aero (y2k_aero.carte)."""
+    import y2k_aero as AE; return AE.carte(frame, t, a, b, tit, sub, bg)
+
+def credits(frame, t, a, b, tit, artistes, mention=""):
+    """le générique d'un clip, une seule fois au début (y2k_aero.generique)."""
+    import y2k_aero as AE; return AE.generique(frame, t, a, b, tit, artistes, mention)

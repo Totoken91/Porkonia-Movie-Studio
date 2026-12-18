@@ -1,3 +1,4 @@
+Copyright (c) 2014 Indian Type Foundry (info@indiantypefoundry.com) : Hind (Hind-Light, Hind-Medium, Hind-SemiBold)
 Copyright 2011 The Michroma Project Authors (https://github.com/googlefonts/Michroma-font)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.

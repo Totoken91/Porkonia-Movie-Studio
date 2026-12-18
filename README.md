@@ -40,7 +40,7 @@ Le dossier [habillage-canal-pork/](habillage-canal-pork/README.md) contient tout
 
 ## Habillage Canal Pork, rendu digicam (années 2000)
 
-Depuis le 17 décembre 2026, Canal Pork a un **deuxième rendu, parallèle au VHS** : [habillage-canal-pork-digicam/](habillage-canal-pork-digicam/README.md). Images tournées au compact numérique de 2004 (effet Porko Digicam ou caméscope Mini-DV), écran de l'appareil (REC, pile, autofocus, date orange), titrages Y2K au cochon chrome, logo 2004, intro « Canal Pork 2004 », transitions, interlude écran de veille et fin « batterie épuisée ». Une vidéo est en VHS **ou** en digicam, jamais un mélange ; la bande démo `exemple_demo.py` sert de modèle.
+Depuis le 17 décembre 2026, Canal Pork a un **deuxième rendu, parallèle au VHS** : [habillage-canal-pork-digicam/](habillage-canal-pork-digicam/README.md). Images tournées au compact numérique de 2004 (effet Porko Digicam ou caméscope Mini-DV), écran de l'appareil (REC, pile, autofocus, date orange), titrages Frutiger Aero (lettres en gel brillant, rubans de lumière ; dans un clip, seulement le titre de la musique au début), logo 2004, intro « Canal Pork 2004 » au-dessus des nuages, transitions, interlude écran de veille et fin « batterie épuisée ». Une vidéo est en VHS **ou** en digicam, jamais un mélange ; la bande démo `exemple_demo.py` sert de modèle.
 
 ## Moteur 3D (images de synthèse)
 
