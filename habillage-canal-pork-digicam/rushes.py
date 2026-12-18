@@ -34,8 +34,12 @@ class Rushes:
 
     def duree(self, n): fr, fps = self._load(n); return len(fr) / fps
 
-    def frame(self, n, t):
+    def frame(self, n, t, aller_retour=False):
+        """l'image au temps t ; par défaut on s'arrête sur la dernière image plutôt que de repartir à l'envers
+        (une vidéo qui recule se voit tout de suite : les gens marchent à reculons)."""
         fr, fps = self._load(n); N = len(fr)
         if N == 1: return fr[0]
-        k = int(t * fps) % (2 * N - 2); k = k if k < N else 2 * N - 2 - k                # aller-retour
+        k = int(max(t, 0) * fps)
+        if not aller_retour: return fr[min(k, N - 1)]
+        k %= (2 * N - 2); k = k if k < N else 2 * N - 2 - k
         return fr[k]

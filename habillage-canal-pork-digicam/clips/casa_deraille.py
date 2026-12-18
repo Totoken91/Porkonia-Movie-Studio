@@ -313,10 +313,18 @@ LOGO_IN = 3.50
 # ------------------------------------------------------------------------------------------- les images
 IM, FL = {}, {}
 RU = RUS.Rushes(os.path.join(CASA, "Videos"), nom=lambda n: f"{n:03d}.mp4")    # les plans animés (Kling), s'il y en a
+# la partie utile de certains rushes (secondes de la vidéo), d'après les notes de la génération Kling
+RUSH_WIN = {21: (0.0, 2.6),      # le passage sur le rail est au début ; ensuite Douzi s'éloigne
+            46: (0.0, 3.0)}      # Freaky Kenny sort du cadre sur la fin
 def rush_t(i, lt):
-    """où on en est dans la séquence animée : chaque reprise d'une même image repart plus loin dans sa vidéo."""
+    """où on en est dans la séquence animée. La 1re fois qu'une image sert, la vidéo part du début ; chaque reprise
+    prend une autre fenêtre de la vidéo, assez tôt pour que le plan entier y tienne (jamais d'aller-retour : une
+    vidéo qui recule se voit). Si le plan est plus long que la vidéo, la dernière image tient."""
     n = E[i][1]; k = sum(1 for j in range(i) if E[j][1] == n)
-    return lt + 1.7 * k
+    a, b = RUSH_WIN.get(n, (0.0, RU.duree(n)))
+    d = shot_end(i) - E[i][0]
+    s0 = a + ((k * 0.618) % 1.0) * max(b - a - d, 0.0)
+    return min(s0 + lt, b - 0.05)
 def img(n):
     if n not in IM: IM[n] = cv2.imread(f"{IMAGES}/{n:03d}.jpg")[..., ::-1].copy()
     return IM[n]

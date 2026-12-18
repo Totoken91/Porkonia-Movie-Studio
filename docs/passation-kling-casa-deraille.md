@@ -87,3 +87,15 @@ dictionnaire `OV` de `casa_deraille.py` (ex. `OV[12] = dict(z=1.05, z2=1.08)`), 
 Le logo au cochon chrome de l'intro et le titre « rock » de Casa déraille ; le clip « Minuit filtré » de DJ Fat Bass
 (`clips/minuit_filtre.py`, son de concert `concert_audio.py`, images animées `vivant.py`). La même méthode Kling marche
 pour « Minuit filtré » : vidéos dans `<dossier>/Videos/NN-Alive-2007-Fat-Bass.mp4`.
+
+## Suite (18 déc. 2026, soir) : le montage hybride photo + vidéo
+
+Kenny a choisi de **ne pas tout animer** : un montage qui mélange photos et vidéos, comme un pote qui alterne entre
+filmer et prendre des photos. ChatGPT a livré 17 rushes Kling (640 x 480, 5 s, muets) sur la branche
+`ccr-a302a1c9-t76q39`, dossier `Casa-deraille/Videos/` : 001, 004, 005, 010, 016, 017, 018, 020, 021, 022, 024, 037,
+042, 043, 046, 047, 052. Les autres images restent des photos, volontairement (le décompte 006, les tapis 011, le bus…) :
+**ne pas animer ce qui doit rester fixe**. Résultat : 63 plans en vidéo sur 172.
+
+Réglages de lecture dans `casa_deraille.py` : jamais d'aller-retour dans une vidéo (une vidéo qui recule se voit) ; chaque
+reprise d'une même image prend une autre fenêtre du rush ; `RUSH_WIN` limite certains rushes à leur partie utile (021 :
+le passage sur le rail, au début ; 046 : les 3 premières secondes, Freaky Kenny sort du cadre ensuite).
