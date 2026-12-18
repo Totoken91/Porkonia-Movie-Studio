@@ -15,7 +15,7 @@ DIGI = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.ins
 CASA = os.environ.get("FATBASS", os.path.abspath("fatbass"))
 import porko_digicam as PD, digicam_ui as UI, digicam_sfx as SFX
 import y2k_titles as T, y2k_logo as LG, y2k_intro as YI, y2k_transitions as TR, y2k_fin as FIN, y2k_aero as AE
-import concert_audio as CA
+import concert_audio as CA, vivant as VIV
 cv2.setNumThreads(1)
 
 IMAGES = os.path.join(CASA, "Images")
@@ -166,6 +166,18 @@ def flash_img(n):
     if n not in FL: FL[n] = cv2.resize(PD.flash_photo(img(n), 0.85), (W0, H0), interpolation=cv2.INTER_AREA)
     return FL[n]
 
+# les images prennent vie (vivant.py) : écrans de LED qui jouent, fumée, faisceaux, public qui saute, DJ qui hoche la tête
+PROCHE = {4, 6, 8, 9, 12, 13, 16, 17, 24, 25, 27, 28, 29, 33, 34, 38, 43, 44, 47}
+CALME = {1, 3, 23, 30, 50, 51}
+VIVS = {}
+def vivant(n, t):
+    if n not in VIVS:
+        if len(VIVS) > 6: VIVS.pop(next(iter(VIVS)))
+        VIVS[n] = VIV.Vivant(img(n), "proche" if n in PROCHE else "calme" if n in CALME else "large", seed=n)
+    beat = (t - B0) * BPM / 60.0
+    e = inten(t) if n not in CALME else 0.0
+    return VIV.Vivant.__call__(VIVS[n], t, beat, min(kick(t), 1.0), e) if n not in CALME else img(n)
+
 def ease_out(x): x = min(max(x, 0.0), 1.0); return 1 - (1 - x) ** 3
 def ease_in(x): x = min(max(x, 0.0), 1.0); return x ** 3
 
@@ -173,7 +185,7 @@ def frame_cam(i, t, n=None, extra_dx=0.0):
     """le plan i au temps t (musique), cadré à la main : zoom, secousses, à-coups sur la grosse caisse (comme la v2)."""
     t0, n0, o = E[i]; t1 = shot_end(i); n = n0 if n is None else n
     lt, dur = t - t0, t1 - t0; u = min(max(lt / dur, 0), 1)
-    src = img(n); sh_, sw_ = src.shape[:2]
+    src = vivant(n, t); sh_, sw_ = src.shape[:2]
     z = o.get("z", 1.12) + (o.get("z2", 1.18) - o.get("z", 1.12)) * u
     if o.get("snap"): z *= 0.70 + 0.30 * ease_out(lt / 0.24)
     cx, cy = o.get("c", (.5, .5)); px, py = o.get("pan", (0, 0)); cx += px * u; cy += py * u
