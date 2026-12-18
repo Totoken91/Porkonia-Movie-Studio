@@ -401,12 +401,13 @@ def bulles(frame, t, t0, t1, zone, n=7, seed=3):
         x = px + 14 * np.sin((t - st) * 1.8 + ph); y = y1 - (t - st) * sp
         B = bulle(r); T.put(frame, B, x - B.w / 2, y - B.h / 2, a)
 
-def titre_musique(frame, t, a, b, parties, artistes, mention=""):
-    """le TITRE DE LA MUSIQUE, en grand au début d'un clip (Kenny, 18 déc. : « en gros », « que ça fasse Y2K ») :
+def titre_musique(frame, t, a, b, parties, artistes, mention="", style="pop"):
+    """style="rock" : la version rock (voir _titre_rock). Sinon (« pop ») : le TITRE DE LA MUSIQUE, en grand au début d'un clip (Kenny, 18 déc. : « en gros », « que ça fasse Y2K ») :
     les mots en gel bonbon brillant cerclés de blanc comme des autocollants (parties : [("Casa", "aqua"), ("déraille",
     "rose")]), qui sortent lettre par lettre en rebondissant ; rubans de lumière derrière, quelques bulles, reflet qui passe,
     les artistes en capitales fines dessous, une mention discrète. L'image derrière s'assombrit à peine au centre."""
     if t < a or t > b: return frame
+    if style == "rock": return _titre_rock(frame, t, a, b, parties, artistes, mention)
     H, W = frame.shape[:2]; k = min(W / 768, H / 576); ti, to = t - a, t - (b - 0.55)
     al = _ease(ti / 0.3) * (1 - _ease(to / 0.55))
     yy, xx = np.mgrid[0:H:4, 0:W:4].astype(F32)                                          # un voile très doux au centre (pas une boîte)
@@ -437,4 +438,182 @@ def titre_musique(frame, t, a, b, parties, artistes, mention=""):
     for (fx, fy, t_) in ((0.5 - tot / W / 2 + 0.01, 0.40, 0.95), (0.5 + tot / W / 2 - 0.02, 0.38, 1.25)):   # deux éclats, pas plus
         u = (ti - t_) / 0.5
         if 0 < u < 1: T.put_sparkle(frame, fx * W, fy * H, 16 * k * np.sin(np.pi * u), np.sin(np.pi * u))
+    return frame
+
+
+# ------------------------------------------------------------------------------------------------ le chrome -------
+# (18 déc. 2026, après le gel refusé pour « Canal Pork » : Kenny revient au cochon chrome, en gardant l'objectif et les nuages)
+F_CHROME = {"rond": F_ROUND, "rubik": os.path.join(POL, "Rubik-BlackItalic.woff"),
+            "russo": os.path.join(POL, "RussoOne-Regular.woff"), "audiowide": os.path.join(POL, "Audiowide-Regular.woff")}
+CHROMES = {   # le ciel et le sol que reflète le métal : (position, couleur), du haut (ciel) au bas (sol)
+    "argent": [(0.00, (0.08, 0.20, 0.55)), (0.30, (0.50, 0.74, 1.00)), (0.49, (0.98, 1.00, 1.00)), (0.52, (0.08, 0.07, 0.13)),
+               (0.66, (0.40, 0.31, 0.30)), (1.00, (0.96, 0.90, 0.84))],
+    "rose":   [(0.00, (0.35, 0.02, 0.30)), (0.30, (0.98, 0.45, 0.78)), (0.49, (1.00, 0.95, 0.98)), (0.52, (0.16, 0.02, 0.12)),
+               (0.66, (0.62, 0.12, 0.38)), (1.00, (1.00, 0.78, 0.90))],
+    "or":     [(0.00, (0.40, 0.20, 0.02)), (0.30, (0.95, 0.75, 0.30)), (0.49, (1.00, 0.98, 0.85)), (0.52, (0.22, 0.10, 0.02)),
+               (0.66, (0.65, 0.40, 0.10)), (1.00, (1.00, 0.92, 0.65))],
+    "noir":   [(0.00, (0.02, 0.02, 0.05)), (0.30, (0.30, 0.34, 0.45)), (0.49, (0.92, 0.94, 1.00)), (0.52, (0.01, 0.01, 0.02)),
+               (0.66, (0.10, 0.08, 0.10)), (1.00, (0.45, 0.42, 0.48))],
+}
+CONTOURS = {"bleu": ((0.02, 0.06, 0.22), (0.45, 0.85, 1.0)), "rock": ((0.0, 0.0, 0.0), (1.0, 0.25, 0.65)),
+            "bordeaux": ((0.20, 0.0, 0.05), (1.0, 0.85, 0.55))}
+
+def _chrome_shade(mb, mf, ss, size, teinte, contour="bleu", lueur=0.55):
+    h, w = mb.shape
+    D = cv2.resize(ndi.distance_transform_edt(mb).astype(F32) / ss, (w // ss, h // ss), interpolation=cv2.INTER_AREA)
+    m = cv2.resize(mb.astype(F32), (w // ss, h // ss), interpolation=cv2.INTER_AREA)
+    rows = np.nonzero(cv2.resize(mf.astype(F32), (w // ss, h // ss), interpolation=cv2.INTER_AREA).max(1) > 0.3)[0]
+    y0, y1 = int(rows[0]), int(rows[-1]); hh, ww = m.shape
+    bev = max(size * 0.075, 2.0)
+    hgt = np.clip(D / bev, 0, 1); pillow = (1 - (1 - hgt) ** 2.2) * bev * 1.1
+    gy, gx = np.gradient(cv2.GaussianBlur(pillow, (0, 0), 0.5))
+    n = np.dstack([-gx, -gy, np.ones_like(gx)]); n /= np.linalg.norm(n, axis=2, keepdims=True)
+    v = np.clip((np.arange(hh, dtype=F32)[:, None] - y0) / max(y1 - y0, 1), 0, 1) * np.ones((1, ww), F32)
+    e = np.clip(v * 0.92 + 0.04 + 0.55 * n[..., 1] + 0.12 * n[..., 0], 0, 1)          # ce que la surface reflète
+    st = CHROMES[teinte]; P = np.array([p for p, _ in st], F32); C = np.array([c for _, c in st], F32)
+    col = np.stack([np.interp(e, P, C[:, i]) for i in range(3)], -1).astype(F32)
+    diff = np.clip(n @ LIGHT, 0, 1)
+    col = col * (0.80 + 0.30 * diff[..., None]) + (np.clip(diff - 0.86, 0, 1) ** 1.3 * 5.0)[..., None]   # éclats sur le biseau
+    lip = np.clip(1 - np.abs(D - bev * 0.95) / (bev * 0.22), 0, 1) * (n[..., 1] < 0.05) * 0.35          # fil de lumière à la cassure
+    col = col + lip[..., None]
+    dark, glow = (np.array(c, F32) for c in CONTOURS[contour])
+    rgb = np.zeros((hh, ww, 3), F32); A = np.zeros((hh, ww), F32)
+    ow = max(1.5, size * 0.045)
+    Do = cv2.resize(ndi.distance_transform_edt(~mb).astype(F32) / ss, (ww, hh), interpolation=cv2.INTER_AREA)
+    stroke = np.clip(ow - Do + 0.5, 0, 1)
+    sh = np.clip(cv2.GaussianBlur(np.roll(np.roll(stroke, int(size * 0.07), 0), int(size * 0.04), 1), (0, 0), size * 0.06), 0, 1) * 0.5
+    rgb, A = T.over(rgb, A, np.zeros(3, F32) * sh[..., None], sh)
+    gl = np.clip(cv2.GaussianBlur(stroke, (0, 0), size * 0.12) * 1.1, 0, 1) * lueur
+    rgb, A = T.over(rgb, A, glow * gl[..., None], gl)
+    rgb, A = T.over(rgb, A, dark * stroke[..., None], stroke)
+    rgb, A = T.over(rgb, A, np.clip(col, 0, 1) * m[..., None], m)
+    L = T.Layer(rgb, A, m); L.y0, L.y1 = y0, y1
+    return L
+
+_chr = {}
+def chrome(s, size, teinte="argent", police="rubik", tracking=0.0, only=None, contour="bleu", lueur=0.55):
+    """des lettres en CHROME façon logo de l'an 2000 : le métal reflète un ciel bleu, une ligne d'horizon et un sol chaud ;
+    biseau arrondi, éclats, fin trait sombre et lueur (cyan pour la chaîne, rose pour le rock). only=i : la lettre i seule.
+    teinte : argent, rose, or, noir. police : rubik (Rubik Black Italic), rond, russo, audiowide."""
+    key = (s, int(size), teinte, police, tracking, only, contour, lueur)
+    if key in _chr: return _chr[key]
+    ss = 3; font = ImageFont.truetype(F_CHROME[police], int(size * ss))
+    d0 = ImageDraw.Draw(Image.new("L", (1, 1)))
+    adv = [d0.textlength(c, font=font) + tracking * size * ss for c in s]
+    pad = int(size * 0.55 * ss); w = int(sum(adv) + 2 * pad); h = int(size * 1.45 * ss + 2 * pad)
+    big = Image.new("L", (w, h), 0); db = ImageDraw.Draw(big); full = Image.new("L", (w, h), 0); dfu = ImageDraw.Draw(full); x = pad
+    for i, (c, a) in enumerate(zip(s, adv)):
+        dfu.text((x, pad), c, font=font, fill=255)
+        if only is None or i == only: db.text((x, pad), c, font=font, fill=255)
+        x += a
+    L = _chrome_shade(np.array(big) > 127, np.array(full) > 127, ss, size, teinte, contour, lueur)
+    L.pad = pad // ss; L.adv = sum(adv) / ss
+    _chr[key] = L
+    return L
+
+
+# ------------------------------------------------------------------------------------------------ le titre rock ---
+F_MARKER = os.path.join(POL, "PermanentMarker-Regular.woff")
+
+def _tourne(L, ang, sc=1.0):
+    """un calque tourné (degrés) et mis à l'échelle autour de son centre (garde .fill)."""
+    h, w = L.a.shape; n = int(max(w, h) * 1.2 * max(sc, 0.05)) + 4
+    M = cv2.getRotationMatrix2D((w / 2, h / 2), ang, sc); M[:, 2] += (n / 2 - w / 2, n / 2 - h / 2)
+    f = lambda x: cv2.warpAffine(x, M, (n, n), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT, borderValue=0)
+    return T.Layer(f(L.rgb), f(L.a), None if L.fill is None else f(L.fill))
+
+_mk = {}
+def marqueur(s, size, col=(1.0, 1.0, 1.0), contour=(0.0, 0.0, 0.0)):
+    """du texte écrit au marqueur (Permanent Marker), cerné de noir : l'écriture à la main des pochettes pop-punk."""
+    key = (s, int(size), col, contour)
+    if key in _mk: return _mk[key]
+    ss = 2; font = ImageFont.truetype(F_MARKER, int(size * ss)); d0 = ImageDraw.Draw(Image.new("L", (1, 1)))
+    adv = d0.textlength(s, font=font); pad = int(size * 0.5 * ss); w = int(adv + 2 * pad); h = int(size * 1.6 * ss + 2 * pad)
+    mf, ms = Image.new("L", (w, h), 0), Image.new("L", (w, h), 0); ow = max(2, int(size * 0.12 * ss))
+    ImageDraw.Draw(mf).text((pad, pad), s, font=font, fill=255)
+    ImageDraw.Draw(ms).text((pad, pad), s, font=font, fill=255, stroke_width=ow, stroke_fill=255)
+    f = cv2.resize(np.array(mf).astype(F32) / 255, (w // ss, h // ss), interpolation=cv2.INTER_AREA)
+    st = cv2.resize(np.array(ms).astype(F32) / 255, (w // ss, h // ss), interpolation=cv2.INTER_AREA)
+    rgb = np.zeros(f.shape + (3,), F32); A = np.zeros(f.shape, F32)
+    sh = np.clip(cv2.GaussianBlur(np.roll(np.roll(st, int(size * 0.08), 0), int(size * 0.06), 1), (0, 0), size * 0.05), 0, 1) * 0.5
+    rgb, A = T.over(rgb, A, np.zeros(3, F32) * sh[..., None], sh)
+    rgb, A = T.over(rgb, A, np.array(contour, F32) * st[..., None], st)
+    rgb, A = T.over(rgb, A, np.array(col, F32) * f[..., None], f)
+    rows = np.nonzero(f.max(1) > 0.3)[0]
+    L = T.Layer(rgb, A, f); L.pad = pad // ss; L.adv = adv / ss; L.y0, L.y1 = int(rows[0]), int(rows[-1])
+    _mk[key] = L
+    return L
+
+def _trait(frame, pts, u, ep, col, seed=0, alpha=1.0):
+    """un trait de marqueur tracé à la main (pts : la ligne ; u de 0 à 1 : la part déjà tracée), un peu tremblé."""
+    if u <= 0 or alpha <= 0: return
+    pts = np.array(pts, F32); seg = np.r_[0, np.cumsum(np.hypot(*np.diff(pts, axis=0).T))]
+    n = max(int(seg[-1] / 3), 2); s_ = np.linspace(0, seg[-1] * min(u, 1), n)
+    xs, ys = np.interp(s_, seg, pts[:, 0]), np.interp(s_, seg, pts[:, 1])
+    rng = np.random.default_rng(seed); ys = ys + np.convolve(rng.normal(0, 1.4, n), np.ones(9) / 9, mode="same")
+    H, W = frame.shape[:2]; m = np.zeros((H, W), np.uint8)
+    P = np.stack([xs, ys], 1).astype(np.int32)
+    cv2.polylines(m, [P], False, 255, int(ep * 1.5) + 4, cv2.LINE_AA)
+    cv2.polylines(m, [P], False, 128, int(ep), cv2.LINE_AA)
+    out = m.astype(F32)
+    edge = np.clip(cv2.GaussianBlur((out > 0).astype(F32), (0, 0), 0.8) * 1.4, 0, 1)
+    fill = np.clip(cv2.GaussianBlur(((out > 0) & (out < 200)).astype(F32), (0, 0), 0.7) * 1.3, 0, 1)
+    f = frame.astype(F32) / 255
+    edge, fill = edge * alpha, fill * alpha
+    f = f * (1 - edge[..., None])                                                          # le cerne noir
+    f = f * (1 - fill[..., None]) + np.array(col, F32) * fill[..., None]
+    frame[:] = (np.clip(f, 0, 1) * 255).astype(np.uint8)
+
+def _etoile_marqueur(frame, cx, cy, R, ang, u, col, alpha=1.0):
+    """une étoile à cinq branches griffonnée au marqueur."""
+    if u <= 0 or alpha <= 0 or R < 2: return
+    pts = [(cx + R * (1.0 if i % 2 == 0 else 0.42) * np.sin(ang + i * np.pi / 5), cy - R * (1.0 if i % 2 == 0 else 0.42) * np.cos(ang + i * np.pi / 5)) for i in range(11)]
+    _trait(frame, pts, u, max(R * 0.16, 3), col, seed=int(cx), alpha=alpha)
+
+def _titre_rock(frame, t, a, b, parties, artistes, mention=""):
+    """le titre de la musique, version ROCK (Kenny, 18 déc. 2026 : le style bonbon « ne fait pas du tout rock ») : les mots
+    en CHROME (argent, rose) cerné de noir et de néon rose, qui s'écrasent à l'écran l'un après l'autre, l'image tremble ;
+    un trait de marqueur rose se trace dessous, deux étoiles griffonnées, les artistes écrits au marqueur ; le titre est
+    légèrement penché. Le même titre, la même place que la version pop, juste plus brut."""
+    H, W = frame.shape[:2]; k = min(W / 768, H / 576); ti, to = t - a, t - (b - 0.45)
+    al = _ease(ti / 0.2) * (1 - _ease(to / 0.45))
+    slams = [0.15 + 0.28 * i for i in range(len(parties))]
+    sh = sum(np.exp(-(ti - s0) / 0.07) * (ti > s0) for s0 in slams)                            # l'image tremble à chaque impact
+    if sh > 0.02:
+        rng = np.random.default_rng(int(t * 50)); dx, dy = rng.normal(0, 11 * sh, 2)
+        frame[:] = cv2.warpAffine(frame, np.float32([[1.02, 0, dx - W * 0.01], [0, 1.02, dy - H * 0.01]]), (W, H), borderMode=cv2.BORDER_REFLECT)
+    yy, xx = np.mgrid[0:H:4, 0:W:4].astype(F32)                                              # l'image s'assombrit autour du titre
+    v = np.exp(-(((xx - W / 2) / (0.55 * W)) ** 2 + ((yy - H * 0.45) / (0.32 * H)) ** 2)) * 0.42 * al
+    v = cv2.resize(v, (W, H), interpolation=cv2.INTER_LINEAR)
+    frame[:] = (frame.astype(F32) * (1 - v[..., None])).astype(np.uint8)
+    size = 92 * k; gap = 26 * k; ang = 4.0
+    Ws = [chrome(m_, size, te, contour="rock", lueur=0.65) for m_, te in parties]
+    tot = sum(L.adv for L in Ws) + gap * (len(Ws) - 1); x = W / 2 - tot / 2; yb = H * 0.40
+    tilt = np.tan(np.radians(ang))
+    for i, ((m_, te), L) in enumerate(zip(parties, Ws)):
+        u = (ti - slams[i]) / 0.13
+        if u > 0:
+            sc = (1 + 1.3 * (1 - (1 - (1 - _cl(u)) ** 2))) * (1 - 0.6 * _ease(to / 0.3))
+            gl = reflet(L, (ti - (slams[-1] + 0.45 + 0.12 * i)) / 0.6, largeur=0.22, force=0.9)
+            LL = _tourne(T.Layer(np.clip(L.rgb + (0 if gl is None else gl[..., None]), 0, 1) * (L.a[..., None] > 0), L.a, L.fill), ang, sc)
+            cx = x + L.adv / 2; cy = yb + (L.y0 + L.y1) / 2 - L.y0 - (cx - W / 2) * tilt
+            T.put(frame, LL, cx - LL.w / 2, cy - LL.h / 2, _cl(u * 2) * (1 - _ease(to / 0.3)))
+            if 0 < ti - slams[i] < 0.30:                                                        # éclair blanc à l'impact
+                e = 1 - (ti - slams[i]) / 0.30; T.put_sparkle(frame, cx + L.adv * 0.35, cy - (L.y1 - L.y0) * 0.55, 34 * k * e, e)
+        x += L.adv + gap
+    yline = yb + (Ws[0].y1 - Ws[0].y0) + 18 * k                                               # le trait de marqueur rose
+    x0, x1 = W / 2 - tot / 2 + 10 * k, W / 2 + tot / 2
+    pts = [(x0 + (x1 - x0) * s_, yline - (x0 + (x1 - x0) * s_ - W / 2) * tilt + 5 * k * np.sin(s_ * 9)) for s_ in np.linspace(0, 1, 40)]
+    fin = 1 - _ease(to / 0.30)
+    _trait(frame, pts, 1 - (1 - _cl((ti - (slams[-1] + 0.20)) / 0.35)) ** 3, 7 * k, (1.0, 0.20, 0.60), seed=4, alpha=fin)
+    for (fx, fy, t_, R) in ((x0 - 34 * k, yb - 6 * k, 0.95, 20 * k), (x1 + 30 * k, yb + 6 * k - tot * tilt * 0.5, 1.15, 15 * k)):
+        _etoile_marqueur(frame, fx, fy, R, -0.2, 1 - (1 - _cl((ti - t_) / 0.30)) ** 3, (1.0, 0.92, 0.25), alpha=fin)
+    AA = marqueur(artistes, 21 * k)
+    a2 = _ease((ti - 0.85) / 0.25) * (1 - _ease((to - 0.05) / 0.3))
+    if a2 > 0:
+        LL = _tourne(AA, ang * 0.6); T.put(frame, LL, W / 2 - LL.w / 2, yline + 22 * k - LL.h / 2 + AA.pad + (AA.y1 - AA.y0) / 2, a2)
+    if mention:
+        MM = humaniste(mention, 10.5 * k, 500, col=(0.92, 0.95, 1.0), tracking=0.10)
+        a3 = _ease((ti - 1.20) / 0.40) * (1 - _ease(to / 0.30))
+        if a3 > 0: T.put(frame, MM, W / 2 - MM.adv / 2 - MM.pad, yline + 64 * k - MM.y0, a3)
     return frame

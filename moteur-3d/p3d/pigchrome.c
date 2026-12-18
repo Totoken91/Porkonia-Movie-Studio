@@ -3,7 +3,7 @@
 // sur fond transparent (RGBA 256 x 256), même cadrage que pigspin.c (le cochon rose des titrages VHS).
 // Le chrome ne vaut que par ce qu'il reflète : un ciel « studio années 2000 » (zénith bleu nuit, horizon blanc éclatant,
 // bande de lumière et grande boîte à lumière en haut à gauche) au-dessus d'un sol sombre bordeaux, avec une ligne d'horizon nette.
-// ./pigchrome NFR > pig_chrome.rgba   (NFR vues pour un tour complet, 4 foulées par tour)
+// ./pigchrome NFR [focale] > pig_chrome.rgba   (NFR vues pour un tour complet, 4 foulées par tour ; focale 2.3 par défaut)
 #include "p3d_core.h"
 static float ANG, PH;
 static inline V roty(V p, float c, float s) { return VV(p.x * c - p.z * s, p.y, p.z * c + p.x * s); }
@@ -46,7 +46,7 @@ static int hitp(V ro, V rd) {
 int main(int argc, char **argv) {
     int NFR = atoi(argv[1]);
     scene_init();
-    V cam = VV(0, 2.5f, -6.4f), tgt = VV(0, 0.9f, 0); float focal = 2.3f;
+    V cam = VV(0, 2.5f, -6.4f), tgt = VV(0, 0.9f, 0); float focal = argc > 2 ? atof(argv[2]) : 2.3f;   // 2e argument : focale (5.6 pour l'intro HD)
     V fw = norm(sub(tgt, cam)), rt = norm(cross(VV(0, 1, 0), fw)), up = cross(fw, rt);
     unsigned char *buf = malloc(W * H * 4);
     for (int f = 0; f < NFR; f++) {

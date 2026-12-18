@@ -1,29 +1,29 @@
-"""L'intro de chaîne du rendu Canal Pork digicam, « Canal Pork 2004 » (5,6 s), version FRUTIGER AERO (18 déc. 2026).
-Troisième version : la première (2D, bulle de verre) était « assez moche », la deuxième (3D, studio bleu nuit, lettres
-laquées) n'avait « zéro mood Y2K ». Kenny a gardé l'objectif de l'appareil et choisi le Frutiger Aero (« pas du Frutiger
-slop »). Elle garde l'ADN sonore de la chaîne : les clochettes sol-si-ré, l'accord Cmaj9 au piano électrique FM, les lettres
-qui arrivent par paires depuis le centre (l+P, a+o, n+r, a+k, puis le C), le petit « ti-ling » de la fin.
+"""L'intro de chaîne du rendu Canal Pork digicam, « Canal Pork 2004 » (5,6 s) : l'objectif, les nuages, le cochon chrome.
+Quatrième version (18 déc. 2026). Refusées : la 2D à bulle de verre (« assez moche »), la 3D en studio bleu nuit (« zéro mood
+Y2K »), le logo en gel bordeaux avec une couronne en gel (« dégueulasse »). Validé par Kenny : le voyage dans l'objectif et dans
+les nuages. Il a demandé le retour du cochon chrome pour le logo. L'ADN sonore de la chaîne reste : les clochettes sol-si-ré,
+l'accord Cmaj9 au piano électrique FM, les lettres qui arrivent par paires (l+P, a+o, n+r, a+k, puis le C), le « ti-ling ».
 
   0,20 s  dans le noir, un appareil photo PORKON argenté s'allume face à nous : la diode s'allume, l'objectif sort ;
   0,45 s  le diaphragme s'ouvre en trois crans, sur les trois clochettes (sol, si, ré) : derrière, la brume lumineuse ;
   0,80 s  on plonge dans l'objectif, et on traverse un nuage : la brume file vers nous ;
   1,85 s  l'accord : on sort du nuage, le soleil éclate en haut à gauche, le ciel bleu au-dessus d'une mer de nuages ;
-          la couronne de la chaîne, en gel doré, gonfle au centre, les rubans de lumière soyeux se dessinent ;
-  2,10 s  « Canal Pork » en gel bordeaux cerclé de blanc (comme un autocollant) : les lettres sortent de derrière la
-          couronne par paires, une clochette et un éclat chacune ;
-  2,95 s  le logo complet : la couronne saute sur le P et s'y pose de travers, un reflet passe sur les lettres, les rubans
-          s'illuminent, quelques bulles montent ;
+          le cochon chrome (3D, couronne d'or) monte des nuages en vrille et grandit, les rubans de lumière se dessinent ;
+  2,10 s  « Canal » et « Pork » en chrome (Rubik Black Italic, ciel bleu / horizon / sol chaud dans le métal) jaillissent
+          de derrière le cochon par paires, une clochette et un éclat chacune ;
+  2,95 s  le cochon saute, fait un tour sur lui-même et se pose de face entre les deux mots (petit écrasement), un reflet
+          passe sur le chrome, les rubans s'illuminent, quelques bulles montent ;
   3,30 s  « 100 % NUMÉRIQUE » en lettres fines bleu nuit, à la Windows Live ;
-  4,25 s  clin d'œil : étoile sur la couronne, « ti-ling » ;
+  4,25 s  clin d'œil : étoile sur la couronne du cochon, « ti-ling » ;
   5,15 s  FLASH : l'appareil prend la photo, et l'émission commence dans le blanc.
 
-Le ciel vient de ciel/ciel_2004.jpg (rendu une fois par ciel/nuages.c) ; le gel, la couronne, les rubans, les bulles et la
-typo de y2k_aero.py. Pas de pastille ni d'orbe avec le logo dedans (Kenny n'aime pas cet axe).
+Le ciel vient de ciel/ciel_2004.jpg (rendu une fois par ciel/nuages.c) ; le cochon de pig_chrome_hd.rgba.gz (pigchrome.c) ;
+le chrome, les rubans, les bulles et la typo de y2k_aero.py. Pas de pastille ni d'orbe avec le logo dedans.
 
     DUR, frame, audio = build_intro(1440, 1080, 50)     # frame(t) -> image RGB uint8 ; audio : mono 48 kHz, brut
 Toute taille d'image : la composition est en 4:3 ; ailleurs (Short vertical) elle est posée au milieu, ciel prolongé.
 """
-import os, numpy as np, cv2
+import os, gzip, numpy as np, cv2
 from PIL import Image, ImageDraw, ImageFont
 import y2k_titles as T
 import y2k_aero as AE
@@ -220,6 +220,7 @@ class _Camera:
 
 
 # ------------------------------------------------------------------------------------------------ l'habillage ----
+# ------------------------------------------------------------------------------------------------ l'habillage ----
 def _glow(img, bloom, streak):
     """halo des hautes lumières et traînées horizontales (objectif anamorphique, discret) ; uint8 -> uint8."""
     W, H = img.shape[1], img.shape[0]
@@ -331,26 +332,64 @@ def _rot(L, ang, sc=1.0):
     return T.Layer(f(L.rgb), f(L.a), None if L.fill is None else f(L.fill))
 
 
+class _CochonHD:
+    """le cochon chrome en grand (pig_chrome_hd.rgba.gz : 96 vues 512 x 512 d'un tour, rendues par moteur-3d/p3d/pigchrome.c
+    avec la focale 4.2), cerné d'un fin trait bleu nuit et d'une lueur cyan comme les lettres. Vue 48 : de face."""
+    PATH = os.path.join(HERE, "pig_chrome_hd.rgba.gz")
+    def __init__(self, hauteur):
+        raw = np.frombuffer(gzip.open(self.PATH).read(), np.uint8).reshape(96, 512, 512, 4)
+        aa = raw[..., 3].max(0); ys, xs = np.nonzero(aa > 8)
+        self.raw = raw[:, max(ys.min() - 6, 0):ys.max() + 7, max(xs.min() - 6, 0):xs.max() + 7]
+        self.sc = hauteur / (ys.max() - ys.min()); self.cache = {}
+        feet = (self.raw[..., 3].max(0) > 8).any(1).nonzero()[0].max()
+        self.feet = feet * self.sc
+    def layer(self, ang, scale=1.0):
+        i = int(round(ang / (2 * np.pi) * 96)) % 96; q = round(scale * 40) / 40; key = (i, q)
+        if key in self.cache: return self.cache[key]
+        if len(self.cache) > 260: self.cache.clear()
+        fr = self.raw[i]; sc = self.sc * q
+        w, h = max(int(fr.shape[1] * sc), 1), max(int(fr.shape[0] * sc), 1)
+        a = fr[..., 3].astype(F32) / 255; rgb = fr[..., :3].astype(F32) / 255 * a[..., None]
+        rgb = cv2.resize(rgb, (w, h), interpolation=cv2.INTER_AREA); a = cv2.resize(a, (w, h), interpolation=cv2.INTER_AREA)
+        pad = int(26 * q) + 4
+        rgb = cv2.copyMakeBorder(rgb, pad, pad, pad, pad, cv2.BORDER_CONSTANT, value=0); a = cv2.copyMakeBorder(a, pad, pad, pad, pad, cv2.BORDER_CONSTANT, value=0)
+        ring = np.clip(cv2.dilate(a, np.ones((5, 5), np.uint8)) - a, 0, 1)
+        glow = np.clip(cv2.GaussianBlur(a, (0, 0), 9 * q + 1) * 0.9, 0, 1) * 0.55
+        P = np.zeros(rgb.shape, F32); A = np.zeros(a.shape, F32)
+        P, A = T.over(P, A, np.array([0.45, 0.85, 1.0], F32) * glow[..., None], glow)
+        P, A = T.over(P, A, np.array([0.02, 0.06, 0.22], F32) * ring[..., None], ring)
+        P, A = T.over(P, A, rgb, a)
+        L = T.Layer(P, A, a); L.pad = pad; self.cache[key] = L
+        return L
+    def put(self, img, cx, feet_y, ang, scale=1.0, alpha=1.0, add=None):
+        L = self.layer(ang, scale); q = round(scale * 40) / 40
+        T.put(img, L, cx - L.w / 2, feet_y - (self.feet * q + L.pad), alpha, add=add)
+        return L
+
+
 class _Intro:
+    """le logo : le cochon chrome sort des nuages en tournant, « Canal » et « Pork » en chrome jaillissent de derrière
+    lui par paires, il saute, fait un tour et se pose de face entre les deux mots, comme sur le logo de la chaîne."""
     def __init__(self):
         self.k = CH_ / 576
         self.cam = _Camera()
         self.brume = _Brume()
-        self.cx, self.cy = 720.0, 490.0
-        size = 190; self.size = size
-        self.word = AE.gel("Canal Pork", size, "bordeaux", blanc=0.05)
-        W_ = self.word; x0 = self.cx - W_.adv / 2 - W_.pad; y0 = self.cy - (W_.y0 + W_.y1) / 2
-        self.letters = []                                                                      # chaque lettre seule, à sa place
-        order = {4: 0, 6: 0, 3: 1, 7: 1, 2: 2, 8: 2, 1: 3, 9: 3, 0: 4}                          # l+P, a+o, n+r, a+k, puis le C
-        for i, ch in enumerate("Canal Pork"):
-            if ch == " ": continue
-            L = AE.gel("Canal Pork", size, "bordeaux", only=i, blanc=0.05); cols = np.nonzero(L.a.max(0) > 0.02)[0]
-            c0, c1 = int(cols[0]), int(cols[-1]) + 1; rows = np.nonzero(L.fill.max(1) > 0.3)[0]
-            sub = T.Layer(L.rgb[:, c0:c1].copy(), L.a[:, c0:c1].copy(), L.fill[:, c0:c1].copy())
-            self.letters.append(dict(i=i, L=sub, x=x0 + c0, y=y0, top=y0 + rows[0], land=PAIRS[order[i]]))
-        P = [d for d in self.letters if d["i"] == 6][0]
-        self.crown = AE.couronne(200)
-        self.crown_end = (P["x"] + P["L"].w * 0.40, P["top"] - 22, -13.0, 0.64)                # posée de travers sur le P
+        self.cx, self.base = 720.0, 560.0                                                         # centre et ligne de pied du logo
+        size = 150; self.size = size
+        self.pig = _CochonHD(300)
+        gapL, gapR = 112, 104
+        self.letters = []
+        order = {("Canal", 4): 0, ("Pork", 0): 0, ("Canal", 3): 1, ("Pork", 1): 1, ("Canal", 2): 2, ("Pork", 2): 2,
+                 ("Canal", 1): 3, ("Pork", 3): 3, ("Canal", 0): 4}                              # l+P, a+o, n+r, a+k, puis le C
+        for wd in ("Canal", "Pork"):
+            Wd = AE.chrome(wd, size, "argent")
+            x0 = self.cx - gapL - Wd.adv - Wd.pad if wd == "Canal" else self.cx + gapR - Wd.pad
+            y0 = self.base - Wd.y1
+            for i in range(len(wd)):
+                L = AE.chrome(wd, size, "argent", only=i); cols = np.nonzero(L.a.max(0) > 0.02)[0]
+                c0, c1 = int(cols[0]), int(cols[-1]) + 1; rows = np.nonzero(L.fill.max(1) > 0.3)[0]
+                sub = T.Layer(L.rgb[:, c0:c1].copy(), L.a[:, c0:c1].copy(), L.fill[:, c0:c1].copy())
+                self.letters.append(dict(L=sub, x=x0 + c0, y=y0, top=y0 + rows[0], land=PAIRS[order[(wd, i)]]))
         self.TAG = AE.humaniste("100 % NUMÉRIQUE", 34, 500, col=(0.05, 0.22, 0.55), tracking=0.32, ombre=None, lueur=0.95)
 
     # --- le monde après l'objectif
@@ -365,7 +404,7 @@ class _Intro:
         if t > KEY_ON - 0.05:                                                                   # les rubans de lumière
             rv = _eout((t - KEY_ON) / 0.85, 2)
             pulse = 1.0 + 0.9 * np.exp(-max(t - HIT, 0) / 0.35) * (t > HIT)
-            bg = bg + AE.rubans(t, W, H, reveal=rv, force=0.85 * pulse)
+            bg = bg + AE.rubans(t, W, H, reveal=rv, force=0.70 * pulse)
         dens = 1.0 - _ease((t - 1.45) / 0.50)
         out = self.brume(bg, t, dens)
         img = (np.clip(out, 0, 1) * 255).astype(np.uint8)
@@ -377,59 +416,67 @@ class _Intro:
                 g = cv2.resize(g, (W, H), interpolation=cv2.INTER_LINEAR)
                 img = cv2.add(img, (g[..., None] * np.array([255, 245, 225], F32)).astype(np.uint8))
                 _star(img, int(0.03 * W), int(0.05 * H), 380 * e, 0.75 * e, warm=True)
-        if t > HIT - 0.3: AE.bulles(img, t, HIT - 0.3, DUR, (W * 0.10, H * 0.30, W * 0.90, H * 0.92), n=6, seed=9)
+        if t > HIT - 0.3: AE.bulles(img, t, HIT - 0.3, DUR, (W * 0.10, H * 0.30, W * 0.90, H * 0.92), n=5, seed=9)
         self.hero(img, t)
         return img
 
-    def crown_state(self, t):
-        """où est la couronne : elle gonfle au centre sur l'accord, les lettres en sortent, puis elle saute sur le P."""
-        ex, ey, ea, es = self.crown_end
+    def pig_state(self, t):
+        """(x, ligne de pied, angle, échelle, alpha) : il monte des nuages en vrille, grandit, puis saute et se pose de face."""
+        FRONT = np.pi
         if t < HIT:
-            u = (t - (KEY_ON - 0.02)) / 0.40
-            sc = _back(u, 2.6); ang = 10 * np.sin(t * 9) * np.exp(-max(t - KEY_ON, 0) / 0.5) * (u > 0)
-            return self.cx, self.cy - 6, ang, sc, min(1.0, max(u, 0) * 4)
-        u = _cl((t - HIT) / 0.38)
-        e = _eout(u, 2); x = self.cx + (ex - self.cx) * e; y = (self.cy - 6) + (ey - self.cy + 6) * e - 150 * np.sin(np.pi * u)
-        sc = 1.0 + (es - 1.0) * e
-        if u >= 1: sc *= 1 + 0.10 * np.exp(-(t - HIT - 0.38) / 0.10) * np.sin((t - HIT - 0.38) * 40)    # petit rebond à l'atterrissage
-        return x, y, ea * e, sc, 1.0
+            u = (t - (KEY_ON - 0.05)) / 0.55
+            sc = 1.18 * _back(u, 2.0); al = _cl(u * 3)
+            rise = (1 - _eout(u, 3)) * 260
+            ang = FRONT + 5.5 * np.pi * (1 - _eout((t - (KEY_ON - 0.05)) / 1.15, 2)) + 0.9 * np.sin((t - KEY_ON) * 2.2)
+            return self.cx, self.base + rise + 40, ang, sc, al
+        u = _cl((t - HIT) / 0.42)
+        hop = 175 * np.sin(np.pi * u) if u < 1 else 0.0
+        sc = 1.18 + (1.0 - 1.18) * _eout(u, 2)
+        ang = FRONT + 0.9 * np.sin((HIT - KEY_ON) * 2.2) * (1 - _ease(u)) + 2 * np.pi * _ease(u)
+        y = self.base + 40 * (1 - _eout(u, 2)) - hop
+        if u >= 1:                                                                              # atterrissage : petit écrasement, puis il se balance
+            d = t - HIT - 0.42
+            sc *= 1 + 0.07 * np.exp(-d / 0.09) * np.cos(d * 38)
+            ang = FRONT + 0.20 * np.sin(d * 2.4) * _ease(d / 0.5)
+        return self.cx, y, ang, sc, 1.0
 
     def hero(self, img, t):
         W, H, k = CW, CH_, self.k
         bx, by = self.bob(t); hs = self.hero_scale(t)
-        ox, oy = self.cx + bx, self.cy + by
-        def place(x, y): return ox + (x - self.cx) * hs, oy + (y - self.cy) * hs
-        # les lettres sortent de derrière la couronne, par paires
+        ox, oy = self.cx + bx, self.base - 120 + by
+        def place(x, y): return ox + (x - self.cx) * hs, oy + (y - (self.base - 120)) * hs
+        # les lettres jaillissent de derrière le cochon, par paires
         for d in self.letters:
-            land = d["land"]; u = (t - (land - 0.22)) / 0.22
+            land = d["land"]; u = (t - (land - 0.24)) / 0.24
             if u <= 0: continue
             L = d["L"]; fx, fy = place(d["x"] + L.w / 2, d["y"] + L.h / 2)
             e = _eout(u, 3); x = ox + (fx - ox) * e; y = oy + (fy - oy) * e
-            sc = (0.25 + 0.75 * _back(u, 2.2)) * hs
+            sc = (0.20 + 0.80 * _back(u, 2.4)) * hs
             LL = AE._scaled(L, sc)
-            gl = AE.reflet(LL, (t - (HIT + 0.05)) / 0.70, largeur=0.16, force=0.55) if t > HIT else None
+            gl = AE.reflet(LL, (t - (HIT + 0.10 + 0.04 * (d["x"] - 300) / 100)) / 0.55, largeur=0.20, force=0.85) if t > HIT else None
             T.put(img, LL, x - LL.w / 2, y - LL.h / 2, min(1.0, u * 3), add=gl)
-        # la couronne
-        x, y, ang, sc, al = self.crown_state(t)
-        if sc > 0.02:
-            x, y = place(x, y); CC = _rot(self.crown, ang, sc * hs)
-            gl = AE.reflet(CC, (t - (HIT + 0.45)) / 0.50, largeur=0.25, force=0.5) if t > HIT + 0.45 else None
-            T.put(img, CC, x - CC.w / 2, y - CC.h / 2, al, add=gl)
-        # des éclats : chaque lettre qui se pose, la couronne qui se pose, le clin d'œil
+        # le cochon
+        x, fy, ang, sc, al = self.pig_state(t)
+        if sc > 0.03 and al > 0:
+            px, py = place(x, fy)
+            L = self.pig.layer(ang, sc * hs)
+            gl = AE.reflet(L, (t - (HIT + 0.55)) / 0.45, largeur=0.30, force=0.6) if t > HIT + 0.55 else None
+            self.pig.put(img, px, py, ang, sc * hs, al, add=gl)
+        # éclats : les lettres qui se posent, le cochon qui atterrit, le clin d'œil sur la couronne
         for d in self.letters:
             v = (t - (d["land"] - 0.02)) / 0.40
             if 0 < v < 1:
-                x_, y_ = place(d["x"] + d["L"].w / 2, d["top"]); T.put_sparkle(img, x_, y_ - 4 * k, 11 * k * np.sin(np.pi * v), np.sin(np.pi * v) ** 0.6, warm=True)
-        ex, ey, ea, es = self.crown_end; px, py = place(ex, ey - 200 * es * 0.30)
-        for t0, sz, (sx, sy) in ((KEY_ON + 0.10, 60, place(self.cx, self.cy - 6 - 60)), (HIT + 0.40, 70, (px, py)), (WINK - 0.04, 95, (px, py))):
+                x_, y_ = place(d["x"] + d["L"].w * 0.7, d["top"] + 6); T.put_sparkle(img, x_, y_, 11 * k * np.sin(np.pi * v), np.sin(np.pi * v) ** 0.6)
+        cx_, cy_ = place(self.cx + 4, self.base - 300 * 0.93)
+        for t0, sz, warm in ((KEY_ON + 0.25, 70, False), (HIT + 0.44, 90, False), (WINK - 0.04, 110, True)):
             v = (t - t0) / 0.55
-            if 0 < v < 1: e = np.sin(np.pi * v) ** 0.8; _star(img, sx, sy, sz * k * e, e, warm=True); T.put_sparkle(img, sx, sy, 12 * k * e, e, warm=True)
-        if t > HIT + 0.6:                                                                       # quelques scintillements discrets
-            for j, (fx, fy, ph) in enumerate(((0.18, 0.30, 0.3), (0.86, 0.33, 2.1), (0.30, 0.66, 3.6))):
-                tw = max(0.0, np.sin((t - HIT) * 3.2 + ph)) ** 6
-                if tw > 0.03: T.put_sparkle(img, fx * W, fy * H, 8 * k * (0.5 + 0.5 * tw), tw * 0.9)
+            if 0 < v < 1: e = np.sin(np.pi * v) ** 0.8; _star(img, cx_, cy_, sz * k * e, e, warm=warm); T.put_sparkle(img, cx_, cy_, 12 * k * e, e, warm=warm)
+        if t > HIT + 0.6:                                                                       # quelques scintillements sur le chrome
+            for (fx, fy, ph) in ((0.20, 0.47, 0.3), (0.77, 0.46, 2.1), (0.36, 0.52, 3.6)):
+                tw = max(0.0, np.sin((t - HIT) * 3.2 + ph)) ** 8
+                if tw > 0.03: T.put_sparkle(img, fx * W, fy * H, 10 * k * (0.5 + 0.5 * tw), tw)
         if t > TAG:                                                                             # le slogan
-            a = _ease((t - TAG) / 0.40); L = self.TAG; x_, y_ = place(self.cx, self.cy + 118)
+            a = _ease((t - TAG) / 0.40); L = self.TAG; x_, y_ = place(self.cx, self.base + 52)
             T.put(img, L, x_ - L.adv / 2 - L.pad, y_ - L.y0 + (1 - a) * 10 * k, a)
 
     def frame(self, t):

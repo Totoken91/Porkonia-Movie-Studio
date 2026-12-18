@@ -7,9 +7,9 @@ Le deuxième visage de la chaîne. **Canal Pork existe désormais en deux rendus
 | L'idée | une émission de télé des années 80-90 enregistrée sur cassette | Canal Pork en 2004 : des images tournées au compact numérique, habillées par la télé « 100 % numérique » de l'époque |
 | L'effet | Porko Effect v3 (`pork_vhs3.py`) | **Porko Digicam** (`porko_digicam.py`), ou le caméscope Mini-DV (`porko_dv.py`) |
 | L'appareil à l'écran | PLAY / SP / compteur du magnétoscope | l'écran de l'appareil photo : ● REC, pile, autofocus, zoom, mode lecture, date orange (`digicam_ui.py`) |
-| Les titrages | Canal+ années 80, cochon rose qui tourne (`pork_titles.py`) | **Frutiger Aero** : lettres en gel brillant qui gonflent une à une, rubans de lumière soyeux, typo humaniste fine, éclats ✦ ; dans un clip, seulement le titre de la musique en grand au début (`y2k_aero.py`) |
+| Les titrages | Canal+ années 80, cochon rose qui tourne (`pork_titles.py`) | **Frutiger Aero** : lettres qui gonflent une à une, rubans de lumière soyeux, typo humaniste fine, éclats ✦. Dans un clip, seulement le titre de la musique en grand au début, en deux styles : « pop » (gel bonbon cerclé de blanc, bulles) et « rock » (chrome cerné de noir et de néon rose, impacts, trait et étoiles au marqueur) (`y2k_aero.py`) |
 | Le logo | `logo_canal.png` en haut à droite | le même, version 2004 : reflet glossy, un reflet qui le traverse toutes les 14 s (`y2k_logo.py`) |
-| L'intro | « banc-titre fanfare » (5,4 s) | « Canal Pork 2004 » (5,6 s), Frutiger Aero : un compact PORKON s'allume, son diaphragme s'ouvre, on plonge dans l'objectif et on traverse un nuage ; au-dessus d'une mer de nuages, la couronne en gel doré, « Canal Pork » en gel bordeaux cerclé de blanc, rubans de lumière, bulles, « 100 % NUMÉRIQUE » ; flash final (`y2k_intro.py`) |
+| L'intro | « banc-titre fanfare » (5,4 s) | « Canal Pork 2004 » (5,6 s) : un compact PORKON s'allume, son diaphragme s'ouvre, on plonge dans l'objectif et on traverse un nuage ; au-dessus d'une mer de nuages, le cochon chrome (3D) monte en vrille, « Canal » et « Pork » en chrome jaillissent de derrière lui par paires, il saute, fait un tour et se pose de face entre les deux mots ; rubans de lumière, bulles, « 100 % NUMÉRIQUE » ; flash final (`y2k_intro.py`) |
 | Les transitions | effets de régie (page, volet, mosaïque...) | déclic photo, feuilletage, zoom numérique, swoosh, bulle, étoile (`y2k_transitions.py`) |
 | La pause pub | interludes en papiers découpés | l'écran de veille : le logo rebondit et finit dans le coin (`y2k_interlude.py`) |
 | La fin | NO SIGNAL, la musique ralentit comme un vinyle | BATTERIE ÉPUISÉE, la musique bégaie comme un CD qui saute (`y2k_fin.py`) |
@@ -24,14 +24,20 @@ On choisit l'un **ou** l'autre pour une vidéo, jamais un mélange. Le rendu dig
 blanche, puis le clip complet a été refait dans ce rendu : « C trop bien mais » les titrages revenaient trop souvent, l'intro
 n'avait « zéro mood Y2K » une fois l'objectif passé, et les titrages n'étaient « pas assez différents de Porko VHS ». Kenny a
 choisi la direction **Frutiger Aero** (« pas du Frutiger slop non plus ») et gardé l'objectif de l'appareil au début de l'intro :
-intro et titrages refaits le 18 déc. (`y2k_aero.py`), **en attente de son avis** : noter ici ce qu'il valide ou refuse.
+intro et titrages refaits le 18 déc. (`y2k_aero.py`). Son retour le même jour : il aime **le voyage dans l'objectif et les
+nuages** (validé, à garder), mais le logo « Canal Pork » en gel bordeaux était « dégueulasse » → retour au **cochon chrome**, avec
+des lettres en chrome (version actuelle). Le titre de la musique en gel bonbon lui plaît (« cool ») : **gardé comme style
+« pop » pour d'autres musiques** ; mais il « ne fait pas du tout rock », d'où le style « rock », utilisé pour Casa déraille.
+Le logo chrome et le titre rock attendent son avis : noter ici ce qu'il valide ou refuse.
 
 Refusé, ne pas y revenir :
 - la première intro, toute en 2D (écran de démarrage PORKON, bulle de verre qui tombe, ciel à rayons et bokeh, lettres chrome
   à plat) : « assez moche » ;
 - la deuxième, en 3D (studio bleu nuit, sol miroir, cochon chrome sur un médaillon d'or, anneau néon, lettres laquées) :
   « zéro mood Y2K » (son code reste dans l'historique git, commit f0c968d) ;
-- les titrages au cochon chrome qui tourne, texte chrome et swoosh bordeaux → or : trop proches du rendu VHS ;
+- les titrages au cochon chrome qui tourne, texte chrome et swoosh bordeaux → or : trop proches du rendu VHS (le cochon
+  chrome revient seulement dans l'intro, à la demande de Kenny) ;
+- le logo de l'intro en gel bordeaux cerclé de blanc, avec une couronne en gel doré qui saute sur le P : « dégueulasse » ;
 - une pastille ou une orbe de verre avec le logo dedans, dans l'intro comme dans les titrages : « pas fan de cet axe » ;
 - des titrages de chapitre et des noms tout au long d'un clip : « le titrage revient trop souvent ».
 
@@ -41,16 +47,19 @@ Refusé, ne pas y revenir :
 pip install numpy scipy opencv-python pillow --break-system-packages    # plus ffmpeg
 ```
 
-Les polices sont dans `polices/` (toutes sous licence libre SIL OFL : M PLUS Rounded 1c, Hind, Michroma, Share Tech Mono,
-DSEG7). Le ciel de l'intro et des écrans titre est `ciel/ciel_2004.jpg`, déjà rendu ; `ciel/nuages.c` le refait si besoin
+Les polices sont dans `polices/` (licences libres : SIL OFL pour M PLUS Rounded 1c, Hind, Rubik, Russo One, Audiowide,
+Michroma, Share Tech Mono, DSEG7 ; Apache 2.0 pour Permanent Marker). Le ciel de l'intro et des écrans titre est `ciel/ciel_2004.jpg`, déjà rendu ; `ciel/nuages.c` le refait si besoin
 (`./nuages 1800 1350 > ciel.ppm`, puis enregistrer en JPEG qualité 94).
-Le cochon chrome (`pig_chrome.rgba.gz`, 96 vues 256 x 256 RGBA d'un tour complet) ne sert plus qu'au logo de l'écran de veille.
-Il se refait avec le moteur du dépôt :
+Le cochon chrome existe en deux tailles : `pig_chrome_hd.rgba.gz` (96 vues 512 x 512 RGBA d'un tour complet, focale 4.2 :
+le grand cochon de l'intro ; vue 48 = de face) et `pig_chrome.rgba.gz` (256 x 256, focale 2.3 : le logo de l'écran de veille).
+Ils se refont avec le moteur du dépôt :
 
 ```sh
 cd moteur-3d/p3d
 python3 -c "s = open('p3d.h').read().replace('#define W 512', '#define W 256').replace('#define H 384', '#define H 256'); open('p3d_core.h', 'w').write(s[:s.index('int main(int argc')])"
 gcc -O3 -ffast-math -march=native -fopenmp pigchrome.c -o pigchrome -lm && ./pigchrome 96 | gzip -9 > ../../habillage-canal-pork-digicam/pig_chrome.rgba.gz; rm p3d_core.h
+# la version HD (≈ 1 min) : même chose avec W 512 et H 512 dans p3d_core.h, puis
+./pigchrome 96 4.2 | gzip -6 > ../../habillage-canal-pork-digicam/pig_chrome_hd.rgba.gz
 ```
 
 ## Composer une image (l'ordre compte)
@@ -63,7 +72,7 @@ cam.cut()                                 # au début du plan : l'expo sur-réag
 out = cam(img, t, date="'04 12 17")       # 1. l'image passe dans l'appareil (date orange gravée AVANT la compression)
 lcd = UI.LCD(1440, 1080).begin(); lcd.rec(t - t_rec); lcd.af(t - t_rec)
 out = lcd.compose(out)                    # 2. l'écran de l'appareil (seulement quand l'histoire en a besoin)
-AE.titre_musique(out, t, a, b, [("Casa", "aqua"), ("déraille", "rose")], "Artistes", "mention")
+AE.titre_musique(out, t, a, b, [("Casa", "argent"), ("déraille", "rose")], "Artistes", "mention", style="rock")
                                           # 3. l'habillage de la chaîne, net, par-dessus : dans un clip, le titre de la
                                           #    musique une seule fois au début ; ailleurs T.title (chapitre ou lieu), T.card
 LG.bug(out, t, t_in=debut)                #    et le logo
@@ -79,7 +88,9 @@ et les titrages. La bande démo `exemple_demo.py` fait tout ça dans l'ordre, su
 | `porko_digicam.py` | **Porko Digicam** : `Digicam(preset)(img, t, dz=1, date=None)` → image 1440 x 1080. Objectif (barillet, vignetage, aberration), capteur CCD (smear magenta des lampes, liseré violet, ciel qui crame en cyan, bruit et taches de couleur la nuit), traitement de l'époque (couleurs vives, netteté poussée, lissage « aquarelle » la nuit, balance des blancs ratée), zoom numérique qui pave, Motion-JPEG, cadence 30 i/s le jour et 15 i/s la nuit (l'image saccade). `flash_photo(img)` : la photo au flash de soirée. `auto_preset(img)` |
 | `porko_dv.py` | Le caméscope Mini-DV de « Casa déraille » (validé) : `dv(img768, i, gain, ae, wb, ghost)`, en 768 x 576. Variante « caméscope » du rendu |
 | `digicam_ui.py` | `date_stamp(img, "'04 12 17")` : la date orange 7 segments. `LCD(W, H)` : l'écran de l'appareil en vrais pixels (480 x 360 agrandis sans lissage) : `rec`, `battery`, `icons`, `af`, `zoom`, `playback`, `message`, puis `compose(frame)` |
-| `y2k_aero.py` | Le vocabulaire Frutiger Aero de l'intro et des titrages : `ciel`, `gel` (lettres en gel brillant ; teintes bordeaux, glace, citron, nacre, rose, aqua, or ; `blanc=` pour le contour autocollant), `couronne`, `humaniste` (Hind), `rubans` (rubans de lumière), `reflet`, `bulles`. Les titrages : `titre_musique` (le titre de la musique en grand, au début d'un clip), `titre` (chapitre ou lieu), `nom`, `carte` (écran titre plein cadre), `generique` |
+| `y2k_aero.py` | Le vocabulaire de l'intro et des titrages : `ciel`, `gel` (lettres en gel brillant ; teintes bordeaux, glace, citron, nacre, rose, aqua, or ; `blanc=` pour le contour autocollant), `chrome` (lettres en chrome an 2000 ; teintes argent, rose, or, noir ; polices rubik, rond, russo, audiowide ; contour bleu ou rock), `marqueur` (écriture au marqueur), `couronne`, `humaniste` (Hind), `rubans` (rubans de lumière), `reflet`, `bulles`. Les titrages : `titre_musique(..., style="pop" ou "rock")` (le titre de la musique en grand, au début d'un clip : pop = gel bonbon, pour les musiques pop ; rock = chrome, impacts, marqueur, pour le rock), `titre` (chapitre ou lieu), `nom`, `carte` (écran titre plein cadre), `generique` |
+| `clips/casa_deraille.py` | **Le modèle de clip musical** : « Casa déraille » complet (intro, 172 plans calés sur la musique, appareils, écran LCD, titre de la musique, transitions, logo, fin). Mode d'emploi en tête du fichier |
+| `clips/analyse_rythme.py` | Les coups de grosse caisse et les attaques d'une musique (`rythme.npz`), pour caler les coupes et faire cogner l'image |
 | `y2k_titles.py` | Les noms d'avant, qui renvoient vers `y2k_aero.py` : `title`, `name_tag`, `card`, `credits`. Et les outils de calques : `Layer`, `put`, `text_layer`, `put_sparkle`, `put_pig` |
 | `ciel/` | `ciel_2004.jpg` (le ciel au-dessus d'une mer de nuages en volume, 1800 x 1350) et `nuages.c`, qui l'a rendu |
 | `y2k_logo.py` | `bug(frame, t, t_in)` : le logo de la chaîne, version 2004 |
@@ -91,7 +102,24 @@ et les titrages. La bande démo `exemple_demo.py` fait tout ça dans l'ordre, su
 | `digicam_sfx.py` | Bruitages synthétisés : allumage, bip-bip de l'AF, bip REC, déclic, flash, moteur du zoom, bips de pile, extinction ; souffles, éclats, impact grave, bulle, « brillant » ; nappe années 2000 et notes FM du jingle ; `Mix` pour les placer |
 | `digicam_audio.py` | `micro(son, sr)` : le son du petit micro de l'appareil (mono, bande étroite, gain automatique qui pompe, souffle) |
 | `exemple_demo.py` | La bande démo complète (≈ 55 s) : le modèle de montage |
-| `pig_chrome.rgba.gz`, `polices/` | Le cochon chrome (logo de l'écran de veille), les polices |
+| `pig_chrome_hd.rgba.gz`, `pig_chrome.rgba.gz`, `polices/` | Le cochon chrome (grand pour l'intro, petit pour l'écran de veille), les polices |
+
+## Faire un clip musical (méthode « Casa déraille »)
+
+Pour qu'un autre agent (Claude, ChatGPT/Codex) fasse exactement la même chose :
+1. Matière : les images 4:3 du clip (ou les plans), la musique en wav, le titre et les artistes (et la mention « voix
+   générée par IA (Suno) » si une voix est générée : elle reste écrite en petit sous les artistes).
+2. `python3 clips/analyse_rythme.py music.wav rythme.npz`.
+3. Copier `clips/casa_deraille.py`, puis écrire le montage : la liste `E` (un `S(temps_musique, n°_image, c=centre, z=zoom
+   de début, z2=zoom de fin, pan=, tilt=, snap=1, flash=1)` par plan), les parties `SECT` (temps, énergie), les moments de
+   l'appareil (REC, autofocus, zoom, pile faible, photo au flash, mode lecture, MÉMOIRE PLEINE), les transitions aux
+   changements de partie, `CRED` (le titre de la musique : temps musique début/fin, mots et teintes, artistes, mention) et
+   `G_M`, le temps de la dernière photo, sur le dernier coup du morceau.
+4. Choisir le style du titre selon la musique : `style="rock"` (chrome argent/rose, impacts) pour du rock ou du pop-punk,
+   `style="pop"` (gel bonbon aqua/rose cerclé de blanc) pour de la pop.
+5. Contrôler des images avec `images` (secondes de musique) : chaque plan au début et à la fin (personne de coupé), le titre.
+6. `son`, puis les deux moitiés en `rendu` en parallèle (une par cœur), assemblage sans réencodage (commandes en tête du
+   script), puis `ffmpeg -v error -i clip.mp4 -f null -` et une planche contact sur toute la durée avant d'envoyer.
 
 ## Les règles du rendu digicam
 
