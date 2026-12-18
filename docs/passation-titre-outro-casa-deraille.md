@@ -9,21 +9,19 @@ rushes Kling, le montage hybride photo + vidéo) et `habillage-canal-pork-digica
 
 - Branche de travail : **`habillage-digicam`** (PR #1). Tout le code est là. Tes rushes sont sur `ccr-a302a1c9-t76q39`
   (`Casa-deraille/Videos/`) : 35 images animées, 129 plans en vidéo sur 172.
-- Déroulé : intro de la chaîne (5,6 s) → le clip (172 plans calés sur la musique) → l'outro « BATTERIE ÉPUISÉE » (3,8 s).
-  Durée totale 221,9 s. Le temps « musique » = temps vidéo − 5,6 s (`INTRO`), `m2v()` convertit.
+- Déroulé : intro de la chaîne (V10, 9,6 s) → le clip (172 plans calés sur la musique) → l'outro « BATTERIE ÉPUISÉE »
+  (3,8 s). Durée totale 225,9 s. Le temps « musique » = temps vidéo − 9,6 s (`INTRO = YI.DUR`), `m2v()` convertit.
+  La dernière version livrée à Kenny avait encore l'ancienne intro de 5,6 s : le prochain rendu prendra la V10 tout seul.
 - Le script du clip : `habillage-canal-pork-digicam/clips/casa_deraille.py`.
 
-## 1. L'intro de la chaîne
+## 1. L'intro de la chaîne : faite
 
-`habillage-canal-pork-digicam/y2k_intro.py` (le déroulé image par image est en tête du fichier) et `intro.py` pour la
-rendre seule (`python3 intro.py 1440 1080 50 intro.mp4`). Contrat à respecter pour que le clip la reprenne sans rien
-changer d'autre : `build_intro(W, H, FPS)` renvoie `(durée, frame(t) -> image RGB uint8 H x W, son)` ; `DUR` est la
-durée (le clip s'en sert comme `INTRO`) ; le son brut est dans `build_audio()`. Si la durée change, tout le clip se
-décale tout seul (le titre, le logo et la fin sont exprimés en temps musique).
-Validé par Kenny : le voyage dans l'objectif de l'appareil et la traversée des nuages. Refusés : la 2D à bulle de verre
-(« assez moche »), le studio 3D bleu nuit (« zéro mood Y2K »), le logo en gel bordeaux avec couronne en gel
-(« dégueulasse »), toute pastille ou orbe avec le logo dedans. Le cochon chrome entre « Canal » et « Pork » en chrome est
-la version actuelle, sans retour de Kenny.
+Tu as déjà poussé la **V10** (validée par Kenny) : `y2k_intro.py` lit le master `v10/Canal-Pork-V10.mp4` et le mix
+`v10/Canal-Pork-V10-Mix.wav`. Le clip la reprend sans rien changer (`build_intro`, `build_audio`, `DUR`) ; vérifié par
+Claude : `build_intro(1440, 1080, 50)` renvoie bien 9,6 s d'images. Si la durée change encore, tout le clip se décale
+tout seul (le titre, le logo et la fin sont en temps musique). Attention : le titre de la musique commence 0,35 s après la
+fin de l'intro ; si le flash de fin de la V10 est blanc, vérifier le raccord avec le premier plan (le clip sort lui-même
+d'un blanc pendant 0,40 s).
 
 ## 2. Le titre de la musique, après l'intro
 
@@ -72,9 +70,9 @@ export CASA="$DOSSIER"; S=habillage-canal-pork-digicam/clips/casa_deraille.py
 
 - **Contrôler le titre sur des images fixes avant tout rendu** : `python3 $S images qc 0.4 0.6 1.0 2.0 4.0 5.8`
   (secondes de musique ; des JPEG dans `qc_...`). L'intro seule : `python3 habillage-canal-pork-digicam/intro.py 1440 1080 50 intro.mp4`.
-- **L'outro** : `python3 $S rendu fin.mp4 210 230` rend les dernières secondes (secondes de vidéo), sans le son ;
+- **L'outro** : `python3 $S rendu fin.mp4 214 230` rend les dernières secondes (secondes de vidéo), sans le son ;
   pour l'entendre, `python3 $S son son.wav` puis
-  `ffmpeg -i fin.mp4 -ss 210 -i son.wav -map 0:v -map 1:a -shortest fin_son.mp4`.
+  `ffmpeg -i fin.mp4 -ss 214 -i son.wav -map 0:v -map 1:a -shortest fin_son.mp4`.
 - **Le clip entier** (≈ 12 min sur 2 cœurs) :
 
 ```sh
