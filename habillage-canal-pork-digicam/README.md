@@ -9,7 +9,7 @@ Le deuxième visage de la chaîne. **Canal Pork existe désormais en deux rendus
 | L'appareil à l'écran | PLAY / SP / compteur du magnétoscope | l'écran de l'appareil photo : ● REC, pile, autofocus, zoom, mode lecture, date orange (`digicam_ui.py`) |
 | Les titrages | Canal+ années 80, cochon rose qui tourne (`pork_titles.py`) | **Y2K** : cochon CHROME qui tourne, texte chrome, swoosh bordeaux → or, éclats ✦ (`y2k_titles.py`) |
 | Le logo | `logo_canal.png` en haut à droite | le même, version 2004 : reflet glossy, un reflet qui le traverse toutes les 14 s (`y2k_logo.py`) |
-| L'intro | « banc-titre fanfare » (5,4 s) | « Canal Pork 2004 » (5,6 s) : l'appareil s'allume, la bulle de verre, le chrome (`y2k_intro.py`) |
+| L'intro | « banc-titre fanfare » (5,4 s) | « Canal Pork 2004 » (5,6 s), en 3D : un compact PORKON s'allume, son diaphragme s'ouvre, on plonge dans l'objectif ; cochon chrome sur un médaillon d'or, anneau néon, lettres laquées bordeaux et or qui sortent d'un sol miroir ; flash final (`y2k_intro.py`) |
 | Les transitions | effets de régie (page, volet, mosaïque...) | déclic photo, feuilletage, zoom numérique, swoosh, bulle, étoile (`y2k_transitions.py`) |
 | La pause pub | interludes en papiers découpés | l'écran de veille : le logo rebondit et finit dans le coin (`y2k_interlude.py`) |
 | La fin | NO SIGNAL, la musique ralentit comme un vinyle | BATTERIE ÉPUISÉE, la musique bégaie comme un CD qui saute (`y2k_fin.py`) |
@@ -22,6 +22,10 @@ On choisit l'un **ou** l'autre pour une vidéo, jamais un mélange. Le rendu dig
 **Statut (17 déc. 2026)** : le caméscope Mini-DV (`porko_dv.py`) et la date orange sont validés par Kenny sur « Casa déraille »
 (« C INSANE C TROP BIEN »). Tout le reste (Porko Digicam, titrages Y2K, intro, transitions, interlude, fin) a été créé le même jour
 avec carte blanche, montré dans la bande démo, **en attente de son retour** : noter ici ce qu'il valide ou refuse.
+Retour du 18 déc. 2026 sur la bande démo : « pas mal », mais l'intro était « assez moche » → **refaite en images de synthèse**
+le jour même (la plaque 3D `intro3d/plaque_2004.mp4` + l'habillage de `y2k_intro.py`), en attente de son avis.
+Refusé, ne pas y revenir : la première intro, toute en 2D (écran de démarrage PORKON, bulle de verre qui tombe, ciel à rayons et
+bokeh, lettres chrome à plat).
 
 ## Mise en place
 
@@ -64,7 +68,11 @@ et les titrages. La bande démo `exemple_demo.py` fait tout ça dans l'ordre, su
 | `digicam_ui.py` | `date_stamp(img, "'04 12 17")` : la date orange 7 segments. `LCD(W, H)` : l'écran de l'appareil en vrais pixels (480 x 360 agrandis sans lissage) : `rec`, `battery`, `icons`, `af`, `zoom`, `playback`, `message`, puis `compose(frame)` |
 | `y2k_titles.py` | `title(frame, t, a, b, intitulé, titre)` : le titrage au cochon chrome. `name_tag(...)` : un nom incrusté. `card(frame, t, a, b, titre, sous-titre, bg)` : l'écran titre plein cadre (titre en chrome avec son reflet au sol, rayons, éclats). `text_layer`, `put`, `put_sparkle`, `put_pig` pour composer ses propres écrans |
 | `y2k_logo.py` | `bug(frame, t, t_in)` : le logo de la chaîne, version 2004 |
-| `y2k_intro.py`, `intro.py` | L'intro « Canal Pork 2004 » : `build_intro(W, H, FPS)` → (durée, frame(t), son) ; `python3 intro.py 1440 1080 50 intro.mp4`. Son brut dans `intro_audio.wav` |
+| `y2k_intro.py`, `intro.py` | L'intro « Canal Pork 2004 » : `build_intro(W, H, FPS)` → (durée, frame(t), son) ; `python3 intro.py 1440 1080 50 intro.mp4` (≈ 30 s). Son brut dans `intro_audio.wav`. Elle habille la plaque 3D : l'appareil et son diaphragme, halos, traînées, éclats, reflet d'objectif, slogan, flash |
+| `intro3d/plaque_2004.mp4` | La plaque 3D de l'intro (1440 x 1080, 50 i/s, de 0,40 s à 5,60 s). Pas dans le dépôt (les .mp4 y sont ignorés) : le premier `build_intro` la fabrique tout seul (≈ 20 min), ensuite elle resservira |
+| `intro3d_rendu.py` | Refait la plaque (≈ 20 min sur 2 cœurs) si la scène change ; `--apercu` : 480 x 360 en 1 min. La scène est `../moteur-3d/p3d/intro2004.c` |
+| `intro3d_anim.py`, `intro3d_lettres.py` | Les mouvements de l'intro 3D (caméra, plateau, lettres, lumières, néon : une ligne par image) et les lettres en volume |
+| `y2k_logo_plat.py` | Le logo 2004 à plat (bulle de verre + chrome) de la première intro, encore utilisé par l'écran de veille |
 | `y2k_transitions.py` | `declic`, `lecture`, `zoom_num`, `swoosh`, `bulle`, `etoile` (durées et bruitages conseillés en tête du fichier) |
 | `y2k_interlude.py` | L'écran de veille : `build(W, H)` ou `python3 y2k_interlude.py pub.mp4` (6 s) |
 | `y2k_fin.py` | La fin : `fin_frames(dernière_image, W, H, fps)` et `end_audio(son, sr, G)`, durées réglées en tête du fichier |

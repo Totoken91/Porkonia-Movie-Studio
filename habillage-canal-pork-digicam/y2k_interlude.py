@@ -10,7 +10,7 @@ Jamais de texte (règle de Kenny pour les interludes : « Publicité », c'est i
 """
 import sys, os, wave, subprocess, numpy as np, cv2
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import y2k_titles as T, y2k_intro as YI, digicam_sfx as S
+import y2k_titles as T, y2k_logo_plat as YL, digicam_sfx as S
 import porko_digicam as PD
 
 DUR, TC = 6.0, 4.2                       # durée, instant où le logo touche le coin
@@ -18,8 +18,8 @@ TINTS = [(1.0, 1.0, 1.0), (0.45, 1.0, 1.0), (1.0, 0.45, 0.95), (0.55, 1.0, 0.45)
 
 def build(W=1440, H=1080):
     sc = 0.55
-    I = YI._Intro(int(W * sc), int(H * sc))
-    l, t, r, b = YI.logo_box(I); lw, lh = r - l, b - t; ox, oy = I.cx - l, I.cy - t          # centre du logo dans sa boîte
+    I = YL.Logo(int(W * sc), int(H * sc))
+    l, t, r, b = YL.logo_box(I); lw, lh = r - l, b - t; ox, oy = I.cx - l, I.cy - t          # centre du logo dans sa boîte
     Lx, Ly = W - lw, H - lh
     X0, Y0 = 0.22 * Lx, 0.55 * Ly
     vx, vy = (3 * Lx - X0) / TC, (3 * Ly - Y0) / TC                                            # dépliés : coin bas-droit pile à TC
@@ -42,7 +42,7 @@ def build(W=1440, H=1080):
         else: tint = TINTS[nb % len(TINTS)]
         pulse = 1.0 + (0.10 * np.exp(-(tt - TC) / 0.25) * np.cos((tt - TC) * 30) if tt > TC else 0.0)
         reg = np.zeros((int(lh * 1.3) + 4, int(lw * 1.3) + 4, 3), np.uint8); ry0 = int((reg.shape[0] - lh) / 2); rx0 = int((reg.shape[1] - lw) / 2)
-        YI.logo_on(I, reg, rx0 + ox, ry0 + oy, tt * 1.6, 1.0, glint=(tt - TC - 0.2) / 0.6 if tt > TC else None)
+        YL.logo_on(I, reg, rx0 + ox, ry0 + oy, tt * 1.6, 1.0, glint=(tt - TC - 0.2) / 0.6 if tt > TC else None)
         reg = (reg.astype(np.float32) * np.array(tint, np.float32)).clip(0, 255).astype(np.uint8)
         if abs(pulse - 1) > 0.005:
             reg = cv2.resize(reg, None, fx=pulse, fy=pulse)
