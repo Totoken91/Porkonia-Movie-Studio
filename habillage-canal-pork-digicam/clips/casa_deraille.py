@@ -315,7 +315,9 @@ IM, FL = {}, {}
 RU = RUS.Rushes(os.path.join(CASA, "Videos"), nom=lambda n: f"{n:03d}.mp4")    # les plans animés (Kling), s'il y en a
 # la partie utile de certains rushes (secondes de la vidéo), d'après les notes de la génération Kling
 RUSH_WIN = {21: (0.0, 2.6),      # le passage sur le rail est au début ; ensuite Douzi s'éloigne
-            46: (0.0, 3.0)}      # Freaky Kenny sort du cadre sur la fin
+            46: (0.0, 3.0),      # Freaky Kenny sort du cadre sur la fin
+            25: (0.0, 2.0),      # rester sur la conversation
+            50: (0.0, 2.5)}      # préférer le début
 def rush_t(i, lt):
     """où on en est dans la séquence animée. La 1re fois qu'une image sert, la vidéo part du début ; chaque reprise
     prend une autre fenêtre de la vidéo, assez tôt pour que le plan entier y tienne (jamais d'aller-retour : une
@@ -341,8 +343,12 @@ def frame_cam(i, t, n=None, extra_dx=0.0):
     lt, dur = t - t0, t1 - t0; u = min(max(lt / dur, 0), 1)
     src = RU.frame(n, rush_t(i, t - t0)) if RU.has(n) else img(n); sh_, sw_ = src.shape[:2]
     z = o.get("z", 1.12) + (o.get("z2", 1.18) - o.get("z", 1.12)) * u
+    cx, cy = o.get("c", (.5, .5)); px, py = o.get("pan", (0, 0))
+    if RU.has(n):                                    # plan en vidéo (Kling, 640 x 480) : on recadre beaucoup moins
+        z = min(1 + (z - 1) * 0.35, 1.30)            # (Kenny : « fais gaffe aux plans trop zoomés »), plus près du centre
+        cx, cy = 0.5 + (cx - 0.5) * 0.5, 0.5 + (cy - 0.5) * 0.5; px, py = px * 0.5, py * 0.5
     if o.get("snap"): z *= 0.70 + 0.30 * ease_out(lt / 0.24)
-    cx, cy = o.get("c", (.5, .5)); px, py = o.get("pan", (0, 0)); cx += px * u; cy += py * u
+    cx += px * u; cy += py * u
     I = 0.0 if o.get("freeze") else inten(t)
     if o.get("slow"): I = 0.15
     ph = np.random.default_rng(i * 31 + 7).uniform(0, 6.3, 6)
@@ -403,7 +409,7 @@ def shoot(i, t, extra_dx=0.0):
     if i == GADIN:
         fr = PD.flash_photo(fr, 0.9 * np.exp(-max(lt, 0) / 0.5) + 0.25)
     if i in COUNT[3:]: dz = 1.0 + (ZDISP[3] / 3.0 - 1) * ease_out(lt / 0.15)       # « quatre ! » : on passe en zoom numérique
-    if i == DZ_SHOT: dz = 1.0 + 1.6 * ease_out(lt / 0.9)
+    if i == DZ_SHOT: dz = 1.0 + (0.35 if RU.has(n) else 1.6) * ease_out(lt / 0.9)   # moins de zoom numérique sur une vidéo
     return camera(i)(fr, t, dz=dz, date=DATE.get(n, "'04 12 17"), expo_mul=expo, hold=extra_dx == 0.0)
 
 # ------------------------------------------------------------------------------------------- la carte mémoire qui vrille

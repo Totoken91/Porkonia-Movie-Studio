@@ -12,7 +12,7 @@ import os, cv2, numpy as np
 
 
 class Rushes:
-    def __init__(self, dossier, nom=lambda n: f"{n:03d}.mp4", largeur=960, garde=4):
+    def __init__(self, dossier, nom=lambda n: f"{n:03d}.mp4", largeur=960, garde=10):
         self.d, self.nom, self.w, self.garde = dossier, nom, largeur, garde; self.cache = {}
 
     def path(self, n): return os.path.join(self.d, self.nom(n))

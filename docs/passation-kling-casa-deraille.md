@@ -99,3 +99,11 @@ filmer et prendre des photos. ChatGPT a livré 17 rushes Kling (640 x 480, 5 s, 
 Réglages de lecture dans `casa_deraille.py` : jamais d'aller-retour dans une vidéo (une vidéo qui recule se voit) ; chaque
 reprise d'une même image prend une autre fenêtre du rush ; `RUSH_WIN` limite certains rushes à leur partie utile (021 :
 le passage sur le rail, au début ; 046 : les 3 premières secondes, Freaky Kenny sort du cadre ensuite).
+
+Deuxième lot (18 déc., 20 h) : 18 rushes de plus (003, 007, 008, 009, 012, 013, 014, 015, 019, 023, 025, 035, 038, 044,
+045, 048, 049, 050), soit 35 images animées et 129 plans en vidéo sur 172. Retour de Kenny sur la première version :
+**« fais gaffe aux plans trop zoomés »**. Les rushes Kling sont en 640 x 480 : sur un plan en vidéo, `casa_deraille.py`
+réduit maintenant le recadrage du montage (zoom ramené à 35 % de celui prévu pour la photo, plafonné à 1,30, centre et
+panoramique rapprochés du milieu) et le zoom numérique du refrain (x1,35 au lieu de x2,6). Fenêtres utiles ajoutées :
+025 (2 premières secondes), 050 (2,5 premières secondes). L'intro de la chaîne va être refaite par ChatGPT : la
+remplacer dans `y2k_intro.py` quand Kenny la donnera.
