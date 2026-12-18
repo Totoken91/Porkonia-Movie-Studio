@@ -26,6 +26,7 @@ import sys, os, wave, subprocess, numpy as np, cv2
 DIGI = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, DIGI)
 CASA = os.environ.get("CASA", os.path.abspath("casa"))
 import porko_digicam as PD, digicam_ui as UI, digicam_sfx as SFX
+import rushes as RUS
 import y2k_titles as T, y2k_logo as LG, y2k_intro as YI, y2k_transitions as TR, y2k_fin as FIN, y2k_aero as AE
 cv2.setNumThreads(1)
 
@@ -311,6 +312,11 @@ LOGO_IN = 3.50
 
 # ------------------------------------------------------------------------------------------- les images
 IM, FL = {}, {}
+RU = RUS.Rushes(os.path.join(CASA, "Videos"), nom=lambda n: f"{n:03d}.mp4")    # les plans animés (Kling), s'il y en a
+def rush_t(i, lt):
+    """où on en est dans la séquence animée : chaque reprise d'une même image repart plus loin dans sa vidéo."""
+    n = E[i][1]; k = sum(1 for j in range(i) if E[j][1] == n)
+    return lt + 1.7 * k
 def img(n):
     if n not in IM: IM[n] = cv2.imread(f"{IMAGES}/{n:03d}.jpg")[..., ::-1].copy()
     return IM[n]
@@ -325,7 +331,7 @@ def frame_cam(i, t, n=None, extra_dx=0.0):
     """le plan i au temps t (musique), cadré à la main : zoom, secousses, à-coups sur la grosse caisse (comme la v2)."""
     t0, n0, o = E[i]; t1 = shot_end(i); n = n0 if n is None else n
     lt, dur = t - t0, t1 - t0; u = min(max(lt / dur, 0), 1)
-    src = img(n); sh_, sw_ = src.shape[:2]
+    src = RU.frame(n, rush_t(i, t - t0)) if RU.has(n) else img(n); sh_, sw_ = src.shape[:2]
     z = o.get("z", 1.12) + (o.get("z2", 1.18) - o.get("z", 1.12)) * u
     if o.get("snap"): z *= 0.70 + 0.30 * ease_out(lt / 0.24)
     cx, cy = o.get("c", (.5, .5)); px, py = o.get("pan", (0, 0)); cx += px * u; cy += py * u

@@ -25,3 +25,5 @@ Documenter chaque essai : prompt exact, paramètres, inputs, devis/coût, job, r
 Pour modifier la compétence portable, éditer skills/porkonia-video-direction/ ; garder ses références et les docs cohérentes. Ne pas y enregistrer de secrets, tokens ou URLs de téléchargement temporaires.
 
 Faire valider le storyboard et tester une animatique avec son provisoire avant les vidéos payantes, sauf délégation. Choisir les coupes selon les événements réels ; contrôler causalité, géographie et conclusion sur le film assemblé. Ne pas confondre recherche, préférence pour une route de voix et validation de chaque prise.
+
+**Passation en cours (18 déc. 2026)** : animer les 56 images de « Casa déraille » avec Kling (connecteur Kling de ChatGPT) puis remonter le clip avec le même montage et le même filtre : tout est dans `docs/passation-kling-casa-deraille.md`.
