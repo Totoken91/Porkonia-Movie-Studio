@@ -1,0 +1,32 @@
+# Habillage Canal Pork et clips musicaux (pour tout agent : Claude, ChatGPT/Codex)
+
+Ce que Claude fait pour habiller une vidéo Canal Pork, à refaire à l'identique avec les scripts du dépôt, jamais « à sa
+façon ». Deux rendus, jamais mélangés dans une vidéo :
+
+- **VHS** (années 80-90) : [habillage-canal-pork/](../../../habillage-canal-pork/README.md) — intro « banc-titre fanfare »,
+  titrages au cochon rose, Porko Effect v3, interludes en papiers découpés, NO SIGNAL.
+- **DIGICAM** (2004) : [habillage-canal-pork-digicam/](../../../habillage-canal-pork-digicam/README.md) — compact numérique
+  Porko Digicam ou caméscope Mini-DV, écran de l'appareil, date orange, intro « Canal Pork 2004 », titre de la musique,
+  fin « BATTERIE ÉPUISÉE ». Le README contient le statut de chaque élément (validé, en attente, refusé) : le lire en entier.
+
+## Faire un clip musical digicam
+
+Partir du modèle complet `habillage-canal-pork-digicam/clips/casa_deraille.py` (mode d'emploi en tête du fichier) et suivre
+la section « Faire un clip musical » du README digicam : analyse du rythme (`clips/analyse_rythme.py`), montage plan par plan
+calé sur la musique, un appareil par plan, écran de l'appareil seulement aux moments utiles, transitions aux changements de
+partie, UN SEUL titrage (le titre de la musique au début), logo en haut à droite, fin batterie. Rendu en deux moitiés
+parallèles, assemblage sans réencodage, contrôle par planche contact et décodage complet avant envoi.
+
+## Décisions de Kenny à respecter (18 déc. 2026)
+
+- Intro digicam : garder l'objectif de l'appareil et la traversée des nuages (validés) ; le logo est le **cochon chrome 3D**
+  entre « Canal » et « Pork » en chrome. Refusés : intro 2D à bulle de verre, intro 3D en studio bleu nuit, logo en gel
+  bordeaux avec couronne en gel.
+- Titre de la musique : `y2k_aero.titre_musique(..., style=...)`. « pop » (gel bonbon cerclé de blanc) plaît à Kenny et sert
+  pour les musiques pop ; « rock » (chrome, impacts, marqueur) pour le rock et le pop-punk. Une seule fois, au début.
+- Si une voix est générée par IA, écrire en petit « voix générée par IA (Suno) » (ou l'outil utilisé) sous les artistes.
+  Avril Lavigne a accepté que son nom soit crédité sur Casa déraille.
+- Jamais de pastille ni d'orbe avec le logo dedans ; jamais de boîte ou de bandeau derrière un texte ; pas de titrages de
+  chapitre ou de noms tout au long d'un clip.
+- Montrer à Kenny des images de contrôle avant un long rendu quand un choix créatif change ; lui proposer 2 ou 3 pistes
+  courtes plutôt que de décrire.

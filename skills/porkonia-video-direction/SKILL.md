@@ -1,6 +1,6 @@
 ---
 name: porkonia-video-direction
-description: Préparer et évaluer les courts métrages Porkonia/PorkOS avec Higgsfield, Seedance, références digicam, dialogues ElevenLabs et finition VHS. Utiliser pour écrire un scénario causal, préparer storyboard et animatique, régler le timing, écrire les prompts vidéo, diriger le jeu, contrôler les raccords et consolider ce workflow.
+description: Préparer et évaluer les courts métrages Porkonia/PorkOS avec Higgsfield, Seedance, références digicam, dialogues ElevenLabs et finition VHS ; habiller une vidéo ou un clip musical Canal Pork (rendus VHS et digicam). Utiliser pour écrire un scénario causal, préparer storyboard et animatique, régler le timing, écrire les prompts vidéo, diriger le jeu, contrôler les raccords et consolider ce workflow.
 ---
 
 # Réalisation vidéo Porkonia
@@ -8,6 +8,10 @@ description: Préparer et évaluer les courts métrages Porkonia/PorkOS avec Hig
 Lire [les sources et résultats](references/direction.md) avant de choisir la méthode. Relire la bible visuelle et les pages des personnages depuis les sources accessibles avant de créer de nouveaux assets. Ne pas inventer les éléments canoniques manquants.
 
 Lire [voix françaises et budget](references/voix-francaises.md) pour prompter ElevenLabs v4, éviter les accents indésirables et choisir un candidat vidéo à audio natif. Comparer le coût total incluant lip sync et reprises, sans confondre crédits ElevenLabs et Higgsfield.
+
+## Habiller une vidéo ou un clip Canal Pork
+
+Lire [habillage Canal Pork et clips musicaux](references/habillage-canal-pork.md) puis le README du rendu choisi (VHS ou digicam). Utiliser les scripts du dépôt tels quels (intro, titrages, effets, fin) ; un clip musical digicam part du modèle `habillage-canal-pork-digicam/clips/casa_deraille.py`. Respecter la liste des refus de Kenny.
 
 ## Préparer le film
 
