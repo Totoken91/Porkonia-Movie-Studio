@@ -101,6 +101,7 @@ et les titrages. La bande démo `exemple_demo.py` fait tout ça dans l'ordre, su
 | `y2k_interlude.py` | L'écran de veille : `build(W, H)` ou `python3 y2k_interlude.py pub.mp4` (6 s) |
 | `y2k_fin.py` | La fin : `fin_frames(dernière_image, W, H, fps)` et `end_audio(son, sr, G)`, durées réglées en tête du fichier |
 | `digicam_sfx.py` | Bruitages synthétisés : allumage, bip-bip de l'AF, bip REC, déclic, flash, moteur du zoom, bips de pile, extinction ; souffles, éclats, impact grave, bulle, « brillant » ; nappe années 2000 et notes FM du jingle ; `Mix` pour les placer |
+| `concert_audio.py` | Le son « en live » d'un concert filmé par le public : `concert(musique, sr, énergie, drops, montees, coupures, tempo)` : la sono dans une grande salle (basses saturées, compression qui pompe, réverbération, écho du fond), la foule synthétisée (brouhaha, cris « wouuuh », sifflets, clameur aux drops, mains sur les temps pendant les montées, « ohhh » quand le son coupe), le gain automatique de l'appareil. Utilisé par `clips/minuit_filtre.py` (Kenny : « qu'on ait l'impression que c'est un concert live ») |
 | `digicam_audio.py` | `micro(son, sr)` : le son du petit micro de l'appareil (mono, bande étroite, gain automatique qui pompe, souffle) |
 | `exemple_demo.py` | La bande démo complète (≈ 55 s) : le modèle de montage |
 | `pig_chrome_hd.rgba.gz`, `pig_chrome.rgba.gz`, `polices/` | Le cochon chrome (grand pour l'intro, petit pour l'écran de veille), les polices |

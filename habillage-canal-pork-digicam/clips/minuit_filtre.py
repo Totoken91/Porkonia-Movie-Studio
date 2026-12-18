@@ -15,6 +15,7 @@ DIGI = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.ins
 CASA = os.environ.get("FATBASS", os.path.abspath("fatbass"))
 import porko_digicam as PD, digicam_ui as UI, digicam_sfx as SFX
 import y2k_titles as T, y2k_logo as LG, y2k_intro as YI, y2k_transitions as TR, y2k_fin as FIN, y2k_aero as AE
+import concert_audio as CA
 cv2.setNumThreads(1)
 
 IMAGES = os.path.join(CASA, "Images")
@@ -346,6 +347,9 @@ def load_music():
 
 def soundtrack():
     mus = load_music()
+    # le son du concert : la sono dans la salle, la foule, l'appareil qui filme (Kenny : « qu'on ait l'impression que c'est un concert live »)
+    mus = CA.concert(mus, SR, inten, drops=[Bt(0), Bt(64), Bt(128), Bt(192), Bt(256)],
+                     montees=[(Bt(56), Bt(64)), (Bt(176), Bt(192)), (REPRISE, Bt(256))], coupures=[(MINUIT, REPRISE)], tempo=BPM, b0=B0)
     def rms_w(x, w=int(0.4 * SR)):
         m = x if x.ndim == 1 else x.mean(1); n = len(m) // w; return np.sqrt((m[:n * w].reshape(n, w) ** 2).mean(1))
     lvl = np.median(rms_w(mus[int(16 * SR):int(160 * SR)]))
