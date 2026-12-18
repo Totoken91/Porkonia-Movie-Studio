@@ -40,7 +40,7 @@ Le dossier [habillage-canal-pork/](habillage-canal-pork/README.md) contient tout
 
 ## Habillage Canal Pork, rendu digicam (années 2000)
 
-Depuis le 17 décembre 2026, Canal Pork a un **deuxième rendu, parallèle au VHS** : [habillage-canal-pork-digicam/](habillage-canal-pork-digicam/README.md). Images tournées au compact numérique de 2004 (effet Porko Digicam ou caméscope Mini-DV), écran de l'appareil (REC, pile, autofocus, date orange), titrages Frutiger Aero (dans un clip, seulement le titre de la musique au début, style pop ou rock), logo 2004, intro « Canal Pork 2004 » (objectif, nuages, cochon chrome), transitions, interlude écran de veille et fin « batterie épuisée ». Une vidéo est en VHS **ou** en digicam, jamais un mélange ; le modèle de clip musical est `clips/casa_deraille.py`, la bande démo `exemple_demo.py` montre tout l'habillage.
+Depuis le 17 décembre 2026, Canal Pork a un **deuxième rendu, parallèle au VHS** : [habillage-canal-pork-digicam/](habillage-canal-pork-digicam/README.md). Images tournées au compact numérique de 2004 (effet Porko Digicam ou caméscope Mini-DV), écran de l'appareil (REC, pile, autofocus, date orange), titrages Frutiger Aero (dans un clip, seulement le titre de la musique au début, style pop ou rock), logo 2004, [intro canonique V10](habillage-canal-pork-digicam/v10/) (9,60 s, groin chromé dans le O, *Le Matin* de Grieg), transitions, interlude écran de veille et fin « batterie épuisée ». Une vidéo est en VHS **ou** en digicam, jamais un mélange ; le modèle de clip musical est `clips/casa_deraille.py`, la bande démo `exemple_demo.py` montre tout l'habillage.
 
 ## Moteur 3D (images de synthèse)
 

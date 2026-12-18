@@ -2,7 +2,7 @@
 C'est LE modèle de clip musical du rendu digicam (18 déc. 2026) : le copier pour une autre musique et changer le montage.
 
 Ce qu'il fait, dans l'ordre : l'intro de la chaîne (y2k_intro : l'objectif de l'appareil, la traversée des nuages, le
-cochon chrome entre « Canal » et « Pork » en chrome) ; puis 172 plans calés sur la musique (liste E plus bas : temps
+groin chromé dans le O de PORK, V10 avec Le Matin de Grieg) ; puis 172 plans calés sur la musique (liste E plus bas : temps
 musique, n° d'image, cadrage, zoom, panoramique ; snap=1 cale la coupe sur une vraie attaque) passés chacun dans un appareil
 Porko Digicam (jour, soir, nuit, intérieur, néon) ; l'écran de l'appareil aux moments où l'histoire en a besoin (REC,
 autofocus, zoom numérique, pile faible, photo au flash, mode lecture, MÉMOIRE PLEINE) ; UN SEUL titrage, le titre de la

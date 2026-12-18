@@ -19,9 +19,7 @@ parallèles, assemblage sans réencodage, contrôle par planche contact et déco
 
 ## Décisions de Kenny à respecter (18 déc. 2026)
 
-- Intro digicam : garder l'objectif de l'appareil et la traversée des nuages (validés) ; le logo est le **cochon chrome 3D**
-  entre « Canal » et « Pork » en chrome. Refusés : intro 2D à bulle de verre, intro 3D en studio bleu nuit, logo en gel
-  bordeaux avec couronne en gel.
+- **Intro Porko Digicam canonique** validée par Kenny le 18 décembre 2026. Utiliser [la V10](../../../habillage-canal-pork-digicam/v10/) via `y2k_intro.build_intro` (9,60 s, mix stéréo). Garder le PORKON, la traversée des nuages, le halo diffus, le groin chromé dans le O, la couronne et *Le Matin* de Grieg. Pas de rayons dessinés ni de mise au point finale. Le VHS conserve son habillage.
 - Titre de la musique : `y2k_aero.titre_musique(..., style=...)`. « pop » (gel bonbon cerclé de blanc) plaît à Kenny et sert
   pour les musiques pop ; « rock » (chrome, impacts, marqueur) pour le rock et le pop-punk ; « electro » (mur de LED) pour
   l'électro. Une seule fois, au début.

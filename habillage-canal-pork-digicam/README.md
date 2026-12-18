@@ -1,5 +1,7 @@
 # Habillage Canal Pork — rendu DIGICAM (années 2000)
 
+**Intro officielle de Porko Digicam** — Kenny a validé [Canal Pork 2004 V10](v10/) le 18 décembre 2026. Pour tout nouveau montage, utiliser le master ou `y2k_intro.build_intro`. Le son est déjà mixé. Le logo reste net jusqu’au flash, sans repères de mise au point ni rayons dessinés.
+
 Le deuxième visage de la chaîne. **Canal Pork existe désormais en deux rendus parallèles** (décision de Kenny, 17 déc. 2026) :
 
 | | Rendu VHS ([../habillage-canal-pork/](../habillage-canal-pork/README.md)) | Rendu DIGICAM (ce dossier) |
@@ -9,7 +11,7 @@ Le deuxième visage de la chaîne. **Canal Pork existe désormais en deux rendus
 | L'appareil à l'écran | PLAY / SP / compteur du magnétoscope | l'écran de l'appareil photo : ● REC, pile, autofocus, zoom, mode lecture, date orange (`digicam_ui.py`) |
 | Les titrages | Canal+ années 80, cochon rose qui tourne (`pork_titles.py`) | **Frutiger Aero** : lettres qui gonflent une à une, rubans de lumière soyeux, typo humaniste fine, éclats ✦. Dans un clip, seulement le titre de la musique en grand au début, en trois styles : « pop » (gel bonbon cerclé de blanc, bulles), « rock » (chrome cerné de noir et de néon rose, impacts, trait et étoiles au marqueur) et « electro » (mur de LED qui s'allume comme un filtre qu'on ouvre) (`y2k_aero.py`) |
 | Le logo | `logo_canal.png` en haut à droite | le même, version 2004 : reflet glossy, un reflet qui le traverse toutes les 14 s (`y2k_logo.py`) |
-| L'intro | « banc-titre fanfare » (5,4 s) | « Canal Pork 2004 » (5,6 s) : un compact PORKON s'allume, son diaphragme s'ouvre, on plonge dans l'objectif et on traverse un nuage ; au-dessus d'une mer de nuages, le cochon chrome (3D) monte en vrille, « Canal » et « Pork » en chrome jaillissent de derrière lui par paires, il saute, fait un tour et se pose de face entre les deux mots ; rubans de lumière, bulles, « 100 % NUMÉRIQUE » ; flash final (`y2k_intro.py`) |
+| L'intro | « banc-titre fanfare » (5,4 s) | [V10 canonique](v10/Canal-Pork-V10.mp4) · 9,60 s · PORKON, nuages, groin chromé dans le O de PORK, couronne, « 100 % NUMÉRIQUE » et flash. Mix stéréo avec *Le Matin* de Grieg. |
 | Les transitions | effets de régie (page, volet, mosaïque...) | déclic photo, feuilletage, zoom numérique, swoosh, bulle, étoile (`y2k_transitions.py`) |
 | La pause pub | interludes en papiers découpés | l'écran de veille : le logo rebondit et finit dans le coin (`y2k_interlude.py`) |
 | La fin | NO SIGNAL, la musique ralentit comme un vinyle | BATTERIE ÉPUISÉE, la musique bégaie comme un CD qui saute (`y2k_fin.py`) |
@@ -26,9 +28,9 @@ n'avait « zéro mood Y2K » une fois l'objectif passé, et les titrages n'étai
 choisi la direction **Frutiger Aero** (« pas du Frutiger slop non plus ») et gardé l'objectif de l'appareil au début de l'intro :
 intro et titrages refaits le 18 déc. (`y2k_aero.py`). Son retour le même jour : il aime **le voyage dans l'objectif et les
 nuages** (validé, à garder), mais le logo « Canal Pork » en gel bordeaux était « dégueulasse » → retour au **cochon chrome**, avec
-des lettres en chrome (version actuelle). Le titre de la musique en gel bonbon lui plaît (« cool ») : **gardé comme style
+des lettres en chrome (ancienne V4). Le titre de la musique en gel bonbon lui plaît (« cool ») : **gardé comme style
 « pop » pour d'autres musiques** ; mais il « ne fait pas du tout rock », d'où le style « rock », utilisé pour Casa déraille.
-Le logo chrome et le titre rock attendent son avis : noter ici ce qu'il valide ou refuse.
+La V10 remplace la V4. Le titre rock reste à évaluer séparément.
 
 Refusé, ne pas y revenir :
 - la première intro, toute en 2D (écran de démarrage PORKON, bulle de verre qui tombe, ciel à rayons et bokeh, lettres chrome
@@ -51,7 +53,7 @@ Les polices sont dans `polices/` (licences libres : SIL OFL pour M PLUS Rounded 
 Michroma, Share Tech Mono, DSEG7 ; Apache 2.0 pour Permanent Marker). Le ciel de l'intro et des écrans titre est `ciel/ciel_2004.jpg`, déjà rendu ; `ciel/nuages.c` le refait si besoin
 (`./nuages 1800 1350 > ciel.ppm`, puis enregistrer en JPEG qualité 94).
 Le cochon chrome existe en deux tailles : `pig_chrome_hd.rgba.gz` (96 vues 512 x 512 RGBA d'un tour complet, focale 4.2 :
-le grand cochon de l'intro ; vue 48 = de face) et `pig_chrome.rgba.gz` (256 x 256, focale 2.3 : le logo de l'écran de veille).
+le grand cochon de l’ancienne V4 ; vue 48 = de face) et `pig_chrome.rgba.gz` (256 x 256, focale 2.3 : le logo de l'écran de veille).
 Ils se refont avec le moteur du dépôt :
 
 ```sh
@@ -96,7 +98,7 @@ et les titrages. La bande démo `exemple_demo.py` fait tout ça dans l'ordre, su
 | `y2k_titles.py` | Les noms d'avant, qui renvoient vers `y2k_aero.py` : `title`, `name_tag`, `card`, `credits`. Et les outils de calques : `Layer`, `put`, `text_layer`, `put_sparkle`, `put_pig` |
 | `ciel/` | `ciel_2004.jpg` (le ciel au-dessus d'une mer de nuages en volume, 1800 x 1350) et `nuages.c`, qui l'a rendu |
 | `y2k_logo.py` | `bug(frame, t, t_in)` : le logo de la chaîne, version 2004 |
-| `y2k_intro.py`, `intro.py` | L'intro « Canal Pork 2004 » : `build_intro(W, H, FPS)` → (durée, frame(t), son) ; `python3 intro.py 1440 1080 50 intro.mp4` (quelques minutes). Son brut dans `intro_audio.wav`. Le déroulé image par image est en tête de `y2k_intro.py` |
+| `y2k_intro.py`, `intro.py` | V10 · `build_intro(W, H, FPS)` renvoie 9,6 s, la fonction image RGB et le mix stéréo à 48 kHz. `python3 intro.py 1440 1080 50 intro.mp4` copie le master sans réencodage et fournit `intro_audio.wav`. [Sources et pistes](v10/) |
 | `y2k_logo_plat.py` | Le logo 2004 à plat (bulle de verre + cochon chrome) de la première intro, encore utilisé par l'écran de veille. C'est une pastille avec le logo dedans, l'axe que Kenny n'aime pas : refaire l'écran de veille en Aero avant de s'en resservir |
 | `y2k_transitions.py` | `declic`, `lecture`, `zoom_num`, `swoosh`, `bulle`, `etoile` (durées et bruitages conseillés en tête du fichier) |
 | `y2k_interlude.py` | L'écran de veille : `build(W, H)` ou `python3 y2k_interlude.py pub.mp4` (6 s) |
@@ -106,7 +108,7 @@ et les titrages. La bande démo `exemple_demo.py` fait tout ça dans l'ordre, su
 | `concert_audio.py` | Le son « en live » d'un concert filmé par le public : `concert(musique, sr, énergie, drops, montees, coupures, tempo)` : la sono dans une grande salle (basses saturées, compression qui pompe, réverbération, écho du fond), la foule synthétisée (brouhaha, cris « wouuuh », sifflets, clameur aux drops, mains sur les temps pendant les montées, « ohhh » quand le son coupe), le gain automatique de l'appareil. Utilisé par `clips/minuit_filtre.py` (Kenny : « qu'on ait l'impression que c'est un concert live ») |
 | `digicam_audio.py` | `micro(son, sr)` : le son du petit micro de l'appareil (mono, bande étroite, gain automatique qui pompe, souffle) |
 | `exemple_demo.py` | La bande démo complète (≈ 55 s) : le modèle de montage |
-| `pig_chrome_hd.rgba.gz`, `pig_chrome.rgba.gz`, `polices/` | Le cochon chrome (grand pour l'intro, petit pour l'écran de veille), les polices |
+| `pig_chrome_hd.rgba.gz`, `pig_chrome.rgba.gz`, `polices/` | Le cochon chrome (grand pour la V4 archivée, petit pour l'écran de veille), les polices |
 
 ## Faire un clip musical (méthode « Casa déraille »)
 

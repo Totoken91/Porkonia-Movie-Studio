@@ -2,7 +2,7 @@
 Il sert de modèle (comme moteur-3d/clip/clip_post.py pour le rendu VHS). Matière : le clip « Casa déraille » (images 4:3
 et musique de Kenny, pas dans le dépôt : chemins IMAGES et MUSIQUE ci-dessous).
 
-  intro Y2K (5,6 s)
+  intro V10 (9,6 s)
   écran titre « CASA DÉRAILLE » sur l'image floutée → refrain sur le toit, en plein jour :
      l'appareil démarre l'enregistrement (● REC, cadre d'autofocus qui se verrouille avec son bip-bip),
      titrage (en Frutiger Aero depuis le 18 déc. 2026), noms incrustés, logo de la chaîne avec son reflet,
