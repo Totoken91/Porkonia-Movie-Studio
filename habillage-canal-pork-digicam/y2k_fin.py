@@ -1,43 +1,21 @@
-"""La fin du rendu Canal Pork digicam : « BATTERIE ÉPUISÉE » (le pendant de la fin NO SIGNAL du rendu VHS, pork_fin.py).
-
-Chronologie, à partir de l'instant G où l'image se fige (en secondes dans la vidéo) :
-  G         DERNIÈRE PHOTO : éclair du flash et déclic, l'image se fige. La musique CONTINUE normalement (même règle que le VHS) ;
-  G + 1,00  l'appareil n'a plus de batterie : message « BATTERIE ÉPUISÉE » avec la pile rouge qui clignote, trois bips ;
-            au même instant la musique BÉGAIE comme un CD qui saute (le pendant numérique du vinyle qui ralentit) : des bribes
-            répétées de plus en plus courtes, de plus en plus abîmées, qui baissent, jusqu'à se couper à G + 2,35 ;
-  G + 2,30  l'écran LCD s'éteint (le rétroéclairage tombe, il reste une lueur grise qui s'efface) ;
-  G + 2,60  noir ; l'objectif rentre (moteur qui descend, « po-pi ») ;
-  G + 3,80  fin de la vidéo.
-Erreur à éviter : baisser ou abîmer la musique dès le gel, ou finir sur un simple fondu.
-
-    frames = fin_frames(derniere_image, W, H, fps)     # les images de G à G + 3,8 (sur l'image déjà passée dans Porko Digicam)
-    son = end_audio(son, sr, G)                         # toute la bande-son jusqu'à G + 3,8, fin comprise (float, mono ou stéréo)
+"""Outro commune à toutes les vidéos Porko Digicam, indépendante du titre.
+G : gel de la dernière image et déclic. Le son reste intact pendant une seconde.
+G + 1,00 : rupture numérique, blocs DV, répétition du son et écran bleu NO SIGNAL.
+G + 1,35 : recul vers le dos du PORKON. Le LCD se coupe à G + 3,09.
+G + 3,29 : noir, fin du mouvement mécanique, silence à G + 3,80.
+Le logo de chaîne reste uniquement pendant FREEZE. Les cadres sont calculés à la demande.
 """
 import numpy as np
 import digicam_sfx as S
-from digicam_ui import LCD
+from porkon_signal import Sequence
 
-FREEZE, MSG, OFF, BLACK, END = 1.0, 1.30, 0.30, 1.20, 3.80
+FREEZE, MSG, OFF, BLACK, END = 1.0, 1.91, .38, .51, 3.80
 STUTTER = 1.35
 
-def _cl(x): return min(max(x, 0.0), 1.0)
-
 def fin_frames(last, W, H, fps):
-    """images de la fin : gel avec l'éclair de la dernière photo, message batterie, extinction de l'écran, noir."""
-    n = int(round(END * fps)); out = []
-    for i in range(n):
-        t = i / fps; f = last.astype(np.float32)
-        if t < 0.22: f = f * (1 + 0.6 * (1 - t / 0.22)) + 255 * 0.55 * (1 - t / 0.22) ** 2          # éclair de la dernière photo
-        if t >= FREEZE:
-            dim = 1 - 0.18 * _cl((t - FREEZE) / 1.2); f = f * dim                                     # l'écran baisse
-        if t >= FREEZE + MSG:                                                                          # le rétroéclairage tombe
-            u = _cl((t - FREEZE - MSG) / OFF); f = f * (1 - u) ** 2 + 14 * (1 - _cl((t - FREEZE - MSG - OFF) / 0.5)) * (u > 0)
-        img = np.clip(f, 0, 255).astype(np.uint8)
-        if FREEZE <= t < FREEZE + MSG + 0.05:
-            lcd = LCD(W, H).begin(); lcd.message("BATTERIE ÉPUISÉE", icon="battery", t=t - FREEZE); lcd.battery(0, blink=True, t=t)
-            img = lcd.compose(img)
-        out.append(img)
-    return out
+    if last.shape != (H,W,3) or fps<=0:
+        raise ValueError("Format RGB ou cadence incorrecte")
+    return Sequence(last, fps, END)
 
 def stutter(a, sr, t0, dur=STUTTER, seed=3):
     """la musique qui bégaie comme un CD qui saute, à partir de t0 (s) : renvoie dur secondes de son."""
@@ -70,5 +48,14 @@ def end_audio(a, sr, g):
     def put(t, y, gdb):
         y = np.asarray(y) * 10 ** (gdb / 20); i = int(t * sr); m = min(len(y), total - i)
         if m > 0: out[i:i + m] += y[:m, None]
-    put(g, S.shutter(), -2); put(g + FREEZE, S.battery_beeps(3), -4); put(g + FREEZE + MSG + OFF, S.power_off(), -2)
+    put(g, S.shutter(), -6)
+    # Microcoupures du décodeur et rentrée de l’objectif
+    rng = np.random.default_rng(128)
+    for t,d,gain in [(1.025,.16,-27),(1.205,.07,-29),(1.43,.052,-33),(1.92,.048,-33),(2.54,.041,-36),(2.83,.078,-32)]:
+        n = round(sr*d)
+        burst = rng.normal(0, .66, n)*np.hanning(n)
+        put(g+t, burst, gain)
+    put(g+2.96, S.zoom_motor(.53,up=False,seed=12), -9)
+    put(g+3.42, S.shutter()[:int(.067*S.SR)], -12)
     return out[:, 0] if st else out
+

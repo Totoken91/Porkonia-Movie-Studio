@@ -6,8 +6,8 @@ groin chromé dans le O de PORK, V10 avec Le Matin de Grieg) ; puis 172 plans ca
 musique, n° d'image, cadrage, zoom, panoramique ; snap=1 cale la coupe sur une vraie attaque) passés chacun dans un appareil
 Porko Digicam (jour, soir, nuit, intérieur, néon) ; l'écran de l'appareil aux moments où l'histoire en a besoin (REC,
 autofocus, zoom numérique, pile faible, photo au flash, mode lecture, MÉMOIRE PLEINE) ; UN SEUL titrage, le titre de la
-musique en grand au début (y2k_aero.titre_musique, style « rock » : chrome, impacts, marqueur) ; les transitions aux
-changements de partie ; le logo 2004 en haut à droite ; la date orange ; la fin « BATTERIE ÉPUISÉE » (la dernière photo
+musique en grand au début (y2k_aero.titre_musique, style « casa » : chrome, damier, marqueur) ; les transitions aux
+changements de partie ; le logo 2004 en haut à droite ; la date orange ; la fin « NO SIGNAL » (la dernière photo
 tombe sur le dernier coup du morceau, la musique bégaie puis l'appareil s'éteint).
 
 Matière (pas dans le dépôt) : le dossier CASA (variable d'environnement, par défaut ./casa) avec
@@ -503,7 +503,7 @@ def lcd_layer(out, t, i):
 # ------------------------------------------------------------------------------------------- l'habillage de la chaîne
 def channel(out, t, bg=None):
     v = m2v(t); a, b, tit, art, men = CRED
-    if a <= t <= b: AE.titre_musique(out, v, m2v(a), m2v(b), tit, art, men, style="rock")        # le titre de la musique, en grand, une fois
+    if a <= t <= b: AE.titre_musique(out, v, m2v(a), m2v(b), tit, art, men, style="casa")        # le titre de la musique, en grand, une fois
     if t >= LOGO_IN: LG.bug(out, v, t_in=m2v(LOGO_IN))
     return out
 
@@ -524,7 +524,7 @@ def soundtrack():
     jin = YI.build_audio(); put(0, jin * lvl / rms_w(jin).max())                     # le jingle au niveau de la musique
     put(INTRO, mus)
     a = CRED[0]                                                                       # le générique
-    fx = [(a + 0.08, SFX.whoosh(0.15, 500, 9000, 0.4), -16), (a + 0.15, SFX.boom(0.55), -13), (a + 0.43, SFX.boom(0.55), -13), (a + 1.05, SFX.shine(0.12), -12)]   # titre rock : deux impacts
+    fx = [(a + 0.08, SFX.whoosh(0.15, 500, 9000, 0.4), -16), (a + 0.15, SFX.boom(0.55), -13), (a + 0.43, SFX.boom(0.55), -13), (a + 1.05, SFX.whoosh(0.58, 3500, 9800, 0.13), -12)]   # titre Casa : deux impacts
     for a, b, p in REC: fx += [(a - 0.08, SFX.rec_beep(), -10), (a + 0.45, SFX.af_beep(), -8)]
     for i in COUNT[1:]: fx.append((CUTS[i] - 0.02, SFX.zoom_motor(0.16), -17))
     for j, (kind, d, pre) in TRANS.items():
@@ -536,7 +536,7 @@ def soundtrack():
            (CUTS[REW[0]] - 0.02, SFX.af_beep(), -12), (CUTS[DZ_SHOT] + 0.02, SFX.zoom_motor(0.9), -12)]
     for m, y, g in fx:
         if m < G_M - 0.1: put(m2v(m), y, g)
-    out = FIN.end_audio(mix, SR, G)                                                   # la dernière photo, la pile qui lâche, le CD qui saute
+    out = FIN.end_audio(mix, SR, G)                                                   # la dernière photo, la perte de signal, le CD qui saute
     return np.clip(out / max(np.abs(out).max(), 1e-6) * 0.92, -1, 1)
 
 def write_sound(wav):
@@ -563,7 +563,7 @@ def frame_at(v, state):
         if last is None or state.get("last_t", 0) < G - INTRO - 0.5: last, _ = program(G_M - 0.001, None, state["rng"])
         state["fins"] = FIN.fin_frames(last, W, H, FPS)
     out = state["fins"][min(int(round((v - G) * FPS)), len(state["fins"]) - 1)]
-    if v < G + FIN.FREEZE + FIN.MSG: out = channel(out.copy(), v - INTRO)
+    if v < G + FIN.FREEZE: out = channel(out.copy(), v - INTRO)
     return out
 
 def render(path, va, vb):
@@ -595,3 +595,4 @@ if __name__ == "__main__":
         for k, v_ in [("COUNT", COUNT), ("POWER", POWER), ("REW", REW), ("SLOW", SLOW), ("GADIN", GADIN), ("PZOOM", PZOOM), ("DZ", DZ_SHOT)]: print(k, v_)
         for j, tr in TRANS.items(): print("trans", j, round(CUTS[j], 2), E[j][1], tr[0])
         for i, (n, num) in PHOTO.items(): print("photo", i, round(CUTS[i], 2), E[i][1], n)
+

@@ -12,7 +12,7 @@ et musique de Kenny, pas dans le dépôt : chemins IMAGES et MUSIQUE ci-dessous)
   « Au café » : photos au flash feuilletées dans l'appareil (mode lecture, histogramme), titrage, nom incrusté
   le bus de nuit (15 i/s, grain, smear des phares), « il reste cinq minutes » (REC, pile qui clignote, bips),
   le saut et le gadin (photo au flash, image figée)
-  fin : dernière photo, BATTERIE ÉPUISÉE, la musique bégaie, l'écran s'éteint.
+  fin : dernière photo, NO SIGNAL sur le LCD du PORKON, la musique bégaie, l'écran s'éteint.
 
     python3 exemple_demo.py demo.mp4            (≈ 55 s, 1440 x 1080, 50 i/s, environ 4 min de calcul)
 """
@@ -49,7 +49,7 @@ PART2 = [(82.004, 25, dict(photo=125, c=(.5, .5), z=1.0)), (83.390, 26, dict(pho
          (94.535, 33, dict(c=(.5, .5), z=1.15, z2=1.25)), (95.742, 21, dict(c=(.72, .38), z=1.4, z2=1.55, snap=1)),
          (96.780, 21, dict(c=(.74, .34), z=1.75, z2=1.85, tilt=6)), (97.289, 22, dict(c=(.5, .5), z=1.12, z2=1.16, freeze=1, photo_flash=1)),
          (98.656, 22, dict(c=(.32, .28), z=1.8, z2=1.85))]
-END2 = 99.0                                                       # l'image se fige ici (G) : la batterie lâche
+END2 = 99.0                                                       # l'image se fige ici (G) : le signal DV se coupe
 TRANS = {53.888: ("declic", 0.35, 0.06), 60.233: ("swoosh", 0.45, 0.22), 62.987: ("zoom_num", 0.55, 0.28),
          66.409: ("bulle", 0.55, 0.27), 69.153: ("etoile", 0.60, 0.30), 83.390: ("lecture", 0.40, 0.20), 85.900: ("lecture", 0.40, 0.20)}
 SECT = [(49.0, .30), (51.2, .6), (53.9, .95), (72.0, .5), (82.0, 0.0), (87.6, .32), (95.7, .55), (97.25, 0.0), (98.6, .35)]
@@ -168,7 +168,7 @@ def channel(out, v):
     T.title(out, v, V2 + 0.15, V2 + 2.45, "Le soir même", "AU CAFÉ")
     T.name_tag(out, v, m2v(83.39, 2) + 0.9, m2v(85.9, 2) - 0.1, "Casque intégral", "SOFIANE", int(0.06 * W), int(0.70 * H))
     if V1 + 3.4 <= v < V1E: LG.bug(out, v, t_in=V1 + 3.4)
-    if V2 <= v < G + FIN.FREEZE + FIN.MSG: LG.bug(out, v, t_in=V2 + 0.1)
+    if V2 <= v < G + FIN.FREEZE: LG.bug(out, v, t_in=V2 + 0.1)
     return out
 
 # ------------------------------------------------------------------------------------------- la bande-son
@@ -232,7 +232,7 @@ def render(path, t_a=0.0, t_b=None):
                 if last is None: last, *_ = program_frame(PART2, 2, END2 - 0.02, K)
                 fins = FIN.fin_frames(last, W, H, FPS)
             out = fins[min(int(round((v - G) * FPS)), len(fins) - 1)]
-            if v < G + FIN.FREEZE + FIN.MSG: out = channel(out.copy(), v)
+            if v < G + FIN.FREEZE: out = channel(out.copy(), v)
         enc.stdin.write(np.ascontiguousarray(out).tobytes())
         if fi % 250 == 0: print(f"{v:6.1f} s / {TOTAL:.1f}", flush=True)
     enc.stdin.close(); enc.wait(); print("DONE", path, round(TOTAL, 2), "s")

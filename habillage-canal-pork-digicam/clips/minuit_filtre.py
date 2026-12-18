@@ -387,7 +387,7 @@ def soundtrack():
     fx += [(LOWBAT[0] + 0.20, SFX.battery_beeps(3), -10), (CUTS[DZ_SHOT] + 0.02, SFX.zoom_motor(0.9), -12), (MINUIT + 0.01, SFX.power_off(), -6)]
     for m, y, g in fx:
         if m < G_M - 0.1: put(m2v(m), y, g)
-    out = FIN.end_audio(mix, SR, G)                                                   # la dernière photo, la pile qui lâche, le CD qui saute
+    out = FIN.end_audio(mix, SR, G)                                                   # la dernière photo, la perte du signal DV, le CD qui saute
     return np.clip(out / max(np.abs(out).max(), 1e-6) * 0.92, -1, 1)
 
 def write_sound(wav):
@@ -414,7 +414,7 @@ def frame_at(v, state):
         if last is None or state.get("last_t", 0) < G - INTRO - 0.5: last, _ = program(G_M - 0.001, None, state["rng"])
         state["fins"] = FIN.fin_frames(last, W, H, FPS)
     out = state["fins"][min(int(round((v - G) * FPS)), len(state["fins"]) - 1)]
-    if v < G + FIN.FREEZE + FIN.MSG: out = channel(out.copy(), v - INTRO)
+    if v < G + FIN.FREEZE: out = channel(out.copy(), v - INTRO)
     return out
 
 def render(path, va, vb):

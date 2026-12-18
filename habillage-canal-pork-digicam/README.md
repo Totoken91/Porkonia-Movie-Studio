@@ -1,5 +1,14 @@
 # Habillage Canal Pork — rendu DIGICAM (années 2000)
 
+## Titre de Casa et fin commune du 18 décembre 2026
+
+Kenny a choisi une direction pop-punk pour *Casa déraille* et une fin **NO SIGNAL numérique** pour toutes les vidéos Digicam. Le rendu de ces deux propositions attend son retour. L’intro V10 reste validée.
+
+- `style="casa"` active le titre chromé et le feutre rose de `casa_titre.py`. Un seul passage de 0,35 à 5,90 s de musique, avec les trois noms et la mention Suno. Les autres clips gardent leur style.
+- Appeler `y2k_fin.fin_frames(last, W, H, fps)` avec la dernière image RGB, sans logo. La séquence indexable dure 3,80 s. Pendant `FIN.FREEZE` uniquement, ajouter le logo à une copie de l’image.
+- Le son continue une seconde après le gel. Puis l’image se fragmente en blocs DV, le son bégaie, l’écran bleu affiche NO SIGNAL et le recul révèle le dos du PORKON. Le LCD s’éteint avant le noir. Utiliser `FIN.end_audio(mix, 48000, G)` pour le son. Aucun rush propre à Casa n’entre dans cette fin.
+
+
 **Intro officielle de Porko Digicam** — Kenny a validé [Canal Pork 2004 V10](v10/) le 18 décembre 2026. Pour tout nouveau montage, utiliser le master ou `y2k_intro.build_intro`. Le son est déjà mixé. Le logo reste net jusqu’au flash, sans repères de mise au point ni rayons dessinés.
 
 Le deuxième visage de la chaîne. **Canal Pork existe désormais en deux rendus parallèles** (décision de Kenny, 17 déc. 2026) :
@@ -14,7 +23,7 @@ Le deuxième visage de la chaîne. **Canal Pork existe désormais en deux rendus
 | L'intro | « banc-titre fanfare » (5,4 s) | [V10 canonique](v10/Canal-Pork-V10.mp4) · 9,60 s · PORKON, nuages, groin chromé dans le O de PORK, couronne, « 100 % NUMÉRIQUE » et flash. Mix stéréo avec *Le Matin* de Grieg. |
 | Les transitions | effets de régie (page, volet, mosaïque...) | déclic photo, feuilletage, zoom numérique, swoosh, bulle, étoile (`y2k_transitions.py`) |
 | La pause pub | interludes en papiers découpés | l'écran de veille : le logo rebondit et finit dans le coin (`y2k_interlude.py`) |
-| La fin | NO SIGNAL, la musique ralentit comme un vinyle | BATTERIE ÉPUISÉE, la musique bégaie comme un CD qui saute (`y2k_fin.py`) |
+| La fin | NO SIGNAL, la musique ralentit comme un vinyle | NO SIGNAL sur le LCD du PORKON, la musique bégaie comme un CD qui saute (`y2k_fin.py`) |
 | Le son | son cassette (`pork_tape_audio.py`) | micro d'appareil photo (`digicam_audio.py`, seulement pour ce qui est « enregistré par l'appareil ») |
 
 On choisit l'un **ou** l'autre pour une vidéo, jamais un mélange. Le rendu digicam a été conçu pour les clips et les histoires
@@ -29,8 +38,8 @@ choisi la direction **Frutiger Aero** (« pas du Frutiger slop non plus ») et g
 intro et titrages refaits le 18 déc. (`y2k_aero.py`). Son retour le même jour : il aime **le voyage dans l'objectif et les
 nuages** (validé, à garder), mais le logo « Canal Pork » en gel bordeaux était « dégueulasse » → retour au **cochon chrome**, avec
 des lettres en chrome (ancienne V4). Le titre de la musique en gel bonbon lui plaît (« cool ») : **gardé comme style
-« pop » pour d'autres musiques** ; mais il « ne fait pas du tout rock », d'où le style « rock », utilisé pour Casa déraille.
-La V10 remplace la V4. Le titre rock reste à évaluer séparément.
+« pop » pour d'autres musiques** ; mais il « ne fait pas du tout rock », d'où le style « rock » de la première version de Casa déraille.
+La V10 remplace la V4.
 
 Refusé, ne pas y revenir :
 - la première intro, toute en 2D (écran de démarrage PORKON, bulle de verre qui tombe, ciel à rayons et bokeh, lettres chrome
@@ -74,7 +83,7 @@ cam.cut()                                 # au début du plan : l'expo sur-réag
 out = cam(img, t, date="'04 12 17")       # 1. l'image passe dans l'appareil (date orange gravée AVANT la compression)
 lcd = UI.LCD(1440, 1080).begin(); lcd.rec(t - t_rec); lcd.af(t - t_rec)
 out = lcd.compose(out)                    # 2. l'écran de l'appareil (seulement quand l'histoire en a besoin)
-AE.titre_musique(out, t, a, b, [("Casa", "argent"), ("déraille", "rose")], "Artistes", "mention", style="rock")
+AE.titre_musique(out, t, a, b, [("Casa", "argent"), ("déraille", "rose")], "Artistes", "mention", style="casa")
                                           # 3. l'habillage de la chaîne, net, par-dessus : dans un clip, le titre de la
                                           #    musique une seule fois au début ; ailleurs T.title (chapitre ou lieu), T.card
 LG.bug(out, t, t_in=debut)                #    et le logo
@@ -121,7 +130,7 @@ Pour qu'un autre agent (Claude, ChatGPT/Codex) fasse exactement la même chose :
    l'appareil (REC, autofocus, zoom, pile faible, photo au flash, mode lecture, MÉMOIRE PLEINE), les transitions aux
    changements de partie, `CRED` (le titre de la musique : temps musique début/fin, mots et teintes, artistes, mention) et
    `G_M`, le temps de la dernière photo, sur le dernier coup du morceau.
-4. Choisir le style du titre selon la musique : `style="rock"` (chrome argent/rose, impacts) pour du rock ou du pop-punk,
+4. Garder `style="casa"` pour Casa déraille. Pour les autres clips, choisir `style="rock"` (chrome argent/rose, impacts) pour du rock ou du pop-punk,
    `style="pop"` (gel bonbon aqua/rose cerclé de blanc) pour de la pop, `style="electro"` (mur de LED) pour l'électro.
    Pour un morceau électronique, partir plutôt de `clips/minuit_filtre.py` (montage sur la grille des temps, coupes de 1, 2
    ou 4 temps selon l'énergie, stroboscopes sur les montées, flash sur chaque drop).
@@ -139,7 +148,7 @@ Reprises du rendu VHS, là où Kenny les a déjà fixées :
   même temps. **Jamais de boîte ni de bandeau derrière le texte, ni de pastille ou d'orbe avec le logo dedans.**
 - **L'écran de l'appareil (REC, AF, pile...) seulement au début d'un enregistrement et aux moments où l'histoire en a besoin**
   (le PLAY permanent du magnétoscope fatiguait Kenny). La date orange peut rester sur toute la vidéo.
-- **La fin n'est jamais un simple fondu** : l'image se fige, la musique continue 1 s, puis la batterie lâche et la musique bégaie.
+- **La fin n'est jamais un simple fondu** : l'image se fige, la musique continue 1 s, puis le signal DV se coupe et la musique bégaie.
 - **Les interludes sans texte.**
 - **Vérifier chaque plan** (planche contact début/fin de chaque plan) : aucun personnage coupé n'importe comment par le cadre.
 

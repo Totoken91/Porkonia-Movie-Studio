@@ -407,6 +407,9 @@ def titre_musique(frame, t, a, b, parties, artistes, mention="", style="pop"):
     "rose")]), qui sortent lettre par lettre en rebondissant ; rubans de lumière derrière, quelques bulles, reflet qui passe,
     les artistes en capitales fines dessous, une mention discrète. L'image derrière s'assombrit à peine au centre."""
     if t < a or t > b: return frame
+    if style == "casa":
+        from casa_titre import titre as casa
+        return casa(frame, t, a, b, parties, artistes, mention)
     if style == "rock": return _titre_rock(frame, t, a, b, parties, artistes, mention)
     if style == "electro": return _titre_electro(frame, t, a, b, parties, artistes, mention)
     H, W = frame.shape[:2]; k = min(W / 768, H / 576); ti, to = t - a, t - (b - 0.55)
@@ -700,3 +703,4 @@ def _titre_electro(frame, t, a, b, parties, artistes, mention=""):
         a3 = _ease((ti - 1.6) / 0.4) * (1 - _ease(to / 0.3))
         if a3 > 0: T.put(frame, MM, W / 2 - MM.adv / 2 - MM.pad, y0 + R * c + 3.2 * c + R2 * c2 + 2.5 * c, a3)
     return frame
+
