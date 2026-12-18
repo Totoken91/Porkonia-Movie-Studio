@@ -27,3 +27,5 @@ Pour modifier la compétence portable, éditer skills/porkonia-video-direction/ 
 Faire valider le storyboard et tester une animatique avec son provisoire avant les vidéos payantes, sauf délégation. Choisir les coupes selon les événements réels ; contrôler causalité, géographie et conclusion sur le film assemblé. Ne pas confondre recherche, préférence pour une route de voix et validation de chaque prise.
 
 **Passation en cours (18 déc. 2026)** : animer les 56 images de « Casa déraille » avec Kling (connecteur Kling de ChatGPT) puis remonter le clip avec le même montage et le même filtre : tout est dans `docs/passation-kling-casa-deraille.md`.
+
+**Passation (18 déc. 2026, 20 h 30)** : l'intro, le titre de la musique et l'outro de « Casa déraille » passent à ChatGPT : `docs/passation-titre-outro-casa-deraille.md`.
