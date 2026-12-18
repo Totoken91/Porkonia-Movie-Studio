@@ -23,7 +23,10 @@ parallèles, assemblage sans réencodage, contrôle par planche contact et déco
   entre « Canal » et « Pork » en chrome. Refusés : intro 2D à bulle de verre, intro 3D en studio bleu nuit, logo en gel
   bordeaux avec couronne en gel.
 - Titre de la musique : `y2k_aero.titre_musique(..., style=...)`. « pop » (gel bonbon cerclé de blanc) plaît à Kenny et sert
-  pour les musiques pop ; « rock » (chrome, impacts, marqueur) pour le rock et le pop-punk. Une seule fois, au début.
+  pour les musiques pop ; « rock » (chrome, impacts, marqueur) pour le rock et le pop-punk ; « electro » (mur de LED) pour
+  l'électro. Une seule fois, au début.
+- Morceau électronique : partir de `clips/minuit_filtre.py` (« Minuit filtré » de DJ Fat Bass, façon « Alive 2007 » :
+  DJ Fat Bass dans la pyramide de LED entouré des deux robots casqués, filmé par le public).
 - Si une voix est générée par IA, écrire en petit « voix générée par IA (Suno) » (ou l'outil utilisé) sous les artistes.
   Avril Lavigne a accepté que son nom soit crédité sur Casa déraille.
 - Jamais de pastille ni d'orbe avec le logo dedans ; jamais de boîte ou de bandeau derrière un texte ; pas de titrages de

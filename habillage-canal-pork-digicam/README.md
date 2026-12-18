@@ -7,7 +7,7 @@ Le deuxième visage de la chaîne. **Canal Pork existe désormais en deux rendus
 | L'idée | une émission de télé des années 80-90 enregistrée sur cassette | Canal Pork en 2004 : des images tournées au compact numérique, habillées par la télé « 100 % numérique » de l'époque |
 | L'effet | Porko Effect v3 (`pork_vhs3.py`) | **Porko Digicam** (`porko_digicam.py`), ou le caméscope Mini-DV (`porko_dv.py`) |
 | L'appareil à l'écran | PLAY / SP / compteur du magnétoscope | l'écran de l'appareil photo : ● REC, pile, autofocus, zoom, mode lecture, date orange (`digicam_ui.py`) |
-| Les titrages | Canal+ années 80, cochon rose qui tourne (`pork_titles.py`) | **Frutiger Aero** : lettres qui gonflent une à une, rubans de lumière soyeux, typo humaniste fine, éclats ✦. Dans un clip, seulement le titre de la musique en grand au début, en deux styles : « pop » (gel bonbon cerclé de blanc, bulles) et « rock » (chrome cerné de noir et de néon rose, impacts, trait et étoiles au marqueur) (`y2k_aero.py`) |
+| Les titrages | Canal+ années 80, cochon rose qui tourne (`pork_titles.py`) | **Frutiger Aero** : lettres qui gonflent une à une, rubans de lumière soyeux, typo humaniste fine, éclats ✦. Dans un clip, seulement le titre de la musique en grand au début, en trois styles : « pop » (gel bonbon cerclé de blanc, bulles), « rock » (chrome cerné de noir et de néon rose, impacts, trait et étoiles au marqueur) et « electro » (mur de LED qui s'allume comme un filtre qu'on ouvre) (`y2k_aero.py`) |
 | Le logo | `logo_canal.png` en haut à droite | le même, version 2004 : reflet glossy, un reflet qui le traverse toutes les 14 s (`y2k_logo.py`) |
 | L'intro | « banc-titre fanfare » (5,4 s) | « Canal Pork 2004 » (5,6 s) : un compact PORKON s'allume, son diaphragme s'ouvre, on plonge dans l'objectif et on traverse un nuage ; au-dessus d'une mer de nuages, le cochon chrome (3D) monte en vrille, « Canal » et « Pork » en chrome jaillissent de derrière lui par paires, il saute, fait un tour et se pose de face entre les deux mots ; rubans de lumière, bulles, « 100 % NUMÉRIQUE » ; flash final (`y2k_intro.py`) |
 | Les transitions | effets de régie (page, volet, mosaïque...) | déclic photo, feuilletage, zoom numérique, swoosh, bulle, étoile (`y2k_transitions.py`) |
@@ -90,6 +90,7 @@ et les titrages. La bande démo `exemple_demo.py` fait tout ça dans l'ordre, su
 | `digicam_ui.py` | `date_stamp(img, "'04 12 17")` : la date orange 7 segments. `LCD(W, H)` : l'écran de l'appareil en vrais pixels (480 x 360 agrandis sans lissage) : `rec`, `battery`, `icons`, `af`, `zoom`, `playback`, `message`, puis `compose(frame)` |
 | `y2k_aero.py` | Le vocabulaire de l'intro et des titrages : `ciel`, `gel` (lettres en gel brillant ; teintes bordeaux, glace, citron, nacre, rose, aqua, or ; `blanc=` pour le contour autocollant), `chrome` (lettres en chrome an 2000 ; teintes argent, rose, or, noir ; polices rubik, rond, russo, audiowide ; contour bleu ou rock), `marqueur` (écriture au marqueur), `couronne`, `humaniste` (Hind), `rubans` (rubans de lumière), `reflet`, `bulles`. Les titrages : `titre_musique(..., style="pop" ou "rock")` (le titre de la musique en grand, au début d'un clip : pop = gel bonbon, pour les musiques pop ; rock = chrome, impacts, marqueur, pour le rock), `titre` (chapitre ou lieu), `nom`, `carte` (écran titre plein cadre), `generique` |
 | `clips/casa_deraille.py` | **Le modèle de clip musical** : « Casa déraille » complet (intro, 172 plans calés sur la musique, appareils, écran LCD, titre de la musique, transitions, logo, fin). Mode d'emploi en tête du fichier |
+| `clips/minuit_filtre.py` | « Minuit filtré » (DJ Fat Bass), clip façon « Alive 2007 » : le même modèle, monté sur la grille du morceau (125 BPM), stroboscopes des montées, coupure de courant à minuit (la date passe au lendemain), photos feuilletées dans l'appareil, titre en LED |
 | `clips/analyse_rythme.py` | Les coups de grosse caisse et les attaques d'une musique (`rythme.npz`), pour caler les coupes et faire cogner l'image |
 | `y2k_titles.py` | Les noms d'avant, qui renvoient vers `y2k_aero.py` : `title`, `name_tag`, `card`, `credits`. Et les outils de calques : `Layer`, `put`, `text_layer`, `put_sparkle`, `put_pig` |
 | `ciel/` | `ciel_2004.jpg` (le ciel au-dessus d'une mer de nuages en volume, 1800 x 1350) et `nuages.c`, qui l'a rendu |
@@ -116,7 +117,9 @@ Pour qu'un autre agent (Claude, ChatGPT/Codex) fasse exactement la même chose :
    changements de partie, `CRED` (le titre de la musique : temps musique début/fin, mots et teintes, artistes, mention) et
    `G_M`, le temps de la dernière photo, sur le dernier coup du morceau.
 4. Choisir le style du titre selon la musique : `style="rock"` (chrome argent/rose, impacts) pour du rock ou du pop-punk,
-   `style="pop"` (gel bonbon aqua/rose cerclé de blanc) pour de la pop.
+   `style="pop"` (gel bonbon aqua/rose cerclé de blanc) pour de la pop, `style="electro"` (mur de LED) pour l'électro.
+   Pour un morceau électronique, partir plutôt de `clips/minuit_filtre.py` (montage sur la grille des temps, coupes de 1, 2
+   ou 4 temps selon l'énergie, stroboscopes sur les montées, flash sur chaque drop).
 5. Contrôler des images avec `images` (secondes de musique) : chaque plan au début et à la fin (personne de coupé), le titre.
 6. `son`, puis les deux moitiés en `rendu` en parallèle (une par cœur), assemblage sans réencodage (commandes en tête du
    script), puis `ffmpeg -v error -i clip.mp4 -f null -` et une planche contact sur toute la durée avant d'envoyer.

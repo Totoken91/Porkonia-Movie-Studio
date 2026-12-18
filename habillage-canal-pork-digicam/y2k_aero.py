@@ -402,12 +402,13 @@ def bulles(frame, t, t0, t1, zone, n=7, seed=3):
         B = bulle(r); T.put(frame, B, x - B.w / 2, y - B.h / 2, a)
 
 def titre_musique(frame, t, a, b, parties, artistes, mention="", style="pop"):
-    """style="rock" : la version rock (voir _titre_rock). Sinon (« pop ») : le TITRE DE LA MUSIQUE, en grand au début d'un clip (Kenny, 18 déc. : « en gros », « que ça fasse Y2K ») :
+    """style="rock" : la version rock (voir _titre_rock) ; style="electro" : le mur de LED (voir _titre_electro). Sinon (« pop ») : le TITRE DE LA MUSIQUE, en grand au début d'un clip (Kenny, 18 déc. : « en gros », « que ça fasse Y2K ») :
     les mots en gel bonbon brillant cerclés de blanc comme des autocollants (parties : [("Casa", "aqua"), ("déraille",
     "rose")]), qui sortent lettre par lettre en rebondissant ; rubans de lumière derrière, quelques bulles, reflet qui passe,
     les artistes en capitales fines dessous, une mention discrète. L'image derrière s'assombrit à peine au centre."""
     if t < a or t > b: return frame
     if style == "rock": return _titre_rock(frame, t, a, b, parties, artistes, mention)
+    if style == "electro": return _titre_electro(frame, t, a, b, parties, artistes, mention)
     H, W = frame.shape[:2]; k = min(W / 768, H / 576); ti, to = t - a, t - (b - 0.55)
     al = _ease(ti / 0.3) * (1 - _ease(to / 0.55))
     yy, xx = np.mgrid[0:H:4, 0:W:4].astype(F32)                                          # un voile très doux au centre (pas une boîte)
@@ -616,4 +617,86 @@ def _titre_rock(frame, t, a, b, parties, artistes, mention=""):
         MM = humaniste(mention, 10.5 * k, 500, col=(0.92, 0.95, 1.0), tracking=0.10)
         a3 = _ease((ti - 1.20) / 0.40) * (1 - _ease(to / 0.30))
         if a3 > 0: T.put(frame, MM, W / 2 - MM.adv / 2 - MM.pad, yline + 64 * k - MM.y0, a3)
+    return frame
+
+
+# ------------------------------------------------------------------------------------------------ le titre électro -
+# (18 déc. 2026, « Minuit filtré » de DJ Fat Bass, clip façon Alive 2007 : le titre s'allume sur un mur de LED, comme
+# la pyramide ; il « s'ouvre » de bas en haut comme un filtre qu'on ouvre)
+_ledc = {}
+def _led_grid(s, rows, police="russo"):
+    """le texte tramé en points de LED : (grille 0-1 de rows lignes, nombre de colonnes)."""
+    key = (s, rows, police)
+    if key not in _ledc:
+        ss = 8; font = ImageFont.truetype(F_CHROME[police], int(rows * ss * 1.25))
+        d0 = ImageDraw.Draw(Image.new("L", (1, 1))); w = int(d0.textlength(s, font=font)) + 4 * ss
+        im = Image.new("L", (w, int(rows * ss * 2.2)), 0); ImageDraw.Draw(im).text((2 * ss, 0), s, font=font, fill=255)
+        a = np.array(im); ys = np.nonzero(a.max(1) > 0)[0]; a = a[ys[0]:ys[-1] + 1]
+        g = cv2.resize(a.astype(F32) / 255, (max(int(round(a.shape[1] / a.shape[0] * rows)), 1), rows), interpolation=cv2.INTER_AREA)
+        _ledc[key] = np.clip((g - 0.28) / 0.35, 0, 1)
+    return _ledc[key]
+
+_dot = {}
+def _dot_tile(c):
+    if c not in _dot:
+        yy, xx = np.mgrid[0:c, 0:c].astype(F32) + 0.5; r = np.hypot(xx - c / 2, yy - c / 2) / (c * 0.40)
+        _dot[c] = np.clip(1.15 - r ** 3, 0, 1)
+    return _dot[c]
+
+def led(frame, grid, x0, y0, c, col_fn, alpha=1.0, glow=0.9):
+    """pose une grille de LED (intensités 0-1) : un point rond par case de c px, sa couleur donnée par col_fn(lignes,
+    colonnes) -> (r, g, b) par case, et le halo des LED allumées. Seules les LED allumées se voient (pas de panneau,
+    pas de boîte derrière le texte). En place sur frame (RGB uint8)."""
+    P = 6; R0, C0 = grid.shape
+    grid = np.pad(grid, P); R, C = grid.shape; H, W = frame.shape[:2]
+    x0, y0 = int(x0) - P * c, int(y0) - P * c; x1, y1 = x0 + C * c, y0 + R * c
+    if x1 <= 0 or y1 <= 0 or x0 >= W or y0 >= H or alpha <= 0 or grid.max() <= 0: return frame
+    rr, cc = np.mgrid[0:R, 0:C]; col = col_fn(rr - P, cc - P) * grid[..., None]
+    big = cv2.resize(col.astype(F32), (C * c, R * c), interpolation=cv2.INTER_NEAREST)
+    gb = cv2.resize(grid.astype(F32), (C * c, R * c), interpolation=cv2.INTER_NEAREST)
+    dot = np.tile(_dot_tile(c), (R, C))
+    lit = big * dot[..., None]
+    small = cv2.resize(big, ((C * c) // 4 + 1, (R * c) // 4 + 1), interpolation=cv2.INTER_AREA)
+    g = cv2.resize(cv2.GaussianBlur(small, (0, 0), c * 0.55), (C * c, R * c), interpolation=cv2.INTER_LINEAR) * glow
+    dark = np.clip(gb * dot, 0, 1)[..., None] * 0.6                                       # l'image s'efface sous les LED allumées seulement
+    X0, Y0, X1, Y1 = max(x0, 0), max(y0, 0), min(x1, W), min(y1, H)
+    sl = (slice(Y0 - y0, Y1 - y0), slice(X0 - x0, X1 - x0))
+    sub = frame[Y0:Y1, X0:X1].astype(F32) / 255
+    sub = sub * (1 - alpha * dark[sl]) + alpha * (lit[sl] * 1.25 + g[sl] * 0.55)
+    frame[Y0:Y1, X0:X1] = (np.clip(sub, 0, 1) * 255).astype(np.uint8)
+    return frame
+
+def _titre_electro(frame, t, a, b, parties, artistes, mention=""):
+    """le titre de la musique, version ÉLECTRO (Alive 2007) : il s'allume sur un mur de LED. Les lignes s'ouvrent de bas en
+    haut comme un filtre passe-bas qu'on ouvre (« filtré »), les couleurs défilent en diagonale (rouge, blanc, puis rouge),
+    les artistes s'allument en LED blanches dessous ; extinction par colonnes, au hasard."""
+    H, W = frame.shape[:2]; k = min(W / 768, H / 576); ti, to = t - a, t - (b - 0.6)
+    yy, xx = np.mgrid[0:H:4, 0:W:4].astype(F32)                                              # la salle s'assombrit autour
+    v = np.exp(-(((xx - W / 2) / (0.6 * W)) ** 2 + ((yy - H * 0.45) / (0.32 * H)) ** 2)) * 0.5 * _ease(ti / 0.3) * (1 - _ease(to / 0.6))
+    frame[:] = (frame.astype(F32) * (1 - cv2.resize(v, (W, H), interpolation=cv2.INTER_LINEAR)[..., None])).astype(np.uint8)
+    txt = " ".join(m_ for m_, _ in parties).upper()
+    G = _led_grid(txt, 15); R, C = G.shape; c = int(min(10 * k, (W * 0.86) / C)); c = max(c, 6)
+    x0 = W / 2 - C * c / 2; y0 = H * 0.40 - R * c / 2
+    op = _ease((ti - 0.15) / 1.1)                                                            # le filtre qui s'ouvre, de bas en haut
+    rows = np.arange(R)[:, None]; reveal = np.clip((op * (R + 6) - (R - 1 - rows)) / 6, 0, 1)
+    rng = np.random.default_rng(3); colk = rng.random(C)                                     # l'extinction, colonne par colonne
+    off = np.clip((to * 1.6 - colk[None, :] * 0.8) / 0.2, 0, 1) if to > 0 else 0
+    flick = 0.85 + 0.15 * np.sin(t * 47 + np.arange(C)[None, :] * 0.9)
+    grid = G * reveal * (1 - off) * flick
+    def col(r_, c_):
+        ph = (c_ * 0.06 + r_ * 0.10 - t * 1.6) % 3.0
+        red = np.stack([np.ones_like(ph, dtype=F32), np.full_like(ph, 0.10, dtype=F32), np.full_like(ph, 0.16, dtype=F32)], -1)
+        wht = np.stack([np.ones_like(ph, dtype=F32), np.full_like(ph, 0.92, dtype=F32), np.full_like(ph, 0.95, dtype=F32)], -1)
+        m = np.clip(1 - np.abs(ph - 1.5) / 0.5, 0, 1)[..., None]
+        return red * (1 - m) + wht * m
+    led(frame, grid, x0, y0, c, col, alpha=1.0)
+    G2 = _led_grid(artistes.upper(), 7); R2, C2 = G2.shape; c2 = max(int(c * 0.62), 4)
+    a2 = _cl((ti - 1.0) / 0.5); m2 = (np.arange(C2)[None, :] < a2 * C2 * 1.05)            # les artistes défilent de gauche à droite
+    off2 = np.clip((to * 1.6 - rng.random(C2)[None, :] * 0.8) / 0.2, 0, 1) if to > 0 else 0
+    led(frame, G2 * m2 * (1 - off2), W / 2 - C2 * c2 / 2, y0 + R * c + 3.2 * c, c2,
+        lambda r_, c_: np.broadcast_to(np.array([0.95, 0.97, 1.0], F32), r_.shape + (3,)), alpha=1.0, glow=0.6)
+    if mention:
+        MM = humaniste(mention, 10.5 * k, 500, col=(0.92, 0.95, 1.0), tracking=0.10)
+        a3 = _ease((ti - 1.6) / 0.4) * (1 - _ease(to / 0.3))
+        if a3 > 0: T.put(frame, MM, W / 2 - MM.adv / 2 - MM.pad, y0 + R * c + 3.2 * c + R2 * c2 + 2.5 * c, a3)
     return frame
