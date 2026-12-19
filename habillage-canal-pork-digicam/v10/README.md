@@ -10,7 +10,7 @@
 
 Utiliser le master 1440 × 1080, 4:3, 50 i/s, 480 images. Le mix 48 kHz est inclus. Pour ajuster la balance, couper la piste du MP4 et aligner Grieg et FX sur la première image à gain unitaire. Les montages Python lisent la V10 via `y2k_intro` dans le dossier parent. Utiliser `YI.DUR` pour décaler le contenu de 9,60 s.
 
-Le compact PORKON s’ouvre sur les nuages. Le groin chromé forme le O de PORK. Garder la couronne, les bulles, le halo diffus et le slogan « 100 % NUMÉRIQUE ». Aucun faisceau solaire dessiné, flou final, repère ou son d’autofocus. Le flash conclut le plan. Le blanc permet un raccord dès 9,42 s.
+Le compact PORKON s’ouvre sur les nuages. Le groin chromé forme le O de PORK. Garder la couronne, le halo diffus et le slogan « 100 % NUMÉRIQUE ». Aucune bulle dans l’intro. Aucun faisceau solaire dessiné, flou final, repère ou son d’autofocus. Le flash conclut le plan. Le blanc permet un raccord dès 9,42 s.
 
 ## Musique
 

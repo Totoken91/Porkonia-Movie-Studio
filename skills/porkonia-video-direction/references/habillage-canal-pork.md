@@ -19,7 +19,7 @@ parallèles, assemblage sans réencodage, contrôle par planche contact et déco
 
 ## Décisions de Kenny à respecter (18 déc. 2026)
 
-- **Intro Porko Digicam canonique** validée par Kenny le 18 décembre 2026. Utiliser [la V10](../../../habillage-canal-pork-digicam/v10/) via `y2k_intro.build_intro` (9,60 s, mix stéréo). Garder le PORKON, la traversée des nuages, le halo diffus, le groin chromé dans le O, la couronne et *Le Matin* de Grieg. Pas de rayons dessinés ni de mise au point finale. Le VHS conserve son habillage.
+- **Intro Porko Digicam canonique** validée par Kenny le 18 décembre 2026. Utiliser [la V10 sans bulles](../../../habillage-canal-pork-digicam/v10/) via `y2k_intro.build_intro` (9,60 s, mix stéréo). Garder le PORKON, la traversée des nuages, le halo diffus, le groin chromé dans le O, la couronne et *Le Matin* de Grieg. Pas de rayons dessinés ni de mise au point finale. Le VHS conserve son habillage.
 - Pour *Casa déraille*, employer `style="casa"` V2, lettrage punk rouge et ivoire, trois noms sans mention Suno. Pour chaque vidéo Digicam, terminer par `y2k_fin` V2 (6,20 s, NO SIGNAL sur LCD anthracite, recul de 2,44 s vers le dos du PORKON) et couper le logo dès `G + FIN.FREEZE` pour laisser le LCD du PORKON seul à l’écran.
 - Titre de la musique : `y2k_aero.titre_musique(..., style=...)`. « pop » (gel bonbon cerclé de blanc) plaît à Kenny et sert
   pour les musiques pop ; « rock » (chrome, impacts, marqueur) pour le rock et le pop-punk ; « electro » (mur de LED) pour

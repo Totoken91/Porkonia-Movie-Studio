@@ -210,47 +210,9 @@ x=(900-sum(f.getlength(c) for c in msg)-13*(len(msg)-1))/2
 for c in msg:
  D.text((x,8),c,255,font=f);x+=f.getlength(c)+13
 tag=np.asarray(tag)
-def droplets(img,t):
- # A few drifting, iridescent water droplets catching the sun, behind the lettering.
- for j,(cx,cy,r0,start,life,speed) in enumerate([(162,835,39,3.54,3.13,180),(245,801,13,3.59,2.52,209),(1204,802,24,3.67,2.77,157),(1309,778,49,4.14,3.58,185),(1357,712,15,4.02,2.16,216),(279,585,22,4.08,2.93,180),(1046,690,11,4.61,2.56,219),(93,678,16,4.61,2.55,144)]):
-  dt=t-start
-  if dt<=0 or dt>=life:continue
-  strength=E(dt/.53)*E((life-dt)/.81)*.64
-  a=dt/life
-  xc=cx+19*sin(dt*2.08+j)+(-1 if cx<720 else 1)*a*44
-  yc=cy-speed*dt+11*cos(j+dt*1.1)
-  r=r0*(.63+.61*a)
-  s=int(r*1.36)+2
-  x0=max(0,int(xc)-s);y0=max(0,int(yc)-s)
-  x1=min(W,int(xc)+s);y1=min(H,int(yc)+s)
-  if x1<=x0 or y1<=y0:continue
-  y,x=np.mgrid[y0:y1,x0:x1].astype('f')
-  x=(x-xc)/r;y=(y-yc)/r
-  radius=np.hypot(x,y)
-  rim=np.clip((1-radius)*r+.5,0,1)
-  n=np.sqrt(np.clip(1-radius**2,0,1))
-  ang=np.arctan2(y,x)
-  F=.044+.95*(1-n)**3
-  displacement=1-.39*(1-n)
-  refr=cv2.remap(img,xc+r*displacement*x,yc+r*displacement*y,cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE)
-  band=.5+.5*np.cos((ang*3+dt*.9+9*n)[...,None]+np.float32([.1,2.19,4.28]))
-  light=np.exp(-((radius-.933)*19)**2)*(.62+.37*np.cos(ang*2-1.6))
-  col=np.float32([.42,.66,.85])+.47*band
-  surface=refr*(1-F[...,None])+F[...,None]*np.float32([254,255,255])
-  surface+=light[...,None]*col*142
-  dot=np.exp(-((x+.48)**2/.020+(y+.64)**2/.014))
-  arc=np.exp(-((radius-.82)*13)**2-((ang+2.34)*2.6)**2)
-  bounce=np.exp(-((radius-.73)*11)**2-((ang-.97)*2.5)**2)
-  surface+=((dot+arc*.66)*260+bounce*117)[...,None]
-  alpha=strength*rim[...,None]
-  before=img[y0:y1,x0:x1]
-  before[:]=np.uint8(np.clip(before*(1-alpha)+surface*alpha,0,255))
-  if j in (0,3):Y._star(img,xc-.49*r,yc-.65*r,34,strength*exp(-((a-.58)/.065)**2))
-
 def finish(real):
  t=np.interp(real,[3.8,5.32,6.66,7.53,9.24,9.6],[1.77,2.64,3.41,3.92,5.06,5.31])
  img=sky(real)
- droplets(img,real)
  trail(img,t)
  a=render(t)
  if real<4.34:

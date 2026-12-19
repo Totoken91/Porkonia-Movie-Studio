@@ -9,7 +9,7 @@ import y2k_intro as intro
 class CanonV10(unittest.TestCase):
     def test_master(self):
         self.assertEqual(hashlib.sha256(intro.MASTER.read_bytes()).hexdigest(),
-                         "5002683902e09c837986fd779214d312dfd0dc18e02965cb8eb0eda64fdb60d6")
+                         "6b7cad8c68703466907a2fd9c6fcbd279a81f471bb801a2ac55c11c1920e6fe7")
         duration, frame, audio = intro.build_intro(1440, 1080, 50)
         self.assertEqual(duration, 9.6)
         self.assertEqual(audio.shape, (460800, 2))

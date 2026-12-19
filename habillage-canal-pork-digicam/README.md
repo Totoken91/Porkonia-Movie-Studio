@@ -9,7 +9,7 @@ Kenny a validé le titre punk **Casa V2** et la fin **NO SIGNAL V2** commune aux
 - Le son continue une seconde après le gel. Puis l’image se fragmente en blocs DV, le son bégaie, le LCD anthracite affiche NO SIGNAL avec une prise DV orange. Le recul de 2,44 s révèle le dos du PORKON. Après une pause, le LCD puis le voyant s’éteignent avant le noir. Utiliser `FIN.end_audio(mix, 48000, G)` pour le son. Aucun rush propre à Casa n’entre dans cette fin.
 
 
-**Intro officielle de Porko Digicam** — Kenny a validé [Canal Pork 2004 V10](v10/) le 18 décembre 2026. Pour tout nouveau montage, utiliser le master ou `y2k_intro.build_intro`. Le son est déjà mixé. Le logo reste net jusqu’au flash, sans repères de mise au point ni rayons dessinés.
+**Intro officielle de Porko Digicam** — Kenny a validé [Canal Pork 2004 V10 sans bulles](v10/) le 19 décembre 2026. Pour tout nouveau montage, utiliser le master ou `y2k_intro.build_intro`. Le son est déjà mixé. Le logo reste net jusqu’au flash, sans repères de mise au point ni rayons dessinés.
 
 Le deuxième visage de la chaîne. **Canal Pork existe désormais en deux rendus parallèles** (décision de Kenny, 17 déc. 2026) :
 
