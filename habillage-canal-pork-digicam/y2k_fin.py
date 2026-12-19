@@ -1,15 +1,15 @@
 """Outro commune à toutes les vidéos Porko Digicam, indépendante du titre.
 G : gel de la dernière image et déclic. Le son reste intact pendant une seconde.
-G + 1,00 : rupture numérique, blocs DV, répétition du son et écran bleu NO SIGNAL.
-G + 1,35 : recul vers le dos du PORKON. Le LCD se coupe à G + 3,09.
-G + 3,29 : noir, fin du mouvement mécanique, silence à G + 3,80.
+G + 1,00 : rupture numérique, blocs DV, répétition du son et LCD anthracite NO SIGNAL.
+G + 1,51 : recul vers le dos du PORKON. Le LCD se coupe à G + 4,99.
+G + 5,87 : noir, fin du mouvement mécanique, silence à G + 6,20.
 Le logo de chaîne reste uniquement pendant FREEZE. Les cadres sont calculés à la demande.
 """
 import numpy as np
 import digicam_sfx as S
 from porkon_signal import Sequence
 
-FREEZE, MSG, OFF, BLACK, END = 1.0, 1.91, .38, .51, 3.80
+FREEZE, MSG, OFF, BLACK, END = 1.0, 3.68, 1.19, .33, 6.20
 STUTTER = 1.35
 
 def fin_frames(last, W, H, fps):
@@ -39,7 +39,7 @@ def stutter(a, sr, t0, dur=STUTTER, seed=3):
     return out[:, 0] if st else out
 
 def end_audio(a, sr, g):
-    """a : la bande-son (au moins jusqu'à G + 1) ; g : l'instant du gel. Renvoie g + 3,8 s de son, fin comprise."""
+    """a : la bande-son (au moins jusqu'à G + 1) ; g : l'instant du gel. Renvoie g + 6,2 s de son, fin comprise."""
     a = np.asarray(a, np.float64); st = a.ndim == 1
     if st: a = a[:, None]
     total = int(round((g + END) * sr)); out = np.zeros((total, a.shape[1]))
@@ -51,11 +51,12 @@ def end_audio(a, sr, g):
     put(g, S.shutter(), -6)
     # Microcoupures du décodeur et rentrée de l’objectif
     rng = np.random.default_rng(128)
-    for t,d,gain in [(1.025,.16,-27),(1.205,.07,-29),(1.43,.052,-33),(1.92,.048,-33),(2.54,.041,-36),(2.83,.078,-32)]:
+    for t,d,gain in [(1.025,.16,-27),(1.205,.07,-29),(1.43,.052,-33),(1.72,.048,-33),(2.54,.041,-36),(3.93,.078,-35)]:
         n = round(sr*d)
         burst = rng.normal(0, .66, n)*np.hanning(n)
         put(g+t, burst, gain)
-    put(g+2.96, S.zoom_motor(.53,up=False,seed=12), -9)
-    put(g+3.42, S.shutter()[:int(.067*S.SR)], -12)
+    put(g+1.50, S.zoom_motor(2.42,up=False,seed=5), -24)
+    put(g+4.72, S.zoom_motor(.53,up=False,seed=12), -9)
+    put(g+5.22, S.shutter()[:int(.067*S.SR)], -12)
     return out[:, 0] if st else out
 

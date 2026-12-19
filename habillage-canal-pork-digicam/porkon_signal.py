@@ -88,79 +88,88 @@ def body():
     for j in range(3): d.line((1312,297+10*j,1346,297+10*j),fill=(34,36,39),width=4)
     return np.asarray(p)
 def osd():
-    y,x=np.mgrid[:360,:480].astype('f')
-    field=15*np.exp(-((x-193)/256)**2-((y-112)/205)**2)
-    bg=light(np.stack((9+field*.43,39+field*1.4,166+field*3.35),2))
-    im=Image.fromarray(bg); d=ImageDraw.Draw(im)
-    for px,py,s in [(21,26,'DV IN'),(325,26,'--:--:--:--'),(21,328,'SP  4:3'),(374,328,'48kHz')]:
-        d.text((px+1,py+2),s,font=font(19),anchor='lm',fill=(4,16,74))
-        d.text((px,py),s,font=font(19),anchor='lm',fill=(198,231,255))
-    # Matrice des pixels du menu, sans police externe
-    glyphs={'N':[17,25,25,21,19,19,17],'O':[14,17,17,17,17,17,14],
-            'S':[15,16,16,14,1,1,30],'I':[31,4,4,4,4,4,31],
-            'G':[15,16,16,23,17,17,15],'A':[14,17,17,31,17,17,17],
-            'L':[16,16,16,16,16,16,31],' ':[0]*7}
-    for x0,y0,color in [(59,162,(3,6,60)),(56,159,(252,253,255))]:
-        for i,c in enumerate('NO SIGNAL'):
-            for j,row in enumerate(glyphs[c]):
-                for k in range(5):
-                    if row&(16>>k):
-                        xx=x0+i*42+7*k;yy=y0+j*7
-                        d.rectangle((xx,yy,xx+6,yy+6),fill=color)
+    y,x=np.mgrid[:SH,:SW].astype('f')
+    l=6+14*np.exp(-((x-362)/564)**2-((y-251)/490)**2)
+    im=Image.fromarray(light(np.stack((l*.85,l,l*1.05),axis=2)))
+    d=ImageDraw.Draw(im)
+    amber=(255,162,50)
+    ivory=(245,244,227)
+    def txt(x,y,s,size,col,anchor='mm',bold=False):
+        f=ImageFont.truetype(str(ROOT/('Hind-SemiBold.woff' if bold else 'Hind-Medium.woff')),size)
+        d.text((x+1,y+3),s,font=f,anchor=anchor,fill=(5,6,9))
+        d.text((x,y),s,font=f,anchor=anchor,fill=col)
+    # Pictogramme de prise DV débranchée
+    d.line([(377,270),(411,270)],fill=amber,width=10)
+    d.rounded_rectangle((404,244,449,296),radius=8,outline=amber,width=8)
+    d.rectangle((441,239,449,301),fill=amber)
+    for yy in (256,279):d.line([(449,yy),(466,yy)],fill=amber,width=8)
+    d.line([(535,270),(567,270)],fill=amber,width=10)
+    d.rounded_rectangle((503,244,543,296),radius=8,outline=amber,width=8)
+    d.rectangle((499,239,507,301),fill=amber)
+    d.line([(491,222),(460,315)],fill=amber,width=9)
+    txt(472,383,'NO SIGNAL',90,ivory,'mm',True)
+    txt(42,54,'DV IN',34,(207,211,205),'lm',True)
+    txt(898,54,'SP',32,(200,204,199),'rm')
+    txt(43,657,'– – : – – : – –',30,(149,157,154),'lm')
+    txt(903,657,'48 kHz',29,(149,157,154),'rm')
     return np.array(im)
-def lost(last,blue,t):
-    n=int(round(t*50))
-    rng=np.random.default_rng(680+n//2)
-    src=cv2.resize(last,(480,360),interpolation=cv2.INTER_AREA)
-    q=ease(t/.45)
-    out=blue.copy() if t>=.25 else src.copy()
-    # Rafales de macroblocs, puis verrouillage du fond bleu.
-    pulse=max(exp(-((t-a)/w)**2) for a,w in [(.15,.16),(.44,.07),(.93,.047),(1.54,.052),(1.83,.07)])
-    if t<.49:
-        mask=cv2.resize((rng.random((22,30))<q).astype('uint8'),(480,360),interpolation=0)
-        out=np.where(mask[:,:,None],blue,src)
-    if pulse>.035:
-        for i in range(int(31*pulse)):
-            x,y=rng.integers(0,29)*16,rng.integers(0,22)*16
-            w=min(480-x,rng.integers(1,10)*16)
-            a=out[y:y+16,x:x+w]
-            if t<.55 and rng.random()<.54:a[:]=src[y:y+16,x:x+w]
-            else:a[:]=light(a.astype('f')+rng.uniform(-1,1,(1,1,3))*[70,52,80]*pulse)
-        for i in range(int(pulse*8)):
-            y=rng.integers(10,342);a=out[y:y+rng.integers(2,17)]
-            a[:]=np.roll(a,int(rng.uniform(-84,84)*pulse),axis=1)
-            a[:,:,0]=np.roll(a[:,:,0],int(6*pulse),axis=1)
-    if t>.35:
-        cv2.rectangle(out,(97,18),(123,33),(244,247,250),2)
-        cv2.rectangle(out,(124,22),(127,29),(244,247,250),-1)
-        if int(t*5)%2:cv2.rectangle(out,(100,21),(104,30),(255,59,44),-1)
+
+def lost(last,menu,u):
+    rng=np.random.default_rng(1284+int(u*25))
+    fade=ease((u-.04)/.5)
+    out=menu.copy()
+    if u<.56:
+        src=cv2.resize(last,(SW,SH),interpolation=cv2.INTER_AREA)
+        mask=cv2.resize((rng.random((30,40))<fade).astype('uint8'),(SW,SH),interpolation=0)
+        out=np.where(mask[:,:,None],menu,src)
+    burst=max(exp(-((u-a)/w)**2) for a,w in [(.14,.103),(.38,.079),(.72,.035),(1.54,.034),(2.93,.038)])
+    if burst>.02:
+        for i in range(int(53*burst*(1 if u<.55 else .28))):
+            x,y=rng.integers(0,39)*24,rng.integers(0,29)*24
+            block=out[y:y+24,x:x+rng.integers(1,8)*24]
+            block[:]=light(block.astype('f')+rng.uniform(-1,1,(1,1,3))*[88,66,50]*burst)
+        for i in range(int(burst*(14 if u<.55 else 4))):
+            y=rng.integers(10,660)
+            row=out[y:y+rng.integers(3,27)]
+            row[:]=np.roll(row,int(rng.uniform(-102,102)*burst),axis=1)
+            row[:,:,0]=np.roll(row[:,:,0],int(8*burst),axis=1)
+    if u>.38:
+        cv2.rectangle(out,(143,39),(190,64),(198,204,200),3)
+        cv2.rectangle(out,(191,46),(197,57),(198,204,200),-1)
+        if int(u*2.7)%2:cv2.rectangle(out,(148,44),(157,59),(255,114,42),-1)
     return out
+
 @lru_cache(maxsize=1)
 def assets():
-    return body(),osd()
+    yy,xx=np.mgrid[:SH,:SW].astype('f')
+    return body(),osd(),xx,yy
+
 def frame(last,t):
     if t<1:
         gain=1-ease(t/.19)
         return cv2.addWeighted(last,1+.32*gain,np.full_like(last,255),.52*gain,0) if gain else last
-    if t>=3.29:return np.zeros_like(last)
-    cam,blue=assets()
+    if t>=5.87:return np.zeros_like(last)
+    cam,menu,xx,yy=assets()
     u=t-1
-    z=ease((u-.35)/1.01)
+    z=ease((u-.51)/2.44)
     front=cam.copy()
-    raw=lost(last,blue,u)
-    screen=cv2.resize(raw,(SW,SH),interpolation=cv2.INTER_NEAREST)
-    screen=light(screen.astype('f')*np.where(np.arange(SH)[:,None,None]%2,.937,1.))
-    if u>1.91:
-        r=ease((u-1.91)/.18)
-        screen=cv2.addWeighted(screen,1-r,np.full_like(screen,(11,18,24)),r,0)
-    front[Y:Y+SH,X:X+SW]=screen
-    if u<2.11:
-        c=(255,73,25) if u<.48 or u>1.64 else (118,255,86)
-        cv2.circle(front,(291,82),9,c,-1,cv2.LINE_AA)
-    # Le zoom part exactement des quatre bords de la dalle 4:3.
+    raw=lost(last,menu,u)
+    # Verre traité, reflet oblique qui se déplace avec le boîtier.
+    reflection=(.5+np.tanh((310+340*z-xx*.64-yy)/62)*.5)*z
+    shading=(.955+.045*np.cos(yy*2.094))*(1-.09*((xx-472)/472)**2)
+    off=ease((u-3.68)/.31)
+    screen=raw.astype('f')*(shading*(1-off))[...,None]
+    screen+=np.float32([7,10,12])*off+np.float32([16,19,23])*reflection[...,None]
+    front[Y:Y+SH,X:X+SW]=light(screen)
+    led=1-ease((u-3.98)/.25)
+    if led>0:
+        c=(236,120,19) if u<.46 or u>3.64 else (105,250,86)
+        cv2.circle(front,(291,82),9,tuple(int(k*led) for k in c),-1,cv2.LINE_AA)
     sc=W/SW+(1-W/SW)*z
     M=np.float32([[sc,0,(1-z)*(-X*W/SW)],[0,sc,(1-z)*(-Y*H/SH)]])
     rgb=cv2.warpAffine(front,M,(W,H),flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE) if z<1 else front
+    gain=1-ease((u-4.19)/.68)
+    if gain<1:rgb=cv2.convertScaleAbs(rgb,alpha=gain)
     h,w=last.shape[:2]
     if (w,h)!=(W,H):
         k=min(w/W,h/H);ww,hh=round(W*k),round(H*k)
@@ -169,7 +178,7 @@ def frame(last,t):
         rgb=pic
     return rgb
 class Sequence:
-    """Accès indexé sans conserver 190 images HD en mémoire."""
+    """Accès indexé sans conserver 310 images HD en mémoire."""
     def __init__(self,last,fps,end):
         self.last=last.copy()
         self.fps=fps

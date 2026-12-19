@@ -6,7 +6,7 @@ groin chromé dans le O de PORK, V10 avec Le Matin de Grieg) ; puis 172 plans ca
 musique, n° d'image, cadrage, zoom, panoramique ; snap=1 cale la coupe sur une vraie attaque) passés chacun dans un appareil
 Porko Digicam (jour, soir, nuit, intérieur, néon) ; l'écran de l'appareil aux moments où l'histoire en a besoin (REC,
 autofocus, zoom numérique, pile faible, photo au flash, mode lecture, MÉMOIRE PLEINE) ; UN SEUL titrage, le titre de la
-musique en grand au début (y2k_aero.titre_musique, style « casa » : chrome, damier, marqueur) ; les transitions aux
+musique en grand au début (y2k_aero.titre_musique, style « casa » : lettrage punk rouge et ivoire, éclairs et encre usée) ; les transitions aux
 changements de partie ; le logo 2004 en haut à droite ; la date orange ; la fin « NO SIGNAL » (la dernière photo
 tombe sur le dernier coup du morceau, la musique bégaie puis l'appareil s'éteint).
 
@@ -307,7 +307,7 @@ LOWBAT = (CUTS[cut_near(93.18)], CUTS[cut_near(95.76)])                  # « la
 FULL = (CUTS[cut_near(98.60)] + 0.10, CUTS[cut_near(98.60)] + 1.40)       # « la bande arrive au bout » : MÉMOIRE PLEINE
 # habillage de la chaîne (temps musique) : un seul titrage, le générique au début (Kenny, 18 déc. : « le titrage revient
 # trop souvent »), puis le logo
-CRED = (0.35, 5.90, [("Casa", "argent"), ("déraille", "rose")], "Avril Lavigne · Sofiane Douzi · Freaky Kenny", "voix générée par IA (Suno)")
+CRED = (0.35, 5.90, [("Casa", "rouge"), ("déraille", "ivoire")], "Avril Lavigne · Sofiane Douzi · Freaky Kenny", "")
 LOGO_IN = 3.50
 
 # ------------------------------------------------------------------------------------------- les images

@@ -1,12 +1,12 @@
 # Habillage Canal Pork — rendu DIGICAM (années 2000)
 
-## Titre de Casa et fin commune du 18 décembre 2026
+## Titre de Casa et fin commune validés le 19 décembre 2026
 
-Kenny a choisi une direction pop-punk pour *Casa déraille* et une fin **NO SIGNAL numérique** pour toutes les vidéos Digicam. Le rendu de ces deux propositions attend son retour. L’intro V10 reste validée.
+Kenny a validé le titre punk **Casa V2** et la fin **NO SIGNAL V2** commune aux vidéos Digicam. Le montage de Casa conserve ses 172 plans. Avec la V10, la dernière photo arrive à 222,10 s et la vidéo finit à 228,30 s.
 
-- `style="casa"` active le titre chromé et le feutre rose de `casa_titre.py`. Un seul passage de 0,35 à 5,90 s de musique, avec les trois noms et la mention Suno. Les autres clips gardent leur style.
-- Appeler `y2k_fin.fin_frames(last, W, H, fps)` avec la dernière image RGB, sans logo. La séquence indexable dure 3,80 s. Pendant `FIN.FREEZE` uniquement, ajouter le logo à une copie de l’image.
-- Le son continue une seconde après le gel. Puis l’image se fragmente en blocs DV, le son bégaie, l’écran bleu affiche NO SIGNAL et le recul révèle le dos du PORKON. Le LCD s’éteint avant le noir. Utiliser `FIN.end_audio(mix, 48000, G)` pour le son. Aucun rush propre à Casa n’entre dans cette fin.
+- `style="casa"` active le lettrage rouge et ivoire, les éclairs et les textures d’encre de `casa_titre.py`. Un seul passage de 0,35 à 5,90 s de musique, avec les trois noms et une mention vide, sans ligne Suno. Les autres clips gardent leur style.
+- Appeler `y2k_fin.fin_frames(last, W, H, fps)` avec la dernière image RGB, sans logo. La séquence indexable dure 6,20 s. Pendant `FIN.FREEZE` uniquement, ajouter le logo à une copie de l’image.
+- Le son continue une seconde après le gel. Puis l’image se fragmente en blocs DV, le son bégaie, le LCD anthracite affiche NO SIGNAL avec une prise DV orange. Le recul de 2,44 s révèle le dos du PORKON. Après une pause, le LCD puis le voyant s’éteignent avant le noir. Utiliser `FIN.end_audio(mix, 48000, G)` pour le son. Aucun rush propre à Casa n’entre dans cette fin.
 
 
 **Intro officielle de Porko Digicam** — Kenny a validé [Canal Pork 2004 V10](v10/) le 18 décembre 2026. Pour tout nouveau montage, utiliser le master ou `y2k_intro.build_intro`. Le son est déjà mixé. Le logo reste net jusqu’au flash, sans repères de mise au point ni rayons dessinés.
@@ -83,7 +83,7 @@ cam.cut()                                 # au début du plan : l'expo sur-réag
 out = cam(img, t, date="'04 12 17")       # 1. l'image passe dans l'appareil (date orange gravée AVANT la compression)
 lcd = UI.LCD(1440, 1080).begin(); lcd.rec(t - t_rec); lcd.af(t - t_rec)
 out = lcd.compose(out)                    # 2. l'écran de l'appareil (seulement quand l'histoire en a besoin)
-AE.titre_musique(out, t, a, b, [("Casa", "argent"), ("déraille", "rose")], "Artistes", "mention", style="casa")
+AE.titre_musique(out, t, a, b, [("Casa", "rouge"), ("déraille", "ivoire")], "Avril Lavigne · Sofiane Douzi · Freaky Kenny", "", style="casa")
                                           # 3. l'habillage de la chaîne, net, par-dessus : dans un clip, le titre de la
                                           #    musique une seule fois au début ; ailleurs T.title (chapitre ou lieu), T.card
 LG.bug(out, t, t_in=debut)                #    et le logo
@@ -123,7 +123,7 @@ et les titrages. La bande démo `exemple_demo.py` fait tout ça dans l'ordre, su
 
 Pour qu'un autre agent (Claude, ChatGPT/Codex) fasse exactement la même chose :
 1. Matière : les images 4:3 du clip (ou les plans), la musique en wav, le titre et les artistes (et la mention « voix
-   générée par IA (Suno) » si une voix est générée : elle reste écrite en petit sous les artistes).
+   générée par IA (Suno) » si une voix est générée : pour Casa, laisser la mention vide conformément à la validation du 19 décembre).
 2. `python3 clips/analyse_rythme.py music.wav rythme.npz`.
 3. Copier `clips/casa_deraille.py`, puis écrire le montage : la liste `E` (un `S(temps_musique, n°_image, c=centre, z=zoom
    de début, z2=zoom de fin, pan=, tilt=, snap=1, flash=1)` par plan), les parties `SECT` (temps, énergie), les moments de
