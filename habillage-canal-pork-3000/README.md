@@ -1,6 +1,6 @@
 # Habillage Canal Pork 3000
 
-Troisième habillage de la chaîne, à côté du [VHS](../habillage-canal-pork/README.md) et du [digicam](../habillage-canal-pork-digicam/README.md). **Une vidéo est en VHS, en digicam ou en 3000, jamais un mélange.** Validé par Kenny le 22 décembre 2026 (« c insane ») pour l'intro et l'outro ; les titrages et le logo d'angle sont venus juste après et attendent encore son avis.
+Troisième habillage de la chaîne, à côté du [VHS](../habillage-canal-pork/README.md) et du [digicam](../habillage-canal-pork-digicam/README.md). **Une vidéo est en VHS, en digicam ou en 3000, jamais un mélange.** Validé par Kenny le 22 décembre 2026 (« c insane ») pour l’intro et l’outro, puis le même jour pour les titrages et le logo d’angle (« je valide »).
 
 ![Intro](exemple-intro.jpg) ![Titrage](exemple-titrage.jpg) ![Fin](exemple-fin.jpg)
 
