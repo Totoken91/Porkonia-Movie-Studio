@@ -5,7 +5,7 @@ façon ». Trois rendus, jamais mélangés dans une vidéo :
 
 - **VHS** (années 80-90) : [habillage-canal-pork/](../../../habillage-canal-pork/README.md) — intro « banc-titre fanfare »,
   titrages au cochon rose, Porko Effect v3, interludes en papiers découpés, NO SIGNAL.
-- **3000** (le futur officiel de Porkonia) : [habillage-canal-pork-3000/](../../../habillage-canal-pork-3000/README.md) — `python3 monter.py video.mp4 sortie.mp4 --titres titres.json`
+- **3000** (le futur officiel de Porkonia) : [habillage-canal-pork-3000/](../../../habillage-canal-pork-3000/README.md) — `python3 monter.py video.mp4 sortie.mp4 --titres titres.json --observation observation.json` (la vision d'observation est le filtre du 3000 : voir le README)
 - **DIGICAM** (2004) : [habillage-canal-pork-digicam/](../../../habillage-canal-pork-digicam/README.md) — compact numérique
   Porko Digicam ou caméscope Mini-DV, écran de l'appareil, date orange, intro « Canal Pork 2004 », titre de la musique,
   fin « NO SIGNAL sur le LCD du PORKON ». Le README contient le statut de chaque élément (validé, en attente, refusé) : le lire en entier.
