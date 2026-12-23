@@ -41,3 +41,7 @@ Le dossier [habillage-canal-pork/](habillage-canal-pork/README.md) contient tout
 ## Moteur 3D (images de synthèse)
 
 Le dossier [moteur-3d/](moteur-3d/README.md) contient le moteur de rendu écrit en C : le film « 24 heures à Porkonia », le clip « Sous la neige de Douzi City » (Bal des Neiges, Douzi City sous la neige, les Ranga Boyz, la foule), le Danseur (Martin Plaisir et la bibliothèque de corps), les Porko citoyens, et `moteur-3d/p3d/` pour les clips courts. Il sert aux films et clips en images de synthèse, sans rapport avec la filière Seedance décrite plus haut.
+
+## Biscuit et le garage (assets 3D)
+
+Le dossier [assets-3d/la-repet/](assets-3d/la-repet/README.md) contient Biscuit et son groupe, leurs instruments, le garage et les sons de La Répèt', en `.glb` importables dans Blender, avec un script qui monte la scène en 4:3.
