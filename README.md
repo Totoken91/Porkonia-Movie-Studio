@@ -44,4 +44,4 @@ Le dossier [moteur-3d/](moteur-3d/README.md) contient le moteur de rendu écrit 
 
 ## Biscuit et le garage (assets 3D)
 
-Le dossier [assets-3d/la-repet/](assets-3d/la-repet/README.md) contient Biscuit et son groupe, leurs instruments, le garage et les sons de La Répèt', en `.glb` importables dans Blender, avec un script qui monte la scène en 4:3.
+Le dossier [assets-3d/la-repet/](assets-3d/la-repet/README.md) contient Biscuit et son groupe, leurs instruments, le garage et les sons de La Répèt', en `.glb` importables dans Blender : musiciens déjà animés, visage réglable, boucle audio et script qui filme la scène en 4:3.
