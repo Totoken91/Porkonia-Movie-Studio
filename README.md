@@ -41,3 +41,7 @@ Le dossier [habillage-canal-pork/](habillage-canal-pork/README.md) contient tout
 ## Moteur 3D (images de synthèse)
 
 Le dossier [moteur-3d/](moteur-3d/README.md) contient le moteur de rendu écrit en C : le film « 24 heures à Porkonia », le clip « Sous la neige de Douzi City » (Bal des Neiges, Douzi City sous la neige, les Ranga Boyz, la foule), le Danseur (Martin Plaisir et la bibliothèque de corps), les Porko citoyens, et `moteur-3d/p3d/` pour les clips courts. Il sert aux films et clips en images de synthèse, sans rapport avec la filière Seedance décrite plus haut.
+
+## Intro tapisserie brodée (film de Sofiane Douzi)
+
+Le dossier [intro-tapisserie/](intro-tapisserie/README.md) contient l'intro de 2 min 23 façon tapisserie de Bayeux, entièrement calculée en code : moteur de broderie, tribunal en 3D, version cinéma 60 i/s, voix, musiques, bruitages et mixage. `bash intro-tapisserie/reprise.sh` remonte l'atelier. Les vidéos finales ne sont pas dans le dépôt.
