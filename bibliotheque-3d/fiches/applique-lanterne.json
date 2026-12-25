@@ -1,0 +1,16 @@
+{
+ "nom": "applique-lanterne",
+ "categorie": "rue",
+ "fichier": "rue/applique-lanterne.glb",
+ "quoi": "lanterne de façade sur sa potence de fer (dos au mur, à y = 0)",
+ "triangles": 44896,
+ "dimensions": [
+  0.368,
+  0.779,
+  0.69
+ ],
+ "octets": 1800100,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

@@ -26,7 +26,10 @@ Cent deux pièces (taverne, table, décor, rue, scène, monuments, bâtiments, v
 - Dans `catalogue.json`, ces pièces portent `"finition": "loupe"`.
 - Les textures sont en WebP pour que le dépôt reste raisonnable. Les originaux en 4096 PNG (trois fois plus lourds) sont dans les fichiers du projet, `bibliotheque-3d/originaux/`.
 - Elles pèsent 200 000 à 600 000 triangles. Pour une foule d'objets au loin, préférer des copies (`poser` partage la géométrie) à des modèles différents.
+- Pour les regarder de près sans Blender, quatre pages privées reliées entre elles : [taverne et rue](https://claude.ai/artifact/W8d4FSHeAWgK2zm6CNNG4z), [marché](https://claude.ai/artifact/YC2ruDYVjLee1zLNk9YPFk), [village](https://claude.ai/artifact/CKjTW3YK969nxCJ3R1yH3y), [véhicules et monuments](https://claude.ai/artifact/22dWsq4yQuQXYX5C3cyCTA).
 - Les porko-citoyens, les chopes et le porc de marche n'ont pas été touchés.
+
+![Les cent deux pièces](apercus/planche-loupe.jpg)
 
 ## Conventions
 
@@ -58,7 +61,7 @@ bash file.sh 3 /tmp/final liste.txt            # une série, trois à la fois
 | `atelier.py`, `loupe.py` | formes et matières ; sculpture, usure, dépliage et cuisson de la finition « loupe » |
 | `serie.py`, `file.sh`, `vite.py`, `gp.py`, `gpc.py`, `revue.py`, `envers.py` | fabriquer, enchaîner, prévisualiser, contrôler de près |
 | `neufs.py`, `bourg.py`, `temoins.py`, `temoins2.py` | les pièces redessinées à la loupe : objets et monuments ; Arpagnon ; les pièces témoins |
-| `page_faire.py`, `alleger.mjs`, `simplifier.mjs` | copies légères du dépôt et page « La loupe Porkonia » |
+| `page_faire.py`, `lots_page.py`, `alleger.mjs`, `simplifier.mjs`, `ranger.mjs`, `meshopt.mjs` | copies légères du dépôt et les quatre pages « La loupe Porkonia » (`meshopt.mjs` : copies deux fois et demie plus légères, pour le navigateur seulement, Blender ne les lit pas) |
 | `pilote.py`, `refaits.py` | le lot taverne ; les objets du moteur remodelés (`serie.py` les reprend à la loupe) |
 | `arpagnon.py`, `arpagnon2.py` | les pièces d'Arpagnon : halle, sol, étals, légumes ; grec, maisons, canal, rue, fourgonnettes |
 | `place_arpagnon.py` | la place d'Arpagnon montée, six plans |
@@ -76,6 +79,7 @@ bash file.sh 3 /tmp/final liste.txt            # une série, trois à la fois
 - Une image posée sur l'UV « image » doit nommer cet UV : après le dépliage, l'UV par défaut n'est plus le même.
 - `tour` ferme ses deux bouts : pour un anneau ou un cadran visible, prendre `bague`, sinon un disque cache l'intérieur.
 - Les faces cachées sont retirées avant la cuisson. Une longue face visible seulement en son milieu peut disparaître avec elles : `loupe.longues` la garde.
-- Une surface ouverte (un toit d'une seule feuille) tournée vers l'intérieur passait pour cachée et sortait trouée. `envers.py` les retourne avant la cuisson ; lancé seul, il liste les pièces concernées.
+- Une surface ouverte (un toit d'une seule feuille) tournée vers l'intérieur passait pour cachée et sortait trouée. Même chose pour un volume fermé cousu à l'envers. `envers.py` les retourne avant la cuisson ; lancé seul, il liste les pièces concernées.
 - Un grand objet a de gros points de texture (8 mm sur un sous-marin de 37 m) : un rivet doit y faire au moins 4 cm.
+- Une scène entière en textures 4096 demande 14 Go de mémoire. `scene.render.use_simplify = True` et `scene.cycles.texture_limit_render = '2048'` la ramènent à 3 Go, sans différence visible en plan large.
 - Cuisson : trois à dix minutes par pièce en 4096 sur 4 cœurs sans carte graphique, trois à la fois.

@@ -8,7 +8,7 @@ TAU = 2 * math.pi; BR = bool(os.environ.get('BROUILLON'))
 # ---------------------------------------------------------------- la famille de détail d'une matière, d'après son nom
 FAM = {'metal': 'etain bac-rouge jante enjoliveur email tole boutique façade fonte laque tôle caddie plaque', 'tissu': 'ficelle tolex toile vichy lin corde meche ecossais drap', 'pierre': 'pierre chaux craie ardoise marbre mortier sable enduit crepi paves pave granit gres suie terre tuile beton brique calcaire neige bitume', 'croute': 'croute mie pain', 'papier': 'papier carton pochette étiquette etiquette', 'plante': 'persil chou feuille petale poireau queue lierre herbe geranium lait pomme laurier', 'peau': 'saucisse jambon chair couenne porc saucisson lard cornichon gras viande', 'bois': 'osier liege racine ecorce brule bois rayures', 'lisse': 'cire faience porcelaine bakelite plastique caoutchouc pneu oignon carotte patate tomate moutarde sauce ivoire os vinyle feu phare eau jus'}
 def famille_de(nom):
-    n = nom.lower()
+    n = nom.lower().replace('caoutchouc', 'pneu').replace('porcelaine', 'faience')      # « chou » et « porc » s'y cachent
     for f, mots in FAM.items():
         if any(m in n for m in mots.split()): return f
     return 'lisse'
@@ -107,9 +107,15 @@ def liste():
     import bourg; mods.append(bourg); installer(*mods); o.update({k: v[:3] for k, v in bourg.LISTE.items()})      # Arpagnon à la loupe
     return o
 GRAINES = {}
+def en_fer(nom):
+    """La peinture écaillée est réglée pour le bois : ces pièces-là sont en fer."""
+    if nom in ('garde-corps', 'garde-corps-pont', 'borne-boule'):
+        for o in A.PIECES:
+            m = o.data.materials[0]
+            if m.name.startswith('peint'): m['famille'] = 'metal'; m['force_detail'] = .7
 def faire(dos, nom, f, cat, quoi, reglages={}):
     global FIN
-    r = dict(reglages); FIN = r.pop('fin', 1.0); b = r.pop('budget', 360000); us = r.pop('usure', 1.0); A.neuf(r.pop('graine', 7)); f(); polir(b, us); bpy.context.view_layer.update(); __import__('envers').redresser(); res = r.pop('res', None); Q.ranger(dos, nom, cat, quoi, 2048 if BR else res, ech=1 if BR else r.pop('ech', 0), **r)
+    r = dict(reglages); FIN = r.pop('fin', 1.0); b = r.pop('budget', 360000); us = r.pop('usure', 1.0); A.neuf(r.pop('graine', 7)); f(); en_fer(nom); polir(b, us); bpy.context.view_layer.update(); __import__('envers').redresser(); res = r.pop('res', None); Q.ranger(dos, nom, cat, quoi, 2048 if BR else res, ech=1 if BR else r.pop('ech', 0), **r)
 def _gros(*n, **k): return {x: dict(budget=0, **k) for x in n}
 REGLAGES = {**_gros('maison-boucherie', 'maison-boulangerie', 'maison-geraniums', 'maison-colombage', 'maison-rose', 'maison-grise', 'depot-douzibuild', 'halle-travee', 'halle-croupe', 'comptoir-grec', 'fourgonnette', 'fourgonnette-boucherie', fin=.5), 'lavoir': dict(budget=200000, fin=.6), **_gros('halles', 'ministere-du-porc', 'senat-des-taverniers', 'bal-des-neiges', 'tribune-officielle', 'arc-toujours-plus', fin=.5), **_gros('tram', 'gras-fond-2', 'enseigne-geante', fin=.6), **_gros('porc-couronne', 'statue-du-porc', 'porte-des-pelerins', 'lettres-porkonia', 'lettres-douzi-city', 'cube-de-porc', 'mat-drapeau', fin=1.0)}
 if __name__ == '__main__':

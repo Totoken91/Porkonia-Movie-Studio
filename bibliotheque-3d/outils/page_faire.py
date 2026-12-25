@@ -152,11 +152,11 @@ for j in glob.glob(D + '/fiches/*.json'):
     L.append(e)
 L.sort(key=lambda e: ordre.index(e['nom']))
 # trois pages, qui se renvoient l'une à l'autre
-PAGES = {'objets': ('Taverne', 'Rue'), 'arpagnon': ('Marché', 'Village'), 'monuments': ('Véhicules', 'Monuments')}; adr = json.load(open(P + 'adresses.json')) if os.path.exists(P + 'adresses.json') else {}
+PAGES = {'objets': ('Taverne', 'Rue'), 'arpagnon': ('Marché',), 'village': ('Village',), 'monuments': ('Véhicules', 'Monuments')}; adr = json.load(open(P + 'adresses.json')) if os.path.exists(P + 'adresses.json') else {}
 for k, G in PAGES.items():
     l = [e for e in L if e['groupe'] in G]; q = f'{P}../page-{k}/'; os.makedirs(q, exist_ok=True); json.dump(l, open(q + 'liste.json', 'w'), ensure_ascii=False)
     json.dump([dict(groupe=g, url=adr.get(x, '')) for x in PAGES if x != k for g in PAGES[x]], open(q + 'ailleurs.json', 'w'), ensure_ascii=False)
-    h = open(P + 'index.html').read(); open(q + 'index.html', 'w').write(h if k == 'objets' else h.replace('<title>La loupe Porkonia</title>', f'<title>La loupe Porkonia, {k}</title>'))
+    h = open(P + 'index.html').read(); open(q + 'index.html', 'w').write(h if k == 'objets' else h.replace('<title>La loupe Porkonia</title>', '<title>La loupe Porkonia, ' + {'arpagnon': 'marché d’Arpagnon', 'village': 'village d’Arpagnon'}.get(k, k) + '</title>'))
     for d, c in (('modeles', 'compact'), ('vues', 'vues'), ('details', 'details'), ('avant', 'avant')):
         if not os.path.lexists(q + d): os.symlink(P + c, q + d)
     print(k, len(l), 'pièces', sum(e['poids'] for e in l) // 10 ** 6, 'Mo')

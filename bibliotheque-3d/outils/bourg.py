@@ -34,15 +34,25 @@ def blocs(nom, C, D, mat, rot=None, ch=0.0, bas=False, jeu=0.0, angle=25):
 
 # ---------------------------------------------------------------- les feuilles
 FORMES = {'feuilles': lambda t: np.sin(PI * t ** .72) ** .75, 'lierre': lambda t: np.sin(PI * t ** .62) ** .8 * (1 + .34 * np.cos(t * 13.5 + .4)), 'fleur': lambda t: np.sin(PI * np.clip(t, 0, .96) ** 1.5) ** .6, 'salade': lambda t: np.sin(PI * np.clip(t, 0, .93) ** 1.3) ** .5 * (1 + .12 * np.cos(t * 40)), 'fane': lambda t: np.sin(PI * t ** .8) * (.80 + .35 * np.cos(t * 16))}
+NERVURES = [.22]      # la dentelle des petites nervures ; zéro pour un arbre entier, dont les points de texture sont trop gros pour elle
 def feuillage(nom, P, D, t, mat, l=.45, pli=.25, sorte=None):
-    P, D = np.asarray(P, float), np.asarray(D, float); n = len(P); D = D / np.linalg.norm(D, axis=1)[:, None]; t = np.broadcast_to(t, (n,))[:, None]; S = np.cross(D, A.R.normal(0, 1, (n, 3))); S /= np.linalg.norm(S, axis=1)[:, None]; H = np.cross(S, D); al = A.R.random(n); w = FORMES[sorte or (nom if nom in FORMES else 'feuilles')]; k, B = (5, (-1, 0, 1)) if n > 5000 else (6, (-1, 0, 1)) if n > 2500 else (8, (-1, -.55, 0, .55, 1)) if n > 1200 and sorte is None else (13, (-1, -.55, 0, .55, 1)); u = np.linspace(0, 1, k); la = np.maximum(w(u), 0) * l / 2; ro = A.R.normal(.18, .16, (n, 1)); on = A.R.uniform(0, 6, (n, 1)); V, R_ = [], []
+    P, D = np.asarray(P, float), np.asarray(D, float); n = len(P); D = D / np.linalg.norm(D, axis=1)[:, None]; t = np.broadcast_to(t, (n,))[:, None]; S = np.cross(D, A.R.normal(0, 1, (n, 3))); S /= np.linalg.norm(S, axis=1)[:, None]; H = np.cross(S, D); al = A.R.random(n); w = FORMES[sorte or (nom if nom in FORMES else 'feuilles')]; k, B = (10, (-1, 0, 1)) if NERVURES[0] == 0 else (5, (-1, 0, 1)) if n > 5000 else (6, (-1, 0, 1)) if n > 2500 else (8, (-1, -.55, 0, .55, 1)) if n > 1200 and sorte is None else (23 if sorte == 'lierre' else 13, (-1, -.55, 0, .55, 1)); u = np.linspace(0, 1, k); la = np.maximum(w(u), 0) * l / 2; ro = A.R.normal(.18, .16, (n, 1)); on = A.R.uniform(0, 6, (n, 1)); V, R_ = [], []
     for i in range(k):
         for b in B: y = b * la[i]; z = pli * l * .5 * abs(b) ** 1.5 * (la[i] / l * 2) - ro * u[i] ** 2 * .55 + .045 * np.sin(on + u[i] * 9 + b * 2) * abs(b) * l; V.append(P + t * (u[i] * D + y * S + z * H)); R_.append(np.c_[u[i] * t, y * t, 0 * t] + al[:, None] * [7, 3, 5])
     q = len(B); f = [(i * q + j, i * q + j + 1, (i + 1) * q + j + 1, (i + 1) * q + j) for i in range(k - 1) for j in range(q - 1)]; v = np.stack(V, 1).reshape(-1, 3); m = k * q; F = (np.array(f)[None] + (np.arange(n) * m)[:, None, None]).reshape(-1, 4); o = A.maille(nom, v, [tuple(x) for x in F.tolist()], mat, repere=np.stack(R_, 1).reshape(-1, 3), angle=80, alea=.5); o.data.attributes['alea'].data.foreach_set('value', np.repeat(al, m).astype(np.float32)); return o
+def tiges_de_feuilles(nom, P, porteurs, mat, rayons, voisins=3):
+    """Une fine tige courbe entre chaque feuille et la branche la plus proche : aucune feuille ne flotte."""
+    from scipy.spatial import cKDTree
+    C = np.concatenate([np.array([v.co[:] for v in o.data.vertices]) for o in porteurs]); g = np.random.default_rng(8); n = len(P)
+    _, i = cKDTree(C).query(P, k=voisins); B = C[i[np.arange(n), g.integers(0, voisins, n)]]; d = P - B; l = np.linalg.norm(d, axis=1)[:, None]; u = d / (l + 1e-9)
+    x = np.cross(u, g.normal(0, 1, u.shape)); x /= np.linalg.norm(x, axis=1)[:, None]; y = np.cross(u, x); M = (P + B) / 2 + np.array([0, 0, 1.0]) * l * .12
+    r0, r1, r2 = rayons; V = np.stack([c + r * (math.cos(a) * x + math.sin(a) * y) for c, r in ((B - u * r0, r0), (M, r1), (P + u * r2 * 3, r2)) for a in (0, TAU / 3, 2 * TAU / 3)], 1)
+    F = np.array([(3 * k + j, 3 * k + (j + 1) % 3, 3 * k + 3 + (j + 1) % 3, 3 * k + 3 + j) for k in range(2) for j in range(3)])
+    A.maille(nom, V.reshape(-1, 3), [tuple(q) for q in (F[None] + np.arange(n)[:, None, None] * 9).reshape(-1, 4).tolist()], mat, angle=80)
 @une
 def feuille(c=(.075, .165, .030), c2=(.030, .080, .016)):
     """Limbe nervuré : la nervure du milieu et ses branches se lisent dans le repère de la feuille (x : longueur, y : largeur)."""
-    m = N('feuille'); al = m.alea(); p = m.rep(); s = m.n('ShaderNodeSeparateXYZ', {0: p}); x = m.math('SUBTRACT', s.outputs[0], m.math('MULTIPLY', al, 7.0)); y = m.math('ABSOLUTE', m.math('SUBTRACT', s.outputs[1], m.math('MULTIPLY', al, 3.0))); mi = m.seuil(y, .0011, .0004); q = m.math('FRACT', m.math('MULTIPLY', m.math('MULTIPLY_ADD', y, -.85, x), 95.0)); br = m.math('MULTIPLY', m.math('SUBTRACT', 1.0, m.seuil(m.math('ABSOLUTE', m.math('SUBTRACT', q, .5)), .03, .10)), .75); fi = m.n('ShaderNodeTexVoronoi', {'Vector': p, 'Scale': 420.0}, feature='DISTANCE_TO_EDGE').outputs['Distance']; ne = m.math('ADD', mi, m.math('ADD', br, m.math('MULTIPLY', m.math('SUBTRACT', 1.0, m.seuil(fi, 0, .12)), .22)), clamp=True)
+    m = N('feuille'); al = m.alea(); p = m.rep(); s = m.n('ShaderNodeSeparateXYZ', {0: p}); x = m.math('SUBTRACT', s.outputs[0], m.math('MULTIPLY', al, 7.0)); y = m.math('ABSOLUTE', m.math('SUBTRACT', s.outputs[1], m.math('MULTIPLY', al, 3.0))); mi = m.seuil(y, .0011, .0004); q = m.math('FRACT', m.math('MULTIPLY', m.math('MULTIPLY_ADD', y, -.85, x), 95.0)); br = m.math('MULTIPLY', m.math('SUBTRACT', 1.0, m.seuil(m.math('ABSOLUTE', m.math('SUBTRACT', q, .5)), .03, .10)), .75); fi = m.n('ShaderNodeTexVoronoi', {'Vector': p, 'Scale': 420.0}, feature='DISTANCE_TO_EDGE').outputs['Distance']; ne = m.math('ADD', mi, m.math('ADD', br, m.math('MULTIPLY', m.math('SUBTRACT', 1.0, m.seuil(fi, 0, .12)), NERVURES[0])), clamp=True)
     z = m.bruit(p, 45, 5, .62); col = m.mix(m.math('MULTIPLY_ADD', al, .75, m.math('MULTIPLY', z, .25)), c2, c); col = m.mix(m.math('MULTIPLY', m.seuil(al, .90, .97), .6), col, (.26, .22, .040)); col = m.mix(m.math('MULTIPLY', ne, .42), col, tuple(min(1, v * 1.9 + .035) for v in c)); col = m.mix(m.math('MULTIPLY', m.seuil(z, .66, .74), .55), col, (.17, .115, .030)); col = m.mix(m.math('MULTIPLY', m.creux(.05), .50), col, tuple(v * .3 for v in c2)); return Q.famille(m.fin(col, m.math('MULTIPLY_ADD', z, .22, .30), 0, m.relief(m.math('SUBTRACT', m.math('MULTIPLY', z, .5), ne), .0007, .7), sss=.25), 'plante')
 
 # ---------------------------------------------------------------- les matières de la ville
@@ -198,6 +208,9 @@ def _():
     for o in A.PIECES:
         n = o.name.split('.')[0]; z = np.mean([v.co.z for v in o.data.vertices])
         if n in ('vitre', 'cadre', 'prix', 'marque'): place(o, (0, -.0125, 0))
+    laque = Q.matiere('laque-beige', (.40, .345, .215), (.34, .29, .175), .34, 'metal', 70, .00015, force=.45, creux=.45, tache=.12)      # de la tôle laquée, pas du bois peint
+    for o in A.PIECES:
+        if o.name.split('.')[0] == 'corps': o.data.materials.clear(); o.data.materials.append(laque)
     p0 = lambda i, j: np.array([-.145 + i * .034, -.158, .270]) + np.array([0, .547, .837]) * (j - 2) * .027 + np.array([0, -.837, .547]) * .0162; cl, no = Q.matiere('blanc-touche', (.75, .70, .58), (.6, .55, .42), .5), Q.matiere('noir-touche', (.02, .02, .02), (.03, .03, .03), .5)
     for i in range(8):
         for j in range(5): k = 2 if i == 7 else (3 if i == 6 else (j + i) % 2); t = '+-×%='[j] if i == 7 else ('CTSRV'[j] if i == 6 else str((j * 2 + i) % 10)); texte('chiffre', t, .0135, .0005, cl if k in (0, 2) else no, tuple(p0(i, j) - np.array([0, .547, .837]) * .0040), (-math.asin(.547), 0, 0), ar=.0001)
@@ -327,7 +340,12 @@ def van(nom):
 van('fourgonnette'); van('fourgonnette-boucherie')
 @asset('lierre')
 def _():
-    f1 = Z.feuillage; Z.feuillage = Y.feuillage = lambda nom, P, D, t, mat, l=.45, pli=.25: feuillage(nom, P, D, t, mat, 1.0, .3, 'lierre'); Z.LISTE['lierre'][0](); Z.feuillage = Y.feuillage = f1
+    f1 = Z.feuillage; vu = {}
+    def noter(nom, P, D, t, mat, l=.45, pli=.25): vu['P'] = np.asarray(P); return feuillage(nom, P, D, t, mat, 1.0, .3, 'lierre')
+    Z.feuillage = Y.feuillage = noter
+    try: Z.LISTE['lierre'][0]()
+    finally: Z.feuillage = Y.feuillage = f1
+    ti = [o for o in A.PIECES if o.name.startswith('tige')]; tiges_de_feuilles('petioles', vu['P'], ti, ti[0].data.materials[0], (.0016, .0012, .0009))
 
 @asset('applique-lanterne')
 def _():
@@ -336,3 +354,33 @@ def _():
     tour('verre', [(.0128, .056), (.0140, .064), (.0230, .082), (.0300, .100), (.0310, .112), (.0250, .130), (.0120, .1405), (0, .1425)], verre('ampoule-claire', (1, .93, .78), .02), n=48, lis=6); a = np.linspace(0, TAU, 90); tube('filament', np.stack([.0145 * np.cos(a * .92), .0145 * np.sin(a * .92), .101 + .0095 * np.cos(a * 9)], 1), .00065, lueur('filament', (1, .60, .22), 26), 6); sphere('halo', .0075, lueur('coeur-ampoule', (1, .66, .28), 7), (0, 0, .101), n=20)
     [place(o, (c[0], c[1], c[2] - .175), ech=k) for o in A.PIECES[d:]]
     tube('anneau', [(.022 * math.cos(t), -.62, .128 + .022 * math.sin(t)) for t in np.linspace(0, TAU, 40, endpoint=False)], .0045, metal('fer', martele=.3), 12, True)
+def fourche(L, axes_, pas=.014, tours=45):
+    """Le tronc, ses grosses branches et ses racines fondus en un seul volume. L'écorce suit l'axe de chaque branche (axes_ : points, rayons, longueur au départ, sens) et se mélange d'une branche à l'autre."""
+    V, F, d = [], [], 0
+    for o in L: V.append(np.array([o.matrix_world @ x.co for x in o.data.vertices])); F += [tuple(i + d for i in p.vertices) for p in o.data.polygons]; d += len(V[-1])
+    mat = L[0].data.materials[0]; me = bpy.data.meshes.new('t'); me.from_pydata(np.concatenate(V).tolist(), [], F); t = bpy.data.objects.new('t', me); bpy.context.scene.collection.objects.link(t)
+    m = t.modifiers.new('r', 'REMESH'); m.mode = 'VOXEL'; m.voxel_size = pas; m = t.modifiers.new('s', 'SMOOTH'); m.factor = .5; m.iterations = tours
+    n = bpy.data.meshes.new_from_object(t.evaluated_get(bpy.context.evaluated_depsgraph_get())); v = np.array([x.co[:] for x in n.vertices]); f = [tuple(p.vertices) for p in n.polygons]; bpy.data.objects.remove(t); D, R_ = [], []
+    for P, r, s0, sens in axes_:
+        a, b = P[:-1], P[1:]; ab = b - a; l = np.linalg.norm(ab, axis=1); u = np.clip(((v[:, None] - a) * ab).sum(2) / l ** 2, 0, 1); c = a + u[..., None] * ab; e = np.linalg.norm(v[:, None] - c, axis=2) - (r[:-1] + u * (r[1:] - r[:-1])); k = e.argmin(1); q = np.arange(len(v)); o = v - c[q, k]
+        D.append(e[q, k]); R_.append(np.c_[s0 + sens * (np.r_[0, np.cumsum(l)][k] + u[q, k] * l[k]), o[:, 0], o[:, 1]])
+    D = np.array(D); w = np.exp(-(D - D.min(0)) / .02); w /= w.sum(0); rep = (w[..., None] * np.array(R_)).sum(0)
+    for o in L: A.PIECES.remove(o); bpy.data.objects.remove(o)
+    A.maille('branche', v, f, mat, repere=rep, angle=80)
+@asset('arbre')
+def _():
+    """Le tilleul : des feuilles dentelées, et une brindille qui relie chacune à sa branche (aucune ne flotte)."""
+    NERVURES[0] = 0.0; f1 = Z.feuillage; vu = {}
+    def noter(nom, P, *a, **k): vu['P'] = np.asarray(P); return f1(nom, P, *a, **k)
+    f2 = Y.tube; gros = []
+    def suivre(nom, q, r, *a, **k):
+        o = f2(nom, q, r, *a, **k); q = np.asarray(q, float); r = np.broadcast_to(np.asarray(r, float), (len(q),))
+        if nom == 'racine' or r[0] > .09:
+            t = gros[0][1][0] if gros else q; i = np.linalg.norm(t - q[0], axis=1).argmin(); gros.append((o, (q, r, *((.30, -1) if nom == 'racine' else (np.linalg.norm(np.diff(t[:i + 1], axis=0), axis=1).sum(), 1)))))
+        return o
+    Z.feuillage = Y.feuillage = noter; Y.tube = suivre
+    try: Z.LISTE['arbre'][0]()
+    finally: NERVURES[0] = .22; Z.feuillage = Y.feuillage = f1; Y.tube = f2
+    fourche([o for o, _ in gros], [x for _, x in gros])
+    br = [o for o in A.PIECES if o.name.startswith('branche')]
+    tiges_de_feuilles('brindilles', vu['P'], [o for o in br if len(o.data.vertices) < 400], br[0].data.materials[0], (.0030, .0020, .0010), 6)

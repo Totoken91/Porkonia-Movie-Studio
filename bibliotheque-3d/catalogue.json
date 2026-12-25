@@ -64,13 +64,13 @@
 "categorie": "batiments",
 "fichier": "batiments/bal-des-neiges.glb",
 "quoi": "le Bal des Neiges : brique et pierre, enseigne de néon rose, tour à rosace, coupole de cuivre et porc d’or, affiche de Fatbass",
-"triangles": 715000,
+"triangles": 715416,
 "dimensions": [
 32.92,
 27.14,
 18.372
 ],
-"octets": 40954472,
+"octets": 40983736,
 "actions": [],
 "source": "atelier",
 "finition": "loupe"
@@ -90,13 +90,13 @@
 "categorie": "batiments",
 "fichier": "batiments/halles.glb",
 "quoi": "les Halles : fonte verte, brique, grande voûte de verre, étals et lampes à l’intérieur",
-"triangles": 549755,
+"triangles": 564120,
 "dimensions": [
 41.4,
 20.692,
 20.518
 ],
-"octets": 30064176,
+"octets": 30600584,
 "actions": [],
 "source": "atelier",
 "finition": "loupe"
@@ -106,13 +106,13 @@
 "categorie": "batiments",
 "fichier": "batiments/ministere-du-porc.glb",
 "quoi": "le Ministère du Porc : huit colonnes, fronton à horloge, enseigne de néon bleu, coupole de cuivre",
-"triangles": 448526,
+"triangles": 508822,
 "dimensions": [
 61.68,
 33.043,
 31.336
 ],
-"octets": 20434236,
+"octets": 22484072,
 "actions": [],
 "source": "atelier",
 "finition": "loupe"
@@ -358,6 +358,166 @@
 "finition": "loupe"
 },
 {
+"nom": "borne-boule",
+"categorie": "eau",
+"fichier": "eau/borne-boule.glb",
+"quoi": "poteau de fer vert à boule, au bout d'un garde-corps",
+"triangles": 19597,
+"dimensions": [
+0.156,
+0.156,
+1.16
+],
+"octets": 833624,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "canal",
+"categorie": "eau",
+"fichier": "eau/canal.glb",
+"quoi": "un bout du canal de la Mousse : deux quais de pierre et l'eau (module de 2 m de long, 2,60 m de large, l'eau à 82 cm sous la rue)",
+"triangles": 330437,
+"dimensions": [
+2.034,
+3.28,
+1.4
+],
+"octets": 18006788,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "garde-corps",
+"categorie": "eau",
+"fichier": "eau/garde-corps.glb",
+"quoi": "garde-corps de fer vert à croisillons (module de 2 m)",
+"triangles": 7580,
+"dimensions": [
+2.005,
+0.055,
+1.045
+],
+"octets": 517272,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "garde-corps-pont",
+"categorie": "eau",
+"fichier": "eau/garde-corps-pont.glb",
+"quoi": "le même garde-corps, cintré pour suivre le dos d’âne du pont (4 m)",
+"triangles": 15116,
+"dimensions": [
+4.005,
+0.055,
+1.304
+],
+"octets": 1189864,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "lavoir",
+"categorie": "eau",
+"fichier": "eau/lavoir.glb",
+"quoi": "le vieux lavoir : piliers de pierre, toit moussu, dalles à savonner ; ouvert côté canal (-y)",
+"triangles": 439324,
+"dimensions": [
+6.806,
+3.738,
+4.572
+],
+"octets": 22319488,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "pont-pierre",
+"categorie": "eau",
+"fichier": "eau/pont-pierre.glb",
+"quoi": "le petit pont de pierre en dos d’âne du passage du lavoir (franchit le canal selon y, 2 m de large)",
+"triangles": 292177,
+"dimensions": [
+2.07,
+4.234,
+1.342
+],
+"octets": 16757292,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "bac-porc-tranche",
+"categorie": "grec",
+"fichier": "grec/bac-porc-tranche.glb",
+"quoi": "bac inox plein de porc fraîchement coupé",
+"triangles": 221158,
+"dimensions": [
+0.451,
+0.331,
+0.099
+],
+"octets": 11487360,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "broche-grec",
+"categorie": "grec",
+"fichier": "grec/broche-grec.glb",
+"quoi": "broche de porc devant son gril vertical, bac à jus (à poser sur le comptoir)",
+"triangles": 358837,
+"dimensions": [
+0.5,
+0.545,
+0.992
+],
+"octets": 17866896,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "caisse-enregistreuse",
+"categorie": "grec",
+"fichier": "grec/caisse-enregistreuse.glb",
+"quoi": "vieille caisse enregistreuse beige, touches rondes, manivelle",
+"triangles": 123739,
+"dimensions": [
+0.465,
+0.436,
+0.487
+],
+"octets": 4797400,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "comptoir-grec",
+"categorie": "grec",
+"fichier": "grec/comptoir-grec.glb",
+"quoi": "la baraque à grec : comptoir, store rayé, enseigne, ardoise au mur du fond (vide : on y pose la broche et la caisse)",
+"triangles": 83561,
+"dimensions": [
+3.56,
+3.22,
+3.003
+],
+"octets": 4755940,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
 "nom": "grec-au-porc",
 "categorie": "grec",
 "fichier": "grec/grec-au-porc.glb",
@@ -390,6 +550,166 @@
 "finition": "loupe"
 },
 {
+"nom": "halle-croupe",
+"categorie": "halle",
+"fichier": "halle/halle-croupe.glb",
+"quoi": "le bout du toit de la halle, en croupe ; côté x négatif, à tourner de 180° pour l'autre bout",
+"triangles": 573739,
+"dimensions": [
+5.945,
+11.614,
+5.967
+],
+"octets": 24771728,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "halle-poteau",
+"categorie": "halle",
+"fichier": "halle/halle-poteau.glb",
+"quoi": "poteau de la halle : chêne équarri à la hache, liens, dé de pierre",
+"triangles": 235806,
+"dimensions": [
+2.31,
+1.532,
+3.374
+],
+"octets": 9236800,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "halle-travee",
+"categorie": "halle",
+"fichier": "halle/halle-travee.glb",
+"quoi": "une travée du toit de la halle : ferme, pannes, chevrons, petites tuiles (4,60 m)",
+"triangles": 464820,
+"dimensions": [
+4.835,
+11.571,
+5.872
+],
+"octets": 20661160,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "depot-douzibuild",
+"categorie": "maisons",
+"fichier": "maisons/depot-douzibuild.glb",
+"quoi": "le garage Douzibuild, ancien dépôt communal : deux rideaux bordeaux, une gouttière qui n’a jamais tenu droit",
+"triangles": 521251,
+"dimensions": [
+12.029,
+9.172,
+6.477
+],
+"octets": 21652956,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "maison-boucherie",
+"categorie": "maisons",
+"fichier": "maisons/maison-boucherie.glb",
+"quoi": "maison de la place : boucherie au rez-de-chaussée, volets bleus, lucarne",
+"triangles": 624665,
+"dimensions": [
+7.028,
+9.066,
+10.937
+],
+"octets": 25361028,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "maison-boulangerie",
+"categorie": "maisons",
+"fichier": "maisons/maison-boulangerie.glb",
+"quoi": "maison de la place : boulangerie, store jaune, enduit clair",
+"triangles": 499096,
+"dimensions": [
+6.228,
+9.067,
+10.937
+],
+"octets": 21136832,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "maison-colombage",
+"categorie": "maisons",
+"fichier": "maisons/maison-colombage.glb",
+"quoi": "maison à pans de bois, étroite, la plus vieille de la place",
+"triangles": 378740,
+"dimensions": [
+5.029,
+8.249,
+10.615
+],
+"octets": 16836436,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "maison-geraniums",
+"categorie": "maisons",
+"fichier": "maisons/maison-geraniums.glb",
+"quoi": "maison du passage : volets vert d’eau, géraniums, porte sur perron",
+"triangles": 378409,
+"dimensions": [
+6.628,
+8.245,
+10.937
+],
+"octets": 18941480,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "maison-grise",
+"categorie": "maisons",
+"fichier": "maisons/maison-grise.glb",
+"quoi": "maison étroite, toit d'ardoise, volets gris-bleu",
+"triangles": 419999,
+"dimensions": [
+4.827,
+8.244,
+11.258
+],
+"octets": 18099360,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "maison-rose",
+"categorie": "maisons",
+"fichier": "maisons/maison-rose.glb",
+"quoi": "maison rose passé, volets bruns, deux lucarnes",
+"triangles": 639053,
+"dimensions": [
+7.428,
+8.242,
+10.937
+],
+"octets": 26718896,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
 "nom": "cagette",
 "categorie": "marche",
 "fichier": "marche/cagette.glb",
@@ -401,6 +721,70 @@
 0.202
 ],
 "octets": 14921300,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "cagette-carottes",
+"categorie": "marche",
+"fichier": "marche/cagette-carottes.glb",
+"quoi": "cagette de carottes et leurs fanes",
+"triangles": 570688,
+"dimensions": [
+0.547,
+0.466,
+0.227
+],
+"octets": 24049920,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "cagette-choux",
+"categorie": "marche",
+"fichier": "marche/cagette-choux.glb",
+"quoi": "cagette de choux verts frisés",
+"triangles": 539244,
+"dimensions": [
+0.57,
+0.404,
+0.295
+],
+"octets": 20684064,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "cagette-oignons",
+"categorie": "marche",
+"fichier": "marche/cagette-oignons.glb",
+"quoi": "cagette d'oignons jaunes",
+"triangles": 421344,
+"dimensions": [
+0.5,
+0.364,
+0.217
+],
+"octets": 21060940,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "cagette-poireaux",
+"categorie": "marche",
+"fichier": "marche/cagette-poireaux.glb",
+"quoi": "cagette de poireaux, ceux qui ne sentent rien à cinquante mètres",
+"triangles": 537153,
+"dimensions": [
+0.543,
+0.616,
+0.265
+],
+"octets": 18951256,
 "actions": [],
 "source": "atelier",
 "finition": "loupe"
@@ -454,6 +838,54 @@
 "finition": "loupe"
 },
 {
+"nom": "chariot-boucher",
+"categorie": "marche",
+"fichier": "marche/chariot-boucher.glb",
+"quoi": "diable du boucher : deux bacs rouges ajourés, pièces de porc",
+"triangles": 74880,
+"dimensions": [
+0.72,
+0.606,
+1.054
+],
+"octets": 3579552,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "etal-rouge",
+"categorie": "marche",
+"fichier": "marche/etal-rouge.glb",
+"quoi": "étal de marché, toile rayée rouge et crème (plateau à 82 cm, vide : on le garnit de cagettes)",
+"triangles": 371545,
+"dimensions": [
+2.7,
+1.52,
+2.666
+],
+"octets": 11943380,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "etal-vert",
+"categorie": "marche",
+"fichier": "marche/etal-vert.glb",
+"quoi": "étal de marché, toile rayée verte et crème",
+"triangles": 371545,
+"dimensions": [
+2.7,
+1.52,
+2.666
+],
+"octets": 11931692,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
 "nom": "table-marche",
 "categorie": "marche",
 "fichier": "marche/table-marche.glb",
@@ -474,13 +906,13 @@
 "categorie": "monuments",
 "fichier": "monuments/arc-toujours-plus.glb",
 "quoi": "l'arc de triomphe de la Grande Parade : pierre de taille, « TOUJOURS PLUS » en or, guirlandes de fanions sous la voûte",
-"triangles": 429206,
+"triangles": 531868,
 "dimensions": [
 37.0,
 11.4,
 27.304
 ],
-"octets": 19197032,
+"octets": 22436288,
 "actions": [],
 "source": "atelier",
 "finition": "loupe"
@@ -3465,6 +3897,38 @@
 "quoi": "sportif bandeau"
 },
 {
+"nom": "applique-lanterne",
+"categorie": "rue",
+"fichier": "rue/applique-lanterne.glb",
+"quoi": "lanterne de façade sur sa potence de fer (dos au mur, à y = 0)",
+"triangles": 44896,
+"dimensions": [
+0.368,
+0.779,
+0.69
+],
+"octets": 1800100,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "banc-public",
+"categorie": "rue",
+"fichier": "rue/banc-public.glb",
+"quoi": "le banc que la mairie a remis un peu plus loin : lames de bois, piétements de fonte",
+"triangles": 388250,
+"dimensions": [
+1.802,
+0.641,
+0.898
+],
+"octets": 13294388,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
 "nom": "bonhomme-de-neige",
 "categorie": "rue",
 "fichier": "rue/bonhomme-de-neige.glb",
@@ -3476,6 +3940,22 @@
 2.345
 ],
 "octets": 11478484,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "caddie-ecossais",
+"categorie": "rue",
+"fichier": "rue/caddie-ecossais.glb",
+"quoi": "caddie de marché en tissu écossais",
+"triangles": 26108,
+"dimensions": [
+0.404,
+0.402,
+1.016
+],
+"octets": 1353940,
 "actions": [],
 "source": "atelier",
 "finition": "loupe"
@@ -3561,6 +4041,38 @@
 "finition": "loupe"
 },
 {
+"nom": "panier-osier",
+"categorie": "rue",
+"fichier": "rue/panier-osier.glb",
+"quoi": "panier de marché en osier tressé",
+"triangles": 154368,
+"dimensions": [
+0.452,
+0.312,
+0.387
+],
+"octets": 7299664,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "panneau-arpagnon",
+"categorie": "rue",
+"fichier": "rue/panneau-arpagnon.glb",
+"quoi": "le panneau d'entrée de la ville",
+"triangles": 2150,
+"dimensions": [
+1.5,
+0.086,
+1.98
+],
+"octets": 649292,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
 "nom": "reverbere-neige",
 "categorie": "rue",
 "fichier": "rue/reverbere-neige.glb",
@@ -3619,7 +4131,7 @@
 1.049,
 2.614
 ],
-"octets": 6832452,
+"octets": 6831536,
 "actions": [],
 "source": "atelier",
 "finition": "loupe"
@@ -3779,7 +4291,7 @@
 0.073,
 0.254
 ],
-"octets": 1029456,
+"octets": 1029460,
 "actions": [],
 "source": "atelier",
 "finition": "loupe"
@@ -3907,7 +4419,7 @@
 0.86,
 0.893
 ],
-"octets": 17355760,
+"octets": 17355916,
 "actions": [],
 "source": "atelier",
 "finition": "loupe"
@@ -4020,6 +4532,70 @@
 0.695
 ],
 "octets": 12066092,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "arbre",
+"categorie": "vegetation",
+"fichier": "vegetation/arbre.glb",
+"quoi": "tilleul de la place, 7 m",
+"triangles": 475111,
+"dimensions": [
+4.034,
+5.09,
+6.32
+],
+"octets": 27044720,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "lierre",
+"categorie": "vegetation",
+"fichier": "vegetation/lierre.glb",
+"quoi": "pan de lierre à plaquer sur un mur (dos à y = 0, 2 m de haut)",
+"triangles": 294685,
+"dimensions": [
+1.68,
+0.236,
+2.212
+],
+"octets": 14982720,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "fourgonnette",
+"categorie": "vehicules",
+"fichier": "vehicules/fourgonnette.glb",
+"quoi": "fourgonnette grise des années 2000, un peu crottée",
+"triangles": 407469,
+"dimensions": [
+2.17,
+4.264,
+2.376
+],
+"octets": 14415668,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "fourgonnette-boucherie",
+"categorie": "vehicules",
+"fichier": "vehicules/fourgonnette-boucherie.glb",
+"quoi": "la fourgonnette blanche du boucher d'Arpagnon",
+"triangles": 407469,
+"dimensions": [
+2.17,
+4.264,
+2.376
+],
+"octets": 14490580,
 "actions": [],
 "source": "atelier",
 "finition": "loupe"

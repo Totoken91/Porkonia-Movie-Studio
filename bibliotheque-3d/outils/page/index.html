@@ -19,6 +19,7 @@ button{font:500 14px/1.2 Poppins,system-ui,sans-serif;color:var(--clair);backgro
 button[aria-pressed=true]{background:var(--clair);color:#2c0a13}
 button:focus-visible,canvas:focus-visible{outline:3px solid var(--or)}
 #outils{position:absolute;left:0;right:0;bottom:0;padding:0 16px 12px;display:flex;flex-wrap:wrap;gap:8px;pointer-events:none}
+#aide{flex:0 0 100%;margin:0;font-size:13px}.pres #aide{display:none}
 #outils span:empty{display:none}
 #outils span{display:flex;flex-wrap:wrap;gap:8px}
 #attente{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(260px,70vw);text-align:center;font-size:15px;pointer-events:none}
@@ -26,7 +27,7 @@ button:focus-visible,canvas:focus-visible{outline:3px solid var(--or)}
 #attente b{display:block;height:100%;width:0;background:var(--or)}
 #tri{display:flex;gap:8px;padding:10px 16px 0;align-items:center}
 #groupes{display:flex;gap:4px;overflow-x:auto;flex:1;scrollbar-width:none}
-#groupes button{background:none;color:var(--doux);padding:0 12px}#groupes a{color:var(--doux);font:500 14px/44px Poppins,system-ui,sans-serif;padding:0 12px;white-space:nowrap;text-decoration:none}
+#groupes button{background:none;color:var(--doux);padding:0 12px}#groupes a{flex:none;color:var(--doux);font:500 14px/44px Poppins,system-ui,sans-serif;padding:0 12px;white-space:nowrap;text-decoration:none}
 #groupes button[aria-pressed=true]{background:var(--clair);color:#2c0a13}
 #cherche{font:500 16px/1.2 Poppins,system-ui,sans-serif;color:var(--clair);background:#4a1420;border:0;border-radius:22px;height:44px;padding:0 16px;width:min(230px,34vw);flex:none}
 #cherche::placeholder{color:var(--doux)}#cherche:focus-visible{outline:3px solid var(--or)}
@@ -41,9 +42,9 @@ nav button[aria-pressed=true] img{border-color:var(--or)}
 @media(max-height:560px){nav img{display:none}nav button{width:auto;padding:0 10px;min-height:44px}}
 </style></head><body>
 <main id="scene"><canvas id="vue" tabindex="0" aria-label="Objet en 3D. Glisser pour tourner, pincer ou faire défiler pour zoomer, toucher deux fois pour s'approcher d'un point."></canvas>
-<header><div><h1 id="nom">Tonneau en perce</h1><p id="quoi"></p><p id="aide">Glisse pour tourner, pince pour zoomer, touche deux fois pour viser un endroit.</p></div><button id="recadrer">Vue entière</button></header>
+<header><div><h1 id="nom">Tonneau en perce</h1><p id="quoi"></p></div><button id="recadrer">Vue entière</button></header>
 <div id="attente" role="status"><span id="mot">Chargement</span><i><b id="barre"></b></i></div>
-<div id="outils"><span id="points"></span><span id="gestes"></span><span><button id="lumiere">Lumière rasante</button><button id="avant" aria-pressed="false">Ancienne version</button></span></div></main>
+<div id="outils"><p id="aide">Glisse pour tourner, pince pour zoomer, touche deux fois pour viser un endroit.</p><span id="points"></span><span id="gestes"></span><span><button id="lumiere">Lumière rasante</button><button id="avant" aria-pressed="false">Ancienne version</button></span></div></main>
 <div id="bas"><div id="tri"><div id="groupes" role="group" aria-label="Catégories"></div><input id="cherche" type="search" placeholder="Chercher un objet" aria-label="Chercher un objet" autocomplete="off"></div><nav id="choix" aria-label="Objets"></nav></div>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 <script type="module">

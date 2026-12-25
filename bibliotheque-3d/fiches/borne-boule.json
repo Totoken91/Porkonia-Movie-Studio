@@ -1,0 +1,16 @@
+{
+ "nom": "borne-boule",
+ "categorie": "eau",
+ "fichier": "eau/borne-boule.glb",
+ "quoi": "poteau de fer vert à boule, au bout d'un garde-corps",
+ "triangles": 19597,
+ "dimensions": [
+  0.156,
+  0.156,
+  1.16
+ ],
+ "octets": 833624,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

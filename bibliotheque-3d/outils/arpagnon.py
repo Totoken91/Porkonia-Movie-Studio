@@ -104,9 +104,13 @@ def _():
     for r in (0, 1, 2):      # les liens, courbes : deux le long du toit, un vers l'intérieur (+y)
         t = np.linspace(0, 1, 15); q = [(.14 + 1.0 * u, HZ - 1.28 + 1.22 * u ** .80) for u in t]; ha = [(x - .068, z + .092) for x, z in q][::-1]; o = contour('lien', q + ha, .16, b, ar=.012, fil='z'); place(o, rot=(0, 0, r * PI / 2)); a = r * PI / 2
         for x, z in ((.25, HZ - 1.05), (.98, HZ - .16)): place(tour('cheville', [(.013, -.01), (.012, .012), (0, .014)], bois('clair'), (x, -.080, z), (PI / 2, 0, 0), 10, 2), rot=(0, 0, a))
-def _charpente(x, b, demi=False):      # une ferme : entrait, poinçon, arbalétriers, contrefiches
-    H = HD * PENTE; planche('entrait', (2 * HP + .9, .24, .30), b, (x, 0, HZ + .15), (0, 0, PI / 2), .018, .012, coupes=30); planche('poincon', (H - .15, .20, .20), b, (x, 0, HZ + H / 2 + .1), (0, PI / 2, 0), .012, .006); an = math.atan(PENTE); l = HD / math.cos(an)
-    for s in (-1, 1): planche('arbaletrier', (l * .96, .17, .20), b, (x, s * HD * .50, HZ + .10 + H * .5 - .12), (0, s * an, PI / 2), .012, .007); planche('contrefiche', (2.2, .14, .16), b, (x, s * .95, HZ + 1.80), (0, -s * .72, PI / 2), .010, .006)
+def _charpente(x, b, demi=False):
+    """Une ferme : entrait, poinçon, arbalétriers, contrefiches. L'arbalétrier passe sous les pannes, donc sous les tuiles."""
+    H = HD * PENTE; an = math.atan(PENTE); axe = lambda y: HZ - .51 + H * (1 - y / HD)      # hauteur du milieu de l'arbalétrier
+    planche('entrait', (10.2, .24, .30), b, (x, 0, HZ + .15), (0, 0, PI / 2), .018, .012, coupes=34); planche('poincon', (H - .45, .20, .20), b, (x, 0, HZ + H / 2 - .02), (0, PI / 2, 0), .012, .006)
+    for s in (-1, 1):
+        planche('arbaletrier', (4.95 / math.cos(an), .17, .20), b, (x, s * 2.52, axe(2.52)), (0, s * an, PI / 2), .012, .007); z0, z1 = HZ + 1.1, axe(2.2)
+        planche('contrefiche', (math.hypot(2.12, z1 - z0), .14, .16), b, (x, s * 1.14, (z0 + z1) / 2), (0, -s * math.atan2(z1 - z0, 2.12), PI / 2), .010, .006)
 @asset('halle-travee', 'halle', 'une travée du toit de la halle : ferme, pannes, chevrons, petites tuiles (4,60 m)', 4096)
 def _():
     b = bois('gris', usure=1.0); H = HD * PENTE; an = math.atan(PENTE); l = HD / math.cos(an); te = terre(); _charpente(-HB / 2, b)

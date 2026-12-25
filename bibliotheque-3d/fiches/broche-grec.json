@@ -1,0 +1,16 @@
+{
+ "nom": "broche-grec",
+ "categorie": "grec",
+ "fichier": "grec/broche-grec.glb",
+ "quoi": "broche de porc devant son gril vertical, bac à jus (à poser sur le comptoir)",
+ "triangles": 358837,
+ "dimensions": [
+  0.5,
+  0.545,
+  0.992
+ ],
+ "octets": 17866896,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

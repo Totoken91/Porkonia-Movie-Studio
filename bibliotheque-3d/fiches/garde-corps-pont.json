@@ -1,0 +1,16 @@
+{
+ "nom": "garde-corps-pont",
+ "categorie": "eau",
+ "fichier": "eau/garde-corps-pont.glb",
+ "quoi": "le même garde-corps, cintré pour suivre le dos d’âne du pont (4 m)",
+ "triangles": 15116,
+ "dimensions": [
+  4.005,
+  0.055,
+  1.304
+ ],
+ "octets": 1189864,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

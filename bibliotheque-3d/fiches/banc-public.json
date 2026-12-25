@@ -1,0 +1,16 @@
+{
+ "nom": "banc-public",
+ "categorie": "rue",
+ "fichier": "rue/banc-public.glb",
+ "quoi": "le banc que la mairie a remis un peu plus loin : lames de bois, piétements de fonte",
+ "triangles": 388250,
+ "dimensions": [
+  1.802,
+  0.641,
+  0.898
+ ],
+ "octets": 13294388,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

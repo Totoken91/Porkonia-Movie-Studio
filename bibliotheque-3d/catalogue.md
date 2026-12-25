@@ -1,4 +1,4 @@
-# Catalogue : 166 modèles
+# Catalogue : 202 modèles
 
 Fait par `outils/catalogue.py`. Le nom est celui à donner à `charger.poser`.
 
@@ -140,17 +140,17 @@ Fait par `outils/catalogue.py`. Le nom est celui à donner à `charger.poser`.
 
 | Nom | Quoi | Taille (m) | Triangles | Actions |
 |---|---|---|---|---|
-| `bal-des-neiges` | le Bal des Neiges : brique et pierre, enseigne de néon rose, tour à rosace, coupole de cuivre et porc d’or, affiche de Fatbass | 32,92 × 27,14 × 18,37 | 715 000 |  |
+| `bal-des-neiges` | le Bal des Neiges : brique et pierre, enseigne de néon rose, tour à rosace, coupole de cuivre et porc d’or, affiche de Fatbass | 32,92 × 27,14 × 18,37 | 715 416 |  |
 | `garage` | le garage de La Répèt', décor complet |  | 80 660 |  |
-| `halles` | les Halles : fonte verte, brique, grande voûte de verre, étals et lampes à l’intérieur | 41,40 × 20,69 × 20,52 | 549 755 |  |
-| `ministere-du-porc` | le Ministère du Porc : huit colonnes, fronton à horloge, enseigne de néon bleu, coupole de cuivre | 61,68 × 33,04 × 31,34 | 448 526 |  |
+| `halles` | les Halles : fonte verte, brique, grande voûte de verre, étals et lampes à l’intérieur | 41,40 × 20,69 × 20,52 | 564 120 |  |
+| `ministere-du-porc` | le Ministère du Porc : huit colonnes, fronton à horloge, enseigne de néon bleu, coupole de cuivre | 61,68 × 33,04 × 31,34 | 508 822 |  |
 | `senat-des-taverniers` | le Sénat des Taverniers : rez-de-chaussée de pierre, pans de bois, toit rapiécé d’ardoise et de tuile, néon rose | 43,25 × 20,46 × 23,13 | 619 481 |  |
 
 ## Monuments et lettres (7)
 
 | Nom | Quoi | Taille (m) | Triangles | Actions |
 |---|---|---|---|---|
-| `arc-toujours-plus` | l'arc de triomphe de la Grande Parade : pierre de taille, « TOUJOURS PLUS » en or, guirlandes de fanions sous la voûte | 37,00 × 11,40 × 27,30 | 429 206 |  |
+| `arc-toujours-plus` | l'arc de triomphe de la Grande Parade : pierre de taille, « TOUJOURS PLUS » en or, guirlandes de fanions sous la voûte | 37,00 × 11,40 × 27,30 | 531 868 |  |
 | `cube-de-porc` | le Cube de Porc, 120 mètres d’arête : couenne dorée, gras et maigre en strates, persillé | 122,37 × 122,17 × 120,28 | 222 010 |  |
 | `lettres-douzi-city` | les lettres géantes « DOUZI CITY », 80 mètres d’or en feuilles rivetées | 79,88 × 2,39 × 10,52 | 202 791 |  |
 | `lettres-porkonia` | les lettres géantes « PORKONIA », 82 mètres d’or en feuilles rivetées | 82,58 × 2,49 × 10,92 | 210 407 |  |
@@ -158,27 +158,53 @@ Fait par `outils/catalogue.py`. Le nom est celui à donner à `charger.poser`.
 | `porte-des-pelerins` | la porte des pèlerins du Cube, « COMPTEZ VOS PROCHES » : piles appareillées, linteau, corniche et deux globes | 18,68 × 3,78 × 12,51 | 195 656 |  |
 | `statue-du-porc` | la statue de la Place du Porc : porc de chrome couronné d’or sur socle de pierre à degrés | 7,01 × 9,81 × 7,41 | 383 291 |  |
 
-## La halle d'Arpagnon (1)
+## La halle d'Arpagnon (4)
 
 | Nom | Quoi | Taille (m) | Triangles | Actions |
 |---|---|---|---|---|
 | `guirlande-ampoules` | fil d'ampoules pendu entre deux poteaux (4,60 m), déjà allumé | 4,63 × 0,06 × 0,43 | 341 566 |  |
+| `halle-croupe` | le bout du toit de la halle, en croupe ; côté x négatif, à tourner de 180° pour l'autre bout | 5,95 × 11,61 × 5,97 | 573 739 |  |
+| `halle-poteau` | poteau de la halle : chêne équarri à la hache, liens, dé de pierre | 2,31 × 1,53 × 3,37 | 235 806 |  |
+| `halle-travee` | une travée du toit de la halle : ferme, pannes, chevrons, petites tuiles (4,60 m) | 4,83 × 11,57 × 5,87 | 464 820 |  |
 
-## Marché (5)
+## Marché (12)
 
 | Nom | Quoi | Taille (m) | Triangles | Actions |
 |---|---|---|---|---|
 | `cagette` | cagette de peuplier vide | 0,50 × 0,36 × 0,20 | 422 714 |  |
+| `cagette-carottes` | cagette de carottes et leurs fanes | 0,55 × 0,47 × 0,23 | 570 688 |  |
+| `cagette-choux` | cagette de choux verts frisés | 0,57 × 0,40 × 0,29 | 539 244 |  |
+| `cagette-oignons` | cagette d'oignons jaunes | 0,50 × 0,36 × 0,22 | 421 344 |  |
+| `cagette-poireaux` | cagette de poireaux, ceux qui ne sentent rien à cinquante mètres | 0,54 × 0,62 × 0,27 | 537 153 |  |
 | `cagette-pommes` | cagette de pommes | 0,50 × 0,36 × 0,20 | 678 289 |  |
 | `cagette-pommes-de-terre` | cagette de pommes de terre | 0,50 × 0,36 × 0,20 | 640 933 |  |
 | `cagette-tomates` | cagette de tomates : peuplier agrafé, tampon du marché, tomates encore sur leur pédoncule | 0,50 × 0,36 × 0,20 | 619 281 |  |
+| `chariot-boucher` | diable du boucher : deux bacs rouges ajourés, pièces de porc | 0,72 × 0,61 × 1,05 | 74 880 |  |
+| `etal-rouge` | étal de marché, toile rayée rouge et crème (plateau à 82 cm, vide : on le garnit de cagettes) | 2,70 × 1,52 × 2,67 | 371 545 |  |
+| `etal-vert` | étal de marché, toile rayée verte et crème | 2,70 × 1,52 × 2,67 | 371 545 |  |
 | `table-marche` | table à tréteaux du marché, plateau bleu | 2,10 × 0,76 × 0,76 | 314 553 |  |
 
-## Le grec au porc (1)
+## Le grec au porc (5)
 
 | Nom | Quoi | Taille (m) | Triangles | Actions |
 |---|---|---|---|---|
+| `bac-porc-tranche` | bac inox plein de porc fraîchement coupé | 0,45 × 0,33 × 0,10 | 221 158 |  |
+| `broche-grec` | broche de porc devant son gril vertical, bac à jus (à poser sur le comptoir) | 0,50 × 0,55 × 0,99 | 358 837 |  |
+| `caisse-enregistreuse` | vieille caisse enregistreuse beige, touches rondes, manivelle | 0,47 × 0,44 × 0,49 | 123 739 |  |
+| `comptoir-grec` | la baraque à grec : comptoir, store rayé, enseigne, ardoise au mur du fond (vide : on y pose la broche et la caisse) | 3,56 × 3,22 × 3,00 | 83 561 |  |
 | `grec-au-porc` | le grec au porc dans son papier : pain grillé, porc à la broche, oignons rouges, salade, sauce blanche | 0,29 × 0,20 × 0,18 | 437 664 |  |
+
+## Maisons (7)
+
+| Nom | Quoi | Taille (m) | Triangles | Actions |
+|---|---|---|---|---|
+| `depot-douzibuild` | le garage Douzibuild, ancien dépôt communal : deux rideaux bordeaux, une gouttière qui n’a jamais tenu droit | 12,03 × 9,17 × 6,48 | 521 251 |  |
+| `maison-boucherie` | maison de la place : boucherie au rez-de-chaussée, volets bleus, lucarne | 7,03 × 9,07 × 10,94 | 624 665 |  |
+| `maison-boulangerie` | maison de la place : boulangerie, store jaune, enduit clair | 6,23 × 9,07 × 10,94 | 499 096 |  |
+| `maison-colombage` | maison à pans de bois, étroite, la plus vieille de la place | 5,03 × 8,25 × 10,62 | 378 740 |  |
+| `maison-geraniums` | maison du passage : volets vert d’eau, géraniums, porte sur perron | 6,63 × 8,24 × 10,94 | 378 409 |  |
+| `maison-grise` | maison étroite, toit d'ardoise, volets gris-bleu | 4,83 × 8,24 × 11,26 | 419 999 |  |
+| `maison-rose` | maison rose passé, volets bruns, deux lucarnes | 7,43 × 8,24 × 10,94 | 639 053 |  |
 
 ## Sols (4)
 
@@ -189,23 +215,48 @@ Fait par `outils/catalogue.py`. Le nom est celui à donner à `charger.poser`.
 | `plaque-egout` | plaque d'égout ronde de la ville d'Arpagnon | 0,64 × 0,64 × 0,04 | 85 093 |  |
 | `trottoir` | trottoir : bordure de granit, caniveau, petits pavés (module de 2 m, 1,20 m de profondeur) | 2,01 × 1,41 × 0,23 | 294 416 |  |
 
-## Rue (8)
+## Canal et lavoir (6)
 
 | Nom | Quoi | Taille (m) | Triangles | Actions |
 |---|---|---|---|---|
+| `borne-boule` | poteau de fer vert à boule, au bout d'un garde-corps | 0,16 × 0,16 × 1,16 | 19 597 |  |
+| `canal` | un bout du canal de la Mousse : deux quais de pierre et l'eau (module de 2 m de long, 2,60 m de large, l'eau à 82 cm sous la rue) | 2,03 × 3,28 × 1,40 | 330 437 |  |
+| `garde-corps` | garde-corps de fer vert à croisillons (module de 2 m) | 2,00 × 0,06 × 1,04 | 7 580 |  |
+| `garde-corps-pont` | le même garde-corps, cintré pour suivre le dos d’âne du pont (4 m) | 4,00 × 0,06 × 1,30 | 15 116 |  |
+| `lavoir` | le vieux lavoir : piliers de pierre, toit moussu, dalles à savonner ; ouvert côté canal (-y) | 6,81 × 3,74 × 4,57 | 439 324 |  |
+| `pont-pierre` | le petit pont de pierre en dos d’âne du passage du lavoir (franchit le canal selon y, 2 m de large) | 2,07 × 4,23 × 1,34 | 292 177 |  |
+
+## Végétation (2)
+
+| Nom | Quoi | Taille (m) | Triangles | Actions |
+|---|---|---|---|---|
+| `arbre` | tilleul de la place, 7 m | 4,03 × 5,09 × 6,32 | 475 111 |  |
+| `lierre` | pan de lierre à plaquer sur un mur (dos à y = 0, 2 m de haut) | 1,68 × 0,24 × 2,21 | 294 685 |  |
+
+## Rue (13)
+
+| Nom | Quoi | Taille (m) | Triangles | Actions |
+|---|---|---|---|---|
+| `applique-lanterne` | lanterne de façade sur sa potence de fer (dos au mur, à y = 0) | 0,37 × 0,78 × 0,69 | 44 896 |  |
+| `banc-public` | le banc que la mairie a remis un peu plus loin : lames de bois, piétements de fonte | 1,80 × 0,64 × 0,90 | 388 250 |  |
 | `bonhomme-de-neige` | le bonhomme de neige, un porc : neige tassée à la main, écharpe tricotée, boutons de charbon, couronne de laiton | 1,45 × 1,52 × 2,35 | 264 932 |  |
+| `caddie-ecossais` | caddie de marché en tissu écossais | 0,40 × 0,40 × 1,02 | 26 108 |  |
 | `candelabre` | un candélabre de la Place du Porc, remodelé | 1,40 × 1,34 × 7,47 | 309 012 |  |
 | `enseigne-geante` | l'enseigne « TOUJOURS PLUS » du boulevard : deux pylônes en treillis, ampoules une à une, cadre de néon rose | 23,00 × 3,59 × 27,53 | 253 362 |  |
 | `guerite` | la guérite des gardes, remodelée | 2,00 × 2,10 × 3,45 | 494 838 |  |
 | `lampadaire-douzi` | un lampadaire de l'avenue, remodelé | 1,23 × 0,52 × 5,39 | 128 102 |  |
 | `mat-drapeau` | un mât de l'esplanade : socle de pierre, fût laqué, drisse nouée et drapeau bordeaux à bande d'or | 2,62 × 0,72 × 7,43 | 248 481 |  |
+| `panier-osier` | panier de marché en osier tressé | 0,45 × 0,31 × 0,39 | 154 368 |  |
+| `panneau-arpagnon` | le panneau d'entrée de la ville | 1,50 × 0,09 × 1,98 | 2 150 |  |
 | `reverbere-neige` | un réverbère de la rue enneigée, remodelé | 0,69 × 0,45 × 4,78 | 124 856 |  |
 | `tribune-officielle` | la tribune officielle de la Grande Parade : tentures bordeaux, dais rayé, potelets dorés, « PORKONIA » en lettres | 16,30 × 8,64 × 5,52 | 588 403 |  |
 
-## Véhicules (3)
+## Véhicules (5)
 
 | Nom | Quoi | Taille (m) | Triangles | Actions |
 |---|---|---|---|---|
+| `fourgonnette` | fourgonnette grise des années 2000, un peu crottée | 2,17 × 4,26 × 2,38 | 407 469 |  |
+| `fourgonnette-boucherie` | la fourgonnette blanche du boucher d'Arpagnon | 2,17 × 4,26 × 2,38 | 407 469 |  |
 | `gras-fond-2` | le sous-marin de croisière « LE GRAS-FOND II » : coque rivetée bordeaux, liseré d’or, hublots allumés, hélice de bronze | 9,60 × 37,00 × 11,87 | 464 899 |  |
 | `tram` | le tram de Douzi City, ligne de la Place du Porc : caisse à rivets, vitres allumées, voyageurs, perche et câble | 2,69 × 14,62 × 5,46 | 421 363 |  |
 | `vaisseau-cochon-3000` | le vaisseau-cochon de l'habillage 3000 | 4,88 × 5,13 × 5,12 | 174 113 |  |

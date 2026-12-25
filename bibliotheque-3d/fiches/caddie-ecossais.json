@@ -1,0 +1,16 @@
+{
+ "nom": "caddie-ecossais",
+ "categorie": "rue",
+ "fichier": "rue/caddie-ecossais.glb",
+ "quoi": "caddie de marché en tissu écossais",
+ "triangles": 26108,
+ "dimensions": [
+  0.404,
+  0.402,
+  1.016
+ ],
+ "octets": 1353940,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}
