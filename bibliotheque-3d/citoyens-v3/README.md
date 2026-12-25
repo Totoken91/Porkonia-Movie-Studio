@@ -22,3 +22,13 @@ Le parti pris : un dessin de personnage avant tout. Une silhouette par cochon (l
 Les images fixes de `apercus/` viennent de la première version, sculptée directement dans la pose.
 
 ![Les trois](apercus/ensemble-vhs.jpg)
+
+## Deuxième lot (images à valider par Kenny)
+
+Le cuisinier (un champignon), le pépé au béret (un point d'interrogation), le punk à crête (un V).
+`lot2.py` les sculpte, `joue2.py` les fait jouer, `groupe.py` les photographie à la taverne, **sans filtre VHS** : Kenny juge les personnages sans filtre pendant la création.
+
+    for n in cuisinier pepe punk; do FIN=.85 python lot2.py $n /tmp/b/$n.blend; done
+    python groupe.py /tmp/b /tmp/photos ensemble,cuisinier,pepe,punk 1152 32
+
+![Le deuxième lot](apercus/lot2-ensemble.jpg)
