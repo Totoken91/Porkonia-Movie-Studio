@@ -42,6 +42,7 @@ E void pont_chope(int part, float fill, float foam, float lace, float drip) { G 
 E void pont_scene(float tb, const float *boite, int nnot, const int *notm, int nonly, const int *only) {       // le décor au temps tb, sans personnage ; boite : x0 y0 z0 x1 y1 z1 ; notm : matières ôtées ; only : seules matières gardées
     G = G_SCENE; GSC = 1; setup(tb); WN = 0; CDJ = -1; NOCZ = 1; NCH = 0; DNN = 0; DNON = 0; WLAMP = 1; memcpy(WB, boite, 24); WNNOT = nnot; memcpy(WNOT, notm, 4 * nnot); WNONLY = nonly; memcpy(WONLY, only, 4 * nonly);
 }
+E float pont_tram(void) { return TRZ; }      // où roule le tram de Douzi City
 E void pont_t(float t) { T = t; }
 E int pont_garde(int m) { for (int i = 0; i < WNNOT; i++) if (WNOT[i] == m) return 0; if (!WNONLY) return 1; for (int i = 0; i < WNONLY; i++) if (WONLY[i] == m) return 1; return 0; }
 

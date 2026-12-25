@@ -16,7 +16,7 @@ def faire(nom, tab, i, dos, res=2048):
     if d:
         a = lambda c: M.ptr(np.array(c, F)); M.C.pont_dn(i, a(PEAU[i]), a((0.15, 0.155, 0.175)), a((0.15, 0.075, 0.035)), 0)
     else: M.C.pont_cz(tab, i, int(tab == 2))
-    inf = np.empty(5, F); M.C.pont_info(M.ptr(inf)); s = float(inf[0]); arm, rep = L.squelette(nom, s); bo = (-1.1, -0.03, -0.6, 1.1, 2.25, 0.6) if d else (-0.80, -0.03, -0.62, 0.80, 1.90, 0.62); bo = np.array(bo) * s; bo[1] = -0.03
+    inf = np.empty(5, F); M.C.pont_info(M.ptr(inf)); s = float(inf[0]); arm, rep = L.squelette(nom, s); bo = (-1.2, -0.03, -0.75, 1.2, 2.85, 0.75) if d else (-0.80, -0.03, -0.62, 0.80, 1.90, 0.62); bo = np.array(bo) * s; bo[1] = -0.03
     if d: M.C.pont_bottines(1); o, v, f, _ = L.modele(nom + '_bottines', (bo[0], -0.03, bo[2]), (bo[3], 0.35 * s, bo[5]), 0.004 * s, 2600, 512); L.pieds(o, arm, v); M.C.pont_bottines(2)
     o, v, f, T = L.modele(nom + '_corps', bo[:3], bo[3:], 0.0056 * s if not d else 0.0068 * s, 18000, res); L.peau(o, arm, v, f); L.visage(nom, arm, d); t = lambda n: np.arange(n + 1) / n; act = []
     def mv(*a): act.append(dict(nom=a[0], images=len(a[3]))); L.mouvement(arm, rep, *a)
