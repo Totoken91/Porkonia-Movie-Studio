@@ -1,0 +1,1 @@
+{"nom": "corps-grosse-tete", "categorie": "personnages", "fichier": "personnages/corps-grosse-tete.glb", "triangles": 18000, "hauteur": 1.94, "octets": 2153140, "actions": [{"nom": "attente", "images": 101}, {"nom": "danse", "images": 529}], "visage": ["regard_gauche", "regard_droite", "regard_haut", "regard_bas", "mi_clos", "fermes", "contents"]}

@@ -1,0 +1,1 @@
+{"nom": "martin-plaisir", "categorie": "personnages", "fichier": "personnages/martin-plaisir.glb", "triangles": 17997, "hauteur": 2.14, "octets": 2189612, "actions": [{"nom": "attente", "images": 101}, {"nom": "danse", "images": 529}], "visage": ["regard_gauche", "regard_droite", "regard_haut", "regard_bas", "mi_clos", "fermes", "contents"]}

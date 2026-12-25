@@ -191,7 +191,8 @@ def _oeil():
     c = np.empty(46, np.float32); e = np.empty(7, np.int32); M.C.pont_cz_lire(M.ptr(c), M.ptr(e)); return float(c[6])
 
 
-def exporter(chemin, anim=True):
+def exporter(chemin, anim=True, moteur=True):
     os.makedirs(os.path.dirname(chemin), exist_ok=True)
     bpy.ops.export_scene.gltf(filepath=chemin, export_format='GLB', export_image_format='AUTO', export_apply=False, export_tangents=False, export_animations=anim, export_animation_mode='ACTIONS', export_force_sampling=False, export_morph=True, export_morph_normal=False, export_skins=True, export_extras=True, export_yup=True, export_def_bones=False, export_optimize_animation_size=True, export_reset_pose_bones=True)
+    if moteur: import redresser; redresser.redresser(chemin, **redresser.TABLE.get(os.path.basename(chemin)[:-4], {}))      # ce qui vient du moteur sort en miroir
     return os.path.getsize(chemin)

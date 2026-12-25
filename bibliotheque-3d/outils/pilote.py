@@ -324,10 +324,17 @@ def _():
         l = min(l, 1.0 - y); c = A.R.uniform(-.6, .6)
         for a, b_ in ((-1, c), (c, 1)): planche('lame', (b_ - a - .002, l - .003, .030), f, ((a + b_) / 2, y + l / 2, -.015), ar=.004, jeu=.0018); [clou((x, y + l / 2 + d, 0.0), .0045) for x in (a + .035, b_ - .035) for d in (-l * .28, l * .28)]
         y += l
-@asset('poutre', 'decor', 'poutre de plafond et ses deux aisseliers (4 m)')
+@asset('poutre', 'decor', 'poutre de plafond (4 m)')
 def _():
-    b = bois('fonce'); planche('poutre', (4.0, .19, .21), b, (0, 0, -.105), ar=.018, jeu=.006, coupes=24)
-    for s in (-1, 1): q = np.r_[courbe([(0, 0), (.16, -.16), (.38, -.30), (.62, -.355)], 18), [(.62, -.44)], courbe([(.62, -.44), (.33, -.42), (.09, -.25), (-.085, -.02)], 18)[1:-1], [(-.085, 0)]] if 0 else np.r_[courbe([(-.42, 0), (-.26, -.09), (-.13, -.22), (-.075, -.42)], 18), [(0, -.42), (0, 0)]]; contour('aisselier', [(x * -s, z) for x, z in (q if s > 0 else q[::-1])], .12, b, (s * -2.0 + s * 0, 0, -.21), ar=.010) if 0 else contour('aisselier', [(x * s, z) for x, z in (q[::-1] if s > 0 else q)], .12, b, (s * 2.0, 0, -.205), ar=.010)
+    planche('poutre', (4.0, .19, .21), bois('fonce'), (0, 0, -.105), ar=.018, jeu=.006, coupes=24)
+@asset('aisselier', 'decor', "l'équerre de bois courbe entre un mur et une poutre", 1024)
+def _():      # le mur est à x = 0, la poutre au-dessus ; il part vers +x
+    b = bois('fonce'); q = [(0, 0), (.50, 0), (.50, -.05)] + [tuple(p) for p in courbe([(.48, -.07), (.29, -.13), (.15, -.28), (.09, -.52)], 18)] + [(.07, -.58), (0, -.58)]
+    contour('aisselier', q[::-1], .12, b, ar=.010, fil='z'); [tour('cheville', [(0, .004), (.013, .003), (.015, -.004)], bois('clair'), (x, -.06, z), (PI / 2, 0, 0), 14, 3) for x, z in ((.05, -.10), (.05, -.46), (.36, -.05))]
+@asset('poteau', 'decor', 'poteau de bois chanfreiné sur son dé de pierre (2,50 m)')
+def _():
+    b = bois('fonce'); planche('de', (.34, .34, .20), pierre(), (0, 0, .10), ar=.022, jeu=.004); planche('fut', (2.32, .20, .20), b, (0, 0, 1.34), (0, PI / 2, 0), .030, .004, seg=1); planche('semelle', (.27, .27, .07), b, (0, 0, .235), ar=.014); planche('chapeau', (.27, .27, .09), b, (0, 0, 2.455), ar=.014)
+    fe = metal('fer', martele=.5); tube('cercle', [(x, y, 1.42) for x, y in ((-.104, -.104), (.104, -.104), (.104, .104), (-.104, .104))], .010, fe, 8, True); tube('crochet', courbe([(0, -.10, 1.62), (0, -.16, 1.62), (0, -.18, 1.66), (0, -.17, 1.70)], 16), .008, fe, 8)
 @asset('cheminee', 'decor', 'cheminée de pierre, poutre en linteau, le feu dedans')
 def _():
     g = np.random.default_rng(9); p = pierre(); W, D = 1.70, .55

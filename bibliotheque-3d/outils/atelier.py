@@ -233,7 +233,7 @@ def neuf(graine=7):
     global R
     L.vider(); PIECES.clear(); _M.clear(); R = np.random.default_rng(graine)
 def ranger(dos, nom, cat, quoi, res=2048, ech=12, **k):
-    ob = cuire(nom, res, ech); v = np.concatenate([np.array([o.matrix_world @ Vector(c) for c in o.bound_box]) for o in ob]); nt = sum(len(o.data.polygons) if o is ob[0] else sum(len(p.vertices) - 2 for p in o.data.polygons) for o in ob); p = f'{dos}/{cat}/{nom}.glb'; ko = L.exporter(p, False); os.makedirs(dos + '/fiches', exist_ok=True)
+    ob = cuire(nom, res, ech); v = np.concatenate([np.array([o.matrix_world @ Vector(c) for c in o.bound_box]) for o in ob]); nt = sum(len(o.data.polygons) if o is ob[0] else sum(len(p.vertices) - 2 for p in o.data.polygons) for o in ob); p = f'{dos}/{cat}/{nom}.glb'; ko = L.exporter(p, False, False); os.makedirs(dos + '/fiches', exist_ok=True)
     json.dump(dict(nom=nom, categorie=cat, fichier=f'{cat}/{nom}.glb', quoi=quoi, triangles=nt, dimensions=[round(float(x), 3) for x in np.ptp(v, 0)], octets=ko, actions=[], source='atelier', **k), open(f'{dos}/fiches/{nom}.json', 'w'), ensure_ascii=False); print('FAIT', nom, nt, np.ptp(v, 0).round(2), round(ko / 1e6, 2), flush=True)
 def adopter(objs):
     """Fait entrer dans l'atelier des objets d'une scène Blender déjà écrite (habillage 3000, médaille) : maillages figés, une pièce par matière. Lumières et verres gardent une matière simple."""
@@ -252,7 +252,9 @@ def adopter(objs):
             b = next((x for x in m.node_tree.nodes if x.type == 'BSDF_PRINCIPLED'), None); e = next((x for x in m.node_tree.nodes if x.type == 'EMISSION'), None)
             if b is None: m2 = _M.setdefault(m.name, None) or lueur(m.name + '_vif', tuple(e.inputs[0].default_value)[:3] if e else (0, 0, 0), min(e.inputs[1].default_value, 12) if e else 0); _M[m.name] = m2
             elif b.inputs['Transmission Weight'].default_value > .5: m2 = _M.get(m.name) or verre(m.name + '_vif', tuple(b.inputs['Base Color'].default_value)[:3], b.inputs['Roughness'].default_value, b.inputs['IOR'].default_value); _M[m.name] = m2
-            else: m2 = m
+            else:
+                m2 = m
+                for t in [x for x in m.node_tree.nodes if x.type == 'TEX_IMAGE' and not x.inputs[0].is_linked]: u = m.node_tree.nodes.new('ShaderNodeUVMap'); u.uv_map = 'image'; m.node_tree.links.new(u.outputs[0], t.inputs[0])      # sinon l'image suivrait le nouveau dépliage
             if 'repere' in q.attributes: q.attributes.remove(q.attributes['repere'])
             n = len(q.vertices); q.attributes.new('repere', 'FLOAT_VECTOR', 'POINT'); a = q.attributes.new('alea', 'FLOAT', 'POINT'); a.data.foreach_set('value', np.full(n, R.random(), np.float32)); q.materials.append(m2); o = bpy.data.objects.new(nom + str(k), q); bpy.context.scene.collection.objects.link(o); PIECES.append(o)
             for u in q.uv_layers: u.name = 'image'
