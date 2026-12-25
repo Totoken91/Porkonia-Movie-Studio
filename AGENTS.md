@@ -4,6 +4,8 @@ Lire avant toute production :
 
 0. **Vidéo publiée sous Canal Pork** (intro de la chaîne, jingle, logo, titrages, Porko Effect, NO SIGNAL) : utiliser [habillage-canal-pork/](habillage-canal-pork/README.md), ses scripts et ses règles. Ne jamais refaire une intro, un jingle, des titrages ou un effet magnétoscope à sa façon : ils existent déjà et sont validés par Kenny. Les films et clips en images de synthèse se font avec [moteur-3d/](moteur-3d/README.md) ; le montage le plus complet est `moteur-3d/clip/clip_post.py`.
 
+0 ter. **Rendu digicam de Canal Pork** (années 2000, en parallèle du VHS, 17 déc. 2026) : [habillage-canal-pork-digicam/](habillage-canal-pork-digicam/README.md). Même principe que l'habillage VHS : ne pas refaire à sa façon un effet d'appareil photo, des titrages, une intro (V10 canonique, 9,60 s, groin chromé dans le O, musique de Grieg, voir `habillage-canal-pork-digicam/v10/`) ou une fin (NO SIGNAL numérique commun dans `y2k_fin.py`). Tout existe là, avec ses règles et la liste de ce que Kenny a refusé. Un clip musical part du modèle `habillage-canal-pork-digicam/clips/casa_deraille.py` (section « Faire un clip musical » du README digicam ; résumé dans `skills/porkonia-video-direction/references/habillage-canal-pork.md`). Une vidéo est en VHS ou en digicam, jamais un mélange.
+
 0 bis. **Animations 3D Porko** (Martin Plaisir, les Ranga Boyz, Kevin Ranga, John Pork, les Porko citoyens, le porc de marche couronné, la chope de Douzi Ambrée) : ce sont des **modèles 3D calculés par le code de [moteur-3d/](moteur-3d/PERSONNAGES.md)**, pas des personnages à dessiner ni à générer en image ou en vidéo IA. Quand Kenny demande « Martin Plaisir qui danse » ou « les Ranga Boyz », lire `moteur-3d/PERSONNAGES.md`, compiler et lancer le moteur (`moteur-3d/danse.sh martin` ou `ranga`), et comparer le résultat aux références de `moteur-3d/personnages/`. Ne jamais livrer à la place une image ou une vidéo générée d'un humain ou d'un cochon quelconque.
 
 1. README.md et docs/workflow-production.md : méthode retenue et statut réel.
@@ -23,3 +25,7 @@ Documenter chaque essai : prompt exact, paramètres, inputs, devis/coût, job, r
 Pour modifier la compétence portable, éditer skills/porkonia-video-direction/ ; garder ses références et les docs cohérentes. Ne pas y enregistrer de secrets, tokens ou URLs de téléchargement temporaires.
 
 Faire valider le storyboard et tester une animatique avec son provisoire avant les vidéos payantes, sauf délégation. Choisir les coupes selon les événements réels ; contrôler causalité, géographie et conclusion sur le film assemblé. Ne pas confondre recherche, préférence pour une route de voix et validation de chaque prise.
+
+**Passation en cours (18 déc. 2026)** : animer les 56 images de « Casa déraille » avec Kling (connecteur Kling de ChatGPT) puis remonter le clip avec le même montage et le même filtre : tout est dans `docs/passation-kling-casa-deraille.md`.
+
+**Passation (18 déc. 2026, 20 h 30)** : l'intro, le titre de la musique et l'outro de « Casa déraille » passent à ChatGPT : `docs/passation-titre-outro-casa-deraille.md`.

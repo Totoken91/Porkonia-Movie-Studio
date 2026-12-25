@@ -6,6 +6,7 @@ Le moteur léger du skill « porkonia-3d » : une scène = un fichier `.c` qui i
 |---|---|
 | `p3d.h` | Le moteur (maths, primitives, cochon couronné, lettres géantes, textures, ombres, reflets, boucle de rendu) |
 | `pigspin.c` | Le cochon des titrages Canal Pork (96 vues qui tournent, `pig.rgba`) |
+| `pigchrome.c` | Le cochon CHROME du rendu digicam (même cochon, corps en chrome miroir, couronne d'or ; `pig_chrome.rgba.gz`, 17 déc. 2026). Les titrages ne l'utilisent plus depuis le 18 déc. (passés en Frutiger Aero) : il reste dans le logo de l'écran de veille |
 | `martin_dn.h` | L'adaptateur qui fait tourner **Martin Plaisir** (le Danseur du moteur du film : `../danseur.h`, `../danseur_mat.h`, tels quels) dans p3d |
 | `ml_dance.h` | Sa danse souple de 32 temps : **copie** de `ml_dance` dans `../clip_shade.c` (garder les deux pareilles) |
 | `ml_sexy.h` | Sa danse « archi sexy » devant l'anneau (26 temps, 22 nov. 2026) |
