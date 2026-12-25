@@ -51,3 +51,11 @@ Le dossier [moteur-3d/](moteur-3d/README.md) contient le moteur de rendu écrit 
 ## Biscuit et le garage (assets 3D)
 
 Le dossier [assets-3d/la-repet/](assets-3d/la-repet/README.md) contient Biscuit et son groupe, leurs instruments, le garage et les sons de La Répèt', en `.glb` importables dans Blender : musiciens déjà animés, visage réglable, boucle audio et script qui filme la scène en 4:3.
+
+## Intro tapisserie brodée (film de Sofiane Douzi)
+
+Le dossier [intro-tapisserie/](intro-tapisserie/README.md) contient l'intro de 2 min 23 façon tapisserie de Bayeux, entièrement calculée en code : moteur de broderie, tribunal en 3D, version cinéma 60 i/s, voix, musiques, bruitages et mixage. `bash intro-tapisserie/reprise.sh` remonte l'atelier. Les vidéos finales ne sont pas dans le dépôt.
+
+## Remise de médaille de Maman Boule
+
+Le dossier [medaille-maman-boule/](medaille-maman-boule/README.md) contient les sources 3D, le son et le montage 3000 de la remise de médaille. C'est le modèle à reprendre pour une autre médaille réaliste.
