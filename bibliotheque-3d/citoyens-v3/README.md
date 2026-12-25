@@ -23,12 +23,19 @@ Les images fixes de `apercus/` viennent de la première version, sculptée direc
 
 ![Les trois](apercus/ensemble-vhs.jpg)
 
-## Deuxième lot (images à valider par Kenny)
+## Deuxième et troisième lots (images à valider par Kenny)
 
-Le cuisinier (un champignon), le pépé au béret (un point d'interrogation), le punk à crête (un V).
-`lot2.py` les sculpte, `joue2.py` les fait jouer, `groupe.py` les photographie à la taverne, **sans filtre VHS** : Kenny juge les personnages sans filtre pendant la création.
+Deuxième lot : le cuisinier (un champignon), le pépé au béret (un point d'interrogation), le punk à crête (un V).
+Troisième lot : l'enfant (une ampoule), la citoyenne aux longs cheveux (une cloche), le notable (un œuf sur pattes).
+`lotN.py` les sculpte, `joueN.py` les fait jouer, `groupe.py` les photographie à la taverne, **sans filtre VHS** : Kenny juge les personnages sans filtre pendant la création.
 
-    for n in cuisinier pepe punk; do FIN=.85 python lot2.py $n /tmp/b/$n.blend; done
-    python groupe.py /tmp/b /tmp/photos ensemble,cuisinier,pepe,punk 1152 32
+    for n in enfant chevelue notable; do FIN=.85 python lot3.py $n /tmp/b/$n.blend; done
+    python controle.py /tmp/b/enfant.blend enfant joue3 /tmp/enfant.jpg .5 lot3
+    python groupe.py 3 /tmp/b /tmp/photos ensemble,enfant,chevelue,notable 1152 32
+
+## Contrôle qualité, avant de montrer un personnage
+
+`controle.py` signale les pièces qui ne touchent rien (`FLOTTE`) et les chapeaux mal assis (`ASSISES` dans chaque lot), puis fait une planche : le corps sous cinq angles, la tête sous cinq angles. La planche se regarde vraiment : les pièces qui se traversent, un objet dans le mauvais sens ou un sourcil décollé de profil ne se voient que là. À faire à l'instant exact de la photo, car une pose peut faire percer une main ou un menton.
 
 ![Le deuxième lot](apercus/lot2-ensemble.jpg)
+![Le troisième lot](apercus/lot3-ensemble.jpg)

@@ -17,11 +17,11 @@ def serveur(t, ou=(0, 0, 0), lacet=-90, cadence=1.55, regard=(38, 2), peur=1.):
     for n, k, d in (('R', -1, 0), ('L', 1, .5)):
         x = (p + d) % 1      # 0 : pied devant ; .5 : pied derrière ; puis il revient genou haut
         y = -.45 * C(x); z = (.12 + .24 * C(x) ** 2) if x < .5 else (.40 + .06 * -S(x) if x < .75 else .36 + .10 * -S(x)); f['pied.' + n] = dict(p=(k * .065, y, z), rx=(-28 * C(x) + 8 if x < .5 else 60 - 75 * lis(.6, 1, x)), genou=(0, -1, .25))
-    g = S(p); bal = S(2 * p + .15); pl = (-.17 + .015 * S(p), -.22, 1.79 + haut * .6 + .012 * bal); inc = (6 * bal, 9 * S(p + .2), 0); q = p % 1
+    g = S(p); bal = S(2 * p + .15); pl = (-.17 + .015 * S(p), -.22, 1.85 + haut * .6 + .012 * bal); inc = (6 * bal, 9 * S(p + .2), 0); q = p % 1
     ch = {f'chope{i}': ((8 * S(2 * p + i * .3), 6 * S(p + i * .2), 0), (.022 * S(p + .1 + i * .13), .020 * S(2 * p + i * .21), .010 * max(S(2 * p + i * .1), 0))) for i in range(3)}
     return dict(ou=ou, lacet=lacet, bassin=(17, 0, 10 * C(p)), bassin_d=(0, 0, haut), buste=(15 + 4 * C(2 * p), 0, -16 * C(p)), tete=(-24 + 5 * C(2 * p + .1), 0, 16), tete_d=(0, -.04, .015 * C(2 * p + .12)), **f,
-        **{'main.R': dict(p=(pl[0] + .02, pl[1] + .02, pl[2] - .165), vers=(0, 0, 1), dos=(-.3, .9, 0), coude=(-1, .4, -.3)), 'main.L': dict(p=(.34, .05 - .42 * C(p), 1.05 + .16 * abs(C(p))), vers=(.35, -.5 * C(p) + .25, .5), dos=(.6, .5, .5), coude=(.6, 1, -.3))},
-        plateau=(pl, inc), ouvre=clin(t, (1.3, 3.6), .12) * 1.3, regard=(regard[0], regard[1]), machoire=8 + 7 * S(2 * p) + 4 * peur, sourcils=(.012 + .008 * S(2 * p), -12), autres=dict(ch, tablier=((-24 - 20 * abs(C(p)), 0, 8 * C(p)), (0, 0, 0)), canotier=((-22 - 8 * S(2 * p), 6, 0), (.06, .36 + .03 * S(p), .02 + .05 * C(2 * p + .25))), gouttes=((0, 0, 0), (.02 * q, .16 * (2 * p % 1), .05 * S(p % .5)))))
+        **{'main.R': dict(p=(pl[0] + .02, pl[1] + .02, pl[2] - .222), vers=(0, 0, 1), dos=(-.3, .9, 0), coude=(-1, .4, -.3)), 'main.L': dict(p=(.34, .05 - .42 * C(p), 1.05 + .16 * abs(C(p))), vers=(.35, -.5 * C(p) + .25, .5), dos=(.6, .5, .5), coude=(.6, 1, -.3))},
+        plateau=(pl, inc), ouvre=clin(t, (1.3, 3.6), .12) * 1.3, regard=(regard[0], regard[1]), machoire=8 + 7 * S(2 * p) + 4 * peur, sourcils=(.004 + .006 * S(2 * p), -12), autres=dict(ch, tablier=((-24 - 20 * abs(C(p)), 0, 8 * C(p)), (0, 0, 0)), canotier=((-22 - 8 * S(2 * p), 6, 0), (.06, .36 + .03 * S(p), .02 + .05 * C(2 * p + .25))), gouttes=((0, 0, 0), (.02 * q, .16 * (2 * p % 1), .05 * S(p % .5)))))
 def chanteuse(t, ou=(0, 0, 0), lacet=0, note=0., ferme=1.):
     """Elle se dandine, puis tient la note (note de 0 à 1) : bras au ciel, choucroute qui tremble."""
     p = t / 1.2; v = S(t * 6.2) * note; b = S(p); syl = .5 + .5 * S(t * 2.6) * (1 - note); m = 6 + 13 * note - 24 * (1 - note) * (1 - syl) * .8 + 3 * v

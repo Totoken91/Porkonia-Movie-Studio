@@ -23,7 +23,7 @@ def prise(PO, EC, k):
 def oreilles_os(b, t, z):
     """Les oreilles suivent leur os, avec un raccord doux à la racine."""
     for n, k in (('R', -1), ('L', 1)): os_neuf('oreille.' + n, 'tete', V(b[0] * k, b[1], b[2]) + V(*t), V(b[0] * k * 1.5, b[1], b[2] + .03) + V(*t))
-    def f(v): q = v - V(*t); d = lisse(abs(b[0]) + .01, abs(b[0]) + .01 + z, np.abs(q[:, 0])) * (q[:, 2] > b[2] - .12); return {'tete': 1 - d, 'oreille.R': d * (q[:, 0] < 0), 'oreille.L': d * (q[:, 0] > 0)}
+    def f(v): q = v - V(*t); d = lisse(abs(b[0]) + .01, abs(b[0]) + .01 + z, np.abs(q[:, 0])) * lisse(b[2] - .16, b[2] - .05, q[:, 2]); return {'tete': 1 - d, 'oreille.R': d * (q[:, 0] < 0), 'oreille.L': d * (q[:, 0] > 0)}
     return f
 def garde():
     R = np.eye(3); t = V(0, -.03, 1.02); A3 = ((.27, .02, .90), (.46, .04, .71), (.60, -.02, .51)); J3 = ((.16, 0, .36), (.185, -.02, .245), (.20, -.01, .13)); corps(*A3, *J3, .36, .50, (0, .0, .95)); TR = fondu('bassin', 'buste', .38, .72); lier(TR); H, TE, SOM = '#23407E', '#E99A8E', '#7A3B1E'; pm = peau_mat('g'); drap = pate('drap', H); fonce = pate('drap-fonce', '#1A2F60'); noir = uni('botte', '#1B1718', .28, 0, .5); rouge = pate('rouge', '#B3262B'); or_ = uni('or', '#E0AE45', .25, 1.); poil = pate('poil-g', SOM, rug=.7)
@@ -38,19 +38,19 @@ def garde():
         for x in (-.10, .16): p, n = sur(veste, (x * (1 - .10 * i), -.7, z), (0, 1, 0)); bouton(f'b{i}{x}', p, n, .021, or_)
     # les jambes, courtes, et les bottes
     for n, k in (('R', -1), ('L', 1)):
-        J = cote(J3, k); lier(membre('cuisse.' + n, 'tibia.' + n, *J, .05)); tube(f'jambe{n}', [(k * .16, 0, .36), J[1], (k * .20, -.01, .13)], [.15, .135, .11], fonce, f2=lambda P, d: d - .005 * np.sin(P[:, 2] * 130 + 5 * P[:, 0])); lier('pied.' + n); s = k; piece(f'botte{n}', lambda P: smax(smin(boudin(P, [(s * .20, .0, .20), (s * .205, .0, .08)], [.112, .10]), ell(P, (s * .235, -.10, .055), (.105, .17, .085)), .06), -P[:, 2], .01), (s * .22 - .16, -.31, -.01), (s * .22 + .16, .15, .33), .006, noir, None, 12000)
+        J = cote(J3, k); lier(membre('cuisse.' + n, 'tibia.' + n, *J, .05)); tube(f'jambe{n}', [(k * .16, 0, .36), J[1], (k * .20, -.01, .13)], [.15, .130, .090], fonce, f2=lambda P, d: d - .005 * np.sin(P[:, 2] * 130 + 5 * P[:, 0])); lier('pied.' + n); s = k; piece(f'botte{n}', lambda P: smax(smin(boudin(P, [(s * .20, .0, .20), (s * .205, .0, .08)], [.124, .108]), ell(P, (s * .235, -.10, .055), (.105, .17, .085)), .06), -P[:, 2], .01), (s * .22 - .16, -.31, -.01), (s * .22 + .16, .15, .33), .006, noir, None, 12000)
         L = cote(A3, k); a, b = np.array(L[1]), np.array(L[2]); u = unit(b - a); lier(membre('bras.' + n, 'avant_bras.' + n, *L, .07)); tube('manche' + n, L, [.115, .100, .083], drap, f2=lambda P, d: d - plis(P, L, .26, .09, .007)); tube('revers' + n, [b - u * .03, b + u * .06], [.090, .094], rouge, f2=lambda P, d: smax(d, np.abs((P - b) @ V(*u)) - .030, .008))
         q, vv, dd, E = prise(A3[2], A3[1], k); lier('main.' + n); main('main' + n, q + u * .01, vv, dd, (None, pm), (TE, CORNE), .40, .95 if k > 0 else .7, 1.5)
     # le saucisson tient dans la main gauche, en travers des doigts
     q, _, _, E = prise(A3[2], A3[1], 1); g = lambda x, y, z: V(*q) + E @ V(x, y, z); lier('main.L'); sau = pate('saucisson', '#8C4136', rug=.6); S = [g(-.22, -.068, .115), g(-.03, -.070, .118), g(.12, -.068, .118), g(.32, -.062, .112)]; tube('saucisson', S, [.040, .052, .053, .038], sau, .004, f2=lambda P, d: d + .003 * np.maximum(np.abs(np.sin(abscisse(P, S) * 70)), 0) ** 8)
     fic = pate('ficelle', '#E8DCC0'); [tube(f'fic{i}', [a, b], [.012, .010], fic, .0025) for i, (a, b) in enumerate(((g(-.25, -.068, .115), g(-.30, -.070, .113)), (g(.35, -.062, .112), g(.40, -.058, .110))))]; lier(TR)
-    for s in (-1, 1): piece(f'epaulette{s}', lambda P: smax(ell(P, (s * .285, .01, .985), (.115, .10, .032), rot('y', s * 24)), -.0 * P[:, 0] - 1, .001), (s * .28 - .15, -.12, .88), (s * .28 + .15, .14, 1.07), .005, or_, None, 6000)
+    for s in (-1, 1): piece(f'epaulette{s}', lambda P: smax(ell(P, (s * .285, .01, .985), (.118, .104, .042), rot('y', s * 24)), -.0 * P[:, 0] - 1, .001), (s * .28 - .15, -.12, .88), (s * .28 + .15, .14, 1.07), .005, or_, None, 6000)
     piece('col', lambda P: smax(np.abs(np.hypot(P[:, 0] / 1.15, P[:, 1] + .02) - .185) - .016, np.abs(P[:, 2] - .93 + .10 * P[:, 1]) - .045, .02), (-.3, -.3, .88), (.3, .25, 1.08), .005, rouge, None, 9000)
     # la tête : des bajoues plus larges que le crâne, le groin court et énorme
     lier(oreilles_os((.17, .03, .20), t, .06))
     oD, iD = oreille((.17, .03, .20), (.95, -.1, .16), (.1, -1, -.55), .235, .095, .55, 1.6, .5, .024); oG, iG = oreille((-.17, .03, .20), (-.95, -.1, .24), (-.1, -1, -.5), .235, .095, .50, 1.6, .5, .024)
     def tete(P):
-        d = ell(P, (0, .02, .14), (.185, .175, .175)); d = smin(d, smin(ell(P, (-.145, -.045, .015), (.135, .135, .115)), ell(P, (.145, -.045, .015), (.135, .135, .115)), .05), .07); d = smin(d, ell(P, (0, -.03, -.075), (.21, .16, .085)), .03)
+        d = ell(P, (0, .02, .14), (.185, .175, .175)); d = smin(d, ell(P, (.005, .0, .25), (.162, .148, .130)), .04); d = smin(d, smin(ell(P, (-.145, -.045, .015), (.135, .135, .115)), ell(P, (.145, -.045, .015), (.135, .135, .115)), .05), .07); d = smin(d, ell(P, (0, -.03, -.075), (.21, .16, .085)), .03)
         g = boudin(P, [(0, -.10, .075), (0, -.225, .07)], [.12, .098]); d = smin(d, g, .05); d = smin(d, ell(P, (0, -.262, .078), (.125, .045, .098), rot('x', -8)), .02); d = smin(smin(d, oD(P), .03), oG(P), .03)
         for s in (-1, 1): d = smax(d, -ell(P, (s * .043, -.312, .083), (.021, .05, .034), rot('y', s * 12)), .012)
         return d
@@ -78,7 +78,7 @@ def serveur():
     R = np.eye(3); t = V(0, -.03, 1.53); TE = '#F5BFB2'; pm = peau_mat('s'); blanc = pate('chemise', '#F1EBDD'); gilet = pate('gilet', '#8E1F2B'); nr = pate('pantalon', '#27242C'); tab = pate('tablier', '#F4EEE2'); poil = pate('poil-s', '#D9822B', rug=.7); corne = pate('sabot', CORNE, rug=.35)
     A3 = ((.105, 0, 1.17), (.29, .02, .98), (.45, -.02, .78)); J3 = ((.055, 0, .74), (.072, -.02, .43), (.078, .0, .12)); corps(*A3, *J3, .76, .84, (0, -.01, 1.42)); TR = fondu('bassin', 'buste', .74, .98); lier(TR)
     TT = lambda P: smin(boudin(P, [(0, 0, .74), (0, .005, .90), (0, 0, 1.06), (0, 0, 1.18)], [.112, .108, .112, .100]), ell(P, (0, -.02, .87), (.125, .135, .11)), .06)
-    piece('torse', TT, (-.22, -.25, .60), (.22, .22, 1.34), .0055, blanc, None, 20000); piece('gilet', lambda P: smax(TT(P) - .010, np.maximum(P[:, 2] - 1.19 - .9 * np.maximum(P[:, 1], -.3) * .5, .76 - P[:, 2]), .012), (-.22, -.25, .62), (.22, .22, 1.34), .0055, gilet, None, 20000); lier('bassin'); piece('culotte', lambda P: ell(P, (0, 0, .74), (.125, .115, .085)), (-.2, -.2, .6), (.2, .2, .9), .0055, nr, None, 9000)
+    piece('torse', lambda P: smax(TT(P), .745 - P[:, 2], .01), (-.22, -.25, .60), (.22, .22, 1.34), .0055, blanc, None, 20000); piece('gilet', lambda P: smax(TT(P) - .010, np.maximum(P[:, 2] - 1.19 - .9 * np.maximum(P[:, 1], -.3) * .5, .76 - P[:, 2]), .012), (-.22, -.25, .62), (.22, .22, 1.34), .0055, gilet, None, 20000); lier('bassin'); piece('culotte', lambda P: ell(P, (0, 0, .74), (.125, .115, .085)), (-.2, -.2, .6), (.2, .2, .9), .0055, nr, None, 9000)
     lier(fondu('buste', 'tete', 1.20, 1.44)); tube('cou', [(0, 0, 1.18), (0, .0, 1.32), (0, -.02, 1.47)], [.058, .050, .060], pm, col=lambda v: {'c_peau': base(v, TE)}); lier('buste'); nd = pate('noeud', '#1E1B22')
     for k in (-1, 1): c = V(k * .038, -.100, 1.195); piece(f'np{k}', lambda P: ell(P, c, (.040, .020, .028), rot('y', k * -14)), c - .1, c + .1, .003, nd, None, 4000)
     for n, k in (('R', -1), ('L', 1)):
@@ -92,9 +92,9 @@ def serveur():
     al = uni('etain', '#C9CDD2', .25, 1.); pc = V(*PLAT); os_neuf('plateau', 'racine', pc); lier('plateau'); piece('plateau', lambda P: (lambda q: smax(np.minimum(np.abs(q[:, 2]) - .006, np.maximum(np.abs(np.hypot(q[:, 0], q[:, 1]) - .222) - .007, np.abs(q[:, 2] - .012) - .016)), np.hypot(q[:, 0], q[:, 1]) - .229, .003))(P - pc), pc - .27, pc + .27, .0045, al, None, 14000)
     # la tête : une poire couchée, un groin interminable, les yeux qui sortent
     os_neuf('machoire', 'tete', V(0, -.05, -.05) + t); OO = oreilles_os((.075, .07, .16), t, .05)
-    def tb(v): q = v - V(*t); w = lisse(-.050, -.088, q[:, 2]) * lisse(-.06, -.13, q[:, 1]); d = OO(v); d['tete'] = d['tete'] * (1 - w); d['machoire'] = w; return d
+    def tb(v): q = v - V(*t); w = lisse(-.030, -.100, q[:, 2]) * lisse(-.03, -.17, q[:, 1]); d = OO(v); d['tete'] = d['tete'] * (1 - w); d['machoire'] = w; return d
     lier(tb)
-    oD, iD = oreille((.075, .07, .16), (.40, .95, .30), (.8, -.4, .3), .30, .070, .30, 1.4, .35, .017); oG, iG = oreille((-.075, .07, .16), (-.42, .95, .52), (-.8, -.4, .4), .30, .070, .20, 1.4, .35, .017); GR = [(0, -.05, .02), (0, -.18, .0), (0, -.31, .005), (0, -.37, .015)]
+    oD, iD = oreille((.075, .07, .16), (.40, .95, .30), (.8, -.4, .3), .30, .070, .30, 1.4, .35, .017); oG, iG = oreille((-.075, .07, .16), (-.42, .95, .42), (-.8, -.4, .4), .26, .070, .20, 1.4, .35, .017); GR = [(0, -.05, .02), (0, -.18, .0), (0, -.31, .005), (0, -.37, .015)]
     def tete(P):
         d = ell(P, (0, .02, .075), (.118, .135, .145)); d = smin(d, boudin(P, GR, [.095, .070, .058, .060]), .06); d = smin(d, ell(P, (0, -.395, .02), (.076, .030, .066), rot('x', -14)), .015); d = smin(d, boudin(P, [(0, -.02, -.055), (0, -.14, -.095), (0, -.235, -.095)], [.075, .050, .036]), .025); d = smin(smin(d, oD(P), .02), oG(P), .02)
         d = smax(d, -ell(P, (0, -.225, -.065), (.040, .085, .022), rot('x', 10)), .010)
@@ -122,7 +122,7 @@ def chanteuse():
     R = np.eye(3); t = V(0, -.02, .70); A3 = ((.23, -.03, .57), (.39, -.03, .47), (.54, -.10, .38)); J3 = ((.12, -.02, .24), (.128, -.035, .15), (.13, -.02, .06)); corps(*A3, *J3, .24, .30, (0, .0, .66)); os_neuf('jupe', 'bassin', (0, 0, .40)); lier(lambda v: (lambda w: {'jupe': w, 'buste': 1 - w})(lisse(.44, .16, v[:, 2]))); TE = '#F29C9B'; pm = peau_mat('c'); robe = pate('robe', '#C8202F', pois=('#FBF3E4', .088)); uniR = pate('robe-unie', '#C8202F'); blanc = pate('creme', '#FBF3E4'); poil = pate('poil-c', '#F0C04A', rug=.55); corne = uni('vernis', '#8E1420', .2, 0, 1.); noir = uni('noir', '#1A1416', .4)
     def robef(P, e=0):
         th = np.arctan2(P[:, 0], -P[:, 1]); z = P[:, 2]; k = lisse(.40, .15, z); r = .335 * np.sqrt(np.clip(1 - ((z - .36) / .36) ** 2, .0, 1)); r = np.where(z < .40, .333 + .075 * k, r); r = r + k * .026 * np.sin(th * 9 + .6); return smax((np.hypot(P[:, 0], P[:, 1]) - r - e) * .75, np.maximum(.155 + .018 * np.sin(th * 9 + 2) - z, z - .70), .03)
-    def qr(v): th = np.arctan2(v[:, 0], -v[:, 1]); return {'q': np.stack([th * .352, v[:, 2] + .0 * th, 0 * th], 1)}
+    def qr(v): th = np.arctan2(v[:, 0], -v[:, 1]); return {'q': np.stack([th * .35014, v[:, 2] + .0 * th, 0 * th], 1)}
     piece('robe', robef, (-.47, -.47, .10), (.47, .47, .74), .006, robe, qr, 45000)
     piece('jupon', lambda P: smax(np.abs(robef(P + V(0, 0, .030)) + .022) - .012, P[:, 2] - .20, .004), (-.47, -.47, .08), (.47, .47, .24), .006, blanc, None, 20000)
     for n, k in (('R', -1), ('L', 1)):
@@ -152,15 +152,15 @@ def chanteuse():
     for s in (-1, 1):
         lier('paup.' + 'RL'[s > 0]); cx = V(s * .078, -.143, .215 - .14 * .057 + .004)
         for i, (a, l) in enumerate(((-.05, .034), (.40, .040), (.85, .042))): d_ = V(s * np.sin(a), -np.cos(a), 0); p0 = cx + d_ * .063; pp(f'cil{s}{i}', [p0, p0 + d_ * l * .55 + V(0, 0, .004), p0 + d_ * l * .9 + V(0, 0, .018)], [.0065, .006, .0025], noir)
-        lier('sourc.' + 'RL'[s > 0])
-        pp(f'sour{s}', [(s * .035, -.180, .318), (s * .085, -.172, .345), (s * .140, -.125, .325)], [.008, .011, .005], pate('sourcil', '#8A5A1E')); lier('tete'); pp(f'boucle{s}', [(s * .19, -.075, .21), (s * .235, -.10, .15), (s * .215, -.13, .10), (s * .185, -.125, .125)], [.034, .032, .024, .012]); c = V(s * .235, -.075, .065); piece(f'bo{s}', lambda P: boule(P, c, .026), c - .04, c + .04, .003, uni('perle', '#FFF3DE', .2, 0, 1.), None, 3000, **bb)
+        lier('tete'); pp(f'boucle{s}', [(s * .19, -.075, .21), (s * .235, -.10, .15), (s * .215, -.13, .10), (s * .185, -.125, .125)], [.034, .032, .024, .012]); c = V(s * .235, -.075, .065); piece(f'bo{s}', lambda P: boule(P, c, .026), c - .04, c + .04, .003, uni('perle', '#FFF3DE', .2, 0, 1.), None, 3000, **bb)
     # la choucroute, montée en spirale : elle plie
     lier(lambda v: (lambda w: {'chou': w, 'tete': 1 - w})(lisse(.36, .62, v[:, 2] - t[2])))
     def chou(P):
         z = P[:, 2]; th = np.arctan2(P[:, 0], -P[:, 1] + .05); d = ell(P, (0, .055, .30), (.218, .185, .155)); d = smin(d, ell(P, (.0, .065, .46), (.180, .160, .155)), .07); d = smin(d, ell(P, (.012, .07, .60), (.115, .108, .100)), .06); s = np.sin(th + z * 34); return d + .017 * np.abs(s) ** .6 * -1 + .012 + .003 * np.sin(th * 11 + z * 34 * 11 * .3)
-    piece('chou', chou, (-.27, -.18, .12), (.27, .29, .76), .0045, poil, None, 45000, **bb); pp('frange', [(-.165, -.115, .30), (-.05, -.175, .372), (.09, -.160, .372), (.185, -.085, .29)], [.030, .055, .050, .022], f2=lambda P, d: d - .004 * np.sin((P[:, 2] - P[:, 1]) * 190)); 
+    piece('chou', chou, (-.27, -.18, .12), (.27, .29, .76), .0045, poil, None, 45000, **bb); pp('frange', [(-.165, -.095, .30), (-.05, -.146, .366), (.09, -.134, .366), (.185, -.068, .29)], [.030, .055, .050, .022], f2=lambda P, d: d - .004 * np.sin((P[:, 2] - P[:, 1]) * 120)); 
     piece('bandeau', lambda P: smax(chou(P) - .012, np.abs(P[:, 2] - .425 + .25 * P[:, 1]) - .022, .006), (-.27, -.2, .30), (.27, .30, .55), .0045, uniR, None, 14000, **bb)
-    for s in (-1, 1): c = V(-.12 + s * .042, -.105, .475 + s * .012); piece(f'nd{s}', lambda P: ell(P, c, (.050, .022, .034), rot('y', -20)), c - .07, c + .07, .0035, uniR, None, 4000, **bb)
+    for s in (-1, 1): c = V(-.115 + s * .042, -.090, .475 + s * .012); piece(f'nd{s}', lambda P: ell(P, c, (.050, .022, .034), rot('y', -20)), c - .07, c + .07, .0035, uniR, None, 4000, **bb)
+ASSISES = dict(garde=[('kepi', 'tete'), ('visiere', 'tete')], chanteuse=[('chou', 'tete')])
 PERSOS = dict(garde=garde, serveur=serveur, chanteuse=chanteuse)
 def fabriquer(nom):
     PERSOS[nom](); a = squelette(nom); bpy.context.view_layer.update(); from mathutils import Matrix
