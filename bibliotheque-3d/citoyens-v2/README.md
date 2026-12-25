@@ -1,5 +1,7 @@
 # Les porko-citoyens refaits
 
+![Les 47](apercus/planche-citoyens.jpg)
+
 Look choisi par Kenny le 25 décembre 2026 : **Cinéma** pour tout le monde, **Vrai cochon** pour quelques rares moches.
 Même squelette, mêmes mouvements et mêmes expressions que les anciens : les scènes déjà écrites avec `charger.py` marchent sans changement.
 
@@ -12,6 +14,7 @@ Même squelette, mêmes mouvements et mêmes expressions que les anciens : les s
 | `voir.py`, `foule.py` | photo d'un citoyen en action, ou rangée de plusieurs |
 | `formes.py`, `matieres.py`, `corps.py`, `garde_robe.py`, `coiffes.py` | les outils de sculpture, les matières, le corps, les habits, les cheveux et chapeaux |
 | `../poils.py` | fait pousser cheveux, duvet et fourrure au chargement |
+| `portraits.py`, `planche.py` | les portraits, puis la planche et le passage en VHS |
 | `looks/` | les trois looks proposés avant le choix |
 
 Il faut `pip install bpy numpy scipy scikit-image fast-simplification`. Compter environ une minute et demie par citoyen sur un cœur.
