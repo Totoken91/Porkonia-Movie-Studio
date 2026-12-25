@@ -855,10 +855,10 @@
 {
 "nom": "chanteuse",
 "categorie": "personnages",
-"fichier": "personnages/chanteuse.glb",
-"triangles": 15628,
-"hauteur": 1.5,
-"octets": 2428344,
+"fichier": "personnages/chanteuse.blend",
+"triangles": 122272,
+"hauteur": 1.58,
+"octets": 4464646,
 "actions": [
 {
 "nom": "attente",
@@ -902,10 +902,10 @@
 {
 "nom": "citoyen-beret",
 "categorie": "personnages",
-"fichier": "personnages/citoyen-beret.glb",
-"triangles": 15800,
-"hauteur": 1.53,
-"octets": 2389880,
+"fichier": "personnages/citoyen-beret.blend",
+"triangles": 172641,
+"hauteur": 1.48,
+"octets": 5926857,
 "actions": [
 {
 "nom": "attente",
@@ -949,10 +949,10 @@
 {
 "nom": "citoyen-court",
 "categorie": "personnages",
-"fichier": "personnages/citoyen-court.glb",
-"triangles": 15792,
-"hauteur": 1.53,
-"octets": 2512164,
+"fichier": "personnages/citoyen-court.blend",
+"triangles": 146135,
+"hauteur": 1.58,
+"octets": 5022202,
 "actions": [
 {
 "nom": "attente",
@@ -996,10 +996,10 @@
 {
 "nom": "citoyen-salopette",
 "categorie": "personnages",
-"fichier": "personnages/citoyen-salopette.glb",
-"triangles": 15802,
-"hauteur": 1.56,
-"octets": 2617340,
+"fichier": "personnages/citoyen-salopette.blend",
+"triangles": 157348,
+"hauteur": 1.63,
+"octets": 5326173,
 "actions": [
 {
 "nom": "attente",
@@ -1043,10 +1043,10 @@
 {
 "nom": "citoyen-tablier",
 "categorie": "personnages",
-"fichier": "personnages/citoyen-tablier.glb",
-"triangles": 15792,
-"hauteur": 1.57,
-"octets": 2575168,
+"fichier": "personnages/citoyen-tablier.blend",
+"triangles": 161000,
+"hauteur": 1.51,
+"octets": 5666811,
 "actions": [
 {
 "nom": "attente",
@@ -1090,10 +1090,10 @@
 {
 "nom": "citoyenne-longs-cheveux",
 "categorie": "personnages",
-"fichier": "personnages/citoyenne-longs-cheveux.glb",
-"triangles": 15802,
-"hauteur": 1.5,
-"octets": 2443840,
+"fichier": "personnages/citoyenne-longs-cheveux.blend",
+"triangles": 134661,
+"hauteur": 1.58,
+"octets": 4820621,
 "actions": [
 {
 "nom": "attente",
@@ -1137,10 +1137,10 @@
 {
 "nom": "citoyenne-pois",
 "categorie": "personnages",
-"fichier": "personnages/citoyenne-pois.glb",
-"triangles": 15628,
-"hauteur": 1.5,
-"octets": 2726888,
+"fichier": "personnages/citoyenne-pois.blend",
+"triangles": 161886,
+"hauteur": 1.58,
+"octets": 5654214,
 "actions": [
 {
 "nom": "attente",
@@ -1408,10 +1408,10 @@
 {
 "nom": "crete-rose",
 "categorie": "personnages",
-"fichier": "personnages/crete-rose.glb",
-"triangles": 15802,
-"hauteur": 1.58,
-"octets": 2299332,
+"fichier": "personnages/crete-rose.blend",
+"triangles": 140006,
+"hauteur": 1.45,
+"octets": 5105920,
 "actions": [
 {
 "nom": "attente",
@@ -1455,10 +1455,10 @@
 {
 "nom": "cuisinier-toque",
 "categorie": "personnages",
-"fichier": "personnages/cuisinier-toque.glb",
-"triangles": 15802,
-"hauteur": 1.53,
-"octets": 2444708,
+"fichier": "personnages/cuisinier-toque.blend",
+"triangles": 152774,
+"hauteur": 1.59,
+"octets": 5139675,
 "actions": [
 {
 "nom": "attente",
@@ -1502,10 +1502,10 @@
 {
 "nom": "danseur-canotier",
 "categorie": "personnages",
-"fichier": "personnages/danseur-canotier.glb",
-"triangles": 15676,
-"hauteur": 1.59,
-"octets": 2371428,
+"fichier": "personnages/danseur-canotier.blend",
+"triangles": 170292,
+"hauteur": 1.67,
+"octets": 5918116,
 "actions": [
 {
 "nom": "attente",
@@ -1549,10 +1549,10 @@
 {
 "nom": "dj-viteau",
 "categorie": "personnages",
-"fichier": "personnages/dj-viteau.glb",
-"triangles": 15698,
-"hauteur": 1.68,
-"octets": 2592728,
+"fichier": "personnages/dj-viteau.blend",
+"triangles": 148330,
+"hauteur": 1.77,
+"octets": 4966148,
 "actions": [
 {
 "nom": "attente",
@@ -1596,10 +1596,10 @@
 {
 "nom": "enfant-1",
 "categorie": "personnages",
-"fichier": "personnages/enfant-1.glb",
-"triangles": 15732,
-"hauteur": 1.08,
-"octets": 2358936,
+"fichier": "personnages/enfant-1.blend",
+"triangles": 154818,
+"hauteur": 1.04,
+"octets": 5281918,
 "actions": [
 {
 "nom": "attente",
@@ -1643,10 +1643,10 @@
 {
 "nom": "enfant-2",
 "categorie": "personnages",
-"fichier": "personnages/enfant-2.glb",
-"triangles": 15677,
-"hauteur": 1.26,
-"octets": 2328228,
+"fichier": "personnages/enfant-2.blend",
+"triangles": 137114,
+"hauteur": 1.18,
+"octets": 4798112,
 "actions": [
 {
 "nom": "attente",
@@ -1690,10 +1690,10 @@
 {
 "nom": "fetard-bombers-noir",
 "categorie": "personnages",
-"fichier": "personnages/fetard-bombers-noir.glb",
-"triangles": 18000,
-"hauteur": 1.61,
-"octets": 2700768,
+"fichier": "personnages/fetard-bombers-noir.blend",
+"triangles": 136359,
+"hauteur": 1.63,
+"octets": 5025845,
 "actions": [
 {
 "nom": "attente",
@@ -1737,10 +1737,10 @@
 {
 "nom": "fetard-lunettes-rouge",
 "categorie": "personnages",
-"fichier": "personnages/fetard-lunettes-rouge.glb",
-"triangles": 17993,
-"hauteur": 1.54,
-"octets": 2528620,
+"fichier": "personnages/fetard-lunettes-rouge.blend",
+"triangles": 131775,
+"hauteur": 1.64,
+"octets": 4561613,
 "actions": [
 {
 "nom": "attente",
@@ -1784,10 +1784,10 @@
 {
 "nom": "fetard-robe-electrique",
 "categorie": "personnages",
-"fichier": "personnages/fetard-robe-electrique.glb",
-"triangles": 17965,
-"hauteur": 1.54,
-"octets": 2573028,
+"fichier": "personnages/fetard-robe-electrique.blend",
+"triangles": 124559,
+"hauteur": 1.64,
+"octets": 4572387,
 "actions": [
 {
 "nom": "attente",
@@ -1831,10 +1831,10 @@
 {
 "nom": "fetard-robe-fluo",
 "categorie": "personnages",
-"fichier": "personnages/fetard-robe-fluo.glb",
-"triangles": 17965,
-"hauteur": 1.54,
-"octets": 2434168,
+"fichier": "personnages/fetard-robe-fluo.blend",
+"triangles": 126659,
+"hauteur": 1.64,
+"octets": 4600998,
 "actions": [
 {
 "nom": "attente",
@@ -1878,10 +1878,10 @@
 {
 "nom": "fetard-robe-soleil",
 "categorie": "personnages",
-"fichier": "personnages/fetard-robe-soleil.glb",
-"triangles": 17998,
-"hauteur": 1.22,
-"octets": 2668956,
+"fichier": "personnages/fetard-robe-soleil.blend",
+"triangles": 127770,
+"hauteur": 1.23,
+"octets": 4644705,
 "actions": [
 {
 "nom": "attente",
@@ -1925,10 +1925,10 @@
 {
 "nom": "fetard-robe-violette",
 "categorie": "personnages",
-"fichier": "personnages/fetard-robe-violette.glb",
-"triangles": 17961,
+"fichier": "personnages/fetard-robe-violette.blend",
+"triangles": 125671,
 "hauteur": 1.64,
-"octets": 2388084,
+"octets": 4579071,
 "actions": [
 {
 "nom": "attente",
@@ -1972,10 +1972,10 @@
 {
 "nom": "fetard-satin-argent",
 "categorie": "personnages",
-"fichier": "personnages/fetard-satin-argent.glb",
-"triangles": 17994,
-"hauteur": 1.6,
-"octets": 2817936,
+"fichier": "personnages/fetard-satin-argent.blend",
+"triangles": 136642,
+"hauteur": 1.66,
+"octets": 4985973,
 "actions": [
 {
 "nom": "attente",
@@ -2019,10 +2019,10 @@
 {
 "nom": "fetard-satin-violet",
 "categorie": "personnages",
-"fichier": "personnages/fetard-satin-violet.glb",
-"triangles": 17998,
-"hauteur": 1.53,
-"octets": 3075504,
+"fichier": "personnages/fetard-satin-violet.blend",
+"triangles": 147166,
+"hauteur": 1.63,
+"octets": 5245692,
 "actions": [
 {
 "nom": "attente",
@@ -2066,10 +2066,10 @@
 {
 "nom": "fetard-treillis-afro",
 "categorie": "personnages",
-"fichier": "personnages/fetard-treillis-afro.glb",
-"triangles": 18000,
-"hauteur": 1.69,
-"octets": 2329500,
+"fichier": "personnages/fetard-treillis-afro.blend",
+"triangles": 125100,
+"hauteur": 1.61,
+"octets": 4418684,
 "actions": [
 {
 "nom": "attente",
@@ -2113,10 +2113,10 @@
 {
 "nom": "fetard-tshirt-jaune",
 "categorie": "personnages",
-"fichier": "personnages/fetard-tshirt-jaune.glb",
-"triangles": 17996,
-"hauteur": 1.71,
-"octets": 2377808,
+"fichier": "personnages/fetard-tshirt-jaune.blend",
+"triangles": 127099,
+"hauteur": 1.66,
+"octets": 4429759,
 "actions": [
 {
 "nom": "attente",
@@ -2160,10 +2160,10 @@
 {
 "nom": "fetard-tshirt-turquoise",
 "categorie": "personnages",
-"fichier": "personnages/fetard-tshirt-turquoise.glb",
-"triangles": 18000,
-"hauteur": 1.07,
-"octets": 2464580,
+"fichier": "personnages/fetard-tshirt-turquoise.blend",
+"triangles": 127099,
+"hauteur": 1.11,
+"octets": 4461954,
 "actions": [
 {
 "nom": "attente",
@@ -2207,10 +2207,10 @@
 {
 "nom": "fetard-veste-jean",
 "categorie": "personnages",
-"fichier": "personnages/fetard-veste-jean.glb",
-"triangles": 18000,
-"hauteur": 1.56,
-"octets": 2529192,
+"fichier": "personnages/fetard-veste-jean.blend",
+"triangles": 140975,
+"hauteur": 1.59,
+"octets": 5137487,
 "actions": [
 {
 "nom": "attente",
@@ -2254,10 +2254,10 @@
 {
 "nom": "garde-kepi",
 "categorie": "personnages",
-"fichier": "personnages/garde-kepi.glb",
-"triangles": 15800,
+"fichier": "personnages/garde-kepi.blend",
+"triangles": 153341,
 "hauteur": 1.55,
-"octets": 2408436,
+"octets": 5309279,
 "actions": [
 {
 "nom": "attente",
@@ -2301,10 +2301,10 @@
 {
 "nom": "gobelin-bleu",
 "categorie": "personnages",
-"fichier": "personnages/gobelin-bleu.glb",
-"triangles": 15704,
-"hauteur": 1.07,
-"octets": 2366596,
+"fichier": "personnages/gobelin-bleu.blend",
+"triangles": 148200,
+"hauteur": 0.98,
+"octets": 5223216,
 "actions": [
 {
 "nom": "attente",
@@ -2348,10 +2348,10 @@
 {
 "nom": "gobelin-ocre",
 "categorie": "personnages",
-"fichier": "personnages/gobelin-ocre.glb",
-"triangles": 15798,
-"hauteur": 1.01,
-"octets": 2381332,
+"fichier": "personnages/gobelin-ocre.blend",
+"triangles": 148093,
+"hauteur": 0.92,
+"octets": 5194227,
 "actions": [
 {
 "nom": "attente",
@@ -2395,10 +2395,10 @@
 {
 "nom": "gobelin-rouge",
 "categorie": "personnages",
-"fichier": "personnages/gobelin-rouge.glb",
-"triangles": 15686,
-"hauteur": 0.94,
-"octets": 2364232,
+"fichier": "personnages/gobelin-rouge.blend",
+"triangles": 148202,
+"hauteur": 0.87,
+"octets": 5174359,
 "actions": [
 {
 "nom": "attente",
@@ -2442,10 +2442,10 @@
 {
 "nom": "hiver-beret-gris",
 "categorie": "personnages",
-"fichier": "personnages/hiver-beret-gris.glb",
-"triangles": 15736,
-"hauteur": 1.44,
-"octets": 2500760,
+"fichier": "personnages/hiver-beret-gris.blend",
+"triangles": 154964,
+"hauteur": 1.42,
+"octets": 5150476,
 "actions": [
 {
 "nom": "attente",
@@ -2489,10 +2489,10 @@
 {
 "nom": "hiver-bonnet-vert",
 "categorie": "personnages",
-"fichier": "personnages/hiver-bonnet-vert.glb",
-"triangles": 15710,
+"fichier": "personnages/hiver-bonnet-vert.blend",
+"triangles": 160102,
 "hauteur": 1.4,
-"octets": 2279332,
+"octets": 5332029,
 "actions": [
 {
 "nom": "attente",
@@ -2536,10 +2536,10 @@
 {
 "nom": "hiver-chapka",
 "categorie": "personnages",
-"fichier": "personnages/hiver-chapka.glb",
-"triangles": 15668,
-"hauteur": 1.58,
-"octets": 2450852,
+"fichier": "personnages/hiver-chapka.blend",
+"triangles": 155601,
+"hauteur": 1.66,
+"octets": 5364624,
 "actions": [
 {
 "nom": "attente",
@@ -2583,10 +2583,10 @@
 {
 "nom": "hiver-enfant",
 "categorie": "personnages",
-"fichier": "personnages/hiver-enfant.glb",
-"triangles": 15718,
-"hauteur": 1.07,
-"octets": 2393444,
+"fichier": "personnages/hiver-enfant.blend",
+"triangles": 141600,
+"hauteur": 1.1,
+"octets": 4720952,
 "actions": [
 {
 "nom": "attente",
@@ -2630,10 +2630,10 @@
 {
 "nom": "hiver-grande-chapka",
 "categorie": "personnages",
-"fichier": "personnages/hiver-grande-chapka.glb",
-"triangles": 15690,
-"hauteur": 1.68,
-"octets": 2489540,
+"fichier": "personnages/hiver-grande-chapka.blend",
+"triangles": 149364,
+"hauteur": 1.66,
+"octets": 5210518,
 "actions": [
 {
 "nom": "attente",
@@ -2677,10 +2677,10 @@
 {
 "nom": "hiver-moustache",
 "categorie": "personnages",
-"fichier": "personnages/hiver-moustache.glb",
-"triangles": 15714,
-"hauteur": 1.87,
-"octets": 2304056,
+"fichier": "personnages/hiver-moustache.blend",
+"triangles": 135011,
+"hauteur": 1.66,
+"octets": 4819758,
 "actions": [
 {
 "nom": "attente",
@@ -2724,10 +2724,10 @@
 {
 "nom": "hiver-robe-bleue",
 "categorie": "personnages",
-"fichier": "personnages/hiver-robe-bleue.glb",
-"triangles": 15623,
-"hauteur": 1.5,
-"octets": 2701396,
+"fichier": "personnages/hiver-robe-bleue.blend",
+"triangles": 133862,
+"hauteur": 1.58,
+"octets": 4741100,
 "actions": [
 {
 "nom": "attente",
@@ -2771,10 +2771,10 @@
 {
 "nom": "kevin-ranga",
 "categorie": "personnages",
-"fichier": "personnages/kevin-ranga.glb",
-"triangles": 15826,
-"hauteur": 1.56,
-"octets": 3042592,
+"fichier": "personnages/kevin-ranga.blend",
+"triangles": 144606,
+"hauteur": 1.65,
+"octets": 5712474,
 "actions": [
 {
 "nom": "attente",
@@ -2850,10 +2850,10 @@
 {
 "nom": "notable-haut-de-forme",
 "categorie": "personnages",
-"fichier": "personnages/notable-haut-de-forme.glb",
-"triangles": 15802,
-"hauteur": 1.66,
-"octets": 2413172,
+"fichier": "personnages/notable-haut-de-forme.blend",
+"triangles": 180736,
+"hauteur": 1.6,
+"octets": 6170958,
 "actions": [
 {
 "nom": "attente",
@@ -2897,10 +2897,10 @@
 {
 "nom": "ranga-bleu-ciel",
 "categorie": "personnages",
-"fichier": "personnages/ranga-bleu-ciel.glb",
-"triangles": 15802,
-"hauteur": 1.67,
-"octets": 3098572,
+"fichier": "personnages/ranga-bleu-ciel.blend",
+"triangles": 144606,
+"hauteur": 1.61,
+"octets": 5725472,
 "actions": [
 {
 "nom": "attente",
@@ -2948,10 +2948,10 @@
 {
 "nom": "ranga-canard",
 "categorie": "personnages",
-"fichier": "personnages/ranga-canard.glb",
-"triangles": 15802,
+"fichier": "personnages/ranga-canard.blend",
+"triangles": 144607,
 "hauteur": 1.58,
-"octets": 3108192,
+"octets": 5767816,
 "actions": [
 {
 "nom": "attente",
@@ -2999,10 +2999,10 @@
 {
 "nom": "ranga-nacre",
 "categorie": "personnages",
-"fichier": "personnages/ranga-nacre.glb",
-"triangles": 15802,
-"hauteur": 1.61,
-"octets": 2898168,
+"fichier": "personnages/ranga-nacre.blend",
+"triangles": 144606,
+"hauteur": 1.54,
+"octets": 5764119,
 "actions": [
 {
 "nom": "attente",
@@ -3050,10 +3050,10 @@
 {
 "nom": "ranga-rose",
 "categorie": "personnages",
-"fichier": "personnages/ranga-rose.glb",
-"triangles": 15800,
-"hauteur": 1.64,
-"octets": 3071912,
+"fichier": "personnages/ranga-rose.blend",
+"triangles": 144607,
+"hauteur": 1.58,
+"octets": 5742963,
 "actions": [
 {
 "nom": "attente",
@@ -3101,10 +3101,10 @@
 {
 "nom": "ranga-rouge",
 "categorie": "personnages",
-"fichier": "personnages/ranga-rouge.glb",
-"triangles": 15819,
-"hauteur": 1.72,
-"octets": 3166832,
+"fichier": "personnages/ranga-rouge.blend",
+"triangles": 144606,
+"hauteur": 1.61,
+"octets": 5690810,
 "actions": [
 {
 "nom": "attente",
@@ -3152,10 +3152,10 @@
 {
 "nom": "ranga-violet",
 "categorie": "personnages",
-"fichier": "personnages/ranga-violet.glb",
-"triangles": 15762,
-"hauteur": 1.47,
-"octets": 3326292,
+"fichier": "personnages/ranga-violet.blend",
+"triangles": 151282,
+"hauteur": 1.44,
+"octets": 5923813,
 "actions": [
 {
 "nom": "attente",
@@ -3203,10 +3203,10 @@
 {
 "nom": "robe-rayee-violette",
 "categorie": "personnages",
-"fichier": "personnages/robe-rayee-violette.glb",
-"triangles": 15640,
-"hauteur": 1.53,
-"octets": 2443608,
+"fichier": "personnages/robe-rayee-violette.blend",
+"triangles": 116124,
+"hauteur": 1.57,
+"octets": 4298090,
 "actions": [
 {
 "nom": "attente",
@@ -3250,10 +3250,10 @@
 {
 "nom": "serveur-canotier",
 "categorie": "personnages",
-"fichier": "personnages/serveur-canotier.glb",
-"triangles": 15713,
+"fichier": "personnages/serveur-canotier.blend",
+"triangles": 176113,
 "hauteur": 1.5,
-"octets": 2822836,
+"octets": 6093049,
 "actions": [
 {
 "nom": "attente",
@@ -3297,10 +3297,10 @@
 {
 "nom": "sportif-bandeau",
 "categorie": "personnages",
-"fichier": "personnages/sportif-bandeau.glb",
-"triangles": 15698,
-"hauteur": 1.67,
-"octets": 2426268,
+"fichier": "personnages/sportif-bandeau.blend",
+"triangles": 143095,
+"hauteur": 1.74,
+"octets": 4914464,
 "actions": [
 {
 "nom": "attente",

@@ -22,13 +22,13 @@ Fait par `outils/catalogue.py`. Le nom est celui à donner à `charger.poser`.
 | `biscuit-repos-anime` | Biscuit au repos |  | 109 648 | biscuit-repos |
 | `biscuit-salue-anime` | Biscuit salue |  | 109 648 | biscuit-salue |
 | `chanteur-micro-anime` | le chanteur au micro |  | 195 608 | chanteur-micro |
-| `chanteuse` | la chanteuse du Bal | 1,5 de haut | 15 628 | attente, marche, salut, garde_a_vous, trinque, danse |
-| `citoyen-beret` | citoyen : beret | 1,53 de haut | 15 800 | attente, marche, salut, garde_a_vous, trinque, danse |
-| `citoyen-court` | citoyen : court | 1,53 de haut | 15 792 | attente, marche, salut, garde_a_vous, trinque, danse |
-| `citoyen-salopette` | citoyen : salopette | 1,56 de haut | 15 802 | attente, marche, salut, garde_a_vous, trinque, danse |
-| `citoyen-tablier` | citoyen : tablier | 1,57 de haut | 15 792 | attente, marche, salut, garde_a_vous, trinque, danse |
-| `citoyenne-longs-cheveux` | citoyenne : longs cheveux | 1,5 de haut | 15 802 | attente, marche, salut, garde_a_vous, trinque, danse |
-| `citoyenne-pois` | citoyenne : pois | 1,5 de haut | 15 628 | attente, marche, salut, garde_a_vous, trinque, danse |
+| `chanteuse` | la chanteuse du Bal | 1,58 de haut | 122 272 | attente, marche, salut, garde_a_vous, trinque, danse |
+| `citoyen-beret` | citoyen : beret | 1,48 de haut | 172 641 | attente, marche, salut, garde_a_vous, trinque, danse |
+| `citoyen-court` | citoyen : court | 1,58 de haut | 146 135 | attente, marche, salut, garde_a_vous, trinque, danse |
+| `citoyen-salopette` | citoyen : salopette | 1,63 de haut | 157 348 | attente, marche, salut, garde_a_vous, trinque, danse |
+| `citoyen-tablier` | citoyen : tablier | 1,51 de haut | 161 000 | attente, marche, salut, garde_a_vous, trinque, danse |
+| `citoyenne-longs-cheveux` | citoyenne : longs cheveux | 1,58 de haut | 134 661 | attente, marche, salut, garde_a_vous, trinque, danse |
+| `citoyenne-pois` | citoyenne : pois | 1,58 de haut | 161 886 | attente, marche, salut, garde_a_vous, trinque, danse |
 | `corps-armoire` | le corps « armoire », celui de John Pork (tenue à choisir) | 1,78 de haut | 17 997 | attente, danse |
 | `corps-bedaine` | corps du Danseur : bedaine | 1,84 de haut | 17 996 | attente, danse |
 | `corps-boule-a-tuyaux` | corps du Danseur : boule a tuyaux | 1,86 de haut | 18 000 | attente, danse |
@@ -37,47 +37,47 @@ Fait par `outils/catalogue.py`. Le nom est celui à donner à `charger.poser`.
 | `corps-mini` | corps du Danseur : mini | 1,81 de haut | 18 000 | attente, danse |
 | `corps-poire` | corps du Danseur : poire | 1,83 de haut | 18 000 | attente, danse |
 | `corps-teckel` | corps du Danseur : teckel | 1,85 de haut | 17 910 | attente, danse |
-| `crete-rose` | crête rose | 1,58 de haut | 15 802 | attente, marche, salut, garde_a_vous, trinque, danse |
-| `cuisinier-toque` | cuisinier toque | 1,53 de haut | 15 802 | attente, marche, salut, garde_a_vous, trinque, danse |
-| `danseur-canotier` | un danseur en canotier | 1,59 de haut | 15 676 | attente, marche, salut, garde_a_vous, trinque, danse |
-| `dj-viteau` | le DJ Viteau | 1,68 de haut | 15 698 | attente, marche, salut, garde_a_vous, trinque, danse |
-| `enfant-1` | enfant 1 | 1,08 de haut | 15 732 | attente, marche, salut, garde_a_vous, trinque, danse |
-| `enfant-2` | enfant 2 | 1,26 de haut | 15 677 | attente, marche, salut, garde_a_vous, trinque, danse |
-| `fetard-bombers-noir` | jeune fêtard : bombers noir | 1,61 de haut | 18 000 | attente, marche, salut, garde_a_vous, trinque, danse |
-| `fetard-lunettes-rouge` | jeune fêtard : lunettes rouge | 1,54 de haut | 17 993 | attente, marche, salut, garde_a_vous, trinque, danse |
-| `fetard-robe-electrique` | jeune fêtard : robe electrique | 1,54 de haut | 17 965 | attente, marche, salut, garde_a_vous, trinque, danse |
-| `fetard-robe-fluo` | jeune fêtard : robe fluo | 1,54 de haut | 17 965 | attente, marche, salut, garde_a_vous, trinque, danse |
-| `fetard-robe-soleil` | jeune fêtard : robe soleil | 1,22 de haut | 17 998 | attente, marche, salut, garde_a_vous, trinque, danse |
-| `fetard-robe-violette` | jeune fêtard : robe violette | 1,64 de haut | 17 961 | attente, marche, salut, garde_a_vous, trinque, danse |
-| `fetard-satin-argent` | jeune fêtard : satin argent | 1,6 de haut | 17 994 | attente, marche, salut, garde_a_vous, trinque, danse |
-| `fetard-satin-violet` | jeune fêtard : satin violet | 1,53 de haut | 17 998 | attente, marche, salut, garde_a_vous, trinque, danse |
-| `fetard-treillis-afro` | jeune fêtard : treillis afro | 1,69 de haut | 18 000 | attente, marche, salut, garde_a_vous, trinque, danse |
-| `fetard-tshirt-jaune` | jeune fêtard : tshirt jaune | 1,71 de haut | 17 996 | attente, marche, salut, garde_a_vous, trinque, danse |
-| `fetard-tshirt-turquoise` | jeune fêtard : tshirt turquoise | 1,07 de haut | 18 000 | attente, marche, salut, garde_a_vous, trinque, danse |
-| `fetard-veste-jean` | jeune fêtard : veste jean | 1,56 de haut | 18 000 | attente, marche, salut, garde_a_vous, trinque, danse |
-| `garde-kepi` | garde kepi | 1,55 de haut | 15 800 | attente, marche, salut, garde_a_vous, trinque, danse |
-| `gobelin-bleu` | gobelin bleu | 1,07 de haut | 15 704 | attente, marche, salut, garde_a_vous, trinque, danse |
-| `gobelin-ocre` | gobelin ocre | 1,01 de haut | 15 798 | attente, marche, salut, garde_a_vous, trinque, danse |
-| `gobelin-rouge` | gobelin rouge | 0,94 de haut | 15 686 | attente, marche, salut, garde_a_vous, trinque, danse |
-| `hiver-beret-gris` | en tenue d'hiver : beret gris | 1,44 de haut | 15 736 | attente, marche, salut, garde_a_vous, trinque, danse |
-| `hiver-bonnet-vert` | en tenue d'hiver : bonnet vert | 1,4 de haut | 15 710 | attente, marche, salut, garde_a_vous, trinque, danse |
-| `hiver-chapka` | en tenue d'hiver : chapka | 1,58 de haut | 15 668 | attente, marche, salut, garde_a_vous, trinque, danse |
-| `hiver-enfant` | en tenue d'hiver : enfant | 1,07 de haut | 15 718 | attente, marche, salut, garde_a_vous, trinque, danse |
-| `hiver-grande-chapka` | en tenue d'hiver : grande chapka | 1,68 de haut | 15 690 | attente, marche, salut, garde_a_vous, trinque, danse |
-| `hiver-moustache` | en tenue d'hiver : moustache | 1,87 de haut | 15 714 | attente, marche, salut, garde_a_vous, trinque, danse |
-| `hiver-robe-bleue` | en tenue d'hiver : robe bleue | 1,5 de haut | 15 623 | attente, marche, salut, garde_a_vous, trinque, danse |
-| `kevin-ranga` | Kevin Ranga, le chef des Ranga Boyz, en or | 1,56 de haut | 15 826 | attente, marche, salut, garde_a_vous, trinque, danse, ranga_style |
+| `crete-rose` | crête rose | 1,45 de haut | 140 006 | attente, marche, salut, garde_a_vous, trinque, danse |
+| `cuisinier-toque` | cuisinier toque | 1,59 de haut | 152 774 | attente, marche, salut, garde_a_vous, trinque, danse |
+| `danseur-canotier` | un danseur en canotier | 1,67 de haut | 170 292 | attente, marche, salut, garde_a_vous, trinque, danse |
+| `dj-viteau` | le DJ Viteau | 1,77 de haut | 148 330 | attente, marche, salut, garde_a_vous, trinque, danse |
+| `enfant-1` | enfant 1 | 1,04 de haut | 154 818 | attente, marche, salut, garde_a_vous, trinque, danse |
+| `enfant-2` | enfant 2 | 1,18 de haut | 137 114 | attente, marche, salut, garde_a_vous, trinque, danse |
+| `fetard-bombers-noir` | jeune fêtard : bombers noir | 1,63 de haut | 136 359 | attente, marche, salut, garde_a_vous, trinque, danse |
+| `fetard-lunettes-rouge` | jeune fêtard : lunettes rouge | 1,64 de haut | 131 775 | attente, marche, salut, garde_a_vous, trinque, danse |
+| `fetard-robe-electrique` | jeune fêtard : robe electrique | 1,64 de haut | 124 559 | attente, marche, salut, garde_a_vous, trinque, danse |
+| `fetard-robe-fluo` | jeune fêtard : robe fluo | 1,64 de haut | 126 659 | attente, marche, salut, garde_a_vous, trinque, danse |
+| `fetard-robe-soleil` | jeune fêtard : robe soleil | 1,23 de haut | 127 770 | attente, marche, salut, garde_a_vous, trinque, danse |
+| `fetard-robe-violette` | jeune fêtard : robe violette | 1,64 de haut | 125 671 | attente, marche, salut, garde_a_vous, trinque, danse |
+| `fetard-satin-argent` | jeune fêtard : satin argent | 1,66 de haut | 136 642 | attente, marche, salut, garde_a_vous, trinque, danse |
+| `fetard-satin-violet` | jeune fêtard : satin violet | 1,63 de haut | 147 166 | attente, marche, salut, garde_a_vous, trinque, danse |
+| `fetard-treillis-afro` | jeune fêtard : treillis afro | 1,61 de haut | 125 100 | attente, marche, salut, garde_a_vous, trinque, danse |
+| `fetard-tshirt-jaune` | jeune fêtard : tshirt jaune | 1,66 de haut | 127 099 | attente, marche, salut, garde_a_vous, trinque, danse |
+| `fetard-tshirt-turquoise` | jeune fêtard : tshirt turquoise | 1,11 de haut | 127 099 | attente, marche, salut, garde_a_vous, trinque, danse |
+| `fetard-veste-jean` | jeune fêtard : veste jean | 1,59 de haut | 140 975 | attente, marche, salut, garde_a_vous, trinque, danse |
+| `garde-kepi` | garde kepi | 1,55 de haut | 153 341 | attente, marche, salut, garde_a_vous, trinque, danse |
+| `gobelin-bleu` | gobelin bleu | 0,98 de haut | 148 200 | attente, marche, salut, garde_a_vous, trinque, danse |
+| `gobelin-ocre` | gobelin ocre | 0,92 de haut | 148 093 | attente, marche, salut, garde_a_vous, trinque, danse |
+| `gobelin-rouge` | gobelin rouge | 0,87 de haut | 148 202 | attente, marche, salut, garde_a_vous, trinque, danse |
+| `hiver-beret-gris` | en tenue d'hiver : beret gris | 1,42 de haut | 154 964 | attente, marche, salut, garde_a_vous, trinque, danse |
+| `hiver-bonnet-vert` | en tenue d'hiver : bonnet vert | 1,4 de haut | 160 102 | attente, marche, salut, garde_a_vous, trinque, danse |
+| `hiver-chapka` | en tenue d'hiver : chapka | 1,66 de haut | 155 601 | attente, marche, salut, garde_a_vous, trinque, danse |
+| `hiver-enfant` | en tenue d'hiver : enfant | 1,1 de haut | 141 600 | attente, marche, salut, garde_a_vous, trinque, danse |
+| `hiver-grande-chapka` | en tenue d'hiver : grande chapka | 1,66 de haut | 149 364 | attente, marche, salut, garde_a_vous, trinque, danse |
+| `hiver-moustache` | en tenue d'hiver : moustache | 1,66 de haut | 135 011 | attente, marche, salut, garde_a_vous, trinque, danse |
+| `hiver-robe-bleue` | en tenue d'hiver : robe bleue | 1,58 de haut | 133 862 | attente, marche, salut, garde_a_vous, trinque, danse |
+| `kevin-ranga` | Kevin Ranga, le chef des Ranga Boyz, en or | 1,65 de haut | 144 606 | attente, marche, salut, garde_a_vous, trinque, danse, ranga_style |
 | `martin-plaisir` | Martin Plaisir, le danseur légendaire, 1,90 m | 2,14 de haut | 17 997 | attente, danse |
-| `notable-haut-de-forme` | notable haut de forme | 1,66 de haut | 15 802 | attente, marche, salut, garde_a_vous, trinque, danse |
-| `ranga-bleu-ciel` | Ranga Boyz, costume bleu ciel | 1,67 de haut | 15 802 | attente, marche, salut, garde_a_vous, trinque, danse, ranga_style |
-| `ranga-canard` | Ranga Boyz, costume canard | 1,58 de haut | 15 802 | attente, marche, salut, garde_a_vous, trinque, danse, ranga_style |
-| `ranga-nacre` | Ranga Boyz, costume nacre | 1,61 de haut | 15 802 | attente, marche, salut, garde_a_vous, trinque, danse, ranga_style |
-| `ranga-rose` | Ranga Boyz, costume rose | 1,64 de haut | 15 800 | attente, marche, salut, garde_a_vous, trinque, danse, ranga_style |
-| `ranga-rouge` | Ranga Boyz, costume rouge | 1,72 de haut | 15 819 | attente, marche, salut, garde_a_vous, trinque, danse, ranga_style |
-| `ranga-violet` | Ranga Boyz, costume violet | 1,47 de haut | 15 762 | attente, marche, salut, garde_a_vous, trinque, danse, ranga_style |
-| `robe-rayee-violette` | robe rayée violette | 1,53 de haut | 15 640 | attente, marche, salut, garde_a_vous, trinque, danse |
-| `serveur-canotier` | serveur canotier | 1,5 de haut | 15 713 | attente, marche, salut, garde_a_vous, trinque, danse |
-| `sportif-bandeau` | sportif bandeau | 1,67 de haut | 15 698 | attente, marche, salut, garde_a_vous, trinque, danse |
+| `notable-haut-de-forme` | notable haut de forme | 1,6 de haut | 180 736 | attente, marche, salut, garde_a_vous, trinque, danse |
+| `ranga-bleu-ciel` | Ranga Boyz, costume bleu ciel | 1,61 de haut | 144 606 | attente, marche, salut, garde_a_vous, trinque, danse, ranga_style |
+| `ranga-canard` | Ranga Boyz, costume canard | 1,58 de haut | 144 607 | attente, marche, salut, garde_a_vous, trinque, danse, ranga_style |
+| `ranga-nacre` | Ranga Boyz, costume nacre | 1,54 de haut | 144 606 | attente, marche, salut, garde_a_vous, trinque, danse, ranga_style |
+| `ranga-rose` | Ranga Boyz, costume rose | 1,58 de haut | 144 607 | attente, marche, salut, garde_a_vous, trinque, danse, ranga_style |
+| `ranga-rouge` | Ranga Boyz, costume rouge | 1,61 de haut | 144 606 | attente, marche, salut, garde_a_vous, trinque, danse, ranga_style |
+| `ranga-violet` | Ranga Boyz, costume violet | 1,44 de haut | 151 282 | attente, marche, salut, garde_a_vous, trinque, danse, ranga_style |
+| `robe-rayee-violette` | robe rayée violette | 1,57 de haut | 116 124 | attente, marche, salut, garde_a_vous, trinque, danse |
+| `serveur-canotier` | serveur canotier | 1,5 de haut | 176 113 | attente, marche, salut, garde_a_vous, trinque, danse |
+| `sportif-bandeau` | sportif bandeau | 1,74 de haut | 143 095 | attente, marche, salut, garde_a_vous, trinque, danse |
 
 ## Animaux (3)
 

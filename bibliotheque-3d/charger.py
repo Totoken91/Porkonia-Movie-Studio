@@ -45,7 +45,9 @@ def poser(nom, ou=(0, 0, 0), lacet=0, ech=1, action=None, depart=0, vitesse=1.0,
     ob, A = _lire(nom); col = collection or bpy.context.scene.collection; r = bpy.data.objects.new(nom, None); col.objects.link(r); r.empty_display_size = .1; r['asset'] = nom; r.location = (*ou, 0)[:3]; r.rotation_euler = [math.radians(a) for a in (rot or (0, 0, lacet))]; r.scale = (ech,) * 3; cp = {}
     for o in ob: q = o.copy(); q.animation_data_clear(); col.objects.link(q); cp[o] = q
     for o, q in cp.items():
-        if o.parent in cp: q.parent = cp[o.parent]
+        if o.parent in cp:
+            i = o.matrix_parent_inverse.copy(); q.parent = cp[o.parent]
+            if o.parent_type == 'BONE': q.parent_type = 'BONE'; q.parent_bone = o.parent_bone; q.matrix_parent_inverse = i      # les cheveux tiennent à l'os de la tête
         else: q.parent = r
         for m in q.modifiers:
             if m.type == 'ARMATURE' and m.object in cp: m.object = cp[m.object]

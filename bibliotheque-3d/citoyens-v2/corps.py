@@ -104,7 +104,7 @@ def poids(P, sorte='habit'):
     n = len(P); W = {}; Q = sym(P); x, z = P[:, 0], P[:, 2]; g = lisse(-.03, .03, x)
     if sorte in ('tete', 'queue'): return {sorte: np.ones(n, F)}
     if sorte == 'pied': return {'pied.L': (x > 0).astype(F), 'pied.R': (x <= 0).astype(F)}
-    s1 = le_long(Q, EP, CO); L1 = np.linalg.norm(CO - EP); s2 = le_long(Q, CO, PO); L2 = np.linalg.norm(PO - CO); bd = os_(Q, EP - (CO - EP) * .15, PO + (MA - PO), .06, .05); b = lisse(-.035, .055, s1) * (lisse(.062, .028, bd) if sorte != 'bras' else 1.) * (Q[:, 0] > .10); av = lisse(-.045, .045, le_long(Q, CO, PO)) * (s1 > L1 * .5); m = lisse(L2 - .030, L2 + .022, s2) * av; T = 1 - b
+    s1 = le_long(Q, EP, CO); L1 = np.linalg.norm(CO - EP); s2 = le_long(Q, CO, PO); L2 = np.linalg.norm(PO - CO); bd = os_(Q, EP - (CO - EP) * .15, PO + (MA - PO), .06, .05); b = lisse(-.035, .055, s1) * (np.maximum(lisse(.066, .034, bd), lisse(.255, .295, Q[:, 0]) * (bd < .10)) if sorte != 'bras' else 1.) * (Q[:, 0] > .10); av = lisse(-.045, .045, le_long(Q, CO, PO)) * (s1 > L1 * .5); m = lisse(L2 - .030, L2 + .022, s2) * av; T = 1 - b
     if sorte in ('jambe', 'habit', 'jupe', 'manteau'):
         am = sorte in ('jupe', 'manteau'); j = lisse(.44, .33, z) * (.36 if am else 1.); g = lisse(-.17, .17, x) if am else g; ge = lisse(.255, .165, z) * (not am); pi = lisse(.105, .060, z) * (not am)
         for c, k in (('.L', g), ('.R', 1 - g)): W['cuisse' + c] = T * j * k * (1 - ge); W['tibia' + c] = T * j * k * ge * (1 - pi); W['pied' + c] = T * j * k * ge * pi
