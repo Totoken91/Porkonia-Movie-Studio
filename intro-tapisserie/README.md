@@ -5,7 +5,7 @@
 - Elle presente Porkonia a quelqu'un qui n'y connait rien et finit sur Kenny convoque devant le Conseil des Trois.
 - NE JAMAIS dire ni montrer la raison de la convocation.
 - Bruitages toujours sous la voix. Aucun personnage qui apparait ou disparait d'un coup.
-- Derniere version livree : V5 cinema (60 i/s), en attente de l'avis de Kenny (V4 ou V5, dosage des effets).
+- Version validee par Kenny le 25 decembre 2026 : V5 en 30 i/s, sans le reflet qui balayait l'ecran et avec les rayons a 30 %. Code : `cine30.py` (`BALAYAGE=False`, `RAYONS=.30`), meme usage que `cine.py`, 144 segments de 30 images dans seg60/.
 
 ## Remonter l'atelier
 1. Poser tous les fichiers dans un dossier, puis `bash reprise.sh` (Linux, gcc, ffmpeg, python3). Il installe tout dans /home/claude/tap, compile et refait mix.wav.
