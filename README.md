@@ -42,6 +42,8 @@ Le dossier [habillage-canal-pork/](habillage-canal-pork/README.md) contient tout
 
 Depuis le 17 décembre 2026, Canal Pork a un **deuxième rendu, parallèle au VHS** : [habillage-canal-pork-digicam/](habillage-canal-pork-digicam/README.md). Images tournées au compact numérique de 2004 (effet Porko Digicam ou caméscope Mini-DV), écran de l'appareil (REC, pile, autofocus, date orange), titrages Frutiger Aero (dans un clip, seulement le titre de la musique au début, style pop ou rock), logo 2004, [intro canonique V10](habillage-canal-pork-digicam/v10/) (9,60 s, groin chromé dans le O, *Le Matin* de Grieg), transitions, interlude écran de veille et fin commune « NO SIGNAL » sur le LCD du PORKON. Une vidéo est en VHS **ou** en digicam, jamais un mélange ; le modèle de clip musical est `clips/casa_deraille.py`, la bande démo `exemple_demo.py` montre tout l'habillage.
 
+Depuis le 22 décembre 2026, il y a un **troisième rendu, « 3000 »** : [habillage-canal-pork-3000/](habillage-canal-pork-3000/README.md). Le futur décrété par le gouvernement de Porkonia, en images de synthèse hyperréalistes : intro au vaisseau-cochon dont les narines font les « 00 » de 3000, titrages au néon, et une fin où tout se révèle projeté par un vieux rétroprojecteur qui surchauffe. `monter.py` habille une vidéo en une commande.
+
 ## Moteur 3D (images de synthèse)
 
 Le dossier [moteur-3d/](moteur-3d/README.md) contient le moteur de rendu écrit en C : le film « 24 heures à Porkonia », le clip « Sous la neige de Douzi City » (Bal des Neiges, Douzi City sous la neige, les Ranga Boyz, la foule), le Danseur (Martin Plaisir et la bibliothèque de corps), les Porko citoyens, et `moteur-3d/p3d/` pour les clips courts. Il sert aux films et clips en images de synthèse, sans rapport avec la filière Seedance décrite plus haut.
@@ -49,3 +51,11 @@ Le dossier [moteur-3d/](moteur-3d/README.md) contient le moteur de rendu écrit 
 ## Biscuit et le garage (assets 3D)
 
 Le dossier [assets-3d/la-repet/](assets-3d/la-repet/README.md) contient Biscuit et son groupe, leurs instruments, le garage et les sons de La Répèt', en `.glb` importables dans Blender : musiciens déjà animés, visage réglable, boucle audio et script qui filme la scène en 4:3.
+
+## Intro tapisserie brodée (film de Sofiane Douzi)
+
+Le dossier [intro-tapisserie/](intro-tapisserie/README.md) contient l'intro de 2 min 23 façon tapisserie de Bayeux, entièrement calculée en code : moteur de broderie, tribunal en 3D, version cinéma 60 i/s, voix, musiques, bruitages et mixage. `bash intro-tapisserie/reprise.sh` remonte l'atelier. Les vidéos finales ne sont pas dans le dépôt.
+
+## Remise de médaille de Maman Boule
+
+Le dossier [medaille-maman-boule/](medaille-maman-boule/README.md) contient les sources 3D, le son et le montage 3000 de la remise de médaille. C'est le modèle à reprendre pour une autre médaille réaliste.

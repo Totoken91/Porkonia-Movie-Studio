@@ -1,0 +1,12 @@
+f/
+t/
+tour/
+calques/
+sdf
+planet
+*.npz
+*.hdr
+*.exr
+*.png
+*.mp4
+__pycache__/

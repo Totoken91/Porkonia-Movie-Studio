@@ -1,0 +1,4 @@
+[{"plan":[24.0,27.32],"cibles":[
+ {"reperes":[[24.05,[375,245,560,640]],[27.2,[335,245,560,640]]],"a":24.45,"b":27.3,"fiche":[1010,650],"nom":"ENQUÊTE","code":"DOSSIER 0012  /  DURÉE 6 MOIS","lignes":[["MÉRITE DÉTECTÉ","0"],["ERREUR POSSIBLE","NON"]],"schema":{"type":"courbe","nom":"NIVEAU DE MOTIF","plat":true}},
+ {"reperes":[[24.05,[475,540,190,95]],[27.2,[485,545,190,95]]],"a":25.0,"b":27.2,"note":"GROIN SATISFAIT","vers":[-190,60]}
+]}]
