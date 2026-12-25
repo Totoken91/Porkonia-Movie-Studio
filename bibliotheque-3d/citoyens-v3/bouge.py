@@ -45,7 +45,7 @@ class Acteur:
             q = p.get('pied.' + n, {}); C = s.deux_os(D, 'cuisse.' + n, 'tibia.' + n, 'pied.' + n, app(D['bassin'], P['cuisse.' + n]), app(r, q.get('p', P['pied.' + n])), r[:3, :3] @ np.asarray(q.get('genou', (k * .12, -1, .0)), float)); D['pied.' + n] = T4(r[:3, :3] @ eul((q.get('rx', 0), 0, q.get('rz', 0))), P['pied.' + n], C)
         o = p.get('ouvre', .8); o = o if isinstance(o, (tuple, list)) else (o, o); h, inc = p.get('sourcils', (0, 0)) if not isinstance(p.get('sourcils', 0), dict) else (0, 0); gx, gz = p.get('regard', (0, 0))
         for i, (n, k) in enumerate((('R', -1), ('L', 1))):
-            D['paup.' + n] = bd('tete', 'paup.' + n, Ry(k * p.get('colere', 0)) @ Rx(56 - 108 * o[i])); D['oeil.' + n] = bd('tete', 'oeil.' + n, Rz(gx) @ Rx(-gz)); hh = p['sourcils'][n] if isinstance(p.get('sourcils'), dict) else (h, inc); D['sourc.' + n] = bd('tete', 'sourc.' + n, Ry(k * hh[1]), (0, -.002, hh[0]))
+            D['paup.' + n] = bd('tete', 'paup.' + n, Ry(-k * p.get('colere', 0)) @ Rx(56 - 108 * o[i])); D['oeil.' + n] = bd('tete', 'oeil.' + n, Rz(gx) @ Rx(-gz)); hh = p['sourcils'][n] if isinstance(p.get('sourcils'), dict) else (h, inc); D['sourc.' + n] = bd('tete', 'sourc.' + n, Ry(k * hh[1]), (0, -.002, hh[0]))
         if 'machoire' in P: D['machoire'] = bd('tete', 'machoire', Rx(p.get('machoire', 0)))
         for n in s.ordre:
             if n in D: continue

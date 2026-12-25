@@ -6,7 +6,7 @@ SR = 48000; L = sorted(f for f in os.listdir(IM) if f.endswith('.png')); D = len
 # --- la valse, prolongée en recollant à la mesure
 x = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-ss', '5.45', '-t', '11.2', '-i', SRC, '-f', 'f32le', '-ac', '2', '-ar', str(SR), '-'], capture_output=True).stdout, np.float32).reshape(-1, 2).copy()
 e = np.abs(x.mean(1)); h = 480; e = e[:len(e) // h * h].reshape(-1, h).mean(1); d = np.maximum(np.diff(e, prepend=e[0]), 0); d -= d.mean(); lag = range(500, 900); c = [(d[k:] @ d[:-k]) / (len(d) - k) for k in lag]; P = (500 + int(np.argmax(c))) * h; print('reprise', P / SR)
-f = int(.03 * SR); y = np.zeros((N + SR, 2), np.float32); fin = len(x) - f; y[:fin] = x[:fin]; w = np.linspace(0, 1, f)[:, None]; dep = fin - P; y[fin - f:fin] = x[fin - f:fin] * (1 - w) + x[dep - f:dep] * w; r = min(N + SR - fin, len(x) - dep); y[fin:fin + r] = x[dep:dep + r]; y = y[:N]
+f = int(.03 * SR); y = np.zeros((max(N, len(x)) + 20 * SR, 2), np.float32); fin = len(x) - f; y[:fin] = x[:fin]; w = np.linspace(0, 1, f)[:, None]; dep = fin - P; y[fin - f:fin] = x[fin - f:fin] * (1 - w) + x[dep - f:dep] * w; r = min(len(y) - fin, len(x) - dep); y[fin:fin + r] = x[dep:dep + r]; y = y[:N]
 # --- les sabots du serveur et les chopes qui tintent
 g = np.random.default_rng(2)
 def pose(s, t, v, pan=0): i = int(t * SR); n = min(len(s), N - i); y[i:i + n] += s[:n, None] * v * np.array([math_(1 - pan), math_(1 + pan)], np.float32) if n > 0 and i >= 0 else 0
@@ -24,6 +24,6 @@ v = wave.open(OUT + '.wav', 'w'); v.setnchannels(2); v.setsampwidth(2); v.setfra
 W, H = 768, 576; pork_look.LOGO_PATH = HV + '/logo_canal.png'; pork_vhs2.TRACKING = []; pork_vhs2.CREASE = [(7.38, 2)]; pork_vhs3.OSD_UNTIL = 3.2; G = np.array(pork_look.logo_layer((W, H), 176, 'corner')).astype(np.float32); A = G[..., 3:] / 255; pork_vhs3._get(H, W)['prev'] = None
 p = subprocess.Popen(f'ffmpeg -v error -y -f rawvideo -pix_fmt rgb24 -s 960x720 -r 50 -i - -i "{OUT}.wav" -map 0:v -map 1:a -c:v libx264 -preset medium -crf 21 -maxrate 6000k -bufsize 12000k -pix_fmt yuv420p -c:a aac -b:a 160k -movflags +faststart "{OUT}"', shell=True, stdin=subprocess.PIPE)
 for i, n in enumerate(L):
-    q = cv2.cvtColor(cv2.imread(f'{IM}/{n}'), cv2.COLOR_BGR2RGB); q = np.asarray(star_filter.star(q, n_max=6, thr=.3, gain=.8, L=20)).astype(np.float32); q = np.clip(q * (1 - A) + G[..., :3] * A, 0, 255).astype(np.uint8)
+    q = cv2.resize(cv2.cvtColor(cv2.imread(f'{IM}/{n}'), cv2.COLOR_BGR2RGB), (W, H), interpolation=cv2.INTER_CUBIC); q = np.asarray(star_filter.star(q, n_max=6, thr=.3, gain=.8, L=20)).astype(np.float32); q = np.clip(q * (1 - A) + G[..., :3] * A, 0, 255).astype(np.uint8)
     for k in range(4): z = i * 4 + k; p.stdin.write(cv2.resize(pork_vhs3.vhs3(q, z / 50, z, out_wh=(1440, 1080)), (960, 720), interpolation=cv2.INTER_AREA).tobytes())
 p.stdin.close(); p.wait(); print('film', D)
