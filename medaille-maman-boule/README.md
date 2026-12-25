@@ -1,6 +1,6 @@
 # Remise de médaille : Maman Boule (habillage 3000)
 
-Film de 38 s (56 s avec l'intro et la fin 3000), 23 décembre 2026. Médaille en or, émail et rubis, niveau 12 sur 12 ; au verso : « MOTIF : AUCUN ». Livré à Kenny, retour en attente.
+Film de 38 s (56 s avec l'intro et la fin 3000), 23 décembre 2026. Médaille en or, émail et rubis, niveau 12 sur 12 ; au verso : « MOTIF : AUCUN ». Travail terminé selon Kenny (25 décembre 2026). Vidéo légère dans ce dossier ; la pleine qualité (95 Mo) est dans les fichiers du projet Porkonia.
 
 - `medaille.py` : la médaille (les noms gravés sont dans `build()`), avec le cochon 3000 de `habillage-canal-pork-3000/sources/ship.py`.
 - `salle.py` : la salle à colonnes. `film.py` : les 7 plans, calés sur la voix. `image.py` : finition. `son_film.py` : mixage.
