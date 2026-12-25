@@ -1,1 +1,16 @@
-{"nom": "statue-du-porc", "categorie": "monuments", "fichier": "monuments/statue-du-porc.glb", "quoi": "la statue chromée de la Place du Porc", "triangles": 23081, "dimensions": [7.0, 9.8, 7.398], "octets": 1699844, "actions": [], "source": "moteur-3d"}
+{
+ "nom": "statue-du-porc",
+ "categorie": "monuments",
+ "fichier": "monuments/statue-du-porc.glb",
+ "quoi": "la statue de la Place du Porc : porc de chrome couronné d’or sur socle de pierre à degrés",
+ "triangles": 383291,
+ "dimensions": [
+  7.012,
+  9.815,
+  7.406
+ ],
+ "octets": 14419080,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

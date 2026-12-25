@@ -1,1 +1,16 @@
-{"nom": "mat-drapeau", "categorie": "rue", "fichier": "rue/mat-drapeau.glb", "quoi": "un mât de l'esplanade et son drapeau", "triangles": 12000, "dimensions": [2.344, 1.424, 7.429], "octets": 492384, "actions": [], "source": "moteur-3d"}
+{
+ "nom": "mat-drapeau",
+ "categorie": "rue",
+ "fichier": "rue/mat-drapeau.glb",
+ "quoi": "un mât de l'esplanade : socle de pierre, fût laqué, drisse nouée et drapeau bordeaux à bande d'or",
+ "triangles": 248481,
+ "dimensions": [
+  2.615,
+  0.721,
+  7.431
+ ],
+ "octets": 6620140,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

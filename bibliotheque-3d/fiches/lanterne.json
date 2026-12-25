@@ -1,1 +1,16 @@
-{"nom": "lanterne", "categorie": "taverne", "fichier": "taverne/lanterne.glb", "quoi": "lanterne de fer forgé, quatre vitres, une bougie dedans", "triangles": 4686, "dimensions": [0.147, 0.147, 0.335], "octets": 1784632, "actions": [], "source": "atelier", "lot": "pilote"}
+{
+ "nom": "lanterne",
+ "categorie": "taverne",
+ "fichier": "taverne/lanterne.glb",
+ "quoi": "lanterne de fer forgé martelé, vitres soufflées, bougie qui coule",
+ "triangles": 206829,
+ "dimensions": [
+  0.143,
+  0.144,
+  0.367
+ ],
+ "octets": 8322636,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

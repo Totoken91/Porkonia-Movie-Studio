@@ -1,1 +1,16 @@
-{"nom": "platines-dj", "categorie": "scene", "fichier": "scene/platines-dj.glb", "quoi": "la console et les deux platines du Bal des Neiges, remodelées", "triangles": 80020, "dimensions": [2.963, 0.923, 0.96], "octets": 10686180, "actions": [], "source": "atelier", "lot": "remodelé"}
+{
+ "nom": "platines-dj",
+ "categorie": "scene",
+ "fichier": "scene/platines-dj.glb",
+ "quoi": "la console et les deux platines du Bal des Neiges, remodelées",
+ "triangles": 350366,
+ "dimensions": [
+  2.963,
+  0.923,
+  0.959
+ ],
+ "octets": 11438368,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

@@ -1,1 +1,16 @@
-{"nom": "tonneau-en-perce", "categorie": "taverne", "fichier": "taverne/tonneau-en-perce.glb", "quoi": "tonneau couché sur son chantier, robinet de laiton", "triangles": 11954, "dimensions": [0.61, 0.903, 0.68], "octets": 4014728, "actions": [], "source": "atelier", "lot": "pilote"}
+{
+ "nom": "tonneau-en-perce",
+ "categorie": "taverne",
+ "fichier": "taverne/tonneau-en-perce.glb",
+ "quoi": "tonneau de Douzi Ambrée couché sur son chantier, douves de chêne, cercles rivetés, robinet de laiton",
+ "triangles": 306621,
+ "dimensions": [
+  0.61,
+  0.886,
+  0.695
+ ],
+ "octets": 12066092,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

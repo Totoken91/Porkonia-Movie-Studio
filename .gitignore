@@ -2,3 +2,4 @@ node_modules/
 frames/
 vhs/
 *.mp4
+__pycache__/

@@ -223,7 +223,7 @@ def etiquette(nom, l1, l2, l3, c=(238, 226, 196), e=(110, 16, 34)):
     d.text((600, 392), l2, font=F(s), fill=(236, 200, 110), anchor='mm'); d.text((600, 612), l3, font=F(66, 'SemiBold'), fill=(70, 42, 26), anchor='mm'); return sauver(im, nom)
 def bouteille(vc, liquide, txt, niveau, k=1.0, cirec=(.25, .012, .02)):
     r, H = .036 * k, .235; ex = [(0, .006), (r * .55, .004), (r * .93, 0, 'v'), (r, .008), (r, .120), (r * .97, .134), (r * .62, .160), (r * .40, .180), (r * .37, .218), (r * .46, .221, 'v'), (r * .46, .233, 'v'), (r * .27, H, 'v')]; e = .0026; i = [(r * .27, .20, 'v'), (r * .27, .182), (r * .52, .157), (r * .92, .130), (r - e, .116), (r - e, .012), (r * .75, .009), (0, .013)]
-    tour('verre', ex + i, verre('verre-bouteille', vc, .025), n=40, lis=4, angle=50); z = niveau; tour('liquide', [(0, .0125), (r * .75, .0085), (r - e + .0002, .012), (r - e + .0002, min(z, .116), 'v')] + ([(r * .92, .130), (r * .60, z, 'v')] if z > .131 else []) + [(0, z)], L_liq(liquide), n=40, lis=3, angle=50)
+    tour('verre', ex + i, verre('verre-bouteille', vc, .025), n=40, lis=4, angle=50); z = niveau; tour('liquide', [(0, .0125), (r * .75, .0085), (r - e + .0002, .012), (r - e + .0002, min(z, .116), 'v')] + ([(r * .92, .130), (r * .60, z, 'v')] if z > .131 else []) + [(0, z if z > .131 else min(z, .116))], L_liq(liquide), n=40, lis=3, angle=50)
     tour('bouchon', [(0, .205), (r * .265, .205), (r * .27, .238), (r * .30, .239, 'v'), (r * .30, .250), (0, .251)], uni('liege', (.42, .25, .115), .8, .1, 160, .0014, c2=(.26, .135, .055)), n=20, lis=2); tour('cire', [(r * .475, .214), (r * .49, .221), (r * .48, .235), (r * .33, .2385), (r * .29, .238)], uni('cachet', cirec, .22, .08, 40, .0008), n=28, lis=3)
     n = 26; a = np.linspace(-1.15, 1.15, n); v = [((r + .0005) * math.sin(x), -(r + .0005) * math.cos(x), z_) for z_ in (.034, .098) for x in a]; o = A.maille('etiquette', v, [(j, j + 1, n + j + 1, n + j) for j in range(n - 1)], A.peinte('etiquette', txt, .65, vieux=.6)); u = o.data.uv_layers.new(name='image'); li = np.empty(len(o.data.loops), np.int32); o.data.loops.foreach_get('vertex_index', li); u.data.foreach_set('uv', np.array([((x + 1.15) / 2.3, j) for j in (0, 1) for x in a], np.float32)[li].ravel())
 def L_liq(c): m = L.matiere('liquide', c, 0, 0, 1.0, 1.36); m['vif'] = 1; return m
@@ -260,8 +260,8 @@ def _():
     zc = .118; o = tour('cadran', [(.079, 0), (0, .0)], A.peinte('cadran', sauver(im, 'cadran'), .30, vieux=.35), (0, 0, 0), n=48, lis=2, fil=False); me = o.data; v = np.empty(len(me.vertices) * 3, np.float32); me.vertices.foreach_get('co', v); v = v.reshape(-1, 3); li = np.empty(len(me.loops), np.int32); me.loops.foreach_get('vertex_index', li); u = me.uv_layers.new(name='image'); u.data.foreach_set('uv', (v[li, :2] / .158 + .5).astype(np.float32).ravel()); me.flip_normals() if me.polygons[0].normal.z < 0 else None; place(o, (0, -.1395, zc), (PI / 2, 0, 0)); tour('lunette', [(.076, 0), (.082, .010), (.089, .009), (.092, 0)], la, (0, -.1355, zc), (PI / 2, 0, 0), 48, 4)
     for a, l, w in ((-.95, .040, .0075), (1.05, .061, .0055)): contour('aiguille', [(-w * .4, -.010), (w * .4, -.010), (w, l * .62), (0, l), (-w, l * .62)], .0022, metal('fer'), (0, -.1445 - .0022 * (l > .05), zc), (0, a, 0), .0005, seg=1)
     sphere('axe', .0065, la, (0, -.148, zc), n=12); planche('portillon', (.075, .008, .066), b, (0, -.138, .255), ar=.003); planche('trou', (.066, .010, .056), uni('noir', (.012, .008, .006), .9), (0, -.1385, .255), ar=.001); planche('perchoir', (.05, .070, .007), b, (0, -.165, .2265), ar=.002); porcelet(metal('or'), .050, (0, -.168, .230), faces=2200); [planche('volet', (.066, .040, .006), c, (s * .051, -.150, .255), (PI / 2 * 0, PI / 2, s * 1.0), .002) for s in (-1, 1)]
-    tube('tige', [(0, -.085, -.01), (0, -.085, -.30)], .0026, la, 8); tour('lentille', [(0, .007), (.030, .004), (.036, 0), (.030, -.004), (0, -.007)], la, (0, -.085, -.315), (PI / 2, 0, 0), 32, 4)
-    for x, l in ((-.055, .24), (.060, .37)):
+    tube('tige', [(0, -.085, -.01), (0, -.085, -.30)], .0026, la, 8); tour('lentille', [(0, .007), (.030, .004), (.036, 0), (.030, -.004), (0, -.007)], la, (0, -.078, -.315), (PI / 2, 0, 0), 32, 4)
+    for x, l in ((-.085, .24), (.085, .37)):
         for i in range(int(l / .0125)): tube('maillon', [(x + (.0035 * math.cos(t) if i % 2 else 0), -.100 + (0 if i % 2 else .0035 * math.cos(t)), -.018 - i * .0125 + .0085 * math.sin(t)) for t in np.linspace(0, TAU, 10, endpoint=False)], .0011, la, 5, True)
         z = -.018 - l; tour('pigne', [(0, 0), (.012, .006), (.021, .028), (.019, .062), (.009, .086), (.0045, .092), (0, .0925)], metal('fer'), (x, -.100, z - .088), n=20, lis=4); [clou((x + .0205 * math.sin((j * 1.05 + (i % 2) * .52)) * k, -.100 - .0205 * math.cos((j * 1.05 + (i % 2) * .52)) * k, z - .088 + h), .0062, (PI / 2, 0, j * 1.05 + (i % 2) * .52)) for i, (h, k) in enumerate(((.014, .80), (.026, 1.0), (.038, 1.03), (.050, .99), (.062, .92), (.073, .72))) for j in range(6)]
 def feuille(mat, pos, s, k=1.0, bas=False):
@@ -276,7 +276,7 @@ def feuille(mat, pos, s, k=1.0, bas=False):
 def _():
     fe, b, o_ = metal('fer', martele=.4), bois('rouge', cire=.3), metal('or'); planche('platine', (.44, .010, .045), fe, (0, -.005, .02), (0, PI / 2, 0), .003); [clou((0, -.010, z), .009, (PI / 2, 0, 0)) for z in (-.17, .04, .20)]; tube('bras', [(0, -.008, .17), (0, -.80, .17)], .0115, fe, 12); sphere('pomme', .022, fe, (0, -.812, .17), n=16); tube('jambe', courbe([(0, -.012, -.16), (0, -.10, -.12), (0, -.26, .03), (0, -.40, .13), (0, -.52, .16)], 40), .0085, fe, 10)
     def vol(c, r, a0, tours, s, e=.0068): t = np.linspace(0, 1, 60); a = a0 + s * tours * TAU * t; q = r * (1 - .86 * t); tube('volute', np.stack([0 * t, c[0] + q * np.cos(a), c[1] + q * np.sin(a)], 1), np.linspace(e, e * .7, 60), fe, 8)
-    vol((-.135, .080), .085, PI / 2, 1.35, 1); vol((-.60, .235), .062, -PI / 2, 1.3, -1); vol((-.72, .235), .062, -PI / 2, 1.3, 1); vol((-.30, .222), .050, -PI / 2, 1.2, 1)
+    vol((-.100, .075), .085, PI / 2, 1.35, 1); vol((-.60, .242), .062, -PI / 2, 1.3, -1); vol((-.72, .242), .062, -PI / 2, 1.3, 1); vol((-.30, .230), .050, -PI / 2, 1.2, 1)
     y, R_ = -.52, .235; e = lambda k, n=72: [(R_ * k * math.cos(t), R_ * k * math.sin(t)) for t in np.linspace(0, TAU, n, endpoint=False)]; z = -.175; deb = len(A.PIECES)
     for i, (u0, u1) in enumerate(((-1, -.60), (-.60, -.20), (-.20, .22), (.22, .61), (.61, 1))): t = np.linspace(u0 * R_ + .001, u1 * R_ - .001, 9); h = np.sqrt(np.maximum(R_ ** 2 - t * t, 1e-6)); q = contour('disque', np.r_[np.stack([t, -h], 1), np.stack([t, h], 1)[::-1]], .034, b, ar=.003, fil='z')
     tube('cerclage', [(R_ * math.cos(t), 0, R_ * math.sin(t)) for t in np.linspace(0, TAU, 72, endpoint=False)], 1, fe, ferme=True, section=[(-.007, -.021), (.004, -.021), (.004, .021), (-.007, .021)], angle=30)
@@ -300,10 +300,10 @@ def _():
         cx = s * .2325; w = .415; h = H - .12
         for z in (.085, H - .085): planche('battant', (w, .045, .045), b, (cx, -.01, z), ar=.005)
         for u in (-1, 1): planche('battant', (h - .10, .040, .045), b, (cx + u * (w / 2 - .02), -.01, H / 2), (0, PI / 2, 0), .005)
-        iw, ih = w - .08, h - .135; g = planche('vitre', (iw, .003, ih), ve, (cx, -.01, H / 2), ar=.0005, jeu=.0012, coupes=14, seg=1); st = .118
+        iw, ih = w - .062, h - .068; g = planche('vitre', (iw, .003, ih), ve, (cx, -.01, H / 2), ar=.0005, jeu=.0012, coupes=14, seg=1); st = .118
         for u in (-1, 1):
             for c in np.arange(-6, 7) * st:      # plombs en losange, coupés au cadre
-                P = [(x, u * x * 1.35 + c * 1.35) for x in np.linspace(-iw / 2, iw / 2, 60)]; P = [p for p in P if abs(p[1]) <= ih / 2]
+                P = [(x, u * x * 1.35 + c * 1.35) for x in np.linspace(-iw / 2 - .001, iw / 2 + .001, 400)]; P = [p for p in P if abs(p[1]) <= ih / 2 + .001]
                 if len(P) > 3: tube('plomb', [(cx + P[0][0], -.0125, H / 2 + P[0][1]), (cx + P[-1][0], -.0125, H / 2 + P[-1][1])], .0036, pl, 6)
         planche('cremone', (.10, .012, .016), metal('laiton'), (s * .040, -.040, H / 2), (0, PI / 2, 0), .004); sphere('bouton', .012, metal('laiton'), (s * .040, -.054, H / 2), n=14)
         for z in (.25, H - .25): planche('paumelle', (.07, .018, .012), metal('fer'), (s * .435, -.036, z), (0, PI / 2, 0), .003)

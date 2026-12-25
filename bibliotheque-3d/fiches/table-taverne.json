@@ -1,1 +1,16 @@
-{"nom": "table-taverne", "categorie": "taverne", "fichier": "taverne/table-taverne.glb", "quoi": "table de taverne en chêne, tréteaux chevillés", "triangles": 6388, "dimensions": [1.447, 0.7, 0.626], "octets": 3887040, "actions": [], "source": "atelier", "lot": "pilote"}
+{
+ "nom": "table-taverne",
+ "categorie": "taverne",
+ "fichier": "taverne/table-taverne.glb",
+ "quoi": "table de taverne en chêne, tréteaux chevillés",
+ "triangles": 348813,
+ "dimensions": [
+  1.447,
+  0.701,
+  0.627
+ ],
+ "octets": 13156444,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

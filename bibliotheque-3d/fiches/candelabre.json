@@ -1,1 +1,16 @@
-{"nom": "candelabre", "categorie": "rue", "fichier": "rue/candelabre.glb", "quoi": "un candélabre de la Place du Porc, remodelé", "triangles": 82372, "dimensions": [1.395, 1.343, 7.467], "octets": 4228444, "actions": [], "source": "atelier", "lot": "remodelé"}
+{
+ "nom": "candelabre",
+ "categorie": "rue",
+ "fichier": "rue/candelabre.glb",
+ "quoi": "un candélabre de la Place du Porc, remodelé",
+ "triangles": 309012,
+ "dimensions": [
+  1.395,
+  1.343,
+  7.467
+ ],
+ "octets": 9978260,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

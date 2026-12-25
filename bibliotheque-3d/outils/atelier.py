@@ -4,7 +4,7 @@ import bpy, bmesh, math, os, json, numpy as np
 from mathutils import Vector, Matrix
 import blend as L
 TAU = 2 * math.pi; R = np.random.default_rng(7)
-PIECES = []
+PIECES = []; TEXTE = (4, 1)      # finesse des lettres : courbes, biseaux
 
 
 # ---------------------------------------------------------------- les pièces
@@ -16,7 +16,7 @@ def _objet(nom, me, mat, repere=None, angle=35, alea=None):
 def place(o, pos=(0, 0, 0), rot=(0, 0, 0), ech=1):
     o.data.transform(Matrix.Translation(pos) @ Matrix.Rotation(rot[2], 4, 'Z') @ Matrix.Rotation(rot[1], 4, 'Y') @ Matrix.Rotation(rot[0], 4, 'X') @ Matrix.Diagonal((*(ech if hasattr(ech, '__len__') else (ech,) * 3), 1))); return o
 def _bruit(p, k, g):      # un bruit doux, sans bibliothèque : quelques sinusoïdes tirées au hasard
-    r = np.random.default_rng(g); s = 0
+    r = np.random.default_rng(abs(int(g))); s = 0
     for i in range(7): w = r.normal(0, k, 3); s = s + np.sin(p @ w + r.uniform(0, TAU)) / 7 ** 0.5
     return s
 def maille(nom, v, f, mat, **k):
@@ -90,7 +90,7 @@ def contour(nom, pts, e, mat, pos=(0, 0, 0), rot=(0, 0, 0), ar=0.0, trous=(), se
     for q in (pts, *trous): s = c.splines.new('POLY'); s.points.add(len(q) - 1); s.use_cyclic_u = True; [setattr(s.points[i], 'co', (x[0], x[1], 0, 1)) for i, x in enumerate(q)]
     o = bpy.data.objects.new('_', c); bpy.context.scene.collection.objects.link(o); bpy.context.view_layer.update(); me = bpy.data.meshes.new_from_object(o); bpy.data.objects.remove(o); me.materials.clear(); [me.uv_layers.remove(x) for x in list(me.uv_layers)]; bm = bmesh.new(); bm.from_mesh(me); bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-5); bm.to_mesh(me); bm.free(); me.transform(Matrix.Rotation(math.pi / 2, 4, 'X')); c_ = np.empty(len(me.vertices) * 3, np.float32); me.vertices.foreach_get('co', c_); c_ = c_.reshape(-1, 3); return place(_objet(nom, me, mat, c_ if fil == 'x' else c_[:, [2, 0, 1]], angle), pos, rot)
 def texte(nom, t, h, e, mat, pos=(0, 0, 0), rot=(0, 0, 0), ar=0.0, police='/usr/share/fonts/truetype/google-fonts/Poppins-Bold.ttf', arc=None):
-    c = bpy.data.curves.new(nom, 'FONT'); c.body = t; c.font = bpy.data.fonts.load(police, check_existing=True); c.size = h * 1.44; c.align_x = 'CENTER'; c.extrude = max(e / 2 - ar, 1e-5); c.bevel_depth = ar; c.bevel_resolution = 1; c.resolution_u = 4
+    c = bpy.data.curves.new(nom, 'FONT'); c.body = t; c.font = bpy.data.fonts.load(police, check_existing=True); c.size = h * 1.44; c.align_x = 'CENTER'; c.extrude = max(e / 2 - ar, 1e-5); c.bevel_depth = ar; c.resolution_u, c.bevel_resolution = TEXTE
     o = bpy.data.objects.new('_', c); bpy.context.scene.collection.objects.link(o); bpy.context.view_layer.update(); me = bpy.data.meshes.new_from_object(o); bpy.data.objects.remove(o); me.materials.clear(); [me.uv_layers.remove(x) for x in list(me.uv_layers)]; bm = bmesh.new(); bm.from_mesh(me); bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-6); bm.to_mesh(me); bm.free(); me.transform(Matrix.Rotation(math.pi / 2, 4, 'X'))
     if arc:
         for v in me.vertices: a = v.co.x / arc; q = arc + v.co.z; v.co.x, v.co.z = math.sin(a) * q, math.cos(a) * q - arc

@@ -1,1 +1,16 @@
-{"nom": "gras-fond-2", "categorie": "vehicules", "fichier": "vehicules/gras-fond-2.glb", "quoi": "le Gras-Fond II, sous-marin", "triangles": 39834, "dimensions": [9.46, 36.9, 11.934], "octets": 2938124, "actions": [], "source": "moteur-3d"}
+{
+ "nom": "gras-fond-2",
+ "categorie": "vehicules",
+ "fichier": "vehicules/gras-fond-2.glb",
+ "quoi": "le sous-marin de croisière « LE GRAS-FOND II » : coque rivetée bordeaux, liseré d’or, hublots allumés, hélice de bronze",
+ "triangles": 464899,
+ "dimensions": [
+  9.6,
+  37.004,
+  11.87
+ ],
+ "octets": 15807276,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

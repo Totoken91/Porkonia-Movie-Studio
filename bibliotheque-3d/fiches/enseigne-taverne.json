@@ -1,1 +1,16 @@
-{"nom": "enseigne-taverne", "categorie": "taverne", "fichier": "taverne/enseigne-taverne.glb", "quoi": "enseigne pendue à sa potence de fer forgé, le porc de marche en or", "triangles": 39810, "dimensions": [0.048, 0.834, 0.7], "octets": 4857908, "actions": [], "source": "atelier", "lot": "pilote"}
+{
+ "nom": "enseigne-taverne",
+ "categorie": "taverne",
+ "fichier": "taverne/enseigne-taverne.glb",
+ "quoi": "enseigne pendue à sa potence de fer forgé, le porc de marche en or",
+ "triangles": 292234,
+ "dimensions": [
+  0.048,
+  0.836,
+  0.707
+ ],
+ "octets": 11106376,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

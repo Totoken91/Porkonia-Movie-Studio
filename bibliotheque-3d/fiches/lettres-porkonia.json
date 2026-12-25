@@ -1,1 +1,16 @@
-{"nom": "lettres-porkonia", "categorie": "monuments", "fichier": "monuments/lettres-porkonia.glb", "quoi": "PORKONIA en lettres géantes", "triangles": 14000, "dimensions": [82.6, 2.4, 10.886], "octets": 707132, "actions": [], "source": "moteur-3d"}
+{
+ "nom": "lettres-porkonia",
+ "categorie": "monuments",
+ "fichier": "monuments/lettres-porkonia.glb",
+ "quoi": "les lettres géantes « PORKONIA », 82 mètres d’or en feuilles rivetées",
+ "triangles": 210407,
+ "dimensions": [
+  82.58,
+  2.494,
+  10.916
+ ],
+ "octets": 5815464,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

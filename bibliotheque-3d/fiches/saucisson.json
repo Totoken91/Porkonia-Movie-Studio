@@ -1,1 +1,16 @@
-{"nom": "saucisson", "categorie": "charcuterie", "fichier": "charcuterie/saucisson.glb", "quoi": "saucisson sec, fleur blanche et filet de ficelle", "triangles": 5280, "dimensions": [0.297, 0.064, 0.058], "octets": 946364, "actions": [], "source": "atelier", "lot": "pilote"}
+{
+ "nom": "saucisson",
+ "categorie": "charcuterie",
+ "fichier": "charcuterie/saucisson.glb",
+ "quoi": "saucisson sec, fleur blanche et filet de ficelle",
+ "triangles": 22772,
+ "dimensions": [
+  0.297,
+  0.064,
+  0.058
+ ],
+ "octets": 1833224,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

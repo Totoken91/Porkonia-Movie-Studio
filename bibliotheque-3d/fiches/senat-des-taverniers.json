@@ -1,1 +1,16 @@
-{"nom": "senat-des-taverniers", "categorie": "batiments", "fichier": "batiments/senat-des-taverniers.glb", "quoi": "le Sénat des taverniers", "triangles": 39255, "dimensions": [43.8, 20.254, 22.1], "octets": 2745504, "actions": [], "source": "moteur-3d"}
+{
+ "nom": "senat-des-taverniers",
+ "categorie": "batiments",
+ "fichier": "batiments/senat-des-taverniers.glb",
+ "quoi": "le Sénat des Taverniers : rez-de-chaussée de pierre, pans de bois, toit rapiécé d’ardoise et de tuile, néon rose",
+ "triangles": 619481,
+ "dimensions": [
+  43.254,
+  20.465,
+  23.131
+ ],
+ "octets": 32743708,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

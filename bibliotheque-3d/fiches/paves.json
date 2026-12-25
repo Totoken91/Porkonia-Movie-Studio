@@ -1,0 +1,16 @@
+{
+ "nom": "paves",
+ "categorie": "sol",
+ "fichier": "sol/paves.glb",
+ "quoi": "sol de pavés de granit (module de 2 m x 2 m), à tourner pour varier",
+ "triangles": 119998,
+ "dimensions": [
+  2.01,
+  2.011,
+  0.09
+ ],
+ "octets": 5678652,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

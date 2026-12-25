@@ -1,1 +1,16 @@
-{"nom": "boule-a-facettes", "categorie": "scene", "fichier": "scene/boule-a-facettes.glb", "quoi": "la boule à facettes", "triangles": 6000, "dimensions": [1.099, 1.099, 1.722], "octets": 577532, "actions": [], "source": "moteur-3d"}
+{
+ "nom": "boule-a-facettes",
+ "categorie": "scene",
+ "fichier": "scene/boule-a-facettes.glb",
+ "quoi": "boule à facettes : plus de deux mille miroirs collés un à un, chaîne et platine de laiton",
+ "triangles": 167179,
+ "dimensions": [
+  1.101,
+  1.101,
+  1.705
+ ],
+ "octets": 9073892,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

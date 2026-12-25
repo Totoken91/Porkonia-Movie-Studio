@@ -17,7 +17,7 @@ for f in F:
     if 'quoi' not in f: n = f['nom']; f['quoi'] = P.get(n) or next((t + n[len(d):].replace('-', ' ') for d, t in D if n.startswith(d)), n.replace('-', ' ').replace('crete', 'crête').replace('rayee', 'rayée'))
 F.sort(key=lambda f: (f['categorie'], f['nom']))
 json.dump(F, open(bib + '/catalogue.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
-T = {'personnages': 'Personnages', 'animaux': 'Animaux', 'taverne': 'Taverne', 'charcuterie': 'Charcuterie et table', 'decor': 'Éléments de décor', 'batiments': 'Bâtiments', 'monuments': 'Monuments et lettres', 'rue': 'Rue', 'vehicules': 'Véhicules', 'scene': 'Scène et sono', 'musique': 'Musique', 'objets': 'Objets'}
+T = {'personnages': 'Personnages', 'animaux': 'Animaux', 'taverne': 'Taverne', 'charcuterie': 'Charcuterie et table', 'decor': 'Éléments de décor', 'batiments': 'Bâtiments', 'monuments': 'Monuments et lettres', 'halle': 'La halle d\'Arpagnon', 'marche': 'Marché', 'grec': 'Le grec au porc', 'maisons': 'Maisons', 'sol': 'Sols', 'eau': 'Canal et lavoir', 'vegetation': 'Végétation', 'rue': 'Rue', 'vehicules': 'Véhicules', 'scene': 'Scène et sono', 'musique': 'Musique', 'objets': 'Objets'}
 nb = lambda x: f'{x:,}'.replace(',', ' ').replace('.', ',')
 with open(bib + '/catalogue.md', 'w', encoding='utf-8') as o:
     o.write(f'# Catalogue : {len(F)} modèles\n\nFait par `outils/catalogue.py`. Le nom est celui à donner à `charger.poser`.\n')

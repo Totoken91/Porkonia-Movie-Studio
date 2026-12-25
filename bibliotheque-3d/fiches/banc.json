@@ -1,1 +1,16 @@
-{"nom": "banc", "categorie": "taverne", "fichier": "taverne/banc.glb", "quoi": "banc de taverne, assise patinée", "triangles": 2000, "dimensions": [1.24, 0.258, 0.357], "octets": 2939776, "actions": [], "source": "atelier", "lot": "pilote"}
+{
+ "nom": "banc",
+ "categorie": "taverne",
+ "fichier": "taverne/banc.glb",
+ "quoi": "banc de taverne, assise patinée",
+ "triangles": 236987,
+ "dimensions": [
+  1.243,
+  0.262,
+  0.359
+ ],
+ "octets": 9298672,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

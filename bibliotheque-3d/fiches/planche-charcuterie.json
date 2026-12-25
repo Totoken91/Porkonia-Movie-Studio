@@ -1,1 +1,16 @@
-{"nom": "planche-charcuterie", "categorie": "charcuterie", "fichier": "charcuterie/planche-charcuterie.glb", "quoi": "planche d'olivier garnie : saucisson, jambon, cornichons, moutarde, couteau", "triangles": 18466, "dimensions": [0.577, 0.24, 0.076], "octets": 3964692, "actions": [], "source": "atelier", "lot": "pilote"}
+{
+ "nom": "planche-charcuterie",
+ "categorie": "charcuterie",
+ "fichier": "charcuterie/planche-charcuterie.glb",
+ "quoi": "planche d'olivier garnie : saucisson, jambon, cornichons, moutarde, couteau",
+ "triangles": 180612,
+ "dimensions": [
+  0.577,
+  0.241,
+  0.077
+ ],
+ "octets": 7354624,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

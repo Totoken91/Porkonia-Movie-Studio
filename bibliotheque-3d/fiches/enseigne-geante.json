@@ -1,1 +1,16 @@
-{"nom": "enseigne-geante", "categorie": "rue", "fichier": "rue/enseigne-geante.glb", "quoi": "l'enseigne sur ses deux pylônes", "triangles": 38984, "dimensions": [24.25, 2.883, 27.619], "octets": 2762240, "actions": [], "source": "moteur-3d"}
+{
+ "nom": "enseigne-geante",
+ "categorie": "rue",
+ "fichier": "rue/enseigne-geante.glb",
+ "quoi": "l'enseigne « TOUJOURS PLUS » du boulevard : deux pylônes en treillis, ampoules une à une, cadre de néon rose",
+ "triangles": 253362,
+ "dimensions": [
+  23.0,
+  3.586,
+  27.534
+ ],
+ "octets": 9068012,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

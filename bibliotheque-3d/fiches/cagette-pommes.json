@@ -1,0 +1,16 @@
+{
+ "nom": "cagette-pommes",
+ "categorie": "marche",
+ "fichier": "marche/cagette-pommes.glb",
+ "quoi": "cagette de pommes",
+ "triangles": 678289,
+ "dimensions": [
+  0.5,
+  0.364,
+  0.204
+ ],
+ "octets": 25231720,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

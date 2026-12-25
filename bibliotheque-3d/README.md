@@ -1,6 +1,6 @@
 # La bibliothèque 3D de Porkonia
 
-Des modèles prêts à poser dans une scène Blender : personnages animés, taverne, rue, bâtiments, monuments, véhicules, scène de bal. La liste complète est dans [catalogue.md](catalogue.md), les photos dans `apercus/`.
+Des modèles prêts à poser dans une scène Blender : personnages animés, taverne, rue, bâtiments, la ville d'Arpagnon, monuments, véhicules, scène de bal. La liste complète est dans [catalogue.md](catalogue.md), les photos dans `apercus/`.
 
 ![La taverne de Brassefort, montée avec la bibliothèque](apercus/taverne.jpg)
 
@@ -15,13 +15,26 @@ B.tenir(k, 'chope-douzi-pleine', ech=2)
 B.chercher('lampadaire')            # les noms qui correspondent
 ```
 
-`outils/taverne.py` est une scène complète à prendre pour modèle : `python outils/taverne.py image.png large 960 24`. Il faut Python 3.11 ou plus récent et `pip install bpy`.
+![La place d'Arpagnon](apercus/arpagnon-place.jpg)
+
+`outils/taverne.py` est une scène complète à prendre pour modèle : `python outils/taverne.py image.png large 960 24`. `outils/place_arpagnon.py` monte la place d'Arpagnon de la même façon (plans `place`, `grec`, `marche`, `halle`, `lavoir`, `douzibuild`). Il faut Python 3.11 ou plus récent et `pip install bpy`.
+
+## La finition « loupe »
+
+Cent deux pièces (taverne, table, décor, rue, scène, monuments, bâtiments, véhicules, Arpagnon) sont faites pour être filmées de tout près : formes sculptées, texture de couleur de 4096 points, relief de 2048, et par-dessus une texture de matière qui se répète (grain du bois, fibres, porosité de la pierre). `charger.poser` branche cette dernière tout seul, depuis `details/`. Un simple import du `.glb` marche aussi, sans ce dernier niveau de détail.
+
+- Dans `catalogue.json`, ces pièces portent `"finition": "loupe"`.
+- Les textures sont en WebP pour que le dépôt reste raisonnable. Les originaux en 4096 PNG (trois fois plus lourds) sont dans les fichiers du projet, `bibliotheque-3d/originaux/`.
+- Elles pèsent 200 000 à 600 000 triangles. Pour une foule d'objets au loin, préférer des copies (`poser` partage la géométrie) à des modèles différents.
+- Les porko-citoyens, les chopes et le porc de marche n'ont pas été touchés.
 
 ## Conventions
 
 - Fichiers `.glb`, en mètres, façade vers -y dans Blender, posés au sol. Ce qui s'accroche au mur a son dos à y = 0 ; ce qui pend a son point d'accroche en haut.
 - **Le moteur maison (`moteur-3d/`) ne lit pas ces fichiers** : une scène faite avec la bibliothèque se filme dans Blender. Le moteur maison continue de marcher de son côté.
 - Citoyens : 1,30 m environ, 25 images/s. Actions : `attente`, `marche`, `salut`, `garde_a_vous`, `trinque`, `danse` ; les Ranga Boyz ont aussi `ranga_style`.
+- **Deux échelles.** La taverne est à la taille des citoyens (1,30 m). Arpagnon est à la taille réelle des humains (portes de 2 m), pour les accueillir plus tard ; les cochons s'y posent à `ech=1.3`.
+- La halle se monte par morceaux : une `halle-croupe` à chaque bout, des `halle-travee` tous les 4,60 m entre les deux, autant qu'on veut. Les pavés, le canal et les garde-corps se répètent aussi.
 - Visage : `regard_gauche/droite/haut/bas`, `mi_clos`, `fermes`, `contents`, `parle`, `ouverte`, `rond`.
 - La chope est le modèle standard, sans changement. Près d'un citoyen, l'agrandir de 1,5 à 2,4.
 - Le porc de marche est celui de la Grande Parade, figé : ne pas toucher à sa forme ni à ses couleurs. Le corps élancé de Martin Plaisir est à lui seul.
@@ -29,20 +42,27 @@ B.chercher('lampadaire')            # les noms qui correspondent
 
 ## Fabriquer un nouvel objet
 
-`outils/pilote.py` et `outils/refaits.py` montrent la méthode : on assemble des pièces (`planche`, `tour`, `tube`, `forme`, `contour`, `texte`), on leur donne une matière calculée (`bois`, `metal`, `pierre`…), et `ranger` cuit le tout en textures.
+On assemble des pièces (`planche`, `tour`, `tube`, `nappe`, `contour`, `texte`), on leur donne une matière calculée (`bois`, `metal`, `pierre_t`, `drap`…), puis `serie.py` sculpte, déplie et cuit le tout. `outils/bourg.py` et `outils/neufs.py` sont les exemples à suivre.
 
 ```sh
 pip install bpy numpy scipy scikit-image xatlas fast-simplification pillow
 cd outils && cp -r ../../moteur-3d /tmp/m && ./compiler.sh /tmp/m && export PONT=/tmp/m
-BROUILLON=1 python pilote.py /tmp/essai 0/1 tabouret     # rapide, textures de 1024
-python pilote.py .. 0/1 tabouret && python catalogue.py ..
-python vignettes.py .. /tmp/vignettes 400 12 tabouret
+python vite.py /tmp/vues tabouret              # aperçu rapide, sans cuisson : une vue et trois gros plans
+python serie.py /tmp/final tabouret            # la pièce finie, en 4096
+python revue.py /tmp/vues /tmp/final/taverne/tabouret.glb
+bash file.sh 3 /tmp/final liste.txt            # une série, trois à la fois
 ```
 
 | Outil | Rôle |
 |---|---|
-| `atelier.py` | formes, matières, cuisson |
-| `pilote.py`, `refaits.py` | le lot taverne ; les objets du moteur remodelés |
+| `atelier.py`, `loupe.py` | formes et matières ; sculpture, usure, dépliage et cuisson de la finition « loupe » |
+| `serie.py`, `file.sh`, `vite.py`, `gp.py`, `gpc.py`, `revue.py`, `envers.py` | fabriquer, enchaîner, prévisualiser, contrôler de près |
+| `neufs.py`, `bourg.py`, `temoins.py`, `temoins2.py` | les pièces redessinées à la loupe : objets et monuments ; Arpagnon ; les pièces témoins |
+| `page_faire.py`, `alleger.mjs`, `simplifier.mjs` | copies légères du dépôt et page « La loupe Porkonia » |
+| `pilote.py`, `refaits.py` | le lot taverne ; les objets du moteur remodelés (`serie.py` les reprend à la loupe) |
+| `arpagnon.py`, `arpagnon2.py` | les pièces d'Arpagnon : halle, sol, étals, légumes ; grec, maisons, canal, rue, fourgonnettes |
+| `place_arpagnon.py` | la place d'Arpagnon montée, six plans |
+| `voir.py` | photo rapide de quelques modèles posés où l'on veut |
 | `pont.c`, `maille.py`, `blend.py` | sortent un modèle du moteur maison : maillage, textures, squelette |
 | `personnages.py`, `objets.py` | tout ce qui vient du moteur maison |
 | `pieces3000.py` | vaisseau-cochon, compteur, médaille (sources dans `habillage-3000` et `medaille-maman-boule`) |
@@ -54,4 +74,8 @@ python vignettes.py .. /tmp/vignettes 400 12 tabouret
 - L'axe x du moteur maison est à l'envers de Blender. Sans `redresser.py`, les textes sortent à l'envers et on salue de la main gauche.
 - Poppins doit être dans `/usr/share/fonts/truetype/google-fonts/`, sinon les textes échouent.
 - Une image posée sur l'UV « image » doit nommer cet UV : après le dépliage, l'UV par défaut n'est plus le même.
-- Cuisson : une à trois minutes par objet en 2048 sur 4 cœurs sans carte graphique.
+- `tour` ferme ses deux bouts : pour un anneau ou un cadran visible, prendre `bague`, sinon un disque cache l'intérieur.
+- Les faces cachées sont retirées avant la cuisson. Une longue face visible seulement en son milieu peut disparaître avec elles : `loupe.longues` la garde.
+- Une surface ouverte (un toit d'une seule feuille) tournée vers l'intérieur passait pour cachée et sortait trouée. `envers.py` les retourne avant la cuisson ; lancé seul, il liste les pièces concernées.
+- Un grand objet a de gros points de texture (8 mm sur un sous-marin de 37 m) : un rivet doit y faire au moins 4 cm.
+- Cuisson : trois à dix minutes par pièce en 4096 sur 4 cœurs sans carte graphique, trois à la fois.

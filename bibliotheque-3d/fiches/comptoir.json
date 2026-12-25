@@ -1,1 +1,16 @@
-{"nom": "comptoir", "categorie": "taverne", "fichier": "taverne/comptoir.glb", "quoi": "comptoir à panneaux, plateau épais et barre de pied en laiton (modules de 2,40 m)", "triangles": 16286, "dimensions": [2.424, 0.652, 0.804], "octets": 4416020, "actions": [], "source": "atelier", "lot": "pilote"}
+{
+ "nom": "comptoir",
+ "categorie": "taverne",
+ "fichier": "taverne/comptoir.glb",
+ "quoi": "comptoir à panneaux, plateau épais et barre de pied en laiton (modules de 2,40 m)",
+ "triangles": 330055,
+ "dimensions": [
+  2.423,
+  0.653,
+  0.804
+ ],
+ "octets": 13066720,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}
