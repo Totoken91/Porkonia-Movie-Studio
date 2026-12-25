@@ -20,7 +20,7 @@ def bras(n, k, A3, r, mat, revers=None, lg=.05, pli=.006):
 def sourcils_os(t, x, y, z): [os_neuf('sourc.' + n, 'tete', V(k * x, y, z) + t) for n, k in (('R', -1), ('L', 1))]
 def basket(nom, p, avant, tige, blanc, lacet, L=.25, W=.066, h=1.):
     """Une vraie basket montante : semelle, bout rond, tige, lacets."""
-    E = repere(avant, (0, 0, 1)); p = V(*p); q_ = lambda P: (P - p) @ E / V(1, h, 1); c = p + E @ V(0, .08, L * .4); lo, hi = c - .21, c + .21
+    E = repere(avant, (0, 0, 1)); p = V(*p); q_ = lambda P: (P - p) @ E / V(1, h, 1); c = p + E @ V(0, .08, L * .4); m_ = max(.21, L * .5 + W + .04); lo, hi = c - m_, c + m_
     def pied(q, e): z = np.clip(q[:, 2], .0, L * .78); return np.hypot(q[:, 0], q[:, 2] - z) - (W + .012 * lisse(.0, L * .78, z) + e)
     haut = lambda q: smax(smin(ell(q, (0, .035, L * .55), (W * 1.02, .062, L * .46)), boudin(q, [(0, .04, .02), (0, .11, .015), (0, .17, .005)], [W * .92, W * .82, W * .80]), .035), .02 - q[:, 1], .006)
     piece(nom + 'tige', lambda P: haut(q_(P)), lo, hi, .0045, tige, None, 11000); piece(nom + 'semelle', lambda P: (lambda q: smax(pied(q, .006), np.abs(q[:, 1] - .019) - .019, .008))(q_(P)), lo, hi, .0045, blanc, None, 9000)
@@ -43,7 +43,7 @@ def cuisinier():
     p, n = sur(veste, (.15, -.7, .30), (0, 1, 0)); n = V(*unit((n[0], n[1], 0))); lar = np.cross(n, (0, 0, 1)); tube('torchon', [p + V(0, 0, .015), p + n * .012 - V(0, 0, .03), p + n * .016 - V(0, 0, .09), p + n * .010 - V(0, 0, .15)], [.030, .046, .056, .062], rouge, .004, plat=(tuple(n), .26), f2=lambda P, d: smax(d - .006 * np.sin((P - p) @ V(*lar) * 110) * lisse(p[2], p[2] - .08, P[:, 2]), p[2] - .165 + .010 * np.sin((P - p) @ V(*lar) * 60) - P[:, 2], .006))
     for n, k in (('R', -1), ('L', 1)):
         J = cote(J3, k); lier(membre('cuisse.' + n, 'tibia.' + n, *J, .04)); tube('jambe' + n, J, [.098, .082, .072], bleu); lier('pied.' + n); sabot('sab' + n, (k * .14, .035, 0), (k * .35, -1, 0), corne, .20, .082, .080)
-        u = bras(n, k, A3, [.090, .078, .068], bl, bl, .05, .005); q, vv, dd, E = prise(A3[2], A3[1], k); lier('main.' + n); main('main' + n, q + u * .012, vv, dd, (None, pm), (TE, CORNE), .4, .95 if k > 0 else .6, 1.25)
+        u = bras(n, k, A3, [.090, .078, .068], bl, bl, .05, .005); q, vv, dd, E = prise(A3[2], A3[1], k); lier('main.' + n); main('main' + n, q + u * .012, vv, dd, (None, pm), (TE, CORNE), .4, .95 if k > 0 else .6, 1.25, poing=k > 0)
     # la louche, dans la main gauche
     q, _, _, E = prise(A3[2], A3[1], 1); g = lambda x, y, z: V(*q) + E @ V(x, y, z); lier('main.L'); a, b = g(.13, -.058, .099), g(-.36, -.058, .099); tube('manche-louche', [a, (a + b) / 2, b], [.011, .009, .009], al, .003); c = b + E @ V(-.064, -.002, 0); ax = E[:, 1]; piece('louche', lambda P: smax(np.abs(boule(P, c, .066)) - .005, (P - c) @ ax - .012, .004), c - .08, c + .08, .0032, al, None, 9000)
     lier('buste'); piece('foulard', lambda P: smin(smax(np.abs(np.hypot(P[:, 0] / 1.1, P[:, 1] + .01) - .150) - .026, np.abs(P[:, 2] - .615 + .25 * P[:, 1]) - .026, .02), smin(ell(P, (-.03, -.215, .575), (.034, .026, .060), rot('y', 22)), ell(P, (.035, -.215, .578), (.034, .026, .056), rot('y', -24)), .012), .02), (-.24, -.28, .48), (.24, .22, .72), .0045, rouge, None, 12000)

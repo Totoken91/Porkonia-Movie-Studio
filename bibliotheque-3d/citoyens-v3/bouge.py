@@ -26,7 +26,11 @@ def vers_(a, b):
     if c < -.9999: return -np.eye(3) + 2 * np.outer(rep(a, (.3, .5, .8))[:, 1], rep(a, (.3, .5, .8))[:, 1])
     K = np.array([[0, -v[2], v[1]], [v[2], 0, -v[0]], [-v[1], v[0], 0]]); return np.eye(3) + K + K @ K / (1 + c)
 class Acteur:
-    RESSORTS = {'oreille.R': (260, 11, 40), 'oreille.L': (260, 11, 40), 'chou': (260, 9, 15), 'jupe': (170, 10, 22), 'tablier2': (120, 8, 70), 'meche': (200, 10, 50), 'chev1': (190, 11, 16), 'chev2': (150, 9, 24), 'chev3': (120, 7, 32)}
+    RESSORTS = {'oreille.R': (260, 11, 40), 'oreille.L': (260, 11, 40), 'chou': (260, 9, 15), 'jupe': (170, 10, 22), 'tablier2': (120, 8, 70), 'meche': (200, 10, 50)}
+    # une chevelure longue : rayon de la mèche à chaque nœud ; volumes du corps qu'elle doit contourner (os, début, fin, rayon ; None = tête ou bout de l'os)
+    CHAINES = {'chev': (.17, .20, .22, .215, .195, .19, .25)}
+    PLI = 24
+    CORPS = [('bassin', (0, .02, .50), (0, .02, .58), .17), ('buste', (0, .0, .66), (0, .0, .87), .135)] + [(o + c, None, None, r) for c in ('.R', '.L') for o, r in (('bras', .075), ('avant_bras', .10), ('main', .07), ('cuisse', .10), ('tibia', .115))]
     AXE = {'jupe': (0, 0, -.3), 'tablier2': (0, 0, -.25), 'chou': (0, 0, .35), 'meche': (0, .15, .05)}
     def __init__(s, arm):
         s.a = arm; s.P = {b.name: np.array(b.head_local) for b in arm.data.bones}; s.B = {b.name: np.array(b.tail_local) for b in arm.data.bones}; s.par = {b.name: b.parent.name if b.parent else None for b in arm.data.bones}; s.rest = {b.name: np.array(b.matrix_local) for b in arm.data.bones}; s.ordre = [b.name for b in arm.data.bones]
@@ -63,7 +67,39 @@ class Acteur:
                 piv = app(D[n], s.P[n]); d0, d1 = pt[i] - piv, q - piv; R = vers_(d0, d1); an = math.degrees(math.acos(np.clip((np.trace(R) - 1) / 2, -1, 1)))
                 if an > lim: d1 = unit(d0) * (1 - lim / an) + unit(d1) * lim / an; R = vers_(d0, d1)
                 M = np.eye(4); M[:3, :3] = R; M[:3, 3] = piv - R @ piv; D[n] = M @ D[n]
+        for n in s.CHAINES:
+            if n + '1' in s.P and n not in sans: s.chaine(F, n, dt)
         return [s.bases(D) for D in F]
+    def chaine(s, F, nom, dt, sub=8):
+        """La chevelure pend, traîne, et contourne le corps et le sol."""
+        N = [f'{nom}{i + 1}' for i in range(len(s.CHAINES[nom]) - 1)]; X = np.array([s.P[n] for n in N] + [s.B[N[-1]]]); ray = np.array(s.CHAINES[nom]); L = np.linalg.norm(np.diff(X, axis=0), axis=1); m = len(X); par = s.par[N[0]]; w = np.linspace(0, .85, m)[:, None]; raid = np.linspace(170, 45, m)[:, None]; frein = np.linspace(15, 7.5, m)[:, None]; h = dt / sub
+        def vise(D): T, R = D[par], D['racine']; a = np.array([app(T, x) for x in X]); return a * (1 - w) + (a[0] + (X - X[0]) @ R[:3, :3].T) * w      # près du crâne elle suit la tête, plus bas elle pend
+        def corps(D): return [np.array([app(D[o], s.P[o] if p is None else p), app(D[o], s.B[o] if q is None else q)]) for o, p, q, _ in s.CORPS], D['racine'][:3, :3] @ np.array([.12, 1, 0]), D['racine'][2, 3]
+        rc = np.array([c[3] for c in s.CORPS]); V = [vise(D) for D in F]; K = [corps(D) for D in F]; p, v = V[0].copy(), np.zeros_like(X); sortie = []; ti = np.array([0, .5])
+        for i, D in enumerate(F):
+            j0 = max(i - 1, 0)
+            for j in range(sub):
+                k = (j + 1) / sub; but = V[j0] + (V[i] - V[j0]) * k; old = p.copy(); v += h * (raid * (but - p) - frein * v); p = p + h * v; p[0] = but[0]; Rk = D[par][:3, :3]; dos = K[i][1]; sol = K[i][2]; caps = [a + (b - a) * k for a, b in zip(K[j0][0], K[i][0])]
+                for _ in range(6):
+                    for a in range(1, m):
+                        for u in ti:      # le nœud, puis le milieu du tronçon qui y mène
+                            q = p[a] * (1 - u) + p[a - 1] * u; rq = ray[a] * (1 - u) + ray[a - 1] * u; dep = np.zeros(3)
+                            if a > 1 or u == 0:
+                                for (c0, c1), r in zip(caps, rc):
+                                    e = c1 - c0; z = c0 + e * np.clip((q - c0) @ e / max(e @ e, 1e-9), 0, 1); d = q - z; l = np.linalg.norm(d); man = r + rq - l
+                                    if man > 0: g = unit(unit(d) + .9 * dos); x = d @ g; dep_ = g * (-x + math.sqrt(max(x * x - l * l + (r + rq) ** 2, 0))); dep = dep_ if np.linalg.norm(dep_) > np.linalg.norm(dep) else dep
+                            dep[2] += max(sol + rq + .055 - q[2] - dep[2], 0); p[a] += dep * .7
+                            if a > 1 and u: p[a - 1] += dep * .35
+                    R = Rk
+                    for a in range(1, m):      # longueur gardée, et pas plus de PLI degrés par articulation : au-delà la mèche se casse
+                        u0, u1 = R @ (X[a] - X[a - 1]) / L[a - 1], unit(p[a] - p[a - 1]); an = math.degrees(math.acos(np.clip(u0 @ u1, -1, 1)))
+                        if an > s.PLI: u1 = unit(u0 * math.sin(math.radians(an - s.PLI)) + u1 * math.sin(math.radians(s.PLI)))
+                        p[a] = p[a - 1] + u1 * L[a - 1]; R = vers_(u0, u1) @ R
+                v = (p - old) / h; q = np.linalg.norm(v, axis=1, keepdims=True); v *= np.minimum(1, 4 / np.maximum(q, 1e-6))
+            sortie.append(p.copy())
+        for D, p in zip(F, sortie):
+            R = D[par][:3, :3]
+            for a, n in enumerate(N): R = vers_(R @ (X[a + 1] - X[a]), p[a + 1] - p[a]) @ R; D[n] = T4(R, X[a], p[a])
     def bases(s, D): return {n: np.linalg.inv(s.rest[n]) @ (np.linalg.inv(D[s.par[n]]) if s.par[n] else np.eye(4)) @ D[n] @ s.rest[n] for n in s.ordre}
     def poser(s, b):
         from mathutils import Matrix

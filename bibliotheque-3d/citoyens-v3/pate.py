@@ -71,10 +71,12 @@ def oreille(base, u, w, L, W, bend=.25, creux=2.2, pointe=.45, ep=.02):
         v, y, s = loc(P); ww = W * (1 - pointe * np.clip(s, 0, 1)); y = y - creux * v * v / max(W, .01) * .5; return ell(np.stack([v * W / ww, s * L, y], 1).astype(F), (0, L * .5, 0), (W, L * .56, ep)) * .75
     def dedans(P): v, y, s = loc(P); ww = W * (1 - pointe * np.clip(s, 0, 1)); y = y - creux * v * v / W * .5; return lisse(.004, .012, y) * lisse(1, .72, np.sqrt((v / ww / .84) ** 2 + ((s - .5) / .50) ** 2))
     return f, dedans
-def main(nom, poignet, vers, dos, peau, corne, ouvert=.5, plie=.3, t=1., cote=1):
-    """Deux gros doigts et leur onglon. vers : direction de la main ; dos : où regarde le dos de la main ; ouvert : écart ; plie : flexion vers la paume."""
+def main(nom, poignet, vers, dos, peau, corne, ouvert=.5, plie=.3, t=1., cote=1, poing=False):
+    """Deux gros doigts et leur onglon. vers : direction de la main ; dos : où regarde le dos de la main ; ouvert : écart ; plie : flexion vers la paume.
+    poing : les doigts se referment autour d'un manche fin, posé en travers de la paume en (·, -.046, .079) * t."""
     E = repere(vers, dos); p = V(*poignet); g = lambda a, y, z: p + E @ V(a, y, z) * t; D = []
     for s in (-1, 1): a = s * (.020 + .030 * ouvert); D.append(([g(s * .012, 0, .035), g(a * 1.25, -.012 * plie, .075), g(a * 1.45, -.055 * plie, .112), g(a * (1.45 - .5 * plie), -.11 * plie, .142 - .03 * plie)], [.027 * t, .027 * t, .025 * t, .021 * t]))
+    if poing: D = [([g(s * .014, 0, .035), g(s * .029, -.004, .092), g(s * .030, -.046, .117), g(s * .030, -.083, .088), g(s * .028, -.076, .052)], [.027 * t, .027 * t, .026 * t, .025 * t, .021 * t]) for s in (-1, 1)]
     P0 = [g(0, 0, -.02), g(0, 0, .02), g(0, -.002, .05)]
     def f(P):
         d = boudin(P, P0, [.025 * t, .031 * t, .033 * t]); 
