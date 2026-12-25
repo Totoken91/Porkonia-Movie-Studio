@@ -50,6 +50,11 @@ def poids_jambes(zh, zg, l=.05):
     def w(v): c = lisse(zh + .02, zh - .09, v[:, 2]); g = lisse(zg + l, zg - l, v[:, 2]); r = lisse(.012, -.012, v[:, 0]); return {'bassin': 1 - c, 'cuisse.R': c * (1 - g) * r, 'tibia.R': c * g * r, 'cuisse.L': c * (1 - g) * (1 - r), 'tibia.L': c * g * (1 - r)}
     return w
 
+def paillettes(nom, coul):
+    """Satin pailleté : chaque écaille penche à sa façon, quelques-unes attrapent la lumière."""
+    m = M(nom); c = lin(coul); v = m.n('TexVoronoi', 0, Vector=m.objet(), Scale=165.); x = v.node; h, g, _ = m.sep(x.outputs['Color']); fonce = m.mel(m.math('MULTIPLY', h, .55), c, tuple(q * .45 for q in c)); eclat = m.math('MULTIPLY', m.math('GREATER_THAN', g, .84), m.math('LESS_THAN', v, .29)); clair = tuple(q * .25 + .75 for q in c)
+    m.bosse(h, .0012, .55); m.met(m.b, Base_Color=m.mel(eclat, fonce, clair), Metallic=.35, Roughness=.34, Coat_Weight=.35, Coat_Roughness=.15, Emission_Color=clair, Emission_Strength=m.math('MULTIPLY', eclat, .55)); return m.m
+
 def kenny(objets=False):
     """Un coton-tige : un corps tout simple en noir, et par-dessus une énorme boule de boucles."""
     TE = '#B97A58'; t = V(0, -.03, .90); A3 = ((.140, .0, .82), (.255, .03, .65), (.33, -.06, .50)); J3 = ((.078, .0, .47), (.094, -.015, .29), (.100, .015, .11)); corps(*A3, *J3, .50, .62, (0, -.01, .87)); TR = fondu('bassin', 'buste', .52, .70); lier(TR)
@@ -251,10 +256,11 @@ def ecran_porkanime(W=150, H=240):
     d.rectangle([0, Y(.70), w, h], fill='#17141F')
     for y, l in ((.745, .74), (.785, .52)): d.rounded_rectangle([X(.5 - l / 2), Y(y), X(.5 + l / 2), Y(y + .020)], 6, fill='#FFE14A')
     return np.asarray(im.resize((W, H), Image.LANCZOS), np.float32) / 255
-def kevin(objets=False):
+def kevin(objets=False, scene=False):
     """Un blazer resté sur son cintre : des épaules trop larges, rien dedans, et une grosse tête perdue qui dépasse."""
     TE = '#9A6445'; t = V(0, -.085, 1.085); A3 = ((.235, .015, .925), (.345, .045, .705), (.405, -.06, .515)); J3 = ((.068, .01, .47), (.082, -.018, .28), (.086, .015, .11)); corps(*A3, *J3, .50, .66, (0, -.04, 1.05)); TR = fondu('bassin', 'buste', .50, .74); lier(TR)
     pm = peau_mat('kv'); gris = pate('blazer', '#8D9098', rug=.85); gris2 = pate('blazer-revers', '#7C7F88', rug=.8); noir = pate('chemise-kv', '#25222A', rug=.6); anth = pate('pantalon-kv', '#34333B', rug=.8); cuir = uni('chaussure-kv', '#18161A', .22, 0, .8); chev = pate('cheveux-kv', '#1B1416', rug=.42, coat=.12); poil = pate('sourcil-kv', '#1A1213', rug=.6); bou = uni('bouton-kv', '#33323A', .35); bois = pate('bois-kv', '#B98250', rug=.6); curry = pate('curry', '#B8660E', rug=.22, coat=.8, grain=.4); coque = uni('coque-kv', '#1C1B22', .25, 0, .8); ecran = pate('ecran-kv', attr='c_peau', rug=.25, coat=.7, grain=.0); mouch = pate('mouchoir', '#E9E1CC', rug=.9)
+    if scene: gris = anth = paillettes('satin-kv', '#E8A90C'); gris2 = pate('revers-or', '#A8700A', rug=.32, coat=.35, grain=.3); noir = pate('chemise-scene', '#F7F3EA', rug=.65); bou = uni('or-kv', '#F3C65A', .2, 1.); crav = pate('cravate-kv', '#17151B', rug=.35, coat=.2)
     lo, hi = (-.40, -.30, .34), (.40, .32, 1.08)
     # la chemise noire, un corps étroit
     E_ = lambda P: boudin(P, [(0, .012, .50), (0, .0, .70), (0, -.004, .845)], [.112, .122, .098])
@@ -277,10 +283,12 @@ def kevin(objets=False):
         piece(f'rabat{s}', lambda P: smax(B_(P) - .010, np.maximum(np.maximum(np.abs(s * P[:, 0] - .172) - .046, np.abs(P[:, 2] - .575 - .10 * (s * P[:, 0] - .17)) - .017), P[:, 1]), .006), lo, hi, .0042, gris2, None, 5000)
     for i, z in enumerate((.635, .555)): p, n = sur(B_, (.098 + .012 * i, -.5, z), (0, 1, 0)); bouton(f'bz{i}', p, n, .015, bou)
     piece('poitrine', lambda P: smax(B_(P) - .006, np.maximum(np.maximum(np.abs(P[:, 0] - .178) - .032, np.abs(P[:, 2] - .775 - .12 * (P[:, 0] - .178)) - .009), P[:, 1]), .004), lo, hi, .0036, gris2, None, 3000)
+    if scene:      # la cravate noire du groupe
+        piece('cravate', lambda P: smax(smax(E_(P) - .010, np.maximum(np.abs(P[:, 0]) - np.interp(P[:, 2], (.55, .60, .86, .90), (.003, .027, .012, .011)).astype(F), P[:, 1]), .005), np.maximum(.55 - P[:, 2], P[:, 2] - .90), .004), lo, hi, .0036, crav, None, 7000); k_ = V(0, -.098, .893); piece('noeud', lambda P: ell(P, k_, (.021, .017, .022)), k_ - .05, k_ + .05, .0028, crav, None, 2000)
     # le mouchoir, froissé, qui pend de la poche
     p, n = sur(B_, (.172, -.5, .570), (0, 1, 0)); n = unit(n); os_neuf('mouchoir', 'bassin', p); lier('mouchoir'); E = repere(n, (0, 0, 1))
     def mo(P): q = (P - p) @ E; r = .030 + .018 * lisse(.02, -.06, q[:, 1]); a = q[:, 0]; return smax(smax(np.abs(q[:, 2] - .026 - .009 * np.sin(a * 130 + q[:, 1] * 40) - .006 * np.sin(q[:, 1] * 95 + a * 30)) - .0045, np.abs(a + .10 * (q[:, 1] + .03)) - r, .005), np.maximum(q[:, 1] - .012, -.082 - q[:, 1] - .45 * np.abs(a)), .005) * .7
-    piece('mouchoir', mo, V(*p) - .12, V(*p) + .12, .0028, mouch, None, 7000)
+    if not scene: piece('mouchoir', mo, V(*p) - .12, V(*p) + .12, .0028, mouch, None, 7000)
     # le col ouvert de la chemise
     lier('buste'); piece('col', lambda P: smax(smax(np.abs(np.hypot(P[:, 0], P[:, 1] + .016) - .070 - .16 * np.maximum(.965 - P[:, 2], 0)) - .0065, np.abs(P[:, 2] - .955 - .25 * P[:, 1]) - .034 - .30 * np.maximum(-P[:, 1] - .045, 0), .006), -np.maximum(np.abs(P[:, 0]) - .012 - .30 * np.maximum(P[:, 2] - .885, 0), P[:, 1]), .006), (-.15, -.16, .84), (.15, .13, 1.06), .0034, noir, None, 11000)
     lier(fondu('buste', 'tete', .95, 1.07)); tube('cou', [(0, .0, .86), (0, -.012, .96), (0, -.055, 1.12)], [.060, .052, .056], pm, .004, col=lambda v: {'c_peau': base(v, TE)})
@@ -335,7 +343,7 @@ def kevin(objets=False):
     for x, dx, h in ((.025, .5, .085), (-.02, -.35, .070), (.0, .1, .100)): p = CR + RC * unit((x * 5, .45, .95)) * .98; L.append((np.array([p, p + (dx * .02, .012, h * .5), p + (dx * h * .8, -.010, h)]), np.array([.013, .011, .003])))      # l'épi
     L = [courbe(p, r, 4) for p, r in L]; cordes('meches', L, chev, t, 8)
 
-ASSISES = {n: [('calotte', 'tete')] for n in ('fatbass', 'fatbass_objets', 'kevin', 'kevin_objets')}
-PERSOS.update(kenny=kenny, fatbass=fatbass, martin=martin, kevin=kevin, kenny_objets=lambda: kenny(True), fatbass_objets=lambda: fatbass(True), kevin_objets=lambda: kevin(True))      # le modèle de base a les mains libres
+ASSISES = {n: [('calotte', 'tete')] for n in ('fatbass', 'fatbass_objets', 'kevin', 'kevin_objets', 'kevin_scene')}
+PERSOS.update(kenny=kenny, fatbass=fatbass, martin=martin, kevin=kevin, kenny_objets=lambda: kenny(True), fatbass_objets=lambda: fatbass(True), kevin_objets=lambda: kevin(True), kevin_scene=lambda: kevin(scene=True))      # le modèle de base a les mains libres
 if __name__ == '__main__':
     n, s = sys.argv[1:3]; bpy.ops.wm.read_factory_settings(use_empty=True); fabriquer(n); bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath(s), compress=True); print(n, len(bpy.data.objects))

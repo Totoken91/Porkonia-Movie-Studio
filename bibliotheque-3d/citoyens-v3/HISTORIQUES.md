@@ -24,3 +24,27 @@ Kenny Desaintfuscien, Fatbass (Edwin Valentin), Martin Plaisir et Kevin Ranga (�
 ![Avec leurs objets](apercus/historiques-ensemble-objets.jpg)
 ![Tour complet](apercus/historiques-tour.jpg)
 ![Les prises](apercus/historiques-prises.jpg)
+
+## Les Ranga Boyz
+
+Les six danseurs de Kevin Ranga et Kevin en costume de scène doré (à valider par Kenny). Couleurs et coupes reprises de `moteur-3d/personnages/ranga-boyz.jpg` et `ranga-boyz-affiche.jpg` ; les silhouettes sont nouvelles.
+
+| personnage | silhouette | coupe et costume |
+|---|---|---|
+| `ranga_rose` | une banane | banane platine, costume magenta |
+| `ranga_bleu` | une boule disco | afro orange, costume bleu ciel |
+| `ranga_canard` | une sauterelle | crête verte, anneau à l'oreille, costume émeraude |
+| `ranga_violet` | un champignon | coupe au bol violette, lunettes rondes dorées |
+| `ranga_rouge` | un frigo | piques bleues, costume rouge |
+| `ranga_nacre` | une goutte d'eau | chignon bordeaux, costume nacré |
+| `kevin_scene` | le blazer de Kevin | costume doré à paillettes, chemise blanche, cravate noire |
+
+- `ranga_mesures.py` tient les mesures et les couleurs, `ranga_boyz.py` sculpte, `joue_ranga.py` joue : `<nom>` au repos, `<nom>_danse` pour la pose finale.
+- La vue `boyz` les réunit à sept ; la place de chacun est dans `FORMATION` (photos_historiques.py).
+
+      for n in ranga_rose ranga_bleu ranga_canard ranga_violet ranga_rouge ranga_nacre kevin_scene; do FIN=.85 python ranga_boyz.py $n /tmp/b/$n.blend; done
+      python controle.py /tmp/b/ranga_rose.blend ranga_rose joue_ranga /tmp/rose.jpg .5 ranga_boyz
+      python photos_historiques.py /tmp/b /tmp/photos boyz,ranga_rose 1152 32
+
+![Les Ranga Boyz](apercus/ranga-boyz.jpg)
+![Un par un](apercus/ranga-boyz-solos.jpg)
