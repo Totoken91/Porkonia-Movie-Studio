@@ -16,6 +16,25 @@ def cordes(nom, L, mat, t=(0, 0, 0), n=8, col=None):
         E1 = np.array(E1); E2 = np.cross(g, E1); m = len(p); VV.append((p[:, None] + r[:, None, None] * (np.cos(a)[None, :, None] * E1[:, None] + np.sin(a)[None, :, None] * E2[:, None])).reshape(-1, 3))
         i, j = np.meshgrid(np.arange(m - 1), np.arange(n), indexing='ij'); i, j = i.ravel(), j.ravel(); Q.append(k0 + np.stack([i * n + j, i * n + (j + 1) % n, (i + 1) * n + (j + 1) % n, (i + 1) * n + j], 1)); k0 += m * n
     v = np.vstack(VV); return maille(nom, v + np.asarray(t, float), np.vstack(Q), mat, dict(repos=v))
+def prise_main(nom, E, p, doigts, rayons, peau, corne, t):
+    """Une main aux deux doigts sculptés sur l'objet : doigts = deux chemins dans le repère de la main (côté, dos, avant)."""
+    g = lambda q: V(*p) + E @ V(*q) * t; D = [[g(q) for q in d] for d in doigts]; r = [x * t for x in rayons]; P0 = [g((0, 0, -.02)), g((0, 0, .015)), g((0, -.004, .040))]
+    def f(P):
+        d = boudin(P, P0, [.025 * t, .032 * t, .035 * t])
+        for q in D: d = smin(d, boudin(P, q, r), .010 * t)
+        return d
+    def col(P):
+        k = np.zeros(len(P), F)
+        for q in D: k = np.maximum(k, lisse(.030 * t, .025 * t, np.linalg.norm(P - (q[-1] + unit(q[-1] - q[-2]) * .010 * t), axis=1)))
+        return {'c_peau': blend(base(P, corne[0]), k, corne[1])}
+    a = np.array([g((0, 0, 0))] + [x for q in D for x in q]); return piece(nom, f, a.min(0) - .07, a.max(0) + .07, .0032, peau, col, 14000)
+def main_pince(nom, E, p, peau, corne, t, ep=.007):
+    """L'objet plat passe dans la fente : un doigt devant, un doigt derrière. Son plan est celui du dos et de l'avant de la main."""
+    x = ep / t + .0215; return prise_main(nom, E, p, [[(s * .010, 0, .030), (s * .038, 0, .062), (s * (x + .012), 0, .100), (s * x, 0, .140)] for s in (-1, 1)], [.027, .027, .025, .021], peau, corne, t)
+def main_poing(nom, E, p, peau, corne, t, barre=.012, ecart=.024):
+    """Les deux doigts font le tour d'une barre (une anse, un manche) dirigée selon le côté de la main. Rend le centre de la barre."""
+    rc = barre / t + .0195; cy, cz = -.030, .078; a = np.radians([80, 35, -15, -65, -115, -160]); chemin = [(0, -.004, .035)] + [(0, cy + rc * np.sin(x), cz + rc * np.cos(x)) for x in a]
+    prise_main(nom, E, p, [[(s * ecart, y, z) for _, y, z in chemin] for s in (-1, 1)], [.024, .023, .0215, .0205, .020, .0195, .0185], peau, corne, t); return V(*p) + E @ V(0, cy, cz) * t
 def poses_sur(f, pts, dy=0.):
     """Des points (x, z) posés sur le devant du visage."""
     return [sur(f, (x, -.6, z), (0, 1, 0))[0] + V(0, dy, 0) for x, z in pts]
@@ -51,10 +70,12 @@ def kenny():
         # la manche roulée au coude, l'avant-bras nu
         L = cote(A3, k); a, b = np.array(L[1]), np.array(L[2]); u = unit(b - a); lier(membre('bras.' + n, 'avant_bras.' + n, *L, .05)); m_ = a + u * .035
         tube('manche' + n, [L[0], (np.array(L[0]) + a) / 2 + V(0, .005, 0), a, m_], [.082, .074, .068, .066], pull, f2=lambda P, d: d - plis(P, [L[0], a, m_], .16, .10, .006)); tube('roule' + n, [m_ - u * .022, m_ + u * .040], [.070, .064], pull, .004, f2=lambda P, d: smax(d - .007 * np.sin((P - m_) @ V(*u) * 230 + 3 * np.sin(np.arctan2((P - m_)[:, 2], (P - m_)[:, 1]) * 2)), np.abs((P - m_) @ V(*u) - .008) - .034, .010))
-        tube('avbras' + n, [a + u * .03, (a + b) / 2, b], [.043, .040, .034], pm, .004, col=lambda v: {'c_peau': base(v, TE)}); q, vv, dd, E = prise(A3[2], A3[1], k); lier('main.' + n); main('main' + n, q + u * .006, vv, dd, (None, pm), (TE, '#4A2C20'), .40, 1. if k < 0 else .30, 1.12)
+        tube('avbras' + n, [a + u * .03, (a + b) / 2, b], [.043, .040, .034], pm, .004, col=lambda v: {'c_peau': base(v, TE)}); q, vv, dd, E = prise(A3[2], A3[1], k); lier('main.' + n)
+        if k > 0: main('main' + n, q + u * .006, vv, dd, (None, pm), (TE, '#4A2C20'), .40, .30, 1.12)
+        else: anse = main_poing('main' + n, E, q + u * .006, pm, (TE, '#4A2C20'), 1.12, .013, .0235)
     # la chope, par l'anse, dans la main droite
     import charger as B; from mathutils import Matrix
-    q, _, _, E = prise(A3[2], A3[1], -1); EC = 1.22; c = B.poser('chope-douzi-pleine'); X_ = np.stack([-E[:, 2], E[:, 1], E[:, 0]], 1); o_ = V(*q) + E @ V(0, -.060, .092) - X_ @ V(.090, 0, .083) * EC; m = np.eye(4); m[:3, :3] = X_ * EC; m[:3, 3] = o_; c.matrix_world = Matrix(m.tolist()); c['os'] = 'main.R'
+    q, _, _, E = prise(A3[2], A3[1], -1); EC = 1.50; c = B.poser('chope-douzi-pleine'); X_ = np.stack([-E[:, 2], E[:, 1], E[:, 0]], 1); o_ = anse - X_ @ V(.090, 0, .083) * EC; m = np.eye(4); m[:3, :3] = X_ * EC; m[:3, 3] = o_; c.matrix_world = Matrix(m.tolist()); c['os'] = 'main.R'
     # le listing perforé, coincé dans la ceinture, plié en accordéon
     lier('bassin'); os_neuf('papier', 'bassin', (.118, -.150, .530)); os_neuf('papier2', 'papier', (.120, -.165, .36)); nx, nz = 61, 300; X, Z = np.meshgrid(np.linspace(-1, 1, nx), np.linspace(0, 1, nz)); pli = np.abs((Z * 6.0) % 2 - 1); H_ = .335
     vz = .545 - Z * H_; vx = .108 + X * .040 + .012 * (vz < 0) + Z * .014 * np.sin(Z * 5); vy = -.158 - .026 * (1 - pli) * lisse(.03, .15, Z) - .10 * (vx - .108) * -2.2 - .012 * Z; v = np.stack([vx, vy, vz], -1).reshape(-1, 3)
@@ -131,15 +152,15 @@ def fatbass():
         lier('pied.' + n); basket('bas' + n, (k * .180, .048, 0), (k * .38, -1, 0), rouge, gom, gom, .265, .088, .80)
         L = cote(A3, k); b = np.array(L[2]); u = unit(b - np.array(L[1])); bras(n, k, A3, [.128, .110, .092], mar, None, .08, .009)
         for i, d_ in enumerate((.062, .032)): c_ = b - u * d_; tube(f'or{n}{i}', [c_ - u * .02, c_ + u * .02], [.101 + .002 * i, .099 + .002 * i], or_, .0042, f2=lambda P, d: smax(d, np.abs((P - c_) @ V(*u)) - .0085, .004))
-        tube('poignet' + n, [b - u * .02, b + u * .030], [.076, .070], sweat, .0042, f2=lambda P, d: smax(d, (P - b) @ V(*u) - .034, .008)); q, vv, dd, E = prise(A3[2], A3[1], k); lier('main.' + n); main('main' + n, q + u * .030, vv, dd, (None, pm), (TE, '#33201A'), .42 if k > 0 else .5, .10 if k > 0 else .30, 1.5)
+        tube('poignet' + n, [b - u * .02, b + u * .030], [.076, .070], sweat, .0042, f2=lambda P, d: smax(d, (P - b) @ V(*u) - .034, .008)); q, vv, dd, E = prise(A3[2], A3[1], k); lier('main.' + n); main_pince('main' + n, E, q + u * .030, pm, (TE, '#33201A'), 1.5)
     # le vinyle, tenu par le bord ; il a son os pour tourner
-    q, _, _, E = prise(A3[2], A3[1], 1); g_ = lambda x, y, z: V(*q) + E @ V(x, y, z); c = g_(0, -.046, .335); nr = E[:, 1]; os_neuf('vinyle', 'main.L', c, c + nr * .06); lier('vinyle')
-    def sillons(v): u_ = (v - c) @ E; r = np.hypot(u_[:, 0], u_[:, 2]); a = np.arctan2(u_[:, 0], u_[:, 2]); k = base(v, '#141318'); k = blend(k, .55 * (np.sin(r * 900) > .3) * (r > .072), '#2E2C35'); k = blend(k, .5 * (np.abs(np.sin(r * 62)) > .985) * (r > .075), '#56535F'); k = blend(k, lisse(.0655, .0640, r), '#D11F2A'); k = blend(k, lisse(.004, .002, np.abs(r - .052)), '#F6E9C8'); return {'c_peau': blend(k, (r < .046) * (np.abs(((a / 6.2832 * 6) % 1) - .5) < .10) * (r > .022), '#F6E9C8')}
-    piece('vinyle', lambda P: (lambda u_: smax(smax(np.hypot(u_[:, 0], u_[:, 2]) - .180, np.abs(u_[:, 1]) - .0065, .005), .0065 - np.hypot(u_[:, 0], u_[:, 2]), .002))((P - c) @ E), c - .24, c + .24, .0032, vin, sillons, 130000)
-    # la casquette de lieutenant, tenue contre la hanche
-    q, _, _, E = prise(A3[2], A3[1], -1); lier('main.R'); up = unit(E[:, 1] * .60 - E[:, 2] * .80); av = unit(E[:, 1] * .80 + E[:, 2] * .60); K = np.stack([np.cross(up, -av), -av, up], 1).astype(F); c = V(*q) + E @ V(.0, -.055, .130) + av * .135 - up * .108; Q = lambda P: (P - c) @ K; lo2, hi2 = c - .27, c + .27; rr = lambda q: np.hypot(q[:, 0], q[:, 1])
+    q, _, _, E = prise(A3[2], A3[1], 1); g_ = lambda x, y, z: V(*q) + E @ V(x, y, z); c = V(*q) + E[:, 2] * (.030 + .130 + .180); nr = E[:, 0]; os_neuf('vinyle', 'main.L', c, c + nr * .06); lier('vinyle')
+    def sillons(v): u_ = (v - c) @ E; r = np.hypot(u_[:, 1], u_[:, 2]); a = np.arctan2(u_[:, 1], u_[:, 2]); k = base(v, '#141318'); k = blend(k, .55 * (np.sin(r * 900) > .3) * (r > .072), '#2E2C35'); k = blend(k, .5 * (np.abs(np.sin(r * 62)) > .985) * (r > .075), '#56535F'); k = blend(k, lisse(.0655, .0640, r), '#D11F2A'); k = blend(k, lisse(.004, .002, np.abs(r - .052)), '#F6E9C8'); return {'c_peau': blend(k, (r < .046) * (np.abs(((a / 6.2832 * 6) % 1) - .5) < .10) * (r > .022), '#F6E9C8')}
+    piece('vinyle', lambda P: (lambda u_: smax(smax(np.hypot(u_[:, 1], u_[:, 2]) - .180, np.abs(u_[:, 0]) - .0065, .005), .0065 - np.hypot(u_[:, 1], u_[:, 2]), .002))((P - c) @ E), c - .24, c + .24, .0032, vin, sillons, 130000)
+    # la casquette de lieutenant, pincée par la visière
+    q, _, _, E = prise(A3[2], A3[1], -1); lier('main.R'); up = unit(E[:, 0] * .912 + E[:, 2] * .41); av = unit(E[:, 0] * .41 - E[:, 2] * .912); K = np.stack([np.cross(up, -av), -av, up], 1).astype(F); c = V(*q) + E[:, 2] * (.030 + .200) - av * .175 + up * .066; Q = lambda P: (P - c) @ K; lo2, hi2 = c - .27, c + .27; rr = lambda q: np.hypot(q[:, 0], q[:, 1])
     piece('cas-bandeau', lambda P: (lambda q: smax(rr(q) - .128, np.abs(q[:, 2]) - .032, .008))(Q(P)), lo2, hi2, .0045, mousse, None, 9000); piece('cas-coiffe', lambda P: (lambda q: smin(ell(q, (0, .005, .062), (.180, .172, .040)), ell(q, (0, .0, .040), (.135, .135, .030)), .02))(Q(P)), lo2, hi2, .0050, blanc, None, 14000); piece('cas-jonc', lambda P: (lambda q: smax(np.abs(rr(q) - .131) - .006, np.abs(q[:, 2] + .020) - .008, .004))(Q(P)), lo2, hi2, .0040, or_, None, 6000)
-    piece('cas-visiere', lambda P: (lambda q: smax(np.maximum(np.hypot(q[:, 0], q[:, 1] + .055) - .142, .105 - rr(q)), np.abs(q[:, 2] + .030 + .45 * np.maximum(-q[:, 1] - .10, 0)) - .007, .007) * .8)(Q(P)), lo2, hi2, .0042, vernis, None, 7000)
+    piece('cas-visiere', lambda P: (lambda q: smax(np.maximum(np.hypot(q[:, 0], q[:, 1] + .078) - .142, .105 - rr(q)), np.abs(q[:, 2] + .030 + .45 * np.maximum(-q[:, 1] - .10, 0)) - .007, .007) * .8)(Q(P)), lo2, hi2, .0042, vernis, None, 7000)
     piece('cas-insigne', lambda P: (lambda q: smin(ell(q, (0, -.130, .012), (.024, .012, .024)), smin(ell(q, (-.030, -.127, .006), (.022, .008, .010), rot('y', 25)), ell(q, (.030, -.127, .006), (.022, .008, .010), rot('y', -25)), .004), .006))(Q(P)), lo2, hi2, .0030, or_, None, 4000)
     # la tête : large et calme, la mâchoire carrée
     lier(oreilles_os((.150, -.03, .27), t, .05)); oD, iD = oreille((.135, -.035, .262), (.86, -.18, .42), (.15, -1, .2), .200, .078, .70, 1.4, .5, .026); oG, iG = oreille((-.135, -.035, .262), (-.86, -.18, .42), (-.15, -1, .2), .200, .078, .70, 1.4, .5, .026); GRO = ((0, -.268, .108), (.088, .032, .062), rot('x', -8)); BC = []

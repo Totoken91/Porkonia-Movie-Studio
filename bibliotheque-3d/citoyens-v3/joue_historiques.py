@@ -6,13 +6,13 @@ def kenny(t, ou=(0, 0, 0), lacet=0, regard=(2, 0)):
     """Rien ne l'étonne : il écoute la panne, la chope à la main, et a déjà compris."""
     b = S(t / 2.4); k = .5 + .5 * S(t / 1.2)
     return dict(ou=ou, lacet=lacet, bassin=(-2, 3 + b, 0), bassin_d=(.014 + .006 * b, 0, -.004), buste=(-1 + b, -4 - b, 3), tete=(3 + 1.5 * b, 6 + 2 * S(t / 2.4 - .1), 4),
-        **{'main.R': dict(p=mix((-.245, -.235, .695), (-.240, -.245, .720), k), vers=(.74, -.66, .06), dos=(-.66, -.74, .0), coude=(-1, .35, -.6), sur='buste'), 'main.L': dict(p=(.268, -.045, .455 + .004 * b), vers=(-.10, -.22, -1), dos=(1, -.35, .0), coude=(.8, .8, 0), sur='buste'), 'pied.L': dict(p=(.135, -.035, .11), rz=8), 'pied.R': dict(p=(-.105, .02, .11), rz=-4)},
+        **{'main.R': dict(p=mix((-.250, -.235, .660), (-.245, -.245, .685), k), vers=(.74, -.66, .06), dos=(-.66, -.74, .0), coude=(-1, .35, -.6), sur='buste'), 'main.L': dict(p=(.268, -.045, .455 + .004 * b), vers=(-.10, -.22, -1), dos=(1, -.35, .0), coude=(.8, .8, 0), sur='buste'), 'pied.L': dict(p=(.135, -.035, .11), rz=8), 'pied.R': dict(p=(-.105, .02, .11), rz=-4)},
         ouvre=(.76 * clin(t, (1.7, 4.1)), .95 * clin(t, (1.7, 4.1))), regard=regard, sourcils={'R': (.0, 3), 'L': (.006, -7)})
 def fatbass(t, ou=(0, 0, 0), lacet=0, regard=(-4, 0)):
     """Il hoche la tête, lentement, sur une basse que lui seul entend ; le vinyle tourne."""
     b = S(t / 1.8); h = abs(C(t / 1.8))
     return dict(ou=ou, lacet=lacet, bassin=(1, 2.5 * b, 0), bassin_d=(.014 * b, 0, -.010 * h), buste=(-2 + 1.5 * h, 2 * S(t / 1.8 - .08), 2), tete=(1 + 5 * h, 4 + 3 * S(t / 1.8 - .14), -3),
-        **{'main.R': dict(p=(-.505, -.120, .545), vers=(.06, -.20, -1), dos=(-.22, -1, .18), coude=(-1, .6, .0), sur='buste'), 'main.L': dict(p=mix((.545, -.235, .960), (.555, -.245, .985), h), vers=(.10, -.06, 1), dos=(.05, -1, -.05), coude=(1, .25, -.8), sur='buste'), 'pied.L': dict(p=(.215, -.03, .11), rz=8), 'pied.R': dict(p=(-.200, .02, .11), rz=-6)},
+        **{'main.R': dict(p=(-.560, -.230, .720), vers=(.0, .22, -1), dos=(-.68, .74, .03), coude=(-1, .7, .0), sur='buste'), 'main.L': dict(p=mix((.545, -.235, .960), (.555, -.245, .985), h), vers=(.10, -.06, 1), dos=(1, .10, -.10), coude=(1, .25, -.8), sur='buste'), 'pied.L': dict(p=(.215, -.03, .11), rz=8), 'pied.R': dict(p=(-.200, .02, .11), rz=-6)},
         ouvre=(.70 * clin(t, (2.0,), .2), .93 * clin(t, (2.0,), .2)), regard=regard, sourcils={'R': (.0, 2), 'L': (.007, -8)}, autres={'vinyle': ((0, 0, 0), (0, 0, 0))})
 def martin(t, ou=(0, 0, 0), lacet=0, regard=(-8, 1)):
     """Le zouk mené par les hanches : elles partent d'un côté, le buste revient de l'autre, les poignets finissent la phrase."""
