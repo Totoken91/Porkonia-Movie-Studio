@@ -1,5 +1,5 @@
 """Un porko-citoyen refait, en trois looks : cinema, marionnette, vrai.  python citoyen.py look sortie.png vue [largeur] [échantillons] [pas_mm]"""
-import bpy, sys, math, time, numpy as np
+import bpy, sys, os, math, time, numpy as np; sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 from formes import *; import matieres as X
 from matieres import lin
 B1, B2 = Bruit(1), Bruit(7); T0 = time.time()

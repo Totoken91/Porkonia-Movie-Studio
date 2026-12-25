@@ -7,9 +7,10 @@
 
 Mètres, z en haut, façade vers -y, 25 images par seconde. Un objet déjà posé n'est lu qu'une fois : ses copies partagent maillages et textures.
 Seul, il sort une scène d'essai : blender -b -P charger.py -- image.png nom [action] [image]"""
-import bpy, json, os, math, random
+import bpy, json, os, math, random, sys
 from mathutils import Vector
-ICI = os.path.dirname(os.path.abspath(__file__)); _lus = {}
+ICI = os.path.dirname(os.path.abspath(__file__)); _lus = {}; sys.path.append(ICI); import poils
+POILS = 1.      # densité des cheveux et du duvet des citoyens ; .3 suffit de loin, dans une foule
 CATALOGUE = os.path.join(ICI, 'catalogue.json')
 def catalogue():
     if not _lus.get('*'): _lus['*'] = {f['nom']: f for f in json.load(open(CATALOGUE, encoding='utf-8'))}
@@ -25,11 +26,17 @@ def _peau(mats):
             k = m.node_tree.nodes.new('ShaderNodeMath'); k.operation = 'MULTIPLY'; k.inputs[1].default_value = .35; m.node_tree.links.new(n.outputs[0], k.inputs[0]); m.node_tree.links.new(k.outputs[0], b.inputs['Subsurface Weight']); b.inputs['Subsurface Radius'].default_value = (1, .35, .25); b.inputs['Subsurface Scale'].default_value = .02
 def _lire(nom):
     if nom in _lus: return _lus[nom]
-    f = catalogue()[nom]; bpy.context.scene.render.fps = 25; avant, actes = set(bpy.data.objects), set(bpy.data.actions); bpy.ops.import_scene.gltf(filepath=os.path.join(ICI, f['fichier'])); ob = [o for o in bpy.data.objects if o not in avant]
+    f = catalogue()[nom]; bpy.context.scene.render.fps = 25; avant, actes = set(bpy.data.objects), set(bpy.data.actions); p = os.path.join(ICI, f['fichier']); v2 = p.endswith('.blend')
+    if v2:      # les citoyens refaits : leurs poils et leurs cheveux poussent au chargement
+        with bpy.data.libraries.load(p) as (a, b): b.objects = list(a.objects); b.actions = list(a.actions)
+        for o in b.objects: bpy.context.scene.collection.objects.link(o)
+        bpy.context.scene.cycles_curves.shape = 'RIBBONS'; poils.habiller(list(b.objects), bpy.context.scene.collection, POILS)
+    else: bpy.ops.import_scene.gltf(filepath=p)
+    ob = [o for o in bpy.data.objects if o not in avant]
     for o in [o for o in ob if o.name.startswith('Icosphere')]: ob.remove(o); bpy.data.objects.remove(o, do_unlink=True)      # la forme que l'importateur ajoute aux os
     A = {a.name.split('.')[0]: a for a in bpy.data.actions if a not in actes}
     for a in A.values(): a.use_fake_user = True
-    if f['categorie'] == 'personnages' and f.get('source') != 'la-repet': _peau({s.material for o in ob if o.type == 'MESH' for s in o.material_slots})
+    if f['categorie'] == 'personnages' and f.get('source') != 'la-repet' and not v2: _peau({s.material for o in ob if o.type == 'MESH' for s in o.material_slots})
     c = bpy.data.collections.get('modèles') or bpy.data.collections.new('modèles')      # hors de la scène : seules les copies se voient
     for o in ob: [q.objects.unlink(o) for q in list(o.users_collection)]; c.objects.link(o)
     _lus[nom] = ob, A; return _lus[nom]

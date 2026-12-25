@@ -26,7 +26,7 @@ class M:
         return x.outputs[0]
     def bruit(s, f, det=3, vec=None, rug=.55, dist=0):
         x = s.n('TexNoise', 0, Scale=f, Detail=det, Roughness=rug, Distortion=dist, Vector=vec if vec is not None else s.objet()); return x
-    def objet(s): return s.n('TexCoord', 'Object')
+    def objet(s): return s.attr('repos', True)      # la position dans la pose de base : la matière suit la peau quand le personnage bouge
     def rampe(s, x, *pts):
         r = s.N.new('ShaderNodeValToRGB'); s.L.new(x, r.inputs[0]); e = r.color_ramp.elements
         while len(e) < len(pts): e.new(.5)
@@ -51,7 +51,7 @@ def peau(nom, grain=1., sale=0., sss=.35):
     v = m.n('TexVoronoi', 0, Vector=m.objet(), Scale=520.); w = m.n('TexVoronoi', 0, {'feature': 'DISTANCE_TO_EDGE'}, Vector=m.objet(), Scale=210.)
     n = m.bosse(v, .0006, .35 * grain); n = m.bosse(m.rampe(w, (0, 0.), (.12, 1.)), .0006, .45 * grain, n); m.bosse(m.bruit(70, 4), .0012, .45 * grain, n)
     r = m.math('ADD', .36, m.math('MULTIPLY', m.bruit(60, 3), .22)); r = m.math('ADD', r, m.math('MULTIPLY', k, -.12))
-    m.met(m.b, Base_Color=c, Roughness=r, Subsurface_Weight=m.math('MULTIPLY', m.math('SUBTRACT', 1., k), sss), Subsurface_Radius=(1, .32, .2), Subsurface_Scale=.012, Coat_Weight=.12, Coat_Roughness=.3); return m.m
+    m.met(m.b, Base_Color=c, Roughness=r, Subsurface_Weight=m.math('MULTIPLY', m.math('SUBTRACT', 1., k), sss), Subsurface_Radius=(1, .32, .2), Subsurface_Scale=.014, Coat_Weight=.12, Coat_Roughness=.3); return m.m
 def feutre(nom, attr=None, coul=None, f=1.):
     m = M(nom); c = m.attr(attr) if attr else coul; t = m.bruit(420 * f, 5, rug=.75, dist=1.6); g = m.bruit(26, 4); c0 = c if attr else m.mel(1, coul, coul)
     c = m.mel(m.rampe(t, (.3, .75), (.62, 0.)), c0, m.mel(1, c0, (.42, .36, .36), 'MULTIPLY')); c = m.mel(m.math('MULTIPLY', g, .35), c, m.mel(1, c, (.72, .66, .66), 'MULTIPLY'))
@@ -69,6 +69,26 @@ def jersey(nom, a='#EDE8DC', b='#1F3358', pas=.044, part=.45, manches=False):
     r = m.math('SUBTRACT', m.rampe(fr, (0., 0.), (w, 1.)), m.rampe(fr, (part, 0.), (part + w, 1.))); c = m.mel(r, lin(a), lin(b)); k = 2 * 3.14159
     v = m.math('ABSOLUTE', m.math('SINE', m.math('ADD', m.math('MULTIPLY', x, k / .0052), m.math('MULTIPLY', m.math('SINE', m.math('MULTIPLY', y, k / .0026)), .55)))); c = m.mel(m.math('MULTIPLY', m.math('SUBTRACT', 1., v), .45), c, m.mel(1, c, (.45, .43, .45), 'MULTIPLY'))
     c = m.mel(m.math('MULTIPLY', m.bruit(20, 4), .25), c, m.mel(1, c, (.7, .66, .6), 'MULTIPLY')); c = m.mel(m.math('MULTIPLY', cout, .6), c, (.05, .06, .09)) if manches else c; m.met(m.b, Base_Color=c, Roughness=.95, Sheen_Weight=.3, Specular_IOR_Level=.2); n = m.bosse(v, .0009, .7); m.bosse(m.bruit(260, 4), .0008, .4, n); return m.m
+def cote(nom, coul, pas=.0052, laine=False):
+    """Bord-côte et tricot : des côtes qui suivent l'attribut q."""
+    m = M(nom); x, y, _ = m.sep(m.attr('q', True)); k = 6.2832; v = m.math('ABSOLUTE', m.math('SINE', m.math('ADD', m.math('MULTIPLY', x, k / pas / 2), m.math('MULTIPLY', m.math('SINE', m.math('MULTIPLY', y, k / pas * 2 if not laine else k / pas * 1.1)), .55 if not laine else .9)))); c = lin(coul) if isinstance(coul, str) else coul; c = m.mel(m.math('MULTIPLY', m.math('SUBTRACT', 1., v), .6), c, tuple(a * .42 for a in c)) if not isinstance(c, bpy.types.NodeSocket) else c
+    m.met(m.b, Base_Color=c, Roughness=1., Sheen_Weight=.35, Specular_IOR_Level=.15); n = m.bosse(v, .0010 if not laine else .0022, .8); m.bosse(m.bruit(320, 4), .0009, .5, n); return m.m
+def tissu(nom, coul, motif=None, coul2='#F1EADC', trame=.0014, brillant=0., pas=.05):
+    """Coton, drap ou toile, uni ou à motif : pois, raies, carreaux, fleurs, camouflage."""
+    m = M(nom); q = m.attr('q', True); x, y, _ = m.sep(q); a, b = lin(coul), lin(coul2); c = m.mel(1, a, a); k = 6.2832 / trame
+    if motif == 'pois': v = m.n('TexVoronoi', 0, Vector=q, Scale=1 / pas, Randomness=0.); c = m.mel(m.rampe(v, (.27, 1.), (.29, 0.)), a, b)
+    elif motif == 'raies': c = m.mel(m.math('LESS_THAN', m.math('FRACT', m.math('DIVIDE', x, pas)), .46), a, b)
+    elif motif == 'carreaux': f = lambda t: m.math('LESS_THAN', m.math('FRACT', m.math('DIVIDE', t, pas)), .5); c = m.mel(m.math('MULTIPLY', m.math('ADD', f(x), f(y)), .5), a, b)
+    elif motif == 'camo': o = m.objet(); c = m.mel(m.rampe(m.bruit(11, 3), (.50, 0.), (.52, 1.)), a, b); c = m.mel(m.rampe(m.bruit(14, 3, dist=.6), (.56, 0.), (.58, 1.)), c, lin('#2C2A1E'))
+    t = m.math('MULTIPLY', m.math('ADD', m.math('SINE', m.math('MULTIPLY', x, k)), m.math('SINE', m.math('MULTIPLY', y, k))), .25); c = m.mel(m.math('ADD', .16, m.math('MULTIPLY', t, .5)), c, m.mel(1, c, (.52, .50, .52), 'MULTIPLY')); c = m.mel(m.math('MULTIPLY', m.bruit(20, 4), .30), c, m.mel(1, c, (.70, .67, .66), 'MULTIPLY'))
+    m.met(m.b, Base_Color=c, Roughness=.86 - .45 * brillant, Sheen_Weight=.35 * (1 - brillant), Specular_IOR_Level=.25 + .25 * brillant); n = m.bosse(t, .0005, .7); m.bosse(m.bruit(240, 4), .0007, .35, n); return m.m
+def satin(nom, coul):
+    """Le satin pailleté des Ranga Boyz : des sequins ronds, chacun un peu penché."""
+    m = M(nom); q = m.attr('q', True); v = m.n('TexVoronoi', 0, Vector=q, Scale=165., Randomness=.18); al = m.n('TexVoronoi', 1, Vector=q, Scale=165., Randomness=.18); r, g, _ = m.sep(al); c = lin(coul); d = m.rampe(v, (.42, 1.), (.50, 0.)); f = m.mel(r, tuple(min(1, a * 1.5 + .06) for a in c), tuple(a * .55 for a in c)); base = m.mel(d, tuple(a * .30 for a in c), f)
+    m.met(m.b, Base_Color=base, Metallic=m.math('MULTIPLY', d, .72), Roughness=m.math('ADD', .16, m.math('MULTIPLY', g, .22)), Sheen_Weight=.1); x = m.N.new('ShaderNodeCombineXYZ'); m.L.new(m.math('MULTIPLY', m.math('SUBTRACT', r, .5), .55), x.inputs[0]); m.L.new(m.math('MULTIPLY', m.math('SUBTRACT', g, .5), .55), x.inputs[2]); ge = m.N.new('ShaderNodeNewGeometry'); ad = m.N.new('ShaderNodeVectorMath'); m.L.new(ge.outputs['Normal'], ad.inputs[0]); m.L.new(x.outputs[0], ad.inputs[1]); no = m.N.new('ShaderNodeVectorMath'); no.operation = 'NORMALIZE'; m.L.new(ad.outputs[0], no.inputs[0]); m.bosse(d, .0005, .5, no.outputs[0]); return m.m
+def cuir(nom, coul, rug=.42): m = M(nom); g = m.bruit(90, 4); w = m.n('TexVoronoi', 0, {'feature': 'DISTANCE_TO_EDGE'}, Vector=m.objet(), Scale=260.); m.met(m.b, Base_Color=m.mel(m.math('MULTIPLY', g, .6), lin(coul), tuple(a * .5 for a in lin(coul))), Roughness=rug, Coat_Weight=.15); n = m.bosse(m.rampe(w, (0, 0.), (.12, 1.)), .0005, .5); m.bosse(g, .0008, .3, n); return m.m
+def paille(nom, coul='#E3BE72'): m = M(nom); x, y, _ = m.sep(m.attr('q', True)); k = 6.2832; a = m.math('SINE', m.math('MULTIPLY', y, k / .0052)); b = m.math('SINE', m.math('ADD', m.math('MULTIPLY', x, k / .011), m.math('MULTIPLY', m.math('SIGN', a), 1.57))); t = m.math('ADD', m.math('MULTIPLY', m.math('ABSOLUTE', a), .7), m.math('MULTIPLY', b, .3)); m.met(m.b, Base_Color=m.mel(t, tuple(v * .45 for v in lin(coul)), lin(coul)), Roughness=.6); m.bosse(t, .0014, .8); return m.m
+def fourrure_base(nom, coul): return cote(nom, coul, .012, True)
 def laiton(nom='laiton', coul='#C99A45'):
     m = M(nom); g = m.bruit(120, 4); m.met(m.b, Base_Color=m.mel(m.rampe(g, (.45, 0.), (.75, .7)), lin(coul), lin('#6B4A20')), Metallic=1., Roughness=m.math('ADD', .18, m.math('MULTIPLY', g, .3))); m.bosse(m.bruit(300, 3), .0004, .3); return m.m
 def coton(nom, coul): m = M(nom, Base_Color=lin(coul), Roughness=.8, Sheen_Weight=.3); return m.m

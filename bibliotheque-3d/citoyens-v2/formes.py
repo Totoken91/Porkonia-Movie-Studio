@@ -46,6 +46,13 @@ def mailler(f, lo, hi, h, lissage=1):
     for _ in range(2):      # chaque point est recollé sur la vraie surface
         G = gradient(f, v, h * .5); v = v - G * _par_blocs(f, v)[:, None].clip(-h, h)
     N = np.cross(v[t[:, 1]] - v[t[:, 0]], v[t[:, 2]] - v[t[:, 0]]); return v, (t if (N * gradient(f, v[t[:, 0]], h * .5)).sum() > 0 else t[:, ::-1])      # faces tournées vers l'extérieur
+def alleger(v, t, cible, f=None):
+    """Réduit le maillage à « cible » triangles en gardant les détails, puis recolle les points sur la surface."""
+    import fast_simplification as fs
+    if len(t) > cible:
+        v, t = fs.simplify(np.asarray(v, F), np.asarray(t, np.int32), target_reduction=1 - cible / len(t), agg=4); v = v.astype(F); u, i = np.unique(t, return_inverse=True); v, t = v[u], i.reshape(-1, 3)
+        if f is not None: v = v - gradient(f, v, .0012) * _par_blocs(f, v)[:, None].clip(-.0015, .0015)
+    return v, t
 def gradient(f, P, e=.002):
     G = np.stack([_par_blocs(f, P + V(*(e * (i == k) for i in range(3)))) - _par_blocs(f, P - V(*(e * (i == k) for i in range(3)))) for k in range(3)], 1); return G / np.maximum(np.linalg.norm(G, axis=1, keepdims=True), 1e-9)
 def coller(f, P, hauteur=0, n=12):
@@ -59,6 +66,7 @@ def objet(nom, v, t, mat, attr={}):
         if a.ndim == 1: m.attributes.new(k, 'FLOAT', 'POINT').data.foreach_set('value', a)
         elif k.startswith('c_'): m.attributes.new(k, 'FLOAT_COLOR', 'POINT').data.foreach_set('color', np.c_[a, np.ones(len(a), F)].ravel())
         else: m.attributes.new(k, 'FLOAT_VECTOR', 'POINT').data.foreach_set('vector', a.ravel())
+    if 'repos' not in attr: m.attributes.new('repos', 'FLOAT_VECTOR', 'POINT').data.foreach_set('vector', np.asarray(v, F).ravel())
     m.materials.append(mat); o = bpy.data.objects.new(nom, m); bpy.context.scene.collection.objects.link(o); return o
 def poils(nom, Q, r0, r1, mat, col=None):
     """Q : (brins, points, 3). Rayon r0 à la racine, r1 au bout."""

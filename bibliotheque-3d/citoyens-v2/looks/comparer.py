@@ -1,7 +1,7 @@
 """Planche des trois looks et leur passage en VHS : python comparer.py dossier_images sortie.jpg sortie_vhs.jpg"""
 import sys, os, numpy as np, cv2
 from PIL import Image, ImageDraw, ImageFont
-D, S, SV = sys.argv[1:]; HV = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'habillage-canal-pork'); sys.path.insert(0, HV)
+D, S, SV = sys.argv[1:]; HV = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', 'habillage-canal-pork'); sys.path.insert(0, HV)
 L = [('avant', 'AVANT'), ('cinema', '1  CINÉMA'), ('marionnette', '2  MARIONNETTE'), ('vrai', '3  VRAI COCHON')]; w = 720; h1, h2, b = 900, 720, 84
 try: f = ImageFont.truetype(os.popen("fc-list | grep -i -E 'Poppins-Bold|DejaVuSans-Bold|LiberationSans-Bold' | sort -r | head -1 | cut -d: -f1").read().strip(), 46)
 except OSError: f = ImageFont.load_default(46)
