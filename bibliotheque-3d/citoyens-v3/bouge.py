@@ -35,18 +35,18 @@ class Acteur:
     def __init__(s, arm):
         s.a = arm; s.P = {b.name: np.array(b.head_local) for b in arm.data.bones}; s.B = {b.name: np.array(b.tail_local) for b in arm.data.bones}; s.par = {b.name: b.parent.name if b.parent else None for b in arm.data.bones}; s.rest = {b.name: np.array(b.matrix_local) for b in arm.data.bones}; s.ordre = [b.name for b in arm.data.bones]
         for b in arm.pose.bones: b.rotation_mode = 'QUATERNION'
-    def deux_os(s, D, haut, bas, bout, S1, cible, pole):
+    def deux_os(s, D, haut, bas, bout, S1, cible, pole, par):
         """Deux os vers une cible ; le pli va du côté de « pole »."""
         S0, E0, W0 = s.P[haut], s.P[bas], s.P[bout]; a, b = np.linalg.norm(E0 - S0), np.linalg.norm(W0 - E0); d = cible - S1; L = np.linalg.norm(d); m = (a + b) * .998; L2 = min(max(L, abs(a - b) + .02), m); u = d / max(L, 1e-6); W1 = S1 + u * L2; x = (a * a - b * b + L2 * L2) / (2 * L2); h = math.sqrt(max(a * a - x * x, 0)); w = np.asarray(pole, float); w = unit(w - u * (w @ u)); E1 = S1 + u * x + w * h
-        D[haut] = T4(vers_(E0 - S0, E1 - S1), S0, S1); D[bas] = T4(vers_(W0 - E0, W1 - E1), E0, E1); return W1
+        Rp = D[par][:3, :3]; Rh = vers_(Rp @ (E0 - S0), E1 - S1) @ Rp; D[haut] = T4(Rh, S0, S1); D[bas] = T4(vers_(Rh @ (W0 - E0), W1 - E1) @ Rh, E0, E1); return W1      # on part de l'orientation du corps : sinon le membre se vrille quand le personnage tourne
     def resoudre(s, p):
         P, D = s.P, {}; z3 = (0, 0, 0); g = lambda k, d=z3: np.asarray(p.get(k, d), float)
         D['racine'] = T4(Rz(p.get('lacet', 0)), P['racine'], g('ou')); r = D['racine']; bd = lambda par, n, R, d=z3: D[par] @ T4(R, P[n], P[n] + np.asarray(d, float))
         D['bassin'] = bd('racine', 'bassin', eul(g('bassin')), g('bassin_d')); D['buste'] = bd('bassin', 'buste', eul(g('buste'))); D['tete'] = bd('buste', 'tete', eul(g('tete')), g('tete_d'))
         for n, k in (('R', -1), ('L', 1)):
-            q = p['main.' + n]; base = D[q.get('sur', 'racine')]; W = s.deux_os(D, 'bras.' + n, 'avant_bras.' + n, 'main.' + n, app(D['buste'], P['bras.' + n]), app(base, q['p']), base[:3, :3] @ np.asarray(q.get('coude', (k * .6, .5, -.6)), float))
+            q = p['main.' + n]; base = D[q.get('sur', 'racine')]; W = s.deux_os(D, 'bras.' + n, 'avant_bras.' + n, 'main.' + n, app(D['buste'], P['bras.' + n]), app(base, q['p']), base[:3, :3] @ np.asarray(q.get('coude', (k * .6, .5, -.6)), float), 'buste')
             m0 = unit(P['main.' + n] - P['avant_bras.' + n]); E0 = rep(m0, (0, -.3, 1)); E1 = rep(base[:3, :3] @ np.asarray(q['vers'], float), base[:3, :3] @ np.asarray(q['dos'], float)) if 'vers' in q else D['avant_bras.' + n][:3, :3] @ E0; D['main.' + n] = T4(E1 @ E0.T, P['main.' + n], W)
-            q = p.get('pied.' + n, {}); C = s.deux_os(D, 'cuisse.' + n, 'tibia.' + n, 'pied.' + n, app(D['bassin'], P['cuisse.' + n]), app(r, q.get('p', P['pied.' + n])), r[:3, :3] @ np.asarray(q.get('genou', (k * .12, -1, .0)), float)); D['pied.' + n] = T4(r[:3, :3] @ eul((q.get('rx', 0), 0, q.get('rz', 0))), P['pied.' + n], C)
+            q = p.get('pied.' + n, {}); C = s.deux_os(D, 'cuisse.' + n, 'tibia.' + n, 'pied.' + n, app(D['bassin'], P['cuisse.' + n]), app(r, q.get('p', P['pied.' + n])), r[:3, :3] @ np.asarray(q.get('genou', (k * .12, -1, .0)), float), 'bassin'); D['pied.' + n] = T4(r[:3, :3] @ eul((q.get('rx', 0), 0, q.get('rz', 0))), P['pied.' + n], C)
         o = p.get('ouvre', .8); o = o if isinstance(o, (tuple, list)) else (o, o); h, inc = p.get('sourcils', (0, 0)) if not isinstance(p.get('sourcils', 0), dict) else (0, 0); gx, gz = p.get('regard', (0, 0))
         for i, (n, k) in enumerate((('R', -1), ('L', 1))):
             D['paup.' + n] = bd('tete', 'paup.' + n, Ry(-k * p.get('colere', 0)) @ Rx(56 - 108 * o[i])); D['oeil.' + n] = bd('tete', 'oeil.' + n, Rz(gx) @ Rx(-gz)); hh = p['sourcils'][n] if isinstance(p.get('sourcils'), dict) else (h, inc); D['sourc.' + n] = bd('tete', 'sourc.' + n, Ry(k * hh[1]), (0, -.002, hh[0]))

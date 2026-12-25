@@ -14,15 +14,16 @@ def enfant():
     for n, k in (('R', -1), ('L', 1)):
         J = cote(J3, k); lier(membre('cuisse.' + n, 'tibia.' + n, *J, .03)); tube('jambe' + n, J, [.052, .044, .040], pm, .004, col=lambda v: {'c_peau': base(v, TE)}); tube('shortj' + n, [J[0], (J[1][0], J[1][1], .150)], [.068, .070], short, .004); lier('pied.' + n); basket('bas' + n, (k * .072, .03, 0), (k * .35, -1, 0), toile, gom, gom, .19, .056, .62); tube('chaus' + n, [(k * .070, .005, .098), (k * .070, .002, .118)], [.045, .047], gom, .0035)
         L = cote(A3, k); lier(membre('bras.' + n, 'avant_bras.' + n, *L, .04)); tube('bras' + n, L, [.042, .036, .031], pm, .004, col=lambda v: {'c_peau': base(v, TE)}); lier('bras.' + n); a, b = np.array(L[0]), np.array(L[1]); tube('manche' + n, [a, a + (b - a) * .80], [.066, .072], rayures, .0042, col=lambda v: {'q': np.stack([(v - V(*a)) @ V(*unit(b - a)), 0 * v[:, 0], 0 * v[:, 0]], 1)}, f2=lambda P, d: smax(d, (P - V(*a)) @ V(*unit(b - a)) - .112, .008))
-        q, vv, dd, E = prise(A3[2], A3[1], k); lier('main.' + n); main('main' + n, q + unit(b - a) * .005, vv, dd, (None, pm), (TE, CORNE), .45, .85 if k < 0 else .25, .86, poing=k < 0)
+        q, vv, dd, E = prise(A3[2], A3[1], k); lier('main.' + n); main('main' + n, q + unit(b - a) * .005, vv, dd, (None, pm), (TE, CORNE), .45, .4 if k < 0 else .25, .86, poing=OBJETS and k < 0)
     # le sac à dos
     lier('buste'); boite = lambda P, c, r, k: smax(smax(np.abs(P[:, 0] - c[0]) - r[0], np.abs(P[:, 1] - c[1]) - r[1], k), np.abs(P[:, 2] - c[2]) - r[2], k)
     piece('sac', lambda P: boite(P, (0, .185, .300), (.105, .062, .105), .05), (-.16, .08, .15), (.16, .30, .46), .0045, sac, None, 9000); piece('poche', lambda P: boite(P, (0, .245, .265), (.070, .026, .050), .03), (-.12, .18, .18), (.12, .30, .35), .004, cuir, None, 5000)
     for s in (-1, 1): L = [np.array(sur(T, (s * x, y, z), (0, 1, 0) if y < 0 else (0, -1, 0))[0]) for x, y, z in ((.082, -.6, .245), (.086, -.6, .33), (.078, -.6, .395))]; tube(f'sangle{s}', [(s * .095, .150, .228), (s * .160, .060, .226), (s * .148, -.075, .222), *L, (s * .070, .0, .437), (s * .070, .10, .405), (s * .070, .15, .38)], [.013] * 9, cuir, .0035)
     # la sucette, dans la main droite
-    q, _, _, E = prise(A3[2], A3[1], -1); g = lambda x, y, z: V(*q) + E @ V(x, y, z); lier('main.R'); a, b = g(-.07, -.041, .069), g(.15, -.041, .069); tube('baton', [a, b], [.0065, .0065], gom, .0025); c = b + E[:, 0] * .070; suc = pate('sucette', attr='c_peau', rug=.18, coat=1.)
-    def spirale(v): u = (v - c) @ E; r = np.hypot(u[:, 0], u[:, 1]); a = np.arctan2(u[:, 1], u[:, 0]); return {'c_peau': blend(np.tile(np.asarray(lin('#FFF4EC'), F), (len(v), 1)), lisse(-.15, .15, np.sin(a * 2 + r * 95)), '#E8315B')}
-    piece('sucette', lambda P: (lambda u: smax(np.hypot(u[:, 0], u[:, 1]) - .082, np.abs(u[:, 2]) - .017, .022))((P - c) @ E), c - .11, c + .11, .0028, suc, spirale, 20000)
+    if OBJETS:
+        q, _, _, E = prise(A3[2], A3[1], -1); g = lambda x, y, z: V(*q) + E @ V(x, y, z); lier('main.R'); a, b = g(-.07, -.041, .069), g(.15, -.041, .069); tube('baton', [a, b], [.0065, .0065], gom, .0025); c = b + E[:, 0] * .070; suc = pate('sucette', attr='c_peau', rug=.18, coat=1.)
+        def spirale(v): u = (v - c) @ E; r = np.hypot(u[:, 0], u[:, 1]); a = np.arctan2(u[:, 1], u[:, 0]); return {'c_peau': blend(np.tile(np.asarray(lin('#FFF4EC'), F), (len(v), 1)), lisse(-.15, .15, np.sin(a * 2 + r * 95)), '#E8315B')}
+        piece('sucette', lambda P: (lambda u: smax(np.hypot(u[:, 0], u[:, 1]) - .082, np.abs(u[:, 2]) - .017, .022))((P - c) @ E), c - .11, c + .11, .0028, suc, spirale, 20000)
     # la tête
     lier(oreilles_os((.21, .03, .14), t, .05)); oD, iD = oreille((.21, .03, .15), (.90, .0, -.30), (.1, -1, .1), .185, .080, .5, 1.6, .5, .020); oG, iG = oreille((-.21, .03, .15), (-.90, .0, -.20), (-.1, -1, .1), .185, .080, .5, 1.6, .5, .020); GRO = ((0, -.268, .108), (.062, .024, .047), rot('x', -10)); BO = ((.012, -.195, .022), (.052, .070, .024), rot('y', -6)); CR = lambda P: ell(P, (0, .02, .17), (.235, .215, .200))
     def tete(P):

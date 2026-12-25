@@ -40,10 +40,12 @@ def garde():
     for n, k in (('R', -1), ('L', 1)):
         J = cote(J3, k); lier(membre('cuisse.' + n, 'tibia.' + n, *J, .05)); tube(f'jambe{n}', [(k * .16, 0, .36), J[1], (k * .20, -.01, .13)], [.15, .130, .090], fonce, f2=lambda P, d: d - .005 * np.sin(P[:, 2] * 130 + 5 * P[:, 0])); lier('pied.' + n); s = k; piece(f'botte{n}', lambda P: smax(smin(boudin(P, [(s * .20, .0, .20), (s * .205, .0, .08)], [.124, .108]), ell(P, (s * .235, -.10, .055), (.105, .17, .085)), .06), -P[:, 2], .01), (s * .22 - .16, -.31, -.01), (s * .22 + .16, .15, .33), .006, noir, None, 12000)
         L = cote(A3, k); a, b = np.array(L[1]), np.array(L[2]); u = unit(b - a); lier(membre('bras.' + n, 'avant_bras.' + n, *L, .07)); tube('manche' + n, L, [.115, .100, .083], drap, f2=lambda P, d: d - plis(P, L, .26, .09, .007)); tube('revers' + n, [b - u * .03, b + u * .06], [.090, .094], rouge, f2=lambda P, d: smax(d, np.abs((P - b) @ V(*u)) - .030, .008))
-        q, vv, dd, E = prise(A3[2], A3[1], k); lier('main.' + n); main('main' + n, q + u * .01, vv, dd, (None, pm), (TE, CORNE), .40, .95 if k > 0 else .7, 1.5)
-    # le saucisson tient dans la main gauche, en travers des doigts
-    q, _, _, E = prise(A3[2], A3[1], 1); g = lambda x, y, z: V(*q) + E @ V(x, y, z); lier('main.L'); sau = pate('saucisson', '#8C4136', rug=.6); S = [g(-.22, -.068, .115), g(-.03, -.070, .118), g(.12, -.068, .118), g(.32, -.062, .112)]; tube('saucisson', S, [.040, .052, .053, .038], sau, .004, f2=lambda P, d: d + .003 * np.maximum(np.abs(np.sin(abscisse(P, S) * 70)), 0) ** 8)
-    fic = pate('ficelle', '#E8DCC0'); [tube(f'fic{i}', [a, b], [.012, .010], fic, .0025) for i, (a, b) in enumerate(((g(-.25, -.068, .115), g(-.30, -.070, .113)), (g(.35, -.062, .112), g(.40, -.058, .110))))]; lier(TR)
+        q, vv, dd, E = prise(A3[2], A3[1], k); lier('main.' + n)
+        if OBJETS and k > 0: from historiques import main_poing; PS = main_poing('main' + n, E, q + u * .01, pm, (TE, CORNE), 1.5, barre=.047, ecart=.027)
+        else: main('main' + n, q + u * .01, vv, dd, (None, pm), (TE, CORNE), .40, .5 if k > 0 else .7, 1.5)
+    # le saucisson tient dans le poing gauche
+    if OBJETS: _, _, _, E = prise(A3[2], A3[1], 1); g = lambda x, y, z: PS + E @ V(x, y, z); lier('main.L'); sau = pate('saucisson', '#8C4136', rug=.6); S = [g(-.27, .004, -.004), g(-.09, 0, 0), g(.09, 0, 0), g(.27, .006, -.006)]; tube('saucisson', S, [.036, .047, .047, .035], sau, .004, f2=lambda P, d: d + .003 * np.maximum(np.abs(np.sin(abscisse(P, S) * 70)), 0) ** 8); fic = pate('ficelle', '#E8DCC0'); [tube(f'fic{i}', [a, b], [.012, .010], fic, .0025) for i, (a, b) in enumerate(((g(-.30, .004, -.004), g(-.35, .002, -.006)), (g(.30, .006, -.006), g(.35, .010, -.008))))]
+    lier(TR)
     for s in (-1, 1): piece(f'epaulette{s}', lambda P: smax(ell(P, (s * .285, .01, .985), (.118, .104, .042), rot('y', s * 24)), -.0 * P[:, 0] - 1, .001), (s * .28 - .15, -.12, .88), (s * .28 + .15, .14, 1.07), .005, or_, None, 6000)
     piece('col', lambda P: smax(np.abs(np.hypot(P[:, 0] / 1.15, P[:, 1] + .02) - .185) - .016, np.abs(P[:, 2] - .93 + .10 * P[:, 1]) - .045, .02), (-.3, -.3, .88), (.3, .25, 1.08), .005, rouge, None, 9000)
     # la tête : des bajoues plus larges que le crâne, le groin court et énorme
@@ -84,12 +86,13 @@ def serveur():
     for n, k in (('R', -1), ('L', 1)):
         J = cote(J3, k); lier(membre('cuisse.' + n, 'tibia.' + n, *J, .06)); tube('jambe' + n, J, [.088, .068, .058], nr, f2=lambda P, d: d - plis(P, J, .31, .08, .005, .04)); lier('tibia.' + n); tube('chev' + n, [(k * .078, 0, .15), (k * .078, 0, .05)], [.036, .036], pm, col=lambda v: {'c_peau': base(v, TE)}); lier('pied.' + n); sabot('sab' + n, (k * .080, .045, 0), (k * .12, -1, 0), corne, .20, .070, .085)
         L = cote(A3, k); a, b = np.array(L[1]), np.array(L[2]); u = unit(b - a); lier(membre('bras.' + n, 'avant_bras.' + n, *L, .055)); tube('manche' + n, L, [.062, .053, .050], blanc, f2=lambda P, d: d - plis(P, L, .27, .11, .005, .04)); tube('poignet' + n, [b - u * .02, b + u * .02], [.057, .057], blanc)
-        q, vv, dd, E = prise(A3[2], A3[1], k); lier('main.' + n); main('main' + n, q + u * .025, vv, dd, (None, pm), (TE, CORNE), .8, .20, 1.15)
+        q, vv, dd, E = prise(A3[2], A3[1], k); lier('main.' + n); main('main' + n, q + u * .025, vv, dd, (None, pm), (TE, CORNE), .8 if OBJETS else .4, .20 if OBJETS else .4, 1.15)
     # le tablier : noué à la taille, deux os pour qu'il vole
     os_neuf('tablier', 'bassin', (0, -.10, .78)); os_neuf('tablier2', 'tablier', (0, -.15, .58))
     def tw(v): a = lisse(.82, .68, v[:, 2]) * lisse(.06, -.06, v[:, 1]); b = lisse(.66, .48, v[:, 2]) * a; return {'bassin': 1 - a, 'tablier': a - b, 'tablier2': b}
     lier(tw); piece('tablier', lambda P: smin(smax(np.abs(ell(P, (0, 0, .76), (.140, .148, .30))) - .006, np.maximum(np.abs(P[:, 2] - .785) - .030, -1.), .006), smax(np.abs(P[:, 1] + .150 - 2.2 * P[:, 0] ** 2 + .05 * np.clip(.78 - P[:, 2], 0, 1) - .014 * np.clip((.74 - P[:, 2]) / .3, 0, 1) * np.sin(P[:, 0] * 44)) * .75 - .006, np.maximum(np.maximum(np.abs(P[:, 0]) - .135 - .07 * np.clip(.78 - P[:, 2], 0, 1), P[:, 2] - .80), .40 + .015 * np.sin(P[:, 0] * 30) - P[:, 2]), .012), .02), (-.24, -.25, .36), (.24, .20, .86), .0055, tab, None, 22000)
-    al = uni('etain', '#C9CDD2', .25, 1.); pc = V(*PLAT); os_neuf('plateau', 'racine', pc); lier('plateau'); piece('plateau', lambda P: (lambda q: smax(np.minimum(np.abs(q[:, 2]) - .006, np.maximum(np.abs(np.hypot(q[:, 0], q[:, 1]) - .222) - .007, np.abs(q[:, 2] - .012) - .016)), np.hypot(q[:, 0], q[:, 1]) - .229, .003))(P - pc), pc - .27, pc + .27, .0045, al, None, 14000)
+    al = uni('etain', '#C9CDD2', .25, 1.); pc = V(*PLAT); os_neuf('plateau', 'racine', pc)
+    if OBJETS: lier('plateau'); piece('plateau', lambda P: (lambda q: smax(np.minimum(np.abs(q[:, 2]) - .006, np.maximum(np.abs(np.hypot(q[:, 0], q[:, 1]) - .222) - .007, np.abs(q[:, 2] - .012) - .016)), np.hypot(q[:, 0], q[:, 1]) - .229, .003))(P - pc), pc - .27, pc + .27, .0045, al, None, 14000)
     # la tête : une poire couchée, un groin interminable, les yeux qui sortent
     os_neuf('machoire', 'tete', V(0, -.05, -.05) + t); OO = oreilles_os((.075, .07, .16), t, .05)
     def tb(v): q = v - V(*t); w = lisse(-.030, -.100, q[:, 2]) * lisse(-.03, -.17, q[:, 1]); d = OO(v); d['tete'] = d['tete'] * (1 - w); d['machoire'] = w; return d
@@ -108,15 +111,15 @@ def serveur():
     yeux([dict(c=(k * .055, -.095, .185), r=.058 + .003 * k, pup=.27, paup='#E59A90' if k < 0 else '#4A3A3C', mat=pm) for k in (-1, 1)], t); [os_neuf('sourc.' + n, 'tete', V(k * .06, -.105, .28) + t) for n, k in (('R', -1), ('L', 1))]; os_neuf('meche', 'tete', V(0, .02, .20) + t); os_neuf('gouttes', 'tete', V(.12, .0, .25) + t); os_neuf('canotier', 'tete', V(0, .02, .235) + t)
     def pp(nom, pts, rs, m=poil, **k): return tube(nom, pts, rs, m, .003, R=R, t=t, **k)
     for s in (-1, 1): lier('sourc.' + 'RL'[s > 0]); pp(f'sour{s}', [(s * .022, -.115, .285 + .004 * s), (s * .060, -.115, .290), (s * .105, -.085, .262)], [.007, .011, .006]); lier('tete'); pp(f'mou{s}', [(s * .004, -.385, -.047), (s * .05, -.375, -.052), (s * .098, -.345, -.030), (s * .125, -.33, .004)], [.010, .013, .008, .003])
-    lier('meche')
-    for i, (x, l, z) in enumerate(((-.04, .15, .05), (0, .20, .085), (.045, .16, .03), (.02, .13, .13))): pp(f'mech{i}', [(x, -.02, .205), (x * 1.3, .06, .235 + z * .4), (x * 1.6, .06 + l, .22 + z)], [.026, .021, .004])
+    lier('meche')      # les épis ne sortent que si le canotier s'est envolé
+    for i, (x, l, z) in enumerate(() if not OBJETS else ((-.04, .15, .05), (0, .20, .085), (.045, .16, .03), (.02, .13, .13))): pp(f'mech{i}', [(x, -.02, .205), (x * 1.3, .06, .235 + z * .4), (x * 1.6, .06 + l, .22 + z)], [.026, .021, .004])
     # le canotier s'envole
     lier('canotier'); cc = V(0, .02, .235); C = rot('x', -8); pai = pate('paille', '#EBCB83', rug=.7); q_ = lambda P: (P - cc) @ C; bb = dict(R=R, t=t); lo, hi = cc - .2, cc + .2
     piece('canotier', lambda P: (lambda q: np.minimum(smax(np.hypot(q[:, 0], q[:, 1]) - .165, np.abs(q[:, 2]) - .007, .008), smax(np.hypot(q[:, 0], q[:, 1]) - .100, np.abs(q[:, 2] - .035) - .038, .010)))(q_(P)), lo, hi, .0045, pai, None, 14000, **bb); piece('ruban', lambda P: (lambda q: smax(np.hypot(q[:, 0], q[:, 1]) - .104, np.abs(q[:, 2] - .026) - .017, .003))(q_(P)), lo, hi, .0045, gilet, None, 9000, **bb)
-    lier('gouttes'); eau = uni('goutte', '#9FD4EC', .08, 0, 1.); [pp(f'gou{i}', [a, np.array(a) + V(*b)], [.013, .003], eau) for i, (a, b) in enumerate((((.17, .02, .27), (.03, .05, .02)), ((.19, -.05, .19), (.04, .04, .01)), ((.15, -.03, .33), (.03, .045, .03))))]
+    if OBJETS: lier('gouttes'); eau = uni('goutte', '#9FD4EC', .08, 0, 1.); [pp(f'gou{i}', [a, np.array(a) + V(*b)], [.013, .003], eau) for i, (a, b) in enumerate((((.17, .02, .27), (.03, .05, .02)), ((.19, -.05, .19), (.04, .04, .01)), ((.15, -.03, .33), (.03, .045, .03))))]
     # trois chopes, chacune son os : elles glissent
     import charger as B
-    for i, (x, y, la) in enumerate(CHOPES): p = pc + V(x, y, .012); os_neuf(f'chope{i}', 'plateau', p); c = B.poser('chope-douzi-pleine', tuple(p), lacet=la); c['os'] = f'chope{i}'
+    for i, (x, y, la) in enumerate(CHOPES): p = pc + V(x, y, .012); os_neuf(f'chope{i}', 'plateau', p); c = B.poser('chope-douzi-pleine', tuple(p), lacet=la) if OBJETS else {}; c['os'] = f'chope{i}'
 def chanteuse():
     """Une boule à pois sous une choucroute ; elle tient la note."""
     R = np.eye(3); t = V(0, -.02, .70); A3 = ((.23, -.03, .57), (.39, -.03, .47), (.54, -.10, .38)); J3 = ((.12, -.02, .24), (.128, -.035, .15), (.13, -.02, .06)); corps(*A3, *J3, .24, .30, (0, .0, .66)); os_neuf('jupe', 'bassin', (0, 0, .40)); lier(lambda v: (lambda w: {'jupe': w, 'buste': 1 - w})(lisse(.44, .16, v[:, 2]))); TE = '#F29C9B'; pm = peau_mat('c'); robe = pate('robe', '#C8202F', pois=('#FBF3E4', .088)); uniR = pate('robe-unie', '#C8202F'); blanc = pate('creme', '#FBF3E4'); poil = pate('poil-c', '#F0C04A', rug=.55); corne = uni('vernis', '#8E1420', .2, 0, 1.); noir = uni('noir', '#1A1416', .4)
@@ -128,9 +131,9 @@ def chanteuse():
     for n, k in (('R', -1), ('L', 1)):
         J = cote(J3, k); lier(membre('cuisse.' + n, 'tibia.' + n, *J, .04)); tube('jambe' + n, J, [.070, .055, .046], pm, col=lambda v: {'c_peau': base(v, TE)}); lier('pied.' + n); sabot('sab' + n, (k * .13, .015, 0), (k * .2, -1, 0), corne, .16, .066, .070)
         L = cote(A3, k); lier(membre('bras.' + n, 'avant_bras.' + n, *L, .05)); tube('bras' + n, L, [.066, .052, .038], pm, col=lambda v: {'c_peau': base(v, TE)}); lier('bras.' + n); u = unit(V(*L[1]) - V(*L[0])); c = V(*L[0]) + V(*u) * .02; e1 = repere(u, (0, 0, 1)); piece('ballon' + n, lambda P: ell(P, c, (.108, .108, .10)) + .008 * np.sin(np.arctan2((P - c) @ e1[:, 0], (P - c) @ e1[:, 1]) * 9) * lisse(.02, .08, np.linalg.norm(np.cross(P - c, u), axis=1)), c - .15, c + .15, .005, uniR, None, 12000); m_ = c + V(*u) * .085; tube('liseré' + n, [m_ - u * .012, m_ + u * .012], [.078, .078], blanc, f2=lambda P, d: smax(d, np.abs((P - m_) @ V(*u)) - .012, .006))
-        q, vv, dd, E = prise(A3[2], A3[1], k); lier('main.' + n); main('main' + n, q + unit(np.array(L[2]) - L[1]) * .012, vv, dd, (None, pm), (TE, CORNE), .40, .45 if k > 0 else .9, 1.25)
+        q, vv, dd, E = prise(A3[2], A3[1], k); lier('main.' + n); main('main' + n, q + unit(np.array(L[2]) - L[1]) * .012, vv, dd, (None, pm), (TE, CORNE), .40, .45, 1.25, poing=OBJETS and k < 0)
     # le micro, en travers de la main droite
-    q, _, _, E = prise(A3[2], A3[1], -1); g = lambda x, y, z: V(*q) + E @ V(x, y, z); lier('main.R'); m0, m1 = g(-.11, -.048, .092), g(.07, -.048, .092); ax = unit(m1 - m0); ch = uni('chrome', '#D8DADF', .16, 1.); tube('mic', [m0, m1], [.017, .022], noir, .003); mt = m1 + ax * .045; EE = repere(ax, (0, -1, 0)); piece('micro', lambda P: (lambda q: ell(q, (0, 0, 0), (.046, .040, .060)) + .0016 * np.sin(q[:, 2] * 420))((P - mt) @ EE), mt - .08, mt + .08, .0024, ch, None, 24000)
+    if OBJETS: q, _, _, E = prise(A3[2], A3[1], -1); g = lambda x, y, z: V(*q) + E @ V(x, y, z); lier('main.R'); m0, m1 = g(-.11, -.048, .092), g(.07, -.048, .092); ax = unit(m1 - m0); ch = uni('chrome', '#D8DADF', .16, 1.); tube('mic', [m0, m1], [.017, .022], noir, .003); mt = m1 + ax * .045; EE = repere(ax, (0, -1, 0)); piece('micro', lambda P: (lambda q: ell(q, (0, 0, 0), (.046, .040, .060)) + .0016 * np.sin(q[:, 2] * 420))((P - mt) @ EE), mt - .08, mt + .08, .0024, ch, None, 24000)
     # la tête : ronde, posée à même la robe, le groin en l'air
     os_neuf('machoire', 'tete', V(0, -.03, .035) + t); OO = oreilles_os((.20, .02, .17), t, .05)
     def tb(v): q = v - V(*t); w = lisse(.060, .0, q[:, 2]) * lisse(-.03, -.12, q[:, 1]) * lisse(.17, .10, np.abs(q[:, 0])); d = OO(v); d['tete'] = d['tete'] * (1 - w); d['machoire'] = w; return d

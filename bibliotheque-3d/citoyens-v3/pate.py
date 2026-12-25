@@ -71,6 +71,8 @@ def oreille(base, u, w, L, W, bend=.25, creux=2.2, pointe=.45, ep=.02):
         v, y, s = loc(P); ww = W * (1 - pointe * np.clip(s, 0, 1)); y = y - creux * v * v / max(W, .01) * .5; return ell(np.stack([v * W / ww, s * L, y], 1).astype(F), (0, L * .5, 0), (W, L * .56, ep)) * .75
     def dedans(P): v, y, s = loc(P); ww = W * (1 - pointe * np.clip(s, 0, 1)); y = y - creux * v * v / W * .5; return lisse(.004, .012, y) * lisse(1, .72, np.sqrt((v / ww / .84) ** 2 + ((s - .5) / .50) ** 2))
     return f, dedans
+# un nom de sortie en _objets.blend : le personnage tient son objet ; sinon c'est le modèle de base, les mains libres
+OBJETS = any(a.endswith('_objets.blend') for a in sys.argv)
 def main(nom, poignet, vers, dos, peau, corne, ouvert=.5, plie=.3, t=1., cote=1, poing=False):
     """Deux gros doigts et leur onglon. vers : direction de la main ; dos : où regarde le dos de la main ; ouvert : écart ; plie : flexion vers la paume.
     poing : les doigts se referment autour d'un manche fin, posé en travers de la paume en (·, -.046, .079) * t."""

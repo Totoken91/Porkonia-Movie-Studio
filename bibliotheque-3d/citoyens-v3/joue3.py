@@ -1,6 +1,6 @@
 """Le jeu du troisième lot. Chaque fonction donne la pose à l'instant t (secondes)."""
-from joue import S, C, lis, mix, bosse, clin
-def enfant(t, ou=(0, 0, 0), lacet=0, regard=(-6, 4)):
+from joue import au_repos, S, C, lis, mix, bosse, clin
+def enfant_objets(t, ou=(0, 0, 0), lacet=0, regard=(-6, 4)):
     """Il se dandine sur la pointe des pieds, la sucette bien en vue ; l'hélice tourne toute seule."""
     b = S(t / .9); h = .5 + .5 * S(t / .45)
     return dict(ou=ou, lacet=lacet, bassin=(-4, 4 * b, 0), bassin_d=(.010 * b, 0, .008 * h), buste=(-3, 3 * b, 0), tete=(-3, -7 + 4 * S(t / .9 - .1), -6),
@@ -26,3 +26,4 @@ def chevelue_essai(t, ou=(0, 0, 0), lacet=0):
         g = -C(x) * m; f['main.' + n] = dict(p=(k * (.27 + .02 * abs(g)), -.05 + .20 * g, .56 + .05 * abs(g)), vers=(k * .25, -.35 + .4 * g, -1), dos=(k, .1, .2), coude=(k * .5, 1, -.1), sur='buste')
     return dict(ou=ou, lacet=lacet + tour, bassin=(2 + 6 * pli, -5 * S(p) * m, 7 * C(p) * m), bassin_d=(.014 * S(p) * m, .05 * pli, (.014 * C(2 * p) - .014) * m - .008), buste=(-2 + 34 * pli, 5 * S(p) * m, -10 * C(p) * m), tete=(1 + 2 * S(2 * p) * m + 12 * pli, 3 * S(p) * m, 42 * non + 3 * C(p) * m), **f,
         ouvre=(1.02 * clin(t, (1.3, 3.0, 5.2)), .9 * clin(t, (1.3, 3.0, 5.2))), regard=(20 * non, 0), sourcils={'R': (.006, -8), 'L': (.002, -4)})
+def enfant(t, **k): return au_repos(enfant_objets(t, **k), t, 'R', x=.29, y=-.04, z=.25)

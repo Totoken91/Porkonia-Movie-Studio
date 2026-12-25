@@ -35,9 +35,32 @@ Yeux : garder une petite asymétrie entre les deux paupières, avec toujours un 
     python controle.py /tmp/b/enfant.blend enfant joue3 /tmp/enfant.jpg .5 lot3
     python groupe.py 3 /tmp/b /tmp/photos ensemble,enfant,chevelue,notable 1152 32
 
+## Quatrième lot et citoyens neutres (images à valider par Kenny)
+
+Quatrième lot : le costaud en salopette (une armoire), le sportif au bandeau (une allumette), la chapka (une matriochka).
+Neutres (`lot5.py`) : voisin, voisine, passant. Kenny ne veut pas que tout le monde ait l'air du personnage principal : silhouette ordinaire, couleurs éteintes, jeu calme. Un nouveau voisin est une ligne de plus dans `GENS`.
+
+## Mains libres ou objet
+
+L'objet tenu ne fait pas partie du modèle de base. `cuisinier.blend` a les mains libres, `cuisinier_objets.blend` tient sa louche : c'est le nom du fichier de sortie, terminé par `_objets.blend`, qui choisit. Chaque version a sa pose (`cuisinier` et `cuisinier_objets` dans `joue2.py`). Concernés : garde, serveur, chanteuse, cuisinier, pepe, enfant. `film.py` et `groupe.py` 2 et 3 utilisent les versions avec objet.
+
+    FIN=.85 python lot2.py cuisinier /tmp/b/cuisinier.blend
+    FIN=.85 python lot2.py cuisinier /tmp/b/cuisinier_objets.blend
+
+Une main qui tient quelque chose se referme autour (`poing=True` pour un manche fin, `main_poing` pour un objet épais). `mains.py` la photographie de près.
+
+## Vérifier un mouvement
+
+`essai.py` filme un personnage sur fond neutre ; `cheveux.py` mesure si la chevelure traverse le corps pendant ce mouvement.
+
+    python cheveux.py /tmp/b/chevelue.blend chevelue_essai 7 .1
+    python essai.py /tmp/b/chevelue.blend joue3 chevelue_essai 7 /tmp/film 15
+
 ## Contrôle qualité, avant de montrer un personnage
 
 `controle.py` signale les pièces qui ne touchent rien (`FLOTTE`) et les chapeaux mal assis (`ASSISES` dans chaque lot), puis fait une planche : le corps sous cinq angles, la tête sous cinq angles. La planche se regarde vraiment : les pièces qui se traversent, un objet dans le mauvais sens ou un sourcil décollé de profil ne se voient que là. À faire à l'instant exact de la photo, car une pose peut faire percer une main ou un menton.
 
 ![Le deuxième lot](apercus/lot2-ensemble.jpg)
 ![Le troisième lot](apercus/lot3-ensemble.jpg)
+![Le quatrième lot](apercus/lot4-ensemble.jpg)
+![Les neutres](apercus/lot5-neutres.jpg)

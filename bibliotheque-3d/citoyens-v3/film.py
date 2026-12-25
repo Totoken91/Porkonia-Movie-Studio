@@ -6,15 +6,15 @@ t = src[i:j].split('# --- le monde')[0].replace('table(1.55, -.35, 6', 'table(2.
 sys.argv = [O, 'x', 'large', W, N, '18']; g = {'__file__': O, '__name__': 'taverne'}; exec(compile(src, O, 'exec'), g)
 import bpy; from mathutils import Vector; sys.path.insert(0, ICI); import bouge, joue
 s, cam, B = g['s'], g['o'], g['B']; dt = .08; lis = joue.lis
-BAR = (-.52, .84); B.poser('tonneau', (*BAR, 0)); G, SV, CH = (bouge.charger(f'{D}/{n}.blend') for n in ('garde', 'serveur', 'chanteuse'))
+BAR = (-.52, .84); B.poser('tonneau', (*BAR, 0)); G, SV, CH = (bouge.charger(f'{D}/{n}_objets.blend') for n in ("garde", "serveur", "chanteuse"))
 GP, CP = dict(ou=(1.18, -.50, 0), lacet=-12), dict(ou=(*BAR, .78), lacet=-3)
 def suivi(t): x = 2.9 - 2.75 * (t - 1.0); return max(min(x, 9), -9)      # où en est le serveur dans le plan large
 def oeil(t): return 0 if t < 1.35 else max(-40, 40 - 80 * lis(1.45, 2.7, t)) if t < 3.6 else -40
 PLANS = [      # durée ; poses du garde, du serveur, de la chanteuse ; caméra (position, visée, focale) selon t
- (4.4, lambda t: joue.garde(t, **GP, regard=(oeil(t), -4), suit=-24 * lis(2.1, 3.0, t), tape=1 - lis(1.3, 1.6, t), soupcon=lis(2.9, 3.4, t)), lambda t: joue.serveur(t, ou=(suivi(t), .26, 0)), lambda t: joue.chanteuse(t, **CP), lambda t: ((.05, -4.15, 1.35), (.09, 0, 1.13), 33)),
- (3.0, None, None, lambda t: joue.chanteuse(t + 4.4, **CP, note=lis(1.0, 1.5, t)), lambda t: ((-.28 - .08 * t / 3, -1.49 + .22 * t / 3, 1.66), (-.46, .71, 1.72 + .05 * lis(1, 1.5, t)), 36 + 2 * t / 3)),
- (2.2, None, lambda t: joue.serveur(t + .3, ou=(1.5 - 1.3 * t, -.35, 0), regard=(60, -4)), lambda t: joue.chanteuse(t + 7.4, **CP, note=1 - lis(.6, 1.1, t)), lambda t: ((.62 - 1.3 * t, -2.85, 1.42), (1.10 - 1.3 * t, -.35, 1.44), 34)),
- (3.0, lambda t: joue.garde(t + .5, **GP, regard=(-34 + 46 * lis(.9, 1.15, t), -5), suit=-16 + 22 * lis(.85, 1.25, t), soupcon=lis(1.3, 1.7, t), tape=1 - lis(.9, 1.2, t) * (1 - lis(1.9, 2.2, t))), None, lambda t: joue.chanteuse(t + 9.6, **CP), lambda t: ((1.22 + .02 * t, -2.62 + .12 * t, 1.30), (1.20, -.45, 1.18), 38 + t))]
+ (4.4, lambda t: joue.garde_objets(t, **GP, regard=(oeil(t), -4), suit=-24 * lis(2.1, 3.0, t), tape=1 - lis(1.3, 1.6, t), soupcon=lis(2.9, 3.4, t)), lambda t: joue.serveur_objets(t, ou=(suivi(t), .26, 0)), lambda t: joue.chanteuse_objets(t, **CP), lambda t: ((.05, -4.15, 1.35), (.09, 0, 1.13), 33)),
+ (3.0, None, None, lambda t: joue.chanteuse_objets(t + 4.4, **CP, note=lis(1.0, 1.5, t)), lambda t: ((-.28 - .08 * t / 3, -1.49 + .22 * t / 3, 1.66), (-.46, .71, 1.72 + .05 * lis(1, 1.5, t)), 36 + 2 * t / 3)),
+ (2.2, None, lambda t: joue.serveur_objets(t + .3, ou=(1.5 - 1.3 * t, -.35, 0), regard=(60, -4)), lambda t: joue.chanteuse_objets(t + 7.4, **CP, note=1 - lis(.6, 1.1, t)), lambda t: ((.62 - 1.3 * t, -2.85, 1.42), (1.10 - 1.3 * t, -.35, 1.44), 34)),
+ (3.0, lambda t: joue.garde_objets(t + .5, **GP, regard=(-34 + 46 * lis(.9, 1.15, t), -5), suit=-16 + 22 * lis(.85, 1.25, t), soupcon=lis(1.3, 1.7, t), tape=1 - lis(.9, 1.2, t) * (1 - lis(1.9, 2.2, t))), None, lambda t: joue.chanteuse_objets(t + 9.6, **CP), lambda t: ((1.22 + .02 * t, -2.62 + .12 * t, 1.30), (1.20, -.45, 1.18), 38 + t))]
 g['lampe']((-1.2, -2.6, 2.3), 70, (1, .86, .72), typ='AREA', vers=(0, 0, 1.1), taille=1.4); g['lampe']((.2, 2.6, 2.4), 60, (1, .75, .5), typ='AREA', vers=(0, .5, 1.4), taille=.7)
 s.render.resolution_y = int(W) * 3 // 4; s.cycles.use_adaptive_sampling = True; s.cycles.adaptive_threshold = .04; s.render.use_persistent_data = True; s.render.image_settings.compression = 15; cam.data.dof.aperture_fstop = 5; s.cycles.max_bounces = 6; s.render.threads_mode = 'FIXED'; s.render.threads = max(1, 4 // KN)
 os.makedirs(OUT, exist_ok=True); num = 0
