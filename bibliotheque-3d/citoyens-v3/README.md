@@ -26,7 +26,9 @@ Les images fixes de `apercus/` viennent de la première version, sculptée direc
 ## Deuxième et troisième lots (images à valider par Kenny)
 
 Deuxième lot : le cuisinier (un champignon), le pépé au béret (un point d'interrogation), le punk à crête (un V).
-Troisième lot : l'enfant (une ampoule), la citoyenne aux longs cheveux (une cloche), le notable (un œuf sur pattes).
+Troisième lot : l'enfant (une ampoule), la citoyenne aux longs cheveux (une vague : petite silhouette vive emportée par sa chevelure), le notable (une poire en redingote).
+
+Yeux : garder une petite asymétrie entre les deux paupières, avec toujours un œil bien ouvert (`ouvre` autour de .7 et 1). En dessous de .6 des deux côtés, le personnage a l'air défoncé.
 `lotN.py` les sculpte, `joueN.py` les fait jouer, `groupe.py` les photographie à la taverne, **sans filtre VHS** : Kenny juge les personnages sans filtre pendant la création.
 
     for n in enfant chevelue notable; do FIN=.85 python lot3.py $n /tmp/b/$n.blend; done

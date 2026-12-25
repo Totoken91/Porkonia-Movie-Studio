@@ -1,4 +1,4 @@
-"""Troisième lot : l'enfant (une ampoule), la citoyenne aux longs cheveux (une cloche), le notable (un œuf sur pattes).
+"""Troisième lot : l'enfant (une ampoule), la citoyenne aux longs cheveux (une vague), le notable (une poire en redingote).
 python lot3.py nom sortie.blend     (FIN=1.6 pour un essai rapide)"""
 from lot2 import *
 def pp_(t): return lambda nom, pts, rs, m, h=.003, **k: tube(nom, pts, rs, m, h, R=R0, t=t, **k)
@@ -44,67 +44,106 @@ def enfant():
     for s in (-1, 1): piece(f'pale{s}', lambda P: ell(P, top + V(s * .068, 0, .036), (.070, .024, .005), rot('x', s * 22)), top - .16, top + .16, .003, jaune if s > 0 else rouge, None, 3000, **bb)
 
 def chevelue():
-    """Une cloche : la chevelure tombe jusqu'au sol, on ne voit qu'un groin, une main et le bout des sabots."""
-    TE = '#F2ABA0'; t = V(0, -.03, 1.10); A3 = ((.12, -.01, .98), (.24, -.05, .80), (.30, -.18, .64)); J3 = ((.07, 0, .48), (.08, -.02, .30), (.085, .0, .15)); corps(*A3, *J3, .50, .66, (0, -.01, 1.07)); lier(fondu('bassin', 'buste', .5, .75)); os_neuf('jupe', 'bassin', (0, 0, .80))
-    pm = peau_mat('l'); robe = pate('robe-l', '#2F8F83', pois=('#F3D27A', .105)); cuir = pate('sabot-l', '#7A4524', rug=.4); bois = pate('plateforme', '#D7AE74'); chev = pate('cheveux', '#B4491C', rug=.45, coat=.15); blanc = pate('petale', '#FBF7EC'); coeur = pate('coeur', '#F2B632'); tige = pate('tige', '#4F8A3A'); manche = pate('manche-l', '#2F8F83')
-    def Rb(P):
-        th = np.arctan2(P[:, 0], -P[:, 1]); z = P[:, 2]; r = np.interp(z, (.22, .5, .80, .98, 1.07), (.255, .185, .125, .150, .085)); return smax((np.hypot(P[:, 0], P[:, 1]) - r - .010 * lisse(.6, .25, z) * np.sin(th * 8)) * .85, np.maximum(.235 - z, z - 1.07), .02)
-    piece('robe', Rb, (-.30, -.30, .20), (.30, .30, 1.12), .0055, robe, lambda v: {'q': np.stack([np.arctan2(v[:, 0], -v[:, 1]) * 1.05 / 6.2832, v[:, 2], 0 * v[:, 0]], 1)}, 26000)
+    """Une vague : un petit corps vif, emporté par une chevelure deux fois plus grosse que lui."""
+    TE = '#F4AFA3'; t = V(0, -.03, 1.00); A3 = ((.105, .0, .87), (.21, .03, .71), (.27, -.05, .56)); J3 = ((.078, .0, .50), (.100, -.02, .30), (.120, .01, .13)); corps(*A3, *J3, .52, .64, (0, -.01, .96)); TR = fondu('bassin', 'buste', .54, .72)
+    pm = peau_mat('l'); haut = pate('blouse-l', '#FBF0DC'); gil = pate('gilet-l', '#E0A126', rug=.8); jean = pate('patte-elephant', '#2E6E8E', rug=.75); bois = pate('plateforme', '#D7AE74'); chev = pate('cheveux', '#C4501B', rug=.5, coat=.10); blanc = pate('petale', '#FBF7EC'); coeur = pate('coeur', '#F2B632'); ceint = pate('ceinture-l', '#7A3E22', rug=.4); cuir = pate('sabot-l', '#8E3B2A', rug=.35); or_ = uni('or-l', '#E9BC52', .2, 1.)
+    # le buste, une taille, des hanches
+    lier(TR); T = lambda P: smin(ell(P, (0, .0, .82), (.125, .100, .125)), boudin(P, [(0, .005, .56), (0, .0, .68), (0, .0, .80)], [.120, .092, .105]), .06)
+    lo, hi = (-.24, -.24, .40), (.24, .24, 1.0); piece('blouse', lambda P: smax(T(P), .575 - P[:, 2], .01), lo, hi, .0045, haut, None, 18000)
+    gi = lambda P: smax(smax(T(P) - .014, -np.maximum(np.abs(P[:, 0]) - .030 - .12 * np.clip(.86 - P[:, 2], 0, 1), P[:, 1]), .012), np.maximum(.645 + .10 * P[:, 1] - P[:, 2], P[:, 2] - .905), .010); piece('gilet', gi, lo, hi, .0042, gil, None, 18000)
+    # le pantalon d'un seul tenant : hanches, cuisses, puis deux pattes qui s'évasent
+    def pant(P):
+        d = ell(P, (0, .02, .515), (.168, .150, .095))
+        for k in (-1, 1): d = smin(d, boudin(P, [(k * .080, .01, .50), (k * .100, -.012, .33), (k * .114, .005, .20), (k * .126, .0, .07)], [.098, .068, .080, .116]) + .007 * lisse(.32, .10, P[:, 2]) * np.sin(np.arctan2(P[:, 0] - k * .125, P[:, 1]) * 7), .028)
+        return smax(smax(d, .052 + .012 * np.sin(P[:, 0] * 45) - P[:, 2], .008), P[:, 2] - .585, .01)
+    def pw(v): c = lisse(.50, .40, v[:, 2]); g = lisse(.34, .26, v[:, 2]); r = lisse(.012, -.012, v[:, 0]); return {'bassin': 1 - c, 'cuisse.R': c * (1 - g) * r, 'tibia.R': c * g * r, 'cuisse.L': c * (1 - g) * (1 - r), 'tibia.L': c * g * (1 - r)}
+    lier(pw); piece('pantalon', pant, (-.34, -.24, .02), (.34, .24, .64), .0048, jean, None, 36000); lier('bassin')
+    piece('ceinture', lambda P: smax(np.abs(np.minimum(pant(P + V(0, 0, .02)), T(P)) - .010) - .009, np.abs(P[:, 2] - .572) - .020, .006), lo, hi, .0042, ceint, None, 9000); p, n = sur(T, (0, -.6, .572), (0, 1, 0)); c = p + n * .022; piece('boucle', lambda P: np.hypot(np.hypot(P[:, 0], P[:, 2] - c[2]) - .026, P[:, 1] - c[1]) - .008, c - .05, c + .05, .003, or_, None, 3000)
     for n, k in (('R', -1), ('L', 1)):
-        J = cote(J3, k); lier(membre('cuisse.' + n, 'tibia.' + n, *J, .04)); tube('jambe' + n, J, [.065, .055, .048], pm, col=lambda v: {'c_peau': base(v, TE)}); lier('pied.' + n); av = (k * .3, -1, 0); sabot('sab' + n, (k * .088, .04, .070), av, cuir, .20, .072, .080); E = repere(av, (0, 0, 1)); p0 = V(k * .088, .04, 0)
-        piece('semelle' + n, lambda P: (lambda q: smax(np.hypot(q[:, 0], q[:, 2] - np.clip(q[:, 2], .0, .13)) - .070, np.abs(q[:, 1] - .040) - .040, .010))((P - p0) @ E), p0 - V(.24, .27, .02), p0 + V(.24, .14, .12), .0045, bois, None, 7000)
-        L = cote(A3, k); lier(membre('bras.' + n, 'avant_bras.' + n, *L, .05)); u = unit(np.array(L[2]) - L[1]); b = np.array(L[2]); tube('manche' + n, L, [.066, .058, .098], manche, f2=lambda P, d: smax(d, (P - V(*b)) @ V(*u) + .012, .008)); tube('avbras' + n, [np.array(L[1]) + u * .08, b], [.036, .034], pm, .004, col=lambda v: {'c_peau': base(v, TE)}); q, vv, dd, E = prise(A3[2], A3[1], k); lier('main.' + n); main('main' + n, q + u * .01, vv, dd, (None, pm), (TE, '#8E2F5A'), .70 if k > 0 else .4, .02 if k > 0 else .7, 1.15)
-    lier(fondu('buste', 'tete', 1.03, 1.14)); tube('cou', [(0, .0, 1.02), (0, -.02, 1.16)], [.062, .066], pm, col=lambda v: {'c_peau': base(v, TE)})
-    lier(oreilles_os((.12, .02, .16), t, .05)); GRO = ((0, -.285, .085), (.074, .028, .058), rot('x', -10)); BC = [(-.050, -.200, .010), (-.01, -.225, -.004), (.040, -.212, .002), (.070, -.180, .022)]
+        lier('pied.' + n); av = (k * .25, -1, 0); E = repere(av, (0, 0, 1)); p0 = V(k * .124, .045, 0); sabot('sab' + n, (k * .124, .045, .060), av, cuir, .23, .078, .080)
+        piece('semelle' + n, lambda P: (lambda q: smax(np.hypot(q[:, 0], q[:, 2] - np.clip(q[:, 2], .0, .16)) - .076, np.abs(q[:, 1] - .034) - .034, .010))((P - p0) @ E), p0 - V(.24, .30, .02), p0 + V(.24, .14, .12), .0045, bois, None, 7000)
+        L = cote(A3, k); lier(membre('bras.' + n, 'avant_bras.' + n, *L, .05)); b = np.array(L[2]); u = unit(b - np.array(L[1])); tube('manche' + n, L, [.056, .046, .098], haut, .0045, f2=lambda P, d: smax(d - .005 * np.sin(np.arctan2((P - V(*b)) @ repere(u, (0, 0, 1))[:, 0], (P - V(*b)) @ repere(u, (0, 0, 1))[:, 1]) * 7) * lisse(-.10, .0, (P - V(*b)) @ V(*u)), (P - V(*b)) @ V(*u) + .004, .008)); tube('avbras' + n, [np.array(L[1]) + u * .06, b], [.034, .031], pm, .004, col=lambda v: {'c_peau': base(v, TE)}); q, vv, dd, E = prise(A3[2], A3[1], k); lier('main.' + n); main('main' + n, q + u * .008, vv, dd, (None, pm), (TE, '#8E2F5A'), .5, .35, 1.08)
+    lier(fondu('buste', 'tete', .90, 1.00)); tube('cou', [(0, .0, .88), (0, -.02, 1.04)], [.054, .058], pm, col=lambda v: {'c_peau': base(v, TE)})
+    # la tête : un cœur, le groin retroussé, une bouche en coin
+    lier(oreilles_os((.150, .0, .17), t, .05)); oD, iD = oreille((.145, .0, .175), (.92, -.05, .38), (.1, -1, .1), .165, .066, .35, 1.6, .55, .018); oG, iG = oreille((-.145, .0, .175), (-.92, -.05, .38), (-.1, -1, .1), .165, .066, .35, 1.6, .55, .018); GRO = ((0, -.238, .118), (.058, .024, .044), rot('x', -20)); BC = []
+    CR = lambda P: ell(P, (0, .01, .160), (.172, .162, .168))
     def tete(P):
-        d = ell(P, (0, .01, .14), (.150, .150, .165)); d = smin(d, smin(ell(P, (-.075, -.075, .050), (.085, .095, .080)), ell(P, (.075, -.075, .050), (.085, .095, .080)), .04), .05); d = smin(d, ell(P, (0, -.10, -.01), (.070, .085, .055)), .04); d = smin(d, boudin(P, [(0, -.10, .095), (0, -.255, .085)], [.078, .058]), .045); d = smin(d, ell(P, *GRO), .012); d = narines(P, d, .026, -.315, .090, (.012, .032, .018)); return smax(d, -boudin(P, BC, [.004, .008, .008, .004]), .007)
-    def col(v): c = base(v, TE); c = joues(c, v, (.105, -.145, .055), .065, '#E8615F', .8); c = teinte_groin(c, v, GRO, .026, -.315, .090, '#E07A74', (.011, .032, .017)); return {'c_peau': blend(c, lisse(.008, .0, boudin(v, BC, [.004, .008, .008, .004])), '#A03A44')}
-    piece('tete', tete, (-.22, -.35, -.09), (.22, .20, .34), .0040, pm, col, 50000, R0, t); pp = pp_(t); bb = dict(R=R0, t=t)
-    yeux([dict(c=(k * .060, -.130, .185), r=.052, pup=.44, paup='#B77BC0', mat=pm) for k in (-1, 1)], t); sourcils_os(t, .06, -.15, .25); noir = uni('cil-l', '#1A1416', .4)
-    for s in (-1, 1):
-        lier('sourc.' + 'RL'[s > 0]); pp(f'sour{s}', [(s * .026, -.155, .236), (s * .064, -.160, .247), (s * .104, -.130, .234)], [.006, .009, .004], pate('sourcil-l', '#7A3014')); lier('paup.' + 'RL'[s > 0]); cx = V(s * .060, -.130, .185 - .14 * .052 + .003)
-        for i, (a, l) in enumerate(((.25, .026), (.65, .032), (1.05, .034))): d_ = V(s * np.sin(a), -np.cos(a), 0); p0 = cx + d_ * .057; pp(f'cil{s}{i}', [p0, p0 + d_ * l * .55, p0 + d_ * l * .9 + V(0, 0, .012)], [.0055, .005, .002], noir, .0025)
-    # la chevelure : une coque ouverte devant, tirée de mèches ; en haut elle suit la tête, en bas elle balance
-    lier(lambda v: (lambda h, j: {'tete': h, 'buste': (1 - h) * (1 - j), 'jupe': (1 - h) * j})(lisse(1.02, 1.20, v[:, 2]), lisse(.98, .45, v[:, 2])))
-    CC = V(0, -.015, 0); ZZ, RR = (.02, .10, .35, .70, 1.00, 1.18, 1.28, 1.36, 1.5), (.400, .395, .345, .290, .245, .228, .216, .216, .216)
-    zf = np.linspace(0, 1.5, 300); rf = np.convolve(np.pad(np.interp(zf, ZZ, RR), 8, 'edge'), np.ones(17) / 17, 'valid')
-    def chevf(P):
-        q = P - CC; th = np.arctan2(q[:, 0], -q[:, 1]); z = q[:, 2]; r = np.interp(z, zf, rf); m = th + .10 * np.sin(z * 7 + 2 * np.sin(th)); r = r - .017 * np.abs(np.sin(m * 11)) ** .7 * lisse(1.45, 1.26, z) - .006 * np.sin(m * 37) * lisse(1.44, 1.25, z); ext = (np.hypot(q[:, 0], q[:, 1]) - r) * .72; ext = np.where(z > 1.28, ell(q, (0, 0, 1.28), (.216, .216, .190)) * .72 + (.216 - r) * .72, ext)
-        ou = np.interp(z, (.0, .45, .82, 1.02, 1.16, 1.30, 1.37, 1.405), (.62, .34, .16, .40, .80, .86, .40, -.70)); fente = (np.abs(th) - ou) * np.maximum(r, .05)
-        d = smax(ext, -(ext + .055), .015); d = np.where(z > 1.34, np.maximum(ext, -(ext + .09)), d); d = smax(d, -np.maximum(fente, q[:, 1] + .0), .022); return smax(d, .044 + .022 * np.sin(m * 11 + 1) - z, .012)
-    piece('chevelure', chevf, (-.44, -.46, .0), (.44, .43, 1.50), .0062, chev, None, 90000)
-    # une couronne de marguerites posée sur les cheveux
-    lier('tete')
-    for i in range(17):
-        a = (i - 8) * 6.2832 / 17; z = 1.365 + .010 * np.sin(i * 2.1); p, n = sur(chevf, (np.sin(a) * .6, -np.cos(a) * .6 - .015, z), (-np.sin(a), np.cos(a), 0)) if abs(a) > .60 else sur(chevf, (np.sin(a) * .215, -.6, 1.425 - .06 * abs(a)), (0, 1, 0)); n = V(*unit(V(*n) + .5 * V(np.sin(a), -np.cos(a), .3))); E = repere(n, (0, .1, 1)); c = p + n * .006; r0 = .030 + .006 * (i % 3 == 1)
-        def fl(P): u = (P - c) @ E; r = np.hypot(u[:, 0], u[:, 1]); f = np.arctan2(u[:, 1], u[:, 0]); return smax(r - r0 * (1.0 + .28 * np.cos(f * 7)), np.abs(u[:, 2] - r * .22) - .006, .005) * .7
-        piece(f'fleur{i}', fl, c - .06, c + .06, .0026, blanc, None, 3500); piece(f'coeur{i}', lambda P: ell(P, c + n * .006, (.013, .013, .013)), c - .04, c + .04, .003, coeur, None, 900)
+        d = CR(P); d = smin(d, smin(ell(P, (-.082, -.075, .068), (.090, .092, .075)), ell(P, (.082, -.075, .068), (.090, .092, .075)), .04), .05); d = smin(d, ell(P, (0, -.095, .000), (.062, .078, .048)), .05); d = smin(d, boudin(P, [(0, -.12, .105), (0, -.215, .114)], [.060, .046]), .035); d = smin(d, ell(P, *GRO), .012)
+        d = smin(smin(d, oD(P), .02), oG(P), .02); d = narines(P, d, .020, -.263, .124, (.0095, .028, .014), .006); return smax(d, -boudin(P, BC, [.004, .008, .009, .006, .003]), .006) if BC else d
+    BC += [sur(tete, (x, -.6, z), (0, 1, 0))[0] for x, z in ((-.040, .018), (-.008, .006), (.030, .008), (.060, .026), (.080, .048))]
+    def col(v): c = base(v, TE); c = joues(c, v, (.115, -.140, .070), .060, '#EC6765', .8); c = teinte_groin(c, v, GRO, .020, -.263, .124, '#E6807A', (.0085, .028, .013)); c = blend(c, lisse(.006, .001, boudin(v, BC, [.004, .008, .009, .006, .003])), '#B8324A'); return {'c_peau': blend(blend(c, iD(v), '#DE7678'), iG(v), '#DE7678')}
+    piece('tete', tete, (-.36, -.32, -.08), (.36, .20, .36), .0040, pm, col, 55000, R0, t); pp = pp_(t); bb = dict(R=R0, t=t)
+    yeux([dict(c=(k * .068, -.130, .192), r=.062, pup=.50, paup='#8E78C8', mat=pm) for k in (-1, 1)], t); sourcils_os(t, .07, -.15, .27); noir = uni('cil-l', '#1A1416', .4)
+    for s_ in (-1, 1):
+        lier('sourc.' + 'RL'[s_ > 0]); pp(f'sour{s_}', [(s_ * .032, -.135, .258), (s_ * .074, -.120, .270), (s_ * .116, -.088, .256)], [.009, .014, .005], pate('sourcil-l', '#8A3812')); lier('paup.' + 'RL'[s_ > 0]); cx = V(s_ * .068, -.130, .192 - .14 * .062 + .003)
+        for i, (a, l) in enumerate(((.45, .026), (.80, .034), (1.15, .040))): d_ = V(s_ * np.sin(a), -np.cos(a), 0); p0 = cx + d_ * .067; pp(f'cil{s_}{i}', [p0, p0 + d_ * l * .55 + V(0, 0, .004), p0 + d_ * l * .9 + V(0, 0, .020)], [.006, .0055, .002], noir, .0025)
+    # la chevelure : une calotte de mèches depuis la raie, puis la vague, tordue comme une corde
+    RA = .045
+    def calotte(P):
+        q = P - t; d = ell(q, (0, .030, .172), (.196, .186, .184)); a = np.arctan2(q[:, 0] - RA, q[:, 2] - .10); m = q[:, 1] * 30 + 2.2 * np.abs(a); d = d - .010 * np.abs(np.sin(m)) ** .7 + .004 + .016 * np.exp(-((q[:, 0] - RA) / .012) ** 2) * (q[:, 2] > .2)
+        front = -.060 - q[:, 1] + .75 * np.maximum(q[:, 2] - .285, 0) * -1.6; bas = np.interp(q[:, 1], (-.10, .0, .06, .20), (.24, .13, .02, .0)) - q[:, 2]; return smax(smax(d, front, .02), bas, .02)
+    MV = [(.0, .07, 1.20), (.06, .17, 1.10), (.19, .20, .90), (.32, .19, .69), (.42, .16, .49), (.54, .12, .34), (.71, .08, .33), (.78, .06, .47), (.71, .05, .57), (.62, .05, .53)]; RV = [.12, .165, .20, .195, .175, .150, .115, .085, .055, .035]
+    cp, cr = courbe(MV, RV, 8); tg = np.gradient(cp, axis=0); tg /= np.linalg.norm(tg, axis=1, keepdims=True); e1 = np.zeros_like(cp); x = np.array((0, 1., 0))
+    for i in range(len(cp)): x = x - tg[i] * (x @ tg[i]); x /= np.linalg.norm(x); e1[i] = x
+    e2 = np.cross(tg, e1); S01 = np.linspace(0, 1, len(cp)); BR = []
+    # sept grosses mèches enroulées, qui se séparent en pointes de longueurs différentes
+    for i, (fin, gros) in enumerate(((1., .50), (.86, .40), (.95, .54), (.74, .40), (.90, .48), (.80, .44), (.98, .38))):
+        n_ = int(len(cp) * fin); q = np.linspace(0, 1, n_); f = i * 6.2832 / 7 + S01[:n_] * 4.2; ec = .64 * cr[:n_] + .050 * lisse(.62, 1., q) * (1 + .5 * np.sin(i * 2.1)); BR.append((cp[:n_] + (np.cos(f)[:, None] * e1[:n_] * .85 + np.sin(f)[:, None] * e2[:n_]) * ec[:, None], np.maximum(np.maximum(cr[:n_] * gros, .034) * np.sqrt(np.clip((1 - q) / .22, 0, 1)), .006)))
+    k_ = int(len(cp) * .72); BR.append((cp[:k_], cr[:k_] * .50 * np.sqrt(np.clip((1 - np.linspace(0, 1, k_)) / .3, .01, 1))))
+    def tubes(P, p, r, k=2):
+        d = np.full(len(P), 9., F); p, r = p[::k], r[::k]
+        for i in range(len(p) - 1): d = np.minimum(d, os_(P, p[i], p[i + 1], r[i], r[i + 1]))
+        return d
+    def vague(P):
+        d = np.full(len(P), 9., F)
+        for p, r in BR: d = smin(d, tubes(P, p, r), .005)
+        return d
+    os_neuf('chev1', 'tete', MV[2], MV[4]); os_neuf('chev2', 'chev1', MV[4], MV[6]); os_neuf('chev3', 'chev2', MV[6], MV[8]); arbre = cKDTree(cp)
+    def vw(v): s1 = S01[arbre.query(v)[1]]; a, b, c = lisse(.10, .30, s1), lisse(.36, .52, s1), lisse(.62, .76, s1); return {'tete': 1 - a, 'chev1': a * (1 - b), 'chev2': a * b * (1 - c), 'chev3': a * b * c}
+    lier('tete'); lier(vw); piece('chevelure', lambda P: smin(calotte(P), vague(P), .035), (-.30, -.26, .10), (1.0, .46, 1.42), .0056, chev, None, 120000); lier('tete')
+    # deux grandes mèches qui encadrent le visage, une boucle rebelle
+    for nom, pts, rs in (('mecheD', [(RA, -.030, .338), (-.045, -.098, .316), (-.128, -.098, .262), (-.184, -.072, .160), (-.182, -.088, .030), (-.212, -.125, -.070), (-.258, -.125, -.048)], [.026, .040, .044, .042, .036, .024, .005]), ('mecheG', [(RA, -.030, .338), (.108, -.082, .304), (.166, -.060, .232), (.194, -.020, .130), (.186, .020, .030)], [.026, .034, .038, .040, .026]), ('rebelle', [(.02, .02, .345), (-.01, -.02, .405), (-.055, -.045, .420), (-.080, -.050, .390)], [.018, .015, .010, .003])): pp(nom, pts, rs, chev, .0034, f2=lambda P, d, pts=pts: d - .0035 * np.sin(np.arctan2(P[:, 2] - .16, P[:, 0]) * 3 + P[:, 1] * 150))
+    # une grosse marguerite au-dessus de l'oreille
+    c = V(*t) + V(.182, -.105, .262); n_ = V(*unit((.62, -1, .30))); E = repere(n_, (0, .1, 1))
+    def fl(P): u = (P - c) @ E; r = np.hypot(u[:, 0], u[:, 1]); f = np.arctan2(u[:, 1], u[:, 0]); return smax(r - .058 * (1. + .26 * np.cos(f * 8)), np.abs(u[:, 2] - r * .25) - .009, .007) * .7
+    piece('fleur', fl, c - .10, c + .10, .003, blanc, None, 7000); piece('coeur', lambda P: ell(P, c + n_ * .010, (.024, .024, .020)), c - .06, c + .06, .003, coeur, None, 2500)
 
 def notable():
-    """Un œuf sur pattes : tout dans le ventre, le reste n'est que politesse."""
-    TE = '#EBA294'; t = V(0, -.06, 1.06); A3 = ((.23, .0, .92), (.38, .03, .75), (.46, -.06, .57)); J3 = ((.10, .0, .44), (.11, -.02, .27), (.115, .01, .11)); corps(*A3, *J3, .46, .66, (0, -.01, 1.03)); TR = fondu('bassin', 'buste', .44, .80); lier(TR)
-    pm = peau_mat('n'); frac = pate('frac', '#26232E', rug=.7); revers = pate('satin', '#17151C', rug=.25, coat=.4); gil = pate('gilet-n', '#6E2F6B', raies=('#8B4488', .036)); gris = pate('pantalon-n', '#8B8791', raies=('#5D5A66', .026)); blanc = pate('chemise-n', '#F6F2E8'); or_ = uni('or-n', '#E3B24A', .2, 1.); feutre = pate('chapeau', '#1B1920', rug=.35, coat=.35); ruban = pate('ruban-n', '#8E1F2B'); corne = uni('vernis-n', '#1B1718', .2, 0, .8); poil = pate('poil-n', '#C9C4BC', rug=.75)
-    def E_(P): return smin(ell(P, (0, -.02, .70), (.350, .345, .310)), ell(P, (0, .0, .96), (.205, .175, .12)), .16)
-    ang = lambda v, tour: {'q': np.stack([np.arctan2(v[:, 0], -v[:, 1]) * tour / 6.2832, 0 * v[:, 0], 0 * v[:, 0]], 1)}
-    lo, hi = (-.42, -.42, .34), (.42, .40, 1.12); piece('gilet', lambda P: smax(E_(P), .50 - P[:, 2], .01), lo, hi, .006, gil, lambda v: ang(v, 60 * .036), 30000); lier('bassin'); piece('culotte', lambda P: smax(E_(P) + .004, P[:, 2] - .54, .01), lo, hi, .0055, gris, lambda v: ang(v, 60 * .026), 12000); lier(TR)
-    piece('plastron', lambda P: smax(E_(P) - .006, np.maximum(np.abs(P[:, 0]) - .30 * np.clip(P[:, 2] - .80, 0, 1), P[:, 1]), .006), lo, hi, .0045, blanc, None, 7000)
-    ou = lambda P: .075 + .42 * np.clip(.98 - P[:, 2], 0, 1) ** 1.25
-    def fr(P): return smax(smax(E_(P) - .020, -np.maximum(np.abs(P[:, 0]) - ou(P), P[:, 1] + .02), .014), .555 - .10 * P[:, 1] - P[:, 2], .012)
-    piece('frac', fr, lo, hi, .006, frac, None, 40000)
-    for s in (-1, 1):
-        piece(f'revers{s}', lambda P: smax(E_(P) - .034, np.maximum(np.abs(s * P[:, 0] - ou(P) - .030 * lisse(.62, .90, P[:, 2])) - .006 - .034 * lisse(.62, .90, P[:, 2]), np.maximum(np.maximum(P[:, 1] + .03, .62 - P[:, 2]), P[:, 2] - 1.00)), .008), lo, hi, .005, revers, None, 9000)
-        n = 'RL'[s > 0]; os_neuf('basque.' + n, 'bassin', (s * .10, .30, .62)); lier(lambda v: (lambda w: {'bassin': 1 - w, 'basque.' + n: w})(lisse(.64, .50, v[:, 2]))); tube(f'basque{s}', [(s * .125, .245, .70), (s * .125, .318, .58), (s * .110, .335, .42), (s * .085, .320, .24)], [.075, .100, .092, .050], frac, .005, plat=((0, 1, 0), .20)); lier(TR)
-    for s in (-1, 1): p, _ = sur(E_, (s * .085, .8, .66), (0, -1, 0)); bouton(f'bd{s}', p + V(0, .030, 0), (0, 1, .0), .018, or_)
-    for i, z in enumerate((.58, .67, .76)): p, n = sur(E_, (0, -.8, z), (0, 1, 0)); bouton(f'b{i}', p, n, .015, or_)
-    L = [sur(E_, (x, -.8, z), (0, 1, 0)) for x, z in ((.0, .67), (.045, .635), (.10, .625), (.15, .655), (.175, .70))]; tube('chaine', [p + n * .005 for p, n in L], [.0065] * 5, or_, .0025, f2=lambda P, d: d + .0022 * np.sin(abscisse(P, [p for p, _ in L]) * 420))
-    # la lavallière et la médaille
-    lier('buste'); c0 = V(*sur(E_, (0, -.8, .880), (0, 1, 0))[0]) - V(0, .016, 0)
+    """Une poire en redingote : le ventre passe devant, les épaules suivent, les jambes partent des hanches."""
+    TE = '#EBA294'; t = V(0, -.04, 1.10); A3 = ((.195, .015, .955), (.33, .045, .77), (.41, -.05, .59)); J3 = ((.115, .03, .46), (.135, -.03, .28), (.135, .025, .11)); corps(*A3, *J3, .50, .66, (0, .0, 1.06)); TR = fondu('bassin', 'buste', .50, .78); lier(TR)
+    pm = peau_mat('n'); frac = pate('frac', '#2B2836', rug=.7); revers = pate('satin', '#17151C', rug=.25, coat=.4); gil = pate('gilet-n', '#6E2F6B', raies=('#8B4488', .036)); gris = pate('pantalon-n', '#77737C', rug=.75); blanc = pate('chemise-n', '#F6F2E8'); or_ = uni('or-n', '#E3B24A', .2, 1.); feutre = pate('chapeau', '#1B1920', rug=.35, coat=.35); ruban = pate('ruban-n', '#8E1F2B'); corne = uni('vernis-n', '#1B1718', .2, 0, .8); poil = pate('poil-n', '#C9C4BC', rug=.75)
+    # le tronc : une poitrine, un dos cambré, un ventre qui tombe en avant
+    def E_(P): d = smin(ell(P, (0, .015, .945), (.205, .150, .125)), ell(P, (0, .035, .74), (.215, .165, .20)), .10); return smin(d, ell(P, (0, -.115, .665), (.262, .235, .195), rot('x', -14)), .11)
+    lo, hi = (-.46, -.46, .24), (.46, .42, 1.14); xs = lambda v: {'q': np.stack([v[:, 0] + .018, 0 * v[:, 0], 0 * v[:, 0]], 1)}
+    piece('gilet', lambda P: smax(E_(P), .505 + .30 * np.maximum(P[:, 1] + .12, 0) + .22 * np.minimum(np.abs(np.abs(P[:, 0]) - .055), .06) - P[:, 2], .010), lo, hi, .0055, gil, xs, 30000)
+    # le pantalon d'un seul tenant, large en haut, serré à la cheville
+    def pant(P):
+        d = smin(ell(P, (0, .035, .52), (.225, .180, .125)), ell(P, (0, -.07, .56), (.215, .185, .105)), .06)
+        for k in (-1, 1): d = smin(d, boudin(P, [(k * .105, .02, .47), (k * .130, -.018, .33), (k * .138, -.012, .22), (k * .136, .022, .105)], [.142, .116, .088, .066]) + .006 * lisse(.24, .13, P[:, 2]) * np.sin(P[:, 2] * 150 + 8 * P[:, 0]), .035)
+        return smax(d - .004 * np.exp(-((np.abs(P[:, 0]) - .125) / .008) ** 2) * (P[:, 1] < .02), P[:, 2] - .62, .01)
+    def pw(v): c = lisse(.48, .37, v[:, 2]); g = lisse(.33, .23, v[:, 2]); r = lisse(.012, -.012, v[:, 0]); return {'bassin': 1 - c, 'cuisse.R': c * (1 - g) * r, 'tibia.R': c * g * r, 'cuisse.L': c * (1 - g) * (1 - r), 'tibia.L': c * g * (1 - r)}
+    lier(pw); piece('pantalon', pant, (-.32, -.32, .04), (.32, .28, .68), .005, gris, None, 36000); lier(TR)
+    piece('plastron', lambda P: smax(E_(P) - .006, np.maximum(np.abs(P[:, 0]) - .34 * np.clip(P[:, 2] - .80, 0, 1), P[:, 1]), .006), lo, hi, .0045, blanc, None, 7000)
+    ou = lambda P: np.interp(P[:, 2], (.28, .50, .66, .82, .98, 1.05), (.235, .215, .175, .115, .045, .03)).astype(F)
+    # la redingote : cintrée dans le dos, évasée sur les hanches, fendue derrière
+    def jupe(P):
+        th = np.arctan2(P[:, 0], -(P[:, 1] - .0)); z = P[:, 2]; r = np.interp(z, (.27, .40, .52, .64, .72), (.360, .335, .300, .262, .235)) + .014 * lisse(.62, .34, z) * np.sin(th * 8 + 1); e = np.hypot(P[:, 0], (P[:, 1] - .0) / np.where(P[:, 1] > 0, .86, 1.0)) - r
+        return smax(np.abs(e) * .8 - .010, np.maximum(.285 + .035 * np.cos(th) - z, z - .70), .010)
+    def fr(P):
+        d = smin(smax(E_(P) - .022, .60 - P[:, 2], .02), jupe(P), .045); d = smax(d, -np.maximum(np.abs(P[:, 0]) - ou(P), P[:, 1] + .02), .014); return smax(d, -np.maximum(np.abs(P[:, 0]) - .012 - .05 * np.clip(.56 - P[:, 2], 0, 1), np.maximum(P[:, 2] - .56, .05 - P[:, 1])), .008)
+    os_neuf('jupe', 'bassin', (0, .02, .62)); lier(lambda v: (lambda b, w: {'buste': b['buste'] * (1 - w), 'bassin': b['bassin'] * (1 - w), 'jupe': w})(TR(v), lisse(.60, .42, v[:, 2]))); piece('frac', fr, lo, hi, .0055, frac, None, 60000); lier(TR)
+    for s in (-1, 1): piece(f'revers{s}', lambda P: smax(E_(P) - .036, np.maximum(np.abs(s * P[:, 0] - ou(P) - .032 * lisse(.70, .92, P[:, 2])) - .006 - .036 * lisse(.70, .92, P[:, 2]), np.maximum(np.maximum(P[:, 1] + .03, .70 - P[:, 2]), P[:, 2] - 1.02)), .008), lo, hi, .0045, revers, None, 9000)
+    for s in (-1, 1): p, n = sur(fr, (s * .075, .8, .665), (0, -1, 0)); bouton(f'bd{s}', p, n, .018, or_)
+    for i, z in enumerate((.60, .68, .76, .84)): p, n = sur(E_, (0, -.8, z), (0, 1, 0)); bouton(f'b{i}', p, n, .014, or_)
+    L = [sur(E_, (x, -.8, z), (0, 1, 0)) for x, z in ((.0, .68), (.035, .645), (.080, .632), (.120, .655), (.140, .695))]; tube('chaine', [p + n * .005 for p, n in L], [.0065] * 5, or_, .0025, f2=lambda P, d: d + .0022 * np.sin(abscisse(P, [p for p, _ in L]) * 420))
+    # le col, la lavallière, la médaille
+    lier('buste'); piece('col', lambda P: smax(np.abs(np.hypot(P[:, 0], P[:, 1] + .02) - .128) - .010, np.abs(P[:, 2] - 1.035 - .10 * P[:, 1]) - .045, .008), (-.2, -.2, .93), (.2, .2, 1.14), .0042, blanc, None, 9000); c0 = V(*sur(E_, (0, -.8, .955), (0, 1, 0))[0]) - V(0, .016, 0)
     for s in (-1, 1): piece(f'lav{s}', lambda P: ell(P, c0 + V(s * .046, 0, .004), (.052, .024, .034), rot('y', s * -16)), c0 - .12, c0 + .12, .0032, ruban, None, 4000)
-    piece('lavn', lambda P: boule(P, c0 - V(0, .012, 0), .020), c0 - .05, c0 + .05, .003, ruban, None, 1500); p, n = sur(fr, (-.225, -.8, .84), (0, 1, 0)); E = repere((0, 0, 1), n); piece('barrette', lambda P: (lambda q: smax(np.maximum(np.abs(q[:, 0]) - .018, np.abs(q[:, 2]) - .024), np.abs(q[:, 1]) - .010, .004))((P - p) @ E), p - .05, p + .05, .0028, ruban, None, 1500); p, n = sur(fr, (-.228, -.8, .792), (0, 1, 0)); E = repere((0, 0, 1), n); c = p + n * .008; piece('medaille', lambda P: (lambda q: smax(np.hypot(q[:, 0], q[:, 2]) - .024 * (1 + .10 * np.cos(np.arctan2(q[:, 0], q[:, 2]) * 8)), np.abs(q[:, 1]) - .007, .004))((P - c) @ E), c - .05, c + .05, .0025, or_, None, 3000)
+    piece('lavn', lambda P: boule(P, c0 - V(0, .012, 0), .020), c0 - .05, c0 + .05, .003, ruban, None, 1500); p, n = sur(fr, (-.165, -.8, .885), (0, 1, 0)); E = repere((0, 0, 1), n); piece('barrette', lambda P: (lambda q: smax(np.maximum(np.abs(q[:, 0]) - .018, np.abs(q[:, 2]) - .024), np.abs(q[:, 1]) - .010, .004))((P - p) @ E), p - .05, p + .05, .0028, ruban, None, 1500); p, n = sur(fr, (-.170, -.8, .838), (0, 1, 0)); E = repere((0, 0, 1), n); c = p + n * .008; piece('medaille', lambda P: (lambda q: smax(np.hypot(q[:, 0], q[:, 2]) - .024 * (1 + .10 * np.cos(np.arctan2(q[:, 0], q[:, 2]) * 8)), np.abs(q[:, 1]) - .007, .004))((P - c) @ E), c - .05, c + .05, .0025, or_, None, 3000)
     for n, k in (('R', -1), ('L', 1)):
-        J = cote(J3, k); lier(membre('cuisse.' + n, 'tibia.' + n, *J, .05)); tube('jambe' + n, J, [.070, .056, .050], gris, .0045, col=lambda v: {'q': np.stack([np.arctan2(v[:, 0] - np.interp(v[:, 2], (.11, .27, .44), (J[2][0], J[1][0], J[0][0])), -v[:, 1]) * 13 * .026 / 6.2832, 0 * v[:, 0], 0 * v[:, 0]], 1)}); lier('pied.' + n); av = (k * .55, -1, 0); sabot('sab' + n, (k * .118, .040, 0), av, corne, .19, .068, .070); E = repere(av, (0, 0, 1)); p0 = V(k * .118, .040, 0)
-        piece('guetre' + n, lambda P: (lambda q: smax(smin(ell(q, (0, .060, .060), (.069, .052, .072)), ell(q, (0, .11, .035), (.060, .050, .060)), .03), .028 - q[:, 1] + .25 * np.maximum(q[:, 2] - .05, 0), .008))((P - p0) @ E), p0 - V(.17, .19, .0), p0 + V(.17, .13, .20), .0042, blanc, None, 6000)
-        u = bras(n, k, A3, [.088, .070, .056], frac, blanc, .06, .005); q, vv, dd, E = prise(A3[2], A3[1], k); lier('main.' + n); main('main' + n, q + u * .025, vv, dd, (None, pm), (TE, CORNE), .35, .15 if k < 0 else .8, 1.15)
+        lier('pied.' + n); av = (k * .55, -1, 0); sabot('sab' + n, (k * .138, .055, 0), av, corne, .23, .082, .078); E = repere(av, (0, 0, 1)); p0 = V(k * .138, .055, 0)
+        piece('guetre' + n, lambda P: (lambda q: smax(smin(ell(q, (0, .062, .070), (.083, .056, .085)), ell(q, (0, .12, .040), (.076, .055, .074)), .03), .028 - q[:, 1] + .25 * np.maximum(q[:, 2] - .06, 0), .008))((P - p0) @ E), p0 - V(.20, .22, .0), p0 + V(.20, .15, .22), .0042, blanc, None, 6000)
+        lier('buste') ; u = bras(n, k, A3, [.092, .072, .056], frac, blanc, .06, .006); q, vv, dd, E = prise(A3[2], A3[1], k); lier('main.' + n); main('main' + n, q + u * .025, vv, dd, (None, pm), (TE, CORNE), .35, .15 if k < 0 else .8, 1.15)
     # la tête : petite, posée sur trois mentons
     lier(oreilles_os((.12, .03, .13), t, .04)); oD, iD = oreille((.118, .03, .13), (.92, .05, .10), (.1, -1, .0), .125, .056, .4, 1.6, .5, .017); oG, iG = oreille((-.118, .03, .13), (-.92, .05, .10), (-.1, -1, .0), .125, .056, .4, 1.6, .5, .017); GRO = ((0, -.225, .108), (.074, .028, .056), rot('x', -14)); BC = [(-.045, -.150, .018), (0, -.166, .026), (.045, -.150, .018)]
     def tete(P):
@@ -115,12 +154,12 @@ def notable():
     yeux([dict(c=(k * .056, -.108, .172), r=.044, pup=.42, bas=.58, paup='#D9887C', mat=pm) for k in (-1, 1)], t); sourcils_os(t, .058, -.13, .225)
     for s in (-1, 1): lier('sourc.' + 'RL'[s > 0]); pp(f'sour{s}', [(s * .020, -.140, .212), (s * .060, -.142, .226), (s * .104, -.108, .214)], [.009, .014, .005], poil, f2=lambda P, d: d - .0025 * np.sin(P[:, 0] * 240)); lier('tete'); pp(f'favori{s}', [(s * .132, -.005, .155), (s * .165, -.050, .085), (s * .172, -.085, .025), (s * .125, -.130, .005)], [.020, .036, .040, .012], poil, .0036, f2=lambda P, d: d - .004 * np.sin(P[:, 2] * 170 + P[:, 1] * 120))
     # le monocle et sa chaînette
-    lier('tete'); c = V(.058, -.156, .168); piece('monocle', lambda P: np.hypot(np.hypot(P[:, 0] - c[0], P[:, 2] - c[2]) - .050, P[:, 1] - c[1] - .25 * np.maximum(P[:, 0] - c[0], 0)) - .0055, c - .08, c + .08, .0024, or_, None, 7000, **bb); lier(fondu('buste', 'tete', .93, 1.10)); T_ = lambda x, y, z: (x, y - .06, z + 1.06); p, n = sur(fr, (.135, -.8, .86), (0, 1, 0)); tube('chainette', [T_(.105, -.142, .150), T_(.185, -.150, .06), T_(.205, -.165, -.05), p], [.0035] * 4, or_, .0022)
+    lier('tete'); c = V(.058, -.156, .168); piece('monocle', lambda P: np.hypot(np.hypot(P[:, 0] - c[0], P[:, 2] - c[2]) - .050, P[:, 1] - c[1] - .25 * np.maximum(P[:, 0] - c[0], 0)) - .0055, c - .08, c + .08, .0024, or_, None, 7000, **bb); lier(fondu('buste', 'tete', .97, 1.14)); T_ = lambda x, y, z: (x, y - .04, z + 1.10); p, n = sur(fr, (.125, -.8, .90), (0, 1, 0)); tube('chainette', [T_(.105, -.142, .150), T_(.185, -.150, .06), T_(.205, -.165, -.05), p], [.0035] * 4, or_, .0022)
     # le haut-de-forme, plus haut que raison
     lier('tete'); K = rot('y', -6) @ rot('x', -5); kc = V(0, .015, .232); q_ = lambda P: (P - kc) @ K; lo, hi = (-.26, -.26, .14), (.28, .28, .74); rh = lambda z: .122 + .030 * lisse(.12, .42, z) - .006 * np.sin(np.clip(z / .42, 0, 1) * np.pi)
     piece('chapeau', lambda P: (lambda q: smax((np.hypot(q[:, 0], q[:, 1]) - rh(q[:, 2])) * .95, np.maximum(-q[:, 2] - .0, q[:, 2] - .42), .010))(q_(P)), lo, hi, .005, feutre, None, 20000, **bb); piece('bord', lambda P: (lambda q: smax(np.hypot(q[:, 0], q[:, 1]) - .198, np.abs(q[:, 2] - 1.6 * q[:, 0] ** 2 + .35 * q[:, 1] ** 2) - .008, .007) * .85)(q_(P)), lo, hi, .0045, feutre, None, 14000, **bb); piece('ruban', lambda P: (lambda q: smax(np.hypot(q[:, 0], q[:, 1]) - rh(q[:, 2]) - .004, np.abs(q[:, 2] - .050) - .030, .003))(q_(P)), lo, hi, .0045, ruban, None, 10000, **bb)
 
-ASSISES = dict(enfant=[('casquette', 'tete')], chevelue=[('chevelure', 'tete')], notable=[('chapeau', 'tete'), ('bord', 'tete'), ('frac', 'gilet')])
+ASSISES = dict(enfant=[('casquette', 'tete')], chevelue=[('mecheG', 'tete')], notable=[('chapeau', 'tete'), ('bord', 'tete'), ])
 PERSOS.update(enfant=enfant, chevelue=chevelue, notable=notable)
 if __name__ == '__main__':
     n, s = sys.argv[1:3]; bpy.ops.wm.read_factory_settings(use_empty=True); fabriquer(n); bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath(s), compress=True); print(n, len(bpy.data.objects))

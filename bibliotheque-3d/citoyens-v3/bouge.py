@@ -26,7 +26,7 @@ def vers_(a, b):
     if c < -.9999: return -np.eye(3) + 2 * np.outer(rep(a, (.3, .5, .8))[:, 1], rep(a, (.3, .5, .8))[:, 1])
     K = np.array([[0, -v[2], v[1]], [v[2], 0, -v[0]], [-v[1], v[0], 0]]); return np.eye(3) + K + K @ K / (1 + c)
 class Acteur:
-    RESSORTS = {'oreille.R': (260, 11, 40), 'oreille.L': (260, 11, 40), 'chou': (260, 9, 15), 'jupe': (170, 10, 22), 'tablier2': (120, 8, 70), 'meche': (200, 10, 50)}
+    RESSORTS = {'oreille.R': (260, 11, 40), 'oreille.L': (260, 11, 40), 'chou': (260, 9, 15), 'jupe': (170, 10, 22), 'tablier2': (120, 8, 70), 'meche': (200, 10, 50), 'chev1': (190, 11, 16), 'chev2': (150, 9, 24), 'chev3': (120, 7, 32)}
     AXE = {'jupe': (0, 0, -.3), 'tablier2': (0, 0, -.25), 'chou': (0, 0, .35), 'meche': (0, .15, .05)}
     def __init__(s, arm):
         s.a = arm; s.P = {b.name: np.array(b.head_local) for b in arm.data.bones}; s.B = {b.name: np.array(b.tail_local) for b in arm.data.bones}; s.par = {b.name: b.parent.name if b.parent else None for b in arm.data.bones}; s.rest = {b.name: np.array(b.matrix_local) for b in arm.data.bones}; s.ordre = [b.name for b in arm.data.bones]

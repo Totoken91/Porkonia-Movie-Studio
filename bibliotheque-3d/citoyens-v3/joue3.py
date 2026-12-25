@@ -6,15 +6,15 @@ def enfant(t, ou=(0, 0, 0), lacet=0, regard=(-6, 4)):
     return dict(ou=ou, lacet=lacet, bassin=(-4, 4 * b, 0), bassin_d=(.010 * b, 0, .008 * h), buste=(-3, 3 * b, 0), tete=(-3, -7 + 4 * S(t / .9 - .1), -6),
         **{'main.R': dict(p=(-.345, -.17, .235 + .02 * h), vers=(.10, -1, .1), dos=(-1, -.10, -.32), coude=(-1, .4, -.5), sur='buste'), 'main.L': dict(p=(.29, .01, .27), vers=(.75, -.2, -.35), dos=(.4, .1, 1), coude=(.5, 1, -.2), sur='buste'), 'pied.L': dict(p=(.085, -.01, .075), rz=8), 'pied.R': dict(p=(-.085, .0, .075), rz=-8)},
         ouvre=(1.02 * clin(t, (1.4, 3.3)), 1.08 * clin(t, (1.4, 3.3))), regard=regard, sourcils=(.010, -10), autres={'helice': ((0, 0, t * 420 % 360), (0, 0, 0))})
-def chevelue(t, ou=(0, 0, 0), lacet=0, regard=(4, 2)):
-    """Elle ondule lentement, deux doigts levés : la paix."""
-    b = S(t / 2.8)
-    return dict(ou=ou, lacet=lacet, bassin=(0, 3 * b, 0), bassin_d=(.02 * b, 0, 0), buste=(-2, 3 * S(t / 2.8 - .08), 0), tete=(-3, 5 * S(t / 2.8 - .16) + 5, 0),
-        **{'main.R': dict(p=(-.20, -.36, .74), vers=(.55, -.65, .25), dos=(-.5, -.3, 1), coude=(-1, .1, -.7), sur='buste'), 'main.L': dict(p=(.33, -.36, 1.02 + .01 * b), vers=(.12, -.12, 1), dos=(.1, 1, .1), coude=(.8, .3, -1), sur='buste')},
-        ouvre=(.55 * clin(t, (2.0,), .3), .62 * clin(t, (2.0,), .3)), regard=regard, sourcils=(.004, -8))
-def notable(t, ou=(0, 0, 0), lacet=0, regard=(6, -12)):
-    """Une main sur la bedaine, l'autre en l'air : il a quelque chose à déclarer."""
+def chevelue(t, ou=(0, 0, 0), lacet=0, regard=(-10, 2)):
+    """Déhanchée, une main sur la hanche, elle rejette ses cheveux ; la vague arrive après."""
+    b = S(t / 1.6)
+    return dict(ou=ou, lacet=lacet, bassin=(0, -7 + 2 * b, 6), bassin_d=(-.030 + .008 * b, 0, -.012), buste=(-3, 9 - 2 * b, -4), tete=(-4 + 2 * b, -9 + 3 * S(t / 1.6 - .1), -8),
+        **{'main.R': dict(p=(-.165, -.075, .60), vers=(.75, -.45, -.45), dos=(-.5, -.8, .2), coude=(-1, .35, .15), sur='buste'), 'main.L': dict(p=(.30, -.11, .985 + .012 * b), vers=(.10, .30, 1), dos=(.6, -1, .1), coude=(1, .1, -.7), sur='buste'), 'pied.L': dict(p=(.165, -.045, .13), rz=16), 'pied.R': dict(p=(-.110, .01, .13), rz=-6)},
+        ouvre=(1.02 * clin(t, (2.2,), .16), .88 * clin(t, (2.2,), .16)), regard=regard, sourcils={'R': (.007, -8), 'L': (.002, -4)})
+def notable(t, ou=(0, 0, 0), lacet=0, regard=(4, -5)):
+    """Cambré, le ventre en avant, la main levée : il a quelque chose à déclarer."""
     b = S(t / 1.7); k = .5 + .5 * S(t / .85)
-    return dict(ou=ou, lacet=lacet, bassin=(-7, 1.5 * b, 0), bassin_d=(.008 * b, -.01, .004 * b), buste=(-4 + b, 1.5 * b, 0), tete=(-3 + 3 * S(t / 1.7 - .1), 4, 6),
-        **{'main.R': dict(p=mix((-.44, -.22, 1.10), (-.43, -.28, 1.04), k), vers=mix((-.10, -.15, 1), (.05, -.6, 1), k), dos=(-.35, .9, .2), coude=(-1, .2, -.8), sur='buste'), 'main.L': dict(p=(.245, -.355, .70), vers=(-.92, -.12, -.10), dos=(.10, -1, .15), coude=(1, .3, -.25), sur='buste')},
-        ouvre=(.50 * clin(t, (1.5, 3.8)), .72 * clin(t, (1.5, 3.8))), colere=-5, regard=regard, sourcils={'R': (.0, -4), 'L': (.010, -14)}, autres={'basque.R': ((3 * b, 0, 0), (0, 0, 0)), 'basque.L': ((3 * b, 0, 0), (0, 0, 0))})
+    return dict(ou=ou, lacet=lacet, bassin=(4, 2 * b, 3), bassin_d=(.010 * b, -.01, -.008), buste=(-10 + b, 1.5 * b, 2), tete=(4 + 3 * S(t / 1.7 - .1), 5, 5),
+        **{'main.R': dict(p=mix((-.40, -.22, 1.13), (-.39, -.28, 1.07), k), vers=mix((-.10, -.15, 1), (.05, -.6, 1), k), dos=(-.35, .9, .2), coude=(-1, .2, -.8), sur='buste'), 'main.L': dict(p=(.225, -.305, .74), vers=(-.80, -.45, -.10), dos=(.45, -1, .15), coude=(1, .3, -.25), sur='buste'), 'pied.L': dict(p=(.165, -.045, .11), rz=6), 'pied.R': dict(p=(-.135, .035, .11), rz=-4)},
+        ouvre=(.74 * clin(t, (1.5, 3.8)), 1.02 * clin(t, (1.5, 3.8))), colere=-3, regard=regard, sourcils={'R': (.0, 3), 'L': (.012, -12)})
