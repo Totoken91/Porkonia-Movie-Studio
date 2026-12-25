@@ -1,5 +1,7 @@
 # Les porko-citoyens refaits
 
+> Look rejeté par Kenny le 25 décembre 2026. La suite se passe dans `../citoyens-v3/`.
+
 ![Les 47](apercus/planche-citoyens.jpg)
 
 Look choisi par Kenny le 25 décembre 2026 : **Cinéma** pour tout le monde, **Vrai cochon** pour quelques rares moches.
