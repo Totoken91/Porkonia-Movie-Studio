@@ -1,6 +1,6 @@
 """Les figures historiques en porko-citoyens : Kenny Desaintfuscien (un coton-tige bouclé), Fatbass (un caisson de basses), Martin Plaisir (un S), Kevin Ranga (un blazer sur son cintre).
 Kenny, Fatbass et Kevin suivent leurs portraits de la Porkopédia, Martin Plaisir son modèle d'origine (moteur-3d/personnages/martin-plaisir.jpg).
-python historiques.py nom sortie.blend     (FIN=1.6 pour un essai rapide)"""
+python historiques.py nom sortie.blend, ou nom_objets pour la version qui tient ses objets     (FIN=1.6 pour un essai rapide)"""
 from lot3 import *
 
 def maille(nom, v, q, mat, attr=None):
@@ -50,7 +50,7 @@ def poids_jambes(zh, zg, l=.05):
     def w(v): c = lisse(zh + .02, zh - .09, v[:, 2]); g = lisse(zg + l, zg - l, v[:, 2]); r = lisse(.012, -.012, v[:, 0]); return {'bassin': 1 - c, 'cuisse.R': c * (1 - g) * r, 'tibia.R': c * g * r, 'cuisse.L': c * (1 - g) * (1 - r), 'tibia.L': c * g * (1 - r)}
     return w
 
-def kenny():
+def kenny(objets=False):
     """Un coton-tige : un corps tout simple en noir, et par-dessus une énorme boule de boucles."""
     TE = '#B97A58'; t = V(0, -.03, .90); A3 = ((.140, .0, .82), (.255, .03, .65), (.33, -.06, .50)); J3 = ((.078, .0, .47), (.094, -.015, .29), (.100, .015, .11)); corps(*A3, *J3, .50, .62, (0, -.01, .87)); TR = fondu('bassin', 'buste', .52, .70); lier(TR)
     pm = peau_mat('kd'); pull = pate('pull-kd', '#28262D', rug=.85); cote_ = pate('cotes-kd', '#1E1C22', rug=.85); den = pate('jean-kd', '#4A4C57', rug=.8); toile = pate('toile-kd', '#45424A', rug=.8); gom = pate('gomme-kd', '#EDE6D6'); chev = pate('boucles', '#2E1F1A', rug=.50, coat=.08); sourc = pate('sourcil-kd', '#231814', rug=.6); ecaille = uni('ecaille-kd', '#1E1715', .2, 0, 1.); or_ = uni('or-kd', '#D9A94A', .2, 1.); listing = pate('listing', attr='c_peau', rug=.8, grain=.2); laiton = uni('laiton-kd', '#B98A3E', .3, 1.); cuir = pate('ceinture-kd', '#1A1719', rug=.4)
@@ -71,11 +71,12 @@ def kenny():
         L = cote(A3, k); a, b = np.array(L[1]), np.array(L[2]); u = unit(b - a); lier(membre('bras.' + n, 'avant_bras.' + n, *L, .05)); m_ = a + u * .035
         tube('manche' + n, [L[0], (np.array(L[0]) + a) / 2 + V(0, .005, 0), a, m_], [.082, .074, .068, .066], pull, f2=lambda P, d: d - plis(P, [L[0], a, m_], .16, .10, .006)); tube('roule' + n, [m_ - u * .022, m_ + u * .040], [.070, .064], pull, .004, f2=lambda P, d: smax(d - .007 * np.sin((P - m_) @ V(*u) * 230 + 3 * np.sin(np.arctan2((P - m_)[:, 2], (P - m_)[:, 1]) * 2)), np.abs((P - m_) @ V(*u) - .008) - .034, .010))
         tube('avbras' + n, [a + u * .03, (a + b) / 2, b], [.043, .040, .034], pm, .004, col=lambda v: {'c_peau': base(v, TE)}); q, vv, dd, E = prise(A3[2], A3[1], k); lier('main.' + n)
-        if k > 0: main('main' + n, q + u * .006, vv, dd, (None, pm), (TE, '#4A2C20'), .40, .30, 1.12)
+        if k > 0 or not objets: main('main' + n, q + u * .006, vv, dd, (None, pm), (TE, '#4A2C20'), .40, .30, 1.12)
         else: anse = main_poing('main' + n, E, q + u * .006, pm, (TE, '#4A2C20'), 1.12, .013, .0235)
-    # la chope, par l'anse, dans la main droite
-    import charger as B; from mathutils import Matrix
-    q, _, _, E = prise(A3[2], A3[1], -1); EC = 1.50; c = B.poser('chope-douzi-pleine'); X_ = np.stack([-E[:, 2], E[:, 1], E[:, 0]], 1); o_ = anse - X_ @ V(.090, 0, .083) * EC; m = np.eye(4); m[:3, :3] = X_ * EC; m[:3, 3] = o_; c.matrix_world = Matrix(m.tolist()); c['os'] = 'main.R'
+    if objets:
+        # la chope, par l'anse, dans la main droite
+        import charger as B; from mathutils import Matrix
+        q, _, _, E = prise(A3[2], A3[1], -1); EC = 1.50; c = B.poser('chope-douzi-pleine'); X_ = np.stack([-E[:, 2], E[:, 1], E[:, 0]], 1); o_ = anse - X_ @ V(.090, 0, .083) * EC; m = np.eye(4); m[:3, :3] = X_ * EC; m[:3, 3] = o_; c.matrix_world = Matrix(m.tolist()); c['os'] = 'main.R'
     # le listing perforé, coincé dans la ceinture, plié en accordéon
     lier('bassin'); os_neuf('papier', 'bassin', (.118, -.150, .530)); os_neuf('papier2', 'papier', (.120, -.165, .36)); nx, nz = 61, 300; X, Z = np.meshgrid(np.linspace(-1, 1, nx), np.linspace(0, 1, nz)); pli = np.abs((Z * 6.0) % 2 - 1); H_ = .335
     vz = .545 - Z * H_; vx = .108 + X * .040 + .012 * (vz < 0) + Z * .014 * np.sin(Z * 5); vy = -.158 - .026 * (1 - pli) * lisse(.03, .15, Z) - .10 * (vx - .108) * -2.2 - .012 * Z; v = np.stack([vx, vy, vz], -1).reshape(-1, 3)
@@ -120,7 +121,7 @@ def kenny():
     for x, y, zz in ((.06, .05, .455), (-.10, .08, .445), (.17, .04, .40), (-.22, .02, .34), (.0, .12, .46), (.245, .05, .28)): d = unit((np.array((x, y, zz)) - np.array(CC)) + (0, 0, .05)); L.append(boucle((x, y, zz), d, .020, 3.0, .025, .0085))      # quelques rebelles
     cordes('boucles', L, chev, t)
 
-def fatbass():
+def fatbass(objets=False):
     """Un caisson de basses : carré, massif, posé là. Lieutenant par la veste, DJ par le casque."""
     TE = '#8C5B45'; t = V(0, -.06, 1.12); A3 = ((.300, .02, .985), (.475, .05, .770), (.545, -.07, .560)); J3 = ((.150, .02, .42), (.172, -.02, .26), (.178, .02, .11)); corps(*A3, *J3, .46, .64, (0, -.01, 1.08)); TR = fondu('bassin', 'buste', .46, .76); lier(TR)
     pm = peau_mat('fb'); sweat = pate('sweat', '#D11F2A', rug=.8); mar = pate('vareuse', '#232A47', rug=.75); mar2 = pate('vareuse-revers', '#1A2038', rug=.6); den = pate('jean-fb', '#38415A', rug=.8); toile = pate('basket-fb', '#F0EBDF', rug=.6); rouge = pate('basket-r', '#C9242C'); gom = pate('gomme-fb', '#F7F3E9'); or_ = uni('or-fb', '#E8B548', .22, 1.); locks = pate('locks', '#2C1E19', rug=.62); alu = uni('alu', '#CDD0D6', .22, 1.); mousse = uni('coussin', '#19181C', .45, 0, .3); blanc = pate('coiffe', '#F7F4EC'); vernis = uni('visiere-fb', '#131216', .12, 0, 1.); vin = pate('vinyle', attr='c_peau', rug=.20, coat=.8, grain=.0); cord = pate('cordon', '#F3EEE2')
@@ -152,16 +153,19 @@ def fatbass():
         lier('pied.' + n); basket('bas' + n, (k * .180, .048, 0), (k * .38, -1, 0), rouge, gom, gom, .265, .088, .80)
         L = cote(A3, k); b = np.array(L[2]); u = unit(b - np.array(L[1])); bras(n, k, A3, [.128, .110, .092], mar, None, .08, .009)
         for i, d_ in enumerate((.062, .032)): c_ = b - u * d_; tube(f'or{n}{i}', [c_ - u * .02, c_ + u * .02], [.101 + .002 * i, .099 + .002 * i], or_, .0042, f2=lambda P, d: smax(d, np.abs((P - c_) @ V(*u)) - .0085, .004))
-        tube('poignet' + n, [b - u * .02, b + u * .030], [.076, .070], sweat, .0042, f2=lambda P, d: smax(d, (P - b) @ V(*u) - .034, .008)); q, vv, dd, E = prise(A3[2], A3[1], k); lier('main.' + n); main_pince('main' + n, E, q + u * .030, pm, (TE, '#33201A'), 1.5)
-    # le vinyle, tenu par le bord ; il a son os pour tourner
-    q, _, _, E = prise(A3[2], A3[1], 1); g_ = lambda x, y, z: V(*q) + E @ V(x, y, z); c = V(*q) + E[:, 2] * (.030 + .130 + .180); nr = E[:, 0]; os_neuf('vinyle', 'main.L', c, c + nr * .06); lier('vinyle')
-    def sillons(v): u_ = (v - c) @ E; r = np.hypot(u_[:, 1], u_[:, 2]); a = np.arctan2(u_[:, 1], u_[:, 2]); k = base(v, '#141318'); k = blend(k, .55 * (np.sin(r * 900) > .3) * (r > .072), '#2E2C35'); k = blend(k, .5 * (np.abs(np.sin(r * 62)) > .985) * (r > .075), '#56535F'); k = blend(k, lisse(.0655, .0640, r), '#D11F2A'); k = blend(k, lisse(.004, .002, np.abs(r - .052)), '#F6E9C8'); return {'c_peau': blend(k, (r < .046) * (np.abs(((a / 6.2832 * 6) % 1) - .5) < .10) * (r > .022), '#F6E9C8')}
-    piece('vinyle', lambda P: (lambda u_: smax(smax(np.hypot(u_[:, 1], u_[:, 2]) - .180, np.abs(u_[:, 0]) - .0065, .005), .0065 - np.hypot(u_[:, 1], u_[:, 2]), .002))((P - c) @ E), c - .24, c + .24, .0032, vin, sillons, 130000)
-    # la casquette de lieutenant, pincée par la visière
-    q, _, _, E = prise(A3[2], A3[1], -1); lier('main.R'); up = unit(E[:, 0] * .912 + E[:, 2] * .41); av = unit(E[:, 0] * .41 - E[:, 2] * .912); K = np.stack([np.cross(up, -av), -av, up], 1).astype(F); c = V(*q) + E[:, 2] * (.030 + .200) - av * .175 + up * .066; Q = lambda P: (P - c) @ K; lo2, hi2 = c - .27, c + .27; rr = lambda q: np.hypot(q[:, 0], q[:, 1])
-    piece('cas-bandeau', lambda P: (lambda q: smax(rr(q) - .128, np.abs(q[:, 2]) - .032, .008))(Q(P)), lo2, hi2, .0045, mousse, None, 9000); piece('cas-coiffe', lambda P: (lambda q: smin(ell(q, (0, .005, .062), (.180, .172, .040)), ell(q, (0, .0, .040), (.135, .135, .030)), .02))(Q(P)), lo2, hi2, .0050, blanc, None, 14000); piece('cas-jonc', lambda P: (lambda q: smax(np.abs(rr(q) - .131) - .006, np.abs(q[:, 2] + .020) - .008, .004))(Q(P)), lo2, hi2, .0040, or_, None, 6000)
-    piece('cas-visiere', lambda P: (lambda q: smax(np.maximum(np.hypot(q[:, 0], q[:, 1] + .078) - .142, .105 - rr(q)), np.abs(q[:, 2] + .030 + .45 * np.maximum(-q[:, 1] - .10, 0)) - .007, .007) * .8)(Q(P)), lo2, hi2, .0042, vernis, None, 7000)
-    piece('cas-insigne', lambda P: (lambda q: smin(ell(q, (0, -.130, .012), (.024, .012, .024)), smin(ell(q, (-.030, -.127, .006), (.022, .008, .010), rot('y', 25)), ell(q, (.030, -.127, .006), (.022, .008, .010), rot('y', -25)), .004), .006))(Q(P)), lo2, hi2, .0030, or_, None, 4000)
+        tube('poignet' + n, [b - u * .02, b + u * .030], [.076, .070], sweat, .0042, f2=lambda P, d: smax(d, (P - b) @ V(*u) - .034, .008)); q, vv, dd, E = prise(A3[2], A3[1], k); lier('main.' + n)
+        if objets: main_pince('main' + n, E, q + u * .030, pm, (TE, '#33201A'), 1.5)
+        else: main('main' + n, q + u * .012, vv, dd, (None, pm), (TE, '#33201A'), .45, .45, 1.5)
+    if objets:
+        # le vinyle, tenu par le bord ; il a son os pour tourner
+        q, _, _, E = prise(A3[2], A3[1], 1); g_ = lambda x, y, z: V(*q) + E @ V(x, y, z); c = V(*q) + E[:, 2] * (.030 + .130 + .180); nr = E[:, 0]; os_neuf('vinyle', 'main.L', c, c + nr * .06); lier('vinyle')
+        def sillons(v): u_ = (v - c) @ E; r = np.hypot(u_[:, 1], u_[:, 2]); a = np.arctan2(u_[:, 1], u_[:, 2]); k = base(v, '#141318'); k = blend(k, .55 * (np.sin(r * 900) > .3) * (r > .072), '#2E2C35'); k = blend(k, .5 * (np.abs(np.sin(r * 62)) > .985) * (r > .075), '#56535F'); k = blend(k, lisse(.0655, .0640, r), '#D11F2A'); k = blend(k, lisse(.004, .002, np.abs(r - .052)), '#F6E9C8'); return {'c_peau': blend(k, (r < .046) * (np.abs(((a / 6.2832 * 6) % 1) - .5) < .10) * (r > .022), '#F6E9C8')}
+        piece('vinyle', lambda P: (lambda u_: smax(smax(np.hypot(u_[:, 1], u_[:, 2]) - .180, np.abs(u_[:, 0]) - .0065, .005), .0065 - np.hypot(u_[:, 1], u_[:, 2]), .002))((P - c) @ E), c - .24, c + .24, .0032, vin, sillons, 130000)
+        # la casquette de lieutenant, pincée par la visière
+        q, _, _, E = prise(A3[2], A3[1], -1); lier('main.R'); up = unit(E[:, 0] * .912 + E[:, 2] * .41); av = unit(E[:, 0] * .41 - E[:, 2] * .912); K = np.stack([np.cross(up, -av), -av, up], 1).astype(F); c = V(*q) + E[:, 2] * (.030 + .200) - av * .175 + up * .066; Q = lambda P: (P - c) @ K; lo2, hi2 = c - .27, c + .27; rr = lambda q: np.hypot(q[:, 0], q[:, 1])
+        piece('cas-bandeau', lambda P: (lambda q: smax(rr(q) - .128, np.abs(q[:, 2]) - .032, .008))(Q(P)), lo2, hi2, .0045, mousse, None, 9000); piece('cas-coiffe', lambda P: (lambda q: smin(ell(q, (0, .005, .062), (.180, .172, .040)), ell(q, (0, .0, .040), (.135, .135, .030)), .02))(Q(P)), lo2, hi2, .0050, blanc, None, 14000); piece('cas-jonc', lambda P: (lambda q: smax(np.abs(rr(q) - .131) - .006, np.abs(q[:, 2] + .020) - .008, .004))(Q(P)), lo2, hi2, .0040, or_, None, 6000)
+        piece('cas-visiere', lambda P: (lambda q: smax(np.maximum(np.hypot(q[:, 0], q[:, 1] + .078) - .142, .105 - rr(q)), np.abs(q[:, 2] + .030 + .45 * np.maximum(-q[:, 1] - .10, 0)) - .007, .007) * .8)(Q(P)), lo2, hi2, .0042, vernis, None, 7000)
+        piece('cas-insigne', lambda P: (lambda q: smin(ell(q, (0, -.130, .012), (.024, .012, .024)), smin(ell(q, (-.030, -.127, .006), (.022, .008, .010), rot('y', 25)), ell(q, (.030, -.127, .006), (.022, .008, .010), rot('y', -25)), .004), .006))(Q(P)), lo2, hi2, .0030, or_, None, 4000)
     # la tête : large et calme, la mâchoire carrée
     lier(oreilles_os((.150, -.03, .27), t, .05)); oD, iD = oreille((.135, -.035, .262), (.86, -.18, .42), (.15, -1, .2), .200, .078, .70, 1.4, .5, .026); oG, iG = oreille((-.135, -.035, .262), (-.86, -.18, .42), (-.15, -1, .2), .200, .078, .70, 1.4, .5, .026); GRO = ((0, -.268, .108), (.088, .032, .062), rot('x', -8)); BC = []
     def tete(P):
@@ -247,7 +251,7 @@ def ecran_porkanime(W=150, H=240):
     d.rectangle([0, Y(.70), w, h], fill='#17141F')
     for y, l in ((.745, .74), (.785, .52)): d.rounded_rectangle([X(.5 - l / 2), Y(y), X(.5 + l / 2), Y(y + .020)], 6, fill='#FFE14A')
     return np.asarray(im.resize((W, H), Image.LANCZOS), np.float32) / 255
-def kevin():
+def kevin(objets=False):
     """Un blazer resté sur son cintre : des épaules trop larges, rien dedans, et une grosse tête perdue qui dépasse."""
     TE = '#9A6445'; t = V(0, -.085, 1.085); A3 = ((.235, .015, .925), (.345, .045, .705), (.405, -.06, .515)); J3 = ((.068, .01, .47), (.082, -.018, .28), (.086, .015, .11)); corps(*A3, *J3, .50, .66, (0, -.04, 1.05)); TR = fondu('bassin', 'buste', .50, .74); lier(TR)
     pm = peau_mat('kv'); gris = pate('blazer', '#8D9098', rug=.85); gris2 = pate('blazer-revers', '#7C7F88', rug=.8); noir = pate('chemise-kv', '#25222A', rug=.6); anth = pate('pantalon-kv', '#34333B', rug=.8); cuir = uni('chaussure-kv', '#18161A', .22, 0, .8); chev = pate('cheveux-kv', '#1B1416', rug=.42, coat=.12); poil = pate('sourcil-kv', '#1A1213', rug=.6); bou = uni('bouton-kv', '#33323A', .35); bois = pate('bois-kv', '#B98250', rug=.6); curry = pate('curry', '#B8660E', rug=.22, coat=.8, grain=.4); coque = uni('coque-kv', '#1C1B22', .25, 0, .8); ecran = pate('ecran-kv', attr='c_peau', rug=.25, coat=.7, grain=.0); mouch = pate('mouchoir', '#E9E1CC', rug=.9)
@@ -288,23 +292,25 @@ def kevin():
         L = cote(A3, k); b = np.array(L[2]); u = unit(b - np.array(L[1])); lier(membre('bras.' + n, 'avant_bras.' + n, *L, .07)); tube('manche' + n, L, [.074, .066, .060], gris, f2=lambda P, d: d - plis(P, L, np.linalg.norm(np.subtract(L[1], L[0])), .10, .0065), cible=90000); lier('avant_bras.' + n); tube('poignet' + n, [b - u * .03, b + u * .018], [.048, .046], noir, .0036, f2=lambda P, d: smax(d, (P - b) @ V(*u) - .022, .006))
         for i in range(3): c = b - u * (.020 + .022 * i) + unit(np.cross(u, (1, 0, 0))) * -.0605; bouton(f'bm{n}{i}', c, unit(np.cross(u, (1, 0, 0))) * -1, .0075, bou)
         q, vv, dd, E = prise(A3[2], A3[1], k); lier('main.' + n)
-        if k < 0: barre = main_poing('main' + n, E, q + u * .020, pm, (TE, '#38221A'), 1.12, .012, .0235)
+        if not objets: main('main' + n, q + u * .012, vv, dd, (None, pm), (TE, '#38221A'), .40, .55, 1.12)
+        elif k < 0: barre = main_poing('main' + n, E, q + u * .020, pm, (TE, '#38221A'), 1.12, .012, .0235)
         else: main_pince('main' + n, E, q + u * .020, pm, (TE, '#38221A'), 1.12, .009)
-    # la spatule de la marmite, tenue droite, encore pleine de curry
-    q, _, _, E = prise(A3[2], A3[1], -1); lier('main.R'); ax = E[:, 0]; nr = unit(E[:, 1] + E[:, 2]); la = np.cross(nr, ax); K = np.stack([la, nr, ax], 1).astype(F); c = V(*barre); Q = lambda P: (P - c) @ K; bo = c + ax * .13
-    def spa(P): q = Q(P); m = boudin(P, [c - ax * .115, c + ax * .02, c + ax * .19], [.0125, .0118, .0125]); w = .024 + .026 * lisse(.17, .25, q[:, 2]); return smin(m, smax(smax(np.abs(q[:, 0]) - w, np.abs(q[:, 1]) - .0085, .008), np.maximum(.165 - q[:, 2], q[:, 2] - .335 + 5. * q[:, 0] ** 2), .012), .012)
-    piece('spatule', spa, bo - .27, bo + .27, .0036, bois, None, 16000)
-    def cu(P):
-        q = Q(P); lim = .225 + .020 * np.sin(q[:, 0] * 120 + 1) ; d = smax(spa(P) - .0085 - .0025 * np.sin(q[:, 0] * 170) * np.sin(q[:, 2] * 140), lim - q[:, 2], .010)
-        for x, z0, l, r in ((-.030, .235, .075, .0085), (.006, .235, .125, .0095), (.034, .240, .050, .0080)): a = c + la * x - 0 * nr; y = .013; d = smin(d, boudin(P, [a + nr * y + ax * z0, a + nr * (y + .003) + ax * (z0 - l * .6), a + nr * (y + .003) + ax * (z0 - l)], [r * .9, r * .75, r * 1.35]), .008)
-        for x, z, r in ((-.018, .290, .017), (.020, .270, .015), (.004, .318, .014)): d = smin(d, boule(P, c + la * x + nr * .012 + ax * z, r), .008)      # des morceaux de porc sous la sauce
-        return d
-    piece('curry', cu, bo - .27, bo + .27, .0032, curry, None, 16000)
-    # le téléphone, pincé par le bas, l'écran vers nous
-    q, _, _, E = prise(A3[2], A3[1], 1); lier('main.L'); u = E[:, 2]; c = V(*q) + u * (.020 + .118 + .115); nr = E[:, 0]; Q2 = lambda P: (P - c) @ E
-    piece('telephone', lambda P: (lambda q: smax(smax(smax(np.abs(q[:, 1]) - .066, np.abs(q[:, 2]) - .115, .022), np.abs(q[:, 0]) - .0085, .005), 0 * q[:, 0] - 1, .001))(Q2(P)), c - .15, c + .15, .0030, coque, None, 9000); piece('objectif', lambda P: (lambda q: smax(np.hypot(q[:, 1] - .035, q[:, 2] - .080) - .015, np.abs(q[:, 0] + .009) - .004, .003))(Q2(P)), c - .15, c + .15, .0030, bou, None, 2000)
-    im = ecran_porkanime(); H, W = im.shape[:2]; X, Z = np.meshgrid(np.linspace(-1, 1, W), np.linspace(1, -1, H)); lat = unit(np.cross(u, nr)); v = (np.asarray(c, float) + nr * .0092)[None] + X.ravel()[:, None] * lat * .058 + Z.ravel()[:, None] * u * .104
-    i, j = np.meshgrid(np.arange(H - 1), np.arange(W - 1), indexing='ij'); q4 = np.stack([i * W + j, (i + 1) * W + j, (i + 1) * W + j + 1, i * W + j + 1], -1).reshape(-1, 4); lin_ = np.where(im <= .04045, im / 12.92, ((im + .055) / 1.055) ** 2.4).reshape(-1, 3).astype(F); maille('ecran', v, q4, ecran, {'c_peau': lin_})
+    if objets:
+        # la spatule de la marmite, tenue droite, encore pleine de curry
+        q, _, _, E = prise(A3[2], A3[1], -1); lier('main.R'); ax = E[:, 0]; nr = unit(E[:, 1] + E[:, 2]); la = np.cross(nr, ax); K = np.stack([la, nr, ax], 1).astype(F); c = V(*barre); Q = lambda P: (P - c) @ K; bo = c + ax * .13
+        def spa(P): q = Q(P); m = boudin(P, [c - ax * .115, c + ax * .02, c + ax * .19], [.0125, .0118, .0125]); w = .024 + .026 * lisse(.17, .25, q[:, 2]); return smin(m, smax(smax(np.abs(q[:, 0]) - w, np.abs(q[:, 1]) - .0085, .008), np.maximum(.165 - q[:, 2], q[:, 2] - .335 + 5. * q[:, 0] ** 2), .012), .012)
+        piece('spatule', spa, bo - .27, bo + .27, .0036, bois, None, 16000)
+        def cu(P):
+            q = Q(P); lim = .225 + .020 * np.sin(q[:, 0] * 120 + 1) ; d = smax(spa(P) - .0085 - .0025 * np.sin(q[:, 0] * 170) * np.sin(q[:, 2] * 140), lim - q[:, 2], .010)
+            for x, z0, l, r in ((-.030, .235, .075, .0085), (.006, .235, .125, .0095), (.034, .240, .050, .0080)): a = c + la * x - 0 * nr; y = .013; d = smin(d, boudin(P, [a + nr * y + ax * z0, a + nr * (y + .003) + ax * (z0 - l * .6), a + nr * (y + .003) + ax * (z0 - l)], [r * .9, r * .75, r * 1.35]), .008)
+            for x, z, r in ((-.018, .290, .017), (.020, .270, .015), (.004, .318, .014)): d = smin(d, boule(P, c + la * x + nr * .012 + ax * z, r), .008)      # des morceaux de porc sous la sauce
+            return d
+        piece('curry', cu, bo - .27, bo + .27, .0032, curry, None, 16000)
+        # le téléphone, pincé par le bas, l'écran vers nous
+        q, _, _, E = prise(A3[2], A3[1], 1); lier('main.L'); u = E[:, 2]; c = V(*q) + u * (.020 + .118 + .115); nr = E[:, 0]; Q2 = lambda P: (P - c) @ E
+        piece('telephone', lambda P: (lambda q: smax(smax(smax(np.abs(q[:, 1]) - .066, np.abs(q[:, 2]) - .115, .022), np.abs(q[:, 0]) - .0085, .005), 0 * q[:, 0] - 1, .001))(Q2(P)), c - .15, c + .15, .0030, coque, None, 9000); piece('objectif', lambda P: (lambda q: smax(np.hypot(q[:, 1] - .035, q[:, 2] - .080) - .015, np.abs(q[:, 0] + .009) - .004, .003))(Q2(P)), c - .15, c + .15, .0030, bou, None, 2000)
+        im = ecran_porkanime(); H, W = im.shape[:2]; X, Z = np.meshgrid(np.linspace(-1, 1, W), np.linspace(1, -1, H)); lat = unit(np.cross(u, nr)); v = (np.asarray(c, float) + nr * .0092)[None] + X.ravel()[:, None] * lat * .058 + Z.ravel()[:, None] * u * .104
+        i, j = np.meshgrid(np.arange(H - 1), np.arange(W - 1), indexing='ij'); q4 = np.stack([i * W + j, (i + 1) * W + j, (i + 1) * W + j + 1, i * W + j + 1], -1).reshape(-1, 4); lin_ = np.where(im <= .04045, im / 12.92, ((im + .055) / 1.055) ** 2.4).reshape(-1, 3).astype(F); maille('ecran', v, q4, ecran, {'c_peau': lin_})
     # la tête : un œuf, une oreille qui écoute, l'autre qui a renoncé
     lier(oreilles_os((.130, -.02, .22), t, .05)); oD, iD = oreille((.120, -.020, .235), (.62, -.05, .78), (.25, -1, .1), .205, .072, .30, 1.5, .5, .021); oG, iG = oreille((-.135, -.025, .205), (-.95, -.22, -.12), (-.25, -1, .25), .205, .072, .75, 1.5, .5, .021); GRO = ((0, -.238, .098), (.070, .028, .052), rot('x', -8)); BC = []
     def tete(P):
@@ -329,7 +335,7 @@ def kevin():
     for x, dx, h in ((.025, .5, .085), (-.02, -.35, .070), (.0, .1, .100)): p = CR + RC * unit((x * 5, .45, .95)) * .98; L.append((np.array([p, p + (dx * .02, .012, h * .5), p + (dx * h * .8, -.010, h)]), np.array([.013, .011, .003])))      # l'épi
     L = [courbe(p, r, 4) for p, r in L]; cordes('meches', L, chev, t, 8)
 
-ASSISES = dict(fatbass=[('calotte', 'tete')], kevin=[('calotte', 'tete')])
-PERSOS.update(kenny=kenny, fatbass=fatbass, martin=martin, kevin=kevin)
+ASSISES = {n: [('calotte', 'tete')] for n in ('fatbass', 'fatbass_objets', 'kevin', 'kevin_objets')}
+PERSOS.update(kenny=kenny, fatbass=fatbass, martin=martin, kevin=kevin, kenny_objets=lambda: kenny(True), fatbass_objets=lambda: fatbass(True), kevin_objets=lambda: kevin(True))      # le modèle de base a les mains libres
 if __name__ == '__main__':
     n, s = sys.argv[1:3]; bpy.ops.wm.read_factory_settings(use_empty=True); fabriquer(n); bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath(s), compress=True); print(n, len(bpy.data.objects))
