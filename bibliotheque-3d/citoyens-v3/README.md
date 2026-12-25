@@ -1,20 +1,24 @@
-# Nouveaux porko-citoyens, trois essais
+# Nouveaux porko-citoyens
 
-**En attente de l'avis de Kenny. Rien n'est étendu aux 47 avant son accord.** Le look précédent (`citoyens-v2/`) a été rejeté.
+**Style validé par Kenny le 25 décembre 2026** (garde, serveur, chanteuse). Le look précédent (`citoyens-v2/`) est rejeté.
 
-Le parti pris : un dessin de personnage avant tout. Une silhouette par cochon (le garde est un bloc, le serveur un trait, la chanteuse une boule), des yeux simples (bille blanche, pupille noire, paupière franche), des cheveux et des moustaches modelés dans la masse, une pose qui raconte quelque chose.
+Le parti pris : un dessin de personnage avant tout. Une silhouette par cochon (le garde est un bloc, le serveur un trait, la chanteuse une boule), des yeux simples (bille blanche, pupille noire, paupière franche), des cheveux et des moustaches modelés dans la masse, et une façon de bouger bien à chacun.
 
 | fichier | rôle |
 |---|---|
-| `pate.py` | les volumes communs : tubes, plis, mains à deux doigts, sabots, yeux, oreilles |
-| `trois.py` | les trois personnages |
-| `scene.py` | la mise en scène à la taverne, vue d'ensemble et gros plans |
-| `vhs.py` | le passage en VHS Canal Pork |
+| `pate.py` | les volumes communs, les poids et le squelette |
+| `trois.py` | les trois personnages, sculptés au repos |
+| `bouge.py` | donner une pose : on place les mains, les pieds et la tête, le reste suit ; oreilles, choucroute, jupe et tablier ballottent seuls |
+| `joue.py` | le jeu de chacun, instant par instant |
+| `film.py` | le petit film à la taverne, douze poses et demie par seconde |
+| `montage.py` | le passage en VHS et le son |
+| `vhs.py` | une image fixe en VHS |
 
-    SAUVE=/tmp/b/garde.blend FIN=.8 python trois.py garde essai.png pied,visage     # de même pour serveur et chanteuse
-    python scene.py /tmp/b image.png 1200 24
-    python vhs.py image_large.png vhs.jpg
+    for n in garde serveur chanteuse; do FIN=.85 python trois.py $n /tmp/b/$n.blend; done
+    SEULES=30,85,145 python film.py /tmp/b /tmp/essai 0 1 480 6      # quelques images pour juger
+    python film.py /tmp/b /tmp/film                                  # 159 images, environ 45 minutes sans carte graphique
+    python montage.py /tmp/film taverne-vhs.mp4 sortie.mp4
 
-Ces trois-là sont sculptés dans leur pose : ils n'ont pas encore de squelette, donc pas d'animation.
+Les images fixes de `apercus/` viennent de la première version, sculptée directement dans la pose.
 
 ![Les trois](apercus/ensemble-vhs.jpg)

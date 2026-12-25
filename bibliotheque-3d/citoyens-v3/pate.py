@@ -4,7 +4,30 @@ import sys, os, numpy as np, bpy
 ICI = os.path.dirname(os.path.abspath(__file__)); BIB = os.path.dirname(ICI); sys.path[:0] = [ICI, BIB, BIB + '/citoyens-v2']
 from formes import *; import matieres as X
 from matieres import M, lin
-FIN = float(os.environ.get('FIN', 1)); PIECES = []
+FIN = float(os.environ.get('FIN', 1)); PIECES = []; LIEN = ['racine']; OS = {}
+def lier(q): LIEN[0] = q      # l'os (ou la règle v -> {os: poids}) des prochaines pièces
+def os_neuf(nom, parent, tete, bout=None): OS[nom] = (parent, [float(x) for x in tete], [float(x) for x in (bout if bout is not None else np.asarray(tete, float) + (0, 0, .06))])
+def membre(a, b, S, E, W, k=.055):
+    """Un membre à deux os : le pli se fait en douceur autour du coude ou du genou."""
+    S, E, W = (np.asarray(x, float) for x in (S, E, W)); n = unit(unit(E - S) + unit(W - E)); return lambda v: (lambda w: {a: 1 - w, b: w})(lisse(-k, k, (v - V(*E)) @ V(*n)))
+def fondu(a, b, z0, z1, axe=2): return lambda v: (lambda w: {a: 1 - w, b: w})(lisse(z0, z1, v[:, axe]))
+def attacher(o, v):
+    w = LIEN[0](np.asarray(v, F)) if callable(LIEN[0]) else {LIEN[0]: None}
+    for n, x in w.items():
+        g = o.vertex_groups.new(name=n)
+        if x is None: g.add(range(len(v)), 1., 'REPLACE'); continue
+        q = np.round(np.clip(x, 0, 1) * 40).astype(int)
+        for k in range(1, 41):
+            i = np.nonzero(q == k)[0]
+            if len(i): g.add(i.tolist(), k / 40, 'REPLACE')
+def squelette(nom):
+    A = bpy.data.armatures.new(nom); a = bpy.data.objects.new(nom, A); bpy.context.scene.collection.objects.link(a); bpy.context.view_layer.objects.active = a; bpy.ops.object.mode_set(mode='EDIT')
+    for n, (p, t, b) in OS.items(): e = A.edit_bones.new(n); e.head, e.tail = t, b; e.parent = A.edit_bones[p] if p else None
+    bpy.ops.object.mode_set(mode='OBJECT')
+    for o in PIECES:
+        o.parent = a
+        if o.type == 'MESH': o.modifiers.new('os', 'ARMATURE').object = a
+    return a
 def unit(a): a = np.asarray(a, float); return a / np.linalg.norm(a)
 def repere(u, w):
     """Matrice (v, w, u) en colonnes : u l'axe long, w la face."""
@@ -27,7 +50,7 @@ def plis(P, pts, ou, large, amp=.006, pas=.045):
 def piece(nom, f, lo, hi, h, mat, attr=None, cible=26000, R=None, t=(0, 0, 0)):
     v, q = mailler(f, lo, hi, h * FIN); v, q = alleger(v, q, cible); a = attr(v) if attr else {}; a = dict(a); a['repos'] = v
     if R is not None: v = v @ np.asarray(R, F).T
-    o = objet(nom, v + V(*t), q, mat, a); PIECES.append(o); return o
+    o = objet(nom, v + V(*t), q, mat, a); attacher(o, v + V(*t)); PIECES.append(o); return o
 def tube(nom, pts, rs, mat, h=.005, plat=None, col=None, f2=None, **k):
     p, r = courbe(pts, rs); m = r.max() + .02; g = (lambda P: f2(P, boudin(P, pts, rs, 8, plat))) if f2 else (lambda P: boudin(P, pts, rs, 8, plat)); return piece(nom, g, p.min(0) - m, p.max(0) + m, h, mat, col, **k)
 def pate(nom, coul=None, attr=None, rug=.62, sss=0., grain=1., pois=None, raies=None, coat=0.):
@@ -66,16 +89,15 @@ def sabot(nom, p, avant, mat, L=.17, W=.075, H=.075, semelle=None, haut=(0, 0, 1
     def f(P):
         q = (P - p) @ E; d = smin(ell(q, (0, H * .62, L * .16), (W * .86, H * .95, L * .42)), ell(q, (0, H * .42, L * .5), (W, H * .66, L * .52)), .03); d = smax(d, -q[:, 1], .012); return smax(d, -np.maximum(np.abs(q[:, 0]) - .006 - .10 * np.clip(q[:, 2] - L * .62, 0, 1), (L * .56 - q[:, 2])), .010)
     c = p + E @ V(0, H * .5, L * .4); return piece(nom, f, c - .18, c + .18, .0045, mat, None, 9000)
-def yeux(S, R, t, noir='#120C0C'):
-    """Deux billes blanches, une pupille noire, un éclat ; des paupières franches de la couleur de la peau. S : liste de dictionnaires."""
+def yeux(S, t, noir='#120C0C'):
+    """Deux billes blanches qui roulent, une paupière en demi-coque qui bascule. Chaque œil : c, r, regard, pup, paup (couleur), mat, bas (paupière du bas, facultative)."""
     mo = X.M('bille'); a = mo.attr('a'); mo.met(mo.b, Base_Color=mo.mel(mo.rampe(a, (.495, 1.), (.505, 0.)), lin('#F7F3E8'), lin(noir)), Roughness=.22, Coat_Weight=1., Coat_Roughness=.03); ecl = X.M('eclat'); ecl.met(ecl.b, Base_Color=(1, 1, 1), Emission_Color=(1, 1, 1), Emission_Strength=1.4)
     for i, s in enumerate(S):
-        c, r = V(*s['c']), np.asarray(s['r'], float); rm = r.mean(); g = unit(s['regard']); n = f'oeil{i}'
-        def att(v, c=c, r=r, g=g, s=s): u = (v - c) / r; u /= np.linalg.norm(u, axis=1, keepdims=True); return {'a': np.arccos(np.clip(u @ V(*g), -1, 1)) / s['pup'] * .5}
-        piece(n, lambda P: ell(P, c, r), c - r - .01, c + r + .01, .0022, mo.m, att, 24000, R, t)
-        e = unit(g + np.array([-.34, 0, .40]) * s['pup'] * 1.25); q = c + e * r; k = rm * s['pup'] * .26; piece(n + 'e', lambda P: boule(P, q, k), q - k * 1.4, q + k * 1.4, k / 7, ecl.m, None, 1500, R, t)
-        for nom, sg, (niv, inc) in (('haut', 1, s['haut']), ('bas', -1, s.get('bas', (-2, 0)))):
-            if niv <= -1.5: continue
-            # la paupière : une coque un peu plus grande que la bille, coupée par un plan incliné
-            nn = unit([np.sin(np.radians(inc)), .0, sg * np.cos(np.radians(inc))]); f = lambda P, nn=nn, niv=niv: smax(smax(ell(P, c, r + .008), -ell(P, c, r - .004), .002), -(((P - c) / r) @ V(*nn) + niv) * rm, .007)
-            piece(n + nom, f, c - r - .02, c + r + .02, .0028, s['mat'], lambda v, s=s: {'c_peau': np.tile(np.asarray(lin(s['paup']), F), (len(v), 1))}, 12000, R, t)
+        c, r = V(*s['c']), s['r']; g = V(0, -1, 0); n = 'RL'[i]; os_neuf('oeil.' + n, 'tete', c + V(*t)); os_neuf('paup.' + n, 'tete', c + V(*t)); lier('oeil.' + n); k = dict(R=np.eye(3), t=t)
+        def att(v, c=c, s=s): u = v - c; u /= np.linalg.norm(u, axis=1, keepdims=True); return {'a': np.arccos(np.clip(u @ g, -1, 1)) / s['pup'] * .5}
+        piece('oeil' + n, lambda P: boule(P, c, r), c - r - .01, c + r + .01, .0022, mo.m, att, 20000, **k)
+        e = unit(g + np.array([-.34, 0, .40]) * s['pup'] * 1.25); q = c + e * r; z = r * s['pup'] * .26; piece('eclat' + n, lambda P: boule(P, q, z), q - z * 1.4, q + z * 1.4, z / 7, ecl.m, None, 1500, **k)
+        peau = lambda v, s=s: {'c_peau': np.tile(np.asarray(lin(s['paup']), F), (len(v), 1))}
+        lier('paup.' + n); piece('paup' + n, lambda P: smax(smax(boule(P, c, r + .008), -boule(P, c, r - .002), .002), -.14 * r - (P[:, 2] - c[2]), .007), c - r - .02, c + r + .02, .0028, s['mat'], peau, 12000, **k)
+        if 'bas' in s: lier('tete'); piece('bas' + n, lambda P: smax(smax(boule(P, c, r + .007), -boule(P, c, r - .002), .002), (P[:, 2] - c[2]) + s['bas'] * r, .007), c - r - .02, c + r + .02, .0028, s['mat'], peau, 9000, **k)
+    lier('tete')
