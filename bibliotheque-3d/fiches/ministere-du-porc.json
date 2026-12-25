@@ -3,13 +3,13 @@
  "categorie": "batiments",
  "fichier": "batiments/ministere-du-porc.glb",
  "quoi": "le Ministère du Porc : huit colonnes, fronton à horloge, enseigne de néon bleu, coupole de cuivre",
- "triangles": 508822,
+ "triangles": 510093,
  "dimensions": [
   61.68,
   33.043,
   31.336
  ],
- "octets": 22484072,
+ "octets": 22580640,
  "actions": [],
  "source": "atelier",
  "finition": "loupe"

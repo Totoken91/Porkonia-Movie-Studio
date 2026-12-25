@@ -3,13 +3,13 @@
  "categorie": "grec",
  "fichier": "grec/comptoir-grec.glb",
  "quoi": "la baraque à grec : comptoir, store rayé, enseigne, ardoise au mur du fond (vide : on y pose la broche et la caisse)",
- "triangles": 83561,
+ "triangles": 83565,
  "dimensions": [
   3.56,
   3.22,
   3.003
  ],
- "octets": 4755940,
+ "octets": 4761008,
  "actions": [],
  "source": "atelier",
  "finition": "loupe"

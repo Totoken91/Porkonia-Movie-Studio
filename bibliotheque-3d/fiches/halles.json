@@ -3,13 +3,13 @@
  "categorie": "batiments",
  "fichier": "batiments/halles.glb",
  "quoi": "les Halles : fonte verte, brique, grande voûte de verre, étals et lampes à l’intérieur",
- "triangles": 564120,
+ "triangles": 563679,
  "dimensions": [
   41.4,
   20.692,
   20.518
  ],
- "octets": 30600584,
+ "octets": 30638792,
  "actions": [],
  "source": "atelier",
  "finition": "loupe"

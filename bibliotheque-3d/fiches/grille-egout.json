@@ -3,13 +3,13 @@
  "categorie": "sol",
  "fichier": "sol/grille-egout.glb",
  "quoi": "grille d'égout de fonte, un peu d'eau dessous",
- "triangles": 39917,
+ "triangles": 40044,
  "dimensions": [
   0.57,
   0.416,
   0.089
  ],
- "octets": 2831796,
+ "octets": 2804396,
  "actions": [],
  "source": "atelier",
  "finition": "loupe"

@@ -3,13 +3,13 @@
  "categorie": "batiments",
  "fichier": "batiments/senat-des-taverniers.glb",
  "quoi": "le Sénat des Taverniers : rez-de-chaussée de pierre, pans de bois, toit rapiécé d’ardoise et de tuile, néon rose",
- "triangles": 619481,
+ "triangles": 619672,
  "dimensions": [
   43.254,
   20.465,
   23.131
  ],
- "octets": 32743708,
+ "octets": 32994828,
  "actions": [],
  "source": "atelier",
  "finition": "loupe"

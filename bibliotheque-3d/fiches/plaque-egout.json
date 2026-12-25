@@ -3,13 +3,13 @@
  "categorie": "sol",
  "fichier": "sol/plaque-egout.glb",
  "quoi": "plaque d'égout ronde de la ville d'Arpagnon",
- "triangles": 85093,
+ "triangles": 86115,
  "dimensions": [
   0.644,
   0.644,
   0.043
  ],
- "octets": 4402480,
+ "octets": 4073700,
  "actions": [],
  "source": "atelier",
  "finition": "loupe"

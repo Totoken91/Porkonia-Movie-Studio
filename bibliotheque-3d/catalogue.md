@@ -101,7 +101,7 @@ Fait par `outils/catalogue.py`. Le nom est celui à donner à `charger.poser`.
 | `chope-douzi-pleine` | la Douzi Ambrée, pleine, la mousse qui déborde | 0,16 × 0,12 × 0,20 | 26 000 |  |
 | `chope-douzi-vide` | la chope vide | 0,15 × 0,10 × 0,17 | 16 000 |  |
 | `comptoir` | comptoir à panneaux, plateau épais et barre de pied en laiton (modules de 2,40 m) | 2,42 × 0,65 × 0,80 | 330 055 |  |
-| `enseigne-taverne` | enseigne pendue à sa potence de fer forgé, le porc de marche en or | 0,05 × 0,84 × 0,71 | 292 234 |  |
+| `enseigne-taverne` | enseigne pendue à sa potence de fer forgé, le porc de marche en or | 0,05 × 0,84 × 0,71 | 293 218 |  |
 | `etagere` | étagère murale à deux planches, consoles de fer forgé | 1,20 × 0,18 × 0,54 | 208 625 |  |
 | `grill-a-saucisses` | le grill du Bal : cuve de tôle, braises sous la grille, cinq saucisses marquées au feu | 1,76 × 0,86 × 0,89 | 405 228 |  |
 | `horloge-coucou` | horloge à coucou : c'est un porc doré qui sort | 0,38 × 0,23 × 0,92 | 299 079 |  |
@@ -109,8 +109,8 @@ Fait par `outils/catalogue.py`. Le nom est celui à donner à `charger.poser`.
 | `table-taverne` | table de taverne en chêne, tréteaux chevillés | 1,45 × 0,70 × 0,63 | 348 813 |  |
 | `tabouret` | tabouret à trois pieds tournés, assise creusée par des années de service | 0,35 × 0,35 × 0,35 | 171 056 |  |
 | `tireuse` | tireuse à bière en laiton, trois becs, poignées de porcelaine et porc doré | 0,49 × 0,31 × 0,59 | 140 785 |  |
-| `tonneau` | tonneau debout : vingt douves sculptées, cercles de fer rivetés, fond au pochoir « DOUZI AMBRÉE » | 0,57 × 0,58 × 0,74 | 245 133 |  |
-| `tonneau-en-perce` | tonneau de Douzi Ambrée couché sur son chantier, douves de chêne, cercles rivetés, robinet de laiton | 0,61 × 0,89 × 0,69 | 306 621 |  |
+| `tonneau` | tonneau debout : vingt douves sculptées, cercles de fer rivetés, fond au pochoir « DOUZI AMBRÉE » | 0,57 × 0,58 × 0,74 | 244 424 |  |
+| `tonneau-en-perce` | tonneau de Douzi Ambrée couché sur son chantier, douves de chêne, cercles rivetés, robinet de laiton | 0,61 × 0,89 × 0,69 | 319 910 |  |
 
 ## Charcuterie et table (7)
 
@@ -121,7 +121,7 @@ Fait par `outils/catalogue.py`. Le nom est celui à donner à `charger.poser`.
 | `fromage` | meule de fromage entamée, un quartier à côté | 0,41 × 0,37 × 0,09 | 49 367 |  |
 | `jambon` | jambon entier pendu à sa corde | 0,25 × 0,17 × 0,75 | 82 232 |  |
 | `miche` | miche de campagne farinée, grignée en croix | 0,26 × 0,24 × 0,10 | 26 000 |  |
-| `planche-charcuterie` | planche d'olivier garnie : saucisson, jambon, cornichons, moutarde, couteau | 0,58 × 0,24 × 0,08 | 180 612 |  |
+| `planche-charcuterie` | planche d'olivier garnie : saucisson, jambon, cornichons, moutarde, couteau | 0,58 × 0,24 × 0,08 | 179 086 |  |
 | `saucisson` | saucisson sec, fleur blanche et filet de ficelle | 0,30 × 0,06 × 0,06 | 22 772 |  |
 
 ## Éléments de décor (7)
@@ -140,23 +140,23 @@ Fait par `outils/catalogue.py`. Le nom est celui à donner à `charger.poser`.
 
 | Nom | Quoi | Taille (m) | Triangles | Actions |
 |---|---|---|---|---|
-| `bal-des-neiges` | le Bal des Neiges : brique et pierre, enseigne de néon rose, tour à rosace, coupole de cuivre et porc d’or, affiche de Fatbass | 32,92 × 27,14 × 18,37 | 715 416 |  |
+| `bal-des-neiges` | le Bal des Neiges : brique et pierre, enseigne de néon rose, tour à rosace, coupole de cuivre et porc d’or, affiche de Fatbass | 32,92 × 27,14 × 18,37 | 715 502 |  |
 | `garage` | le garage de La Répèt', décor complet |  | 80 660 |  |
-| `halles` | les Halles : fonte verte, brique, grande voûte de verre, étals et lampes à l’intérieur | 41,40 × 20,69 × 20,52 | 564 120 |  |
-| `ministere-du-porc` | le Ministère du Porc : huit colonnes, fronton à horloge, enseigne de néon bleu, coupole de cuivre | 61,68 × 33,04 × 31,34 | 508 822 |  |
-| `senat-des-taverniers` | le Sénat des Taverniers : rez-de-chaussée de pierre, pans de bois, toit rapiécé d’ardoise et de tuile, néon rose | 43,25 × 20,46 × 23,13 | 619 481 |  |
+| `halles` | les Halles : fonte verte, brique, grande voûte de verre, étals et lampes à l’intérieur | 41,40 × 20,69 × 20,52 | 563 679 |  |
+| `ministere-du-porc` | le Ministère du Porc : huit colonnes, fronton à horloge, enseigne de néon bleu, coupole de cuivre | 61,68 × 33,04 × 31,34 | 510 093 |  |
+| `senat-des-taverniers` | le Sénat des Taverniers : rez-de-chaussée de pierre, pans de bois, toit rapiécé d’ardoise et de tuile, néon rose | 43,25 × 20,46 × 23,13 | 619 672 |  |
 
 ## Monuments et lettres (7)
 
 | Nom | Quoi | Taille (m) | Triangles | Actions |
 |---|---|---|---|---|
-| `arc-toujours-plus` | l'arc de triomphe de la Grande Parade : pierre de taille, « TOUJOURS PLUS » en or, guirlandes de fanions sous la voûte | 37,00 × 11,40 × 27,30 | 531 868 |  |
+| `arc-toujours-plus` | l'arc de triomphe de la Grande Parade : pierre de taille, « TOUJOURS PLUS » en or, guirlandes de fanions sous la voûte | 37,00 × 11,40 × 27,30 | 546 204 |  |
 | `cube-de-porc` | le Cube de Porc, 120 mètres d’arête : couenne dorée, gras et maigre en strates, persillé | 122,37 × 122,17 × 120,28 | 222 010 |  |
 | `lettres-douzi-city` | les lettres géantes « DOUZI CITY », 80 mètres d’or en feuilles rivetées | 79,88 × 2,39 × 10,52 | 202 791 |  |
 | `lettres-porkonia` | les lettres géantes « PORKONIA », 82 mètres d’or en feuilles rivetées | 82,58 × 2,49 × 10,92 | 210 407 |  |
-| `porc-couronne` | le Porc couronné : le porc d’or sur son tambour de marbre cannelé, frise rouge et or, plaque de bronze | 11,54 × 11,54 × 11,29 | 584 560 |  |
-| `porte-des-pelerins` | la porte des pèlerins du Cube, « COMPTEZ VOS PROCHES » : piles appareillées, linteau, corniche et deux globes | 18,68 × 3,78 × 12,51 | 195 656 |  |
-| `statue-du-porc` | la statue de la Place du Porc : porc de chrome couronné d’or sur socle de pierre à degrés | 7,01 × 9,81 × 7,41 | 383 291 |  |
+| `porc-couronne` | le Porc couronné : le porc d’or sur son tambour de marbre cannelé, frise rouge et or, plaque de bronze | 11,54 × 11,54 × 11,29 | 584 581 |  |
+| `porte-des-pelerins` | la porte des pèlerins du Cube, « COMPTEZ VOS PROCHES » : piles appareillées, linteau, corniche et deux globes | 18,68 × 3,78 × 12,51 | 195 856 |  |
+| `statue-du-porc` | la statue de la Place du Porc : porc de chrome couronné d’or sur socle de pierre à degrés | 7,01 × 9,81 × 7,41 | 383 421 |  |
 
 ## La halle d'Arpagnon (4)
 
@@ -191,28 +191,28 @@ Fait par `outils/catalogue.py`. Le nom est celui à donner à `charger.poser`.
 | `bac-porc-tranche` | bac inox plein de porc fraîchement coupé | 0,45 × 0,33 × 0,10 | 221 158 |  |
 | `broche-grec` | broche de porc devant son gril vertical, bac à jus (à poser sur le comptoir) | 0,50 × 0,55 × 0,99 | 358 837 |  |
 | `caisse-enregistreuse` | vieille caisse enregistreuse beige, touches rondes, manivelle | 0,47 × 0,44 × 0,49 | 123 739 |  |
-| `comptoir-grec` | la baraque à grec : comptoir, store rayé, enseigne, ardoise au mur du fond (vide : on y pose la broche et la caisse) | 3,56 × 3,22 × 3,00 | 83 561 |  |
+| `comptoir-grec` | la baraque à grec : comptoir, store rayé, enseigne, ardoise au mur du fond (vide : on y pose la broche et la caisse) | 3,56 × 3,22 × 3,00 | 83 565 |  |
 | `grec-au-porc` | le grec au porc dans son papier : pain grillé, porc à la broche, oignons rouges, salade, sauce blanche | 0,29 × 0,20 × 0,18 | 437 664 |  |
 
 ## Maisons (7)
 
 | Nom | Quoi | Taille (m) | Triangles | Actions |
 |---|---|---|---|---|
-| `depot-douzibuild` | le garage Douzibuild, ancien dépôt communal : deux rideaux bordeaux, une gouttière qui n’a jamais tenu droit | 12,03 × 9,17 × 6,48 | 521 251 |  |
-| `maison-boucherie` | maison de la place : boucherie au rez-de-chaussée, volets bleus, lucarne | 7,03 × 9,07 × 10,94 | 624 665 |  |
-| `maison-boulangerie` | maison de la place : boulangerie, store jaune, enduit clair | 6,23 × 9,07 × 10,94 | 499 096 |  |
-| `maison-colombage` | maison à pans de bois, étroite, la plus vieille de la place | 5,03 × 8,25 × 10,62 | 378 740 |  |
-| `maison-geraniums` | maison du passage : volets vert d’eau, géraniums, porte sur perron | 6,63 × 8,24 × 10,94 | 378 409 |  |
-| `maison-grise` | maison étroite, toit d'ardoise, volets gris-bleu | 4,83 × 8,24 × 11,26 | 419 999 |  |
-| `maison-rose` | maison rose passé, volets bruns, deux lucarnes | 7,43 × 8,24 × 10,94 | 639 053 |  |
+| `depot-douzibuild` | le garage Douzibuild, ancien dépôt communal : deux rideaux bordeaux, une gouttière qui n’a jamais tenu droit | 12,03 × 9,17 × 6,48 | 521 107 |  |
+| `maison-boucherie` | maison de la place : boucherie au rez-de-chaussée, volets bleus, lucarne | 7,03 × 9,07 × 10,94 | 624 692 |  |
+| `maison-boulangerie` | maison de la place : boulangerie, store jaune, enduit clair | 6,23 × 9,07 × 10,94 | 499 133 |  |
+| `maison-colombage` | maison à pans de bois, étroite, la plus vieille de la place | 5,03 × 8,25 × 10,62 | 378 589 |  |
+| `maison-geraniums` | maison du passage : volets vert d’eau, géraniums, porte sur perron | 6,63 × 8,24 × 10,94 | 378 542 |  |
+| `maison-grise` | maison étroite, toit d'ardoise, volets gris-bleu | 4,83 × 8,24 × 11,26 | 419 993 |  |
+| `maison-rose` | maison rose passé, volets bruns, deux lucarnes | 7,43 × 8,24 × 10,94 | 639 113 |  |
 
 ## Sols (4)
 
 | Nom | Quoi | Taille (m) | Triangles | Actions |
 |---|---|---|---|---|
-| `grille-egout` | grille d'égout de fonte, un peu d'eau dessous | 0,57 × 0,42 × 0,09 | 39 917 |  |
+| `grille-egout` | grille d'égout de fonte, un peu d'eau dessous | 0,57 × 0,42 × 0,09 | 40 044 |  |
 | `paves` | sol de pavés de granit (module de 2 m x 2 m), à tourner pour varier | 2,01 × 2,01 × 0,09 | 119 998 |  |
-| `plaque-egout` | plaque d'égout ronde de la ville d'Arpagnon | 0,64 × 0,64 × 0,04 | 85 093 |  |
+| `plaque-egout` | plaque d'égout ronde de la ville d'Arpagnon | 0,64 × 0,64 × 0,04 | 86 115 |  |
 | `trottoir` | trottoir : bordure de granit, caniveau, petits pavés (module de 2 m, 1,20 m de profondeur) | 2,01 × 1,41 × 0,23 | 294 416 |  |
 
 ## Canal et lavoir (6)
@@ -242,7 +242,7 @@ Fait par `outils/catalogue.py`. Le nom est celui à donner à `charger.poser`.
 | `bonhomme-de-neige` | le bonhomme de neige, un porc : neige tassée à la main, écharpe tricotée, boutons de charbon, couronne de laiton | 1,45 × 1,52 × 2,35 | 264 932 |  |
 | `caddie-ecossais` | caddie de marché en tissu écossais | 0,40 × 0,40 × 1,02 | 26 108 |  |
 | `candelabre` | un candélabre de la Place du Porc, remodelé | 1,40 × 1,34 × 7,47 | 309 012 |  |
-| `enseigne-geante` | l'enseigne « TOUJOURS PLUS » du boulevard : deux pylônes en treillis, ampoules une à une, cadre de néon rose | 23,00 × 3,59 × 27,53 | 253 362 |  |
+| `enseigne-geante` | l'enseigne « TOUJOURS PLUS » du boulevard : deux pylônes en treillis, ampoules une à une, cadre de néon rose | 23,00 × 3,59 × 27,53 | 253 363 |  |
 | `guerite` | la guérite des gardes, remodelée | 2,00 × 2,10 × 3,45 | 494 838 |  |
 | `lampadaire-douzi` | un lampadaire de l'avenue, remodelé | 1,23 × 0,52 × 5,39 | 128 102 |  |
 | `mat-drapeau` | un mât de l'esplanade : socle de pierre, fût laqué, drisse nouée et drapeau bordeaux à bande d'or | 2,62 × 0,72 × 7,43 | 248 481 |  |
@@ -257,7 +257,7 @@ Fait par `outils/catalogue.py`. Le nom est celui à donner à `charger.poser`.
 |---|---|---|---|---|
 | `fourgonnette` | fourgonnette grise des années 2000, un peu crottée | 2,17 × 4,26 × 2,38 | 407 469 |  |
 | `fourgonnette-boucherie` | la fourgonnette blanche du boucher d'Arpagnon | 2,17 × 4,26 × 2,38 | 407 469 |  |
-| `gras-fond-2` | le sous-marin de croisière « LE GRAS-FOND II » : coque rivetée bordeaux, liseré d’or, hublots allumés, hélice de bronze | 9,60 × 37,00 × 11,87 | 464 899 |  |
+| `gras-fond-2` | le sous-marin de croisière « LE GRAS-FOND II » : coque rivetée bordeaux, liseré d’or, hublots allumés, hélice de bronze | 9,60 × 37,00 × 11,87 | 461 778 |  |
 | `tram` | le tram de Douzi City, ligne de la Place du Porc : caisse à rivets, vitres allumées, voyageurs, perche et câble | 2,69 × 14,62 × 5,46 | 421 363 |  |
 | `vaisseau-cochon-3000` | le vaisseau-cochon de l'habillage 3000 | 4,88 × 5,13 × 5,12 | 174 113 |  |
 
@@ -266,7 +266,7 @@ Fait par `outils/catalogue.py`. Le nom est celui à donner à `charger.poser`.
 | Nom | Quoi | Taille (m) | Triangles | Actions |
 |---|---|---|---|---|
 | `boule-a-facettes` | boule à facettes : plus de deux mille miroirs collés un à un, chaîne et platine de laiton | 1,10 × 1,10 × 1,71 | 167 179 |  |
-| `enceinte-bal` | une enceinte du Bal des Neiges, remodelée | 1,39 × 1,05 × 2,61 | 201 311 |  |
+| `enceinte-bal` | une enceinte du Bal des Neiges, remodelée | 1,39 × 1,05 × 2,61 | 200 894 |  |
 | `platines-dj` | la console et les deux platines du Bal des Neiges, remodelées | 2,96 × 0,92 × 0,96 | 350 366 |  |
 
 ## Musique (12)

@@ -3,13 +3,13 @@
  "categorie": "batiments",
  "fichier": "batiments/bal-des-neiges.glb",
  "quoi": "le Bal des Neiges : brique et pierre, enseigne de néon rose, tour à rosace, coupole de cuivre et porc d’or, affiche de Fatbass",
- "triangles": 715416,
+ "triangles": 715502,
  "dimensions": [
   32.92,
   27.14,
   18.372
  ],
- "octets": 40983736,
+ "octets": 41201780,
  "actions": [],
  "source": "atelier",
  "finition": "loupe"

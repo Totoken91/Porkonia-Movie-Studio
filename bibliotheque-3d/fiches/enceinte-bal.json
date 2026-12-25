@@ -3,13 +3,13 @@
  "categorie": "scene",
  "fichier": "scene/enceinte-bal.glb",
  "quoi": "une enceinte du Bal des Neiges, remodelée",
- "triangles": 201311,
+ "triangles": 200894,
  "dimensions": [
   1.389,
   1.049,
   2.614
  ],
- "octets": 6831536,
+ "octets": 6843848,
  "actions": [],
  "source": "atelier",
  "finition": "loupe"

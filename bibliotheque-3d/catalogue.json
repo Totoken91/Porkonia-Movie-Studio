@@ -64,13 +64,13 @@
 "categorie": "batiments",
 "fichier": "batiments/bal-des-neiges.glb",
 "quoi": "le Bal des Neiges : brique et pierre, enseigne de néon rose, tour à rosace, coupole de cuivre et porc d’or, affiche de Fatbass",
-"triangles": 715416,
+"triangles": 715502,
 "dimensions": [
 32.92,
 27.14,
 18.372
 ],
-"octets": 40983736,
+"octets": 41201780,
 "actions": [],
 "source": "atelier",
 "finition": "loupe"
@@ -90,13 +90,13 @@
 "categorie": "batiments",
 "fichier": "batiments/halles.glb",
 "quoi": "les Halles : fonte verte, brique, grande voûte de verre, étals et lampes à l’intérieur",
-"triangles": 564120,
+"triangles": 563679,
 "dimensions": [
 41.4,
 20.692,
 20.518
 ],
-"octets": 30600584,
+"octets": 30638792,
 "actions": [],
 "source": "atelier",
 "finition": "loupe"
@@ -106,13 +106,13 @@
 "categorie": "batiments",
 "fichier": "batiments/ministere-du-porc.glb",
 "quoi": "le Ministère du Porc : huit colonnes, fronton à horloge, enseigne de néon bleu, coupole de cuivre",
-"triangles": 508822,
+"triangles": 510093,
 "dimensions": [
 61.68,
 33.043,
 31.336
 ],
-"octets": 22484072,
+"octets": 22580640,
 "actions": [],
 "source": "atelier",
 "finition": "loupe"
@@ -122,13 +122,13 @@
 "categorie": "batiments",
 "fichier": "batiments/senat-des-taverniers.glb",
 "quoi": "le Sénat des Taverniers : rez-de-chaussée de pierre, pans de bois, toit rapiécé d’ardoise et de tuile, néon rose",
-"triangles": 619481,
+"triangles": 619672,
 "dimensions": [
 43.254,
 20.465,
 23.131
 ],
-"octets": 32743708,
+"octets": 32994828,
 "actions": [],
 "source": "atelier",
 "finition": "loupe"
@@ -218,13 +218,13 @@
 "categorie": "charcuterie",
 "fichier": "charcuterie/planche-charcuterie.glb",
 "quoi": "planche d'olivier garnie : saucisson, jambon, cornichons, moutarde, couteau",
-"triangles": 180612,
+"triangles": 179086,
 "dimensions": [
 0.577,
 0.241,
 0.077
 ],
-"octets": 7354624,
+"octets": 7276636,
 "actions": [],
 "source": "atelier",
 "finition": "loupe"
@@ -506,13 +506,13 @@
 "categorie": "grec",
 "fichier": "grec/comptoir-grec.glb",
 "quoi": "la baraque à grec : comptoir, store rayé, enseigne, ardoise au mur du fond (vide : on y pose la broche et la caisse)",
-"triangles": 83561,
+"triangles": 83565,
 "dimensions": [
 3.56,
 3.22,
 3.003
 ],
-"octets": 4755940,
+"octets": 4761008,
 "actions": [],
 "source": "atelier",
 "finition": "loupe"
@@ -602,13 +602,13 @@
 "categorie": "maisons",
 "fichier": "maisons/depot-douzibuild.glb",
 "quoi": "le garage Douzibuild, ancien dépôt communal : deux rideaux bordeaux, une gouttière qui n’a jamais tenu droit",
-"triangles": 521251,
+"triangles": 521107,
 "dimensions": [
 12.029,
 9.172,
 6.477
 ],
-"octets": 21652956,
+"octets": 22167252,
 "actions": [],
 "source": "atelier",
 "finition": "loupe"
@@ -618,13 +618,13 @@
 "categorie": "maisons",
 "fichier": "maisons/maison-boucherie.glb",
 "quoi": "maison de la place : boucherie au rez-de-chaussée, volets bleus, lucarne",
-"triangles": 624665,
+"triangles": 624692,
 "dimensions": [
 7.028,
 9.066,
 10.937
 ],
-"octets": 25361028,
+"octets": 25446836,
 "actions": [],
 "source": "atelier",
 "finition": "loupe"
@@ -634,13 +634,13 @@
 "categorie": "maisons",
 "fichier": "maisons/maison-boulangerie.glb",
 "quoi": "maison de la place : boulangerie, store jaune, enduit clair",
-"triangles": 499096,
+"triangles": 499133,
 "dimensions": [
 6.228,
 9.067,
 10.937
 ],
-"octets": 21136832,
+"octets": 21234592,
 "actions": [],
 "source": "atelier",
 "finition": "loupe"
@@ -650,13 +650,13 @@
 "categorie": "maisons",
 "fichier": "maisons/maison-colombage.glb",
 "quoi": "maison à pans de bois, étroite, la plus vieille de la place",
-"triangles": 378740,
+"triangles": 378589,
 "dimensions": [
 5.029,
 8.249,
 10.615
 ],
-"octets": 16836436,
+"octets": 17074004,
 "actions": [],
 "source": "atelier",
 "finition": "loupe"
@@ -666,13 +666,13 @@
 "categorie": "maisons",
 "fichier": "maisons/maison-geraniums.glb",
 "quoi": "maison du passage : volets vert d’eau, géraniums, porte sur perron",
-"triangles": 378409,
+"triangles": 378542,
 "dimensions": [
 6.628,
 8.245,
 10.937
 ],
-"octets": 18941480,
+"octets": 19141208,
 "actions": [],
 "source": "atelier",
 "finition": "loupe"
@@ -682,13 +682,13 @@
 "categorie": "maisons",
 "fichier": "maisons/maison-grise.glb",
 "quoi": "maison étroite, toit d'ardoise, volets gris-bleu",
-"triangles": 419999,
+"triangles": 419993,
 "dimensions": [
 4.827,
 8.244,
 11.258
 ],
-"octets": 18099360,
+"octets": 18116392,
 "actions": [],
 "source": "atelier",
 "finition": "loupe"
@@ -698,13 +698,13 @@
 "categorie": "maisons",
 "fichier": "maisons/maison-rose.glb",
 "quoi": "maison rose passé, volets bruns, deux lucarnes",
-"triangles": 639053,
+"triangles": 639113,
 "dimensions": [
 7.428,
 8.242,
 10.937
 ],
-"octets": 26718896,
+"octets": 26828248,
 "actions": [],
 "source": "atelier",
 "finition": "loupe"
@@ -906,13 +906,13 @@
 "categorie": "monuments",
 "fichier": "monuments/arc-toujours-plus.glb",
 "quoi": "l'arc de triomphe de la Grande Parade : pierre de taille, « TOUJOURS PLUS » en or, guirlandes de fanions sous la voûte",
-"triangles": 531868,
+"triangles": 546204,
 "dimensions": [
 37.0,
 11.4,
 27.304
 ],
-"octets": 22436288,
+"octets": 22977552,
 "actions": [],
 "source": "atelier",
 "finition": "loupe"
@@ -970,13 +970,13 @@
 "categorie": "monuments",
 "fichier": "monuments/porc-couronne.glb",
 "quoi": "le Porc couronné : le porc d’or sur son tambour de marbre cannelé, frise rouge et or, plaque de bronze",
-"triangles": 584560,
+"triangles": 584581,
 "dimensions": [
 11.542,
 11.542,
 11.291
 ],
-"octets": 23262908,
+"octets": 22969660,
 "actions": [],
 "source": "atelier",
 "finition": "loupe"
@@ -986,13 +986,13 @@
 "categorie": "monuments",
 "fichier": "monuments/porte-des-pelerins.glb",
 "quoi": "la porte des pèlerins du Cube, « COMPTEZ VOS PROCHES » : piles appareillées, linteau, corniche et deux globes",
-"triangles": 195656,
+"triangles": 195856,
 "dimensions": [
 18.68,
 3.78,
 12.506
 ],
-"octets": 8493116,
+"octets": 8584524,
 "actions": [],
 "source": "atelier",
 "finition": "loupe"
@@ -1002,13 +1002,13 @@
 "categorie": "monuments",
 "fichier": "monuments/statue-du-porc.glb",
 "quoi": "la statue de la Place du Porc : porc de chrome couronné d’or sur socle de pierre à degrés",
-"triangles": 383291,
+"triangles": 383421,
 "dimensions": [
 7.012,
 9.815,
 7.406
 ],
-"octets": 14419080,
+"octets": 13777056,
 "actions": [],
 "source": "atelier",
 "finition": "loupe"
@@ -3907,7 +3907,7 @@
 0.779,
 0.69
 ],
-"octets": 1800100,
+"octets": 1768364,
 "actions": [],
 "source": "atelier",
 "finition": "loupe"
@@ -3981,13 +3981,13 @@
 "categorie": "rue",
 "fichier": "rue/enseigne-geante.glb",
 "quoi": "l'enseigne « TOUJOURS PLUS » du boulevard : deux pylônes en treillis, ampoules une à une, cadre de néon rose",
-"triangles": 253362,
+"triangles": 253363,
 "dimensions": [
 23.0,
 3.586,
 27.534
 ],
-"octets": 9068012,
+"octets": 9093636,
 "actions": [],
 "source": "atelier",
 "finition": "loupe"
@@ -4125,13 +4125,13 @@
 "categorie": "scene",
 "fichier": "scene/enceinte-bal.glb",
 "quoi": "une enceinte du Bal des Neiges, remodelée",
-"triangles": 201311,
+"triangles": 200894,
 "dimensions": [
 1.389,
 1.049,
 2.614
 ],
-"octets": 6831536,
+"octets": 6843848,
 "actions": [],
 "source": "atelier",
 "finition": "loupe"
@@ -4157,13 +4157,13 @@
 "categorie": "sol",
 "fichier": "sol/grille-egout.glb",
 "quoi": "grille d'égout de fonte, un peu d'eau dessous",
-"triangles": 39917,
+"triangles": 40044,
 "dimensions": [
 0.57,
 0.416,
 0.089
 ],
-"octets": 2831796,
+"octets": 2804396,
 "actions": [],
 "source": "atelier",
 "finition": "loupe"
@@ -4189,13 +4189,13 @@
 "categorie": "sol",
 "fichier": "sol/plaque-egout.glb",
 "quoi": "plaque d'égout ronde de la ville d'Arpagnon",
-"triangles": 85093,
+"triangles": 86115,
 "dimensions": [
 0.644,
 0.644,
 0.043
 ],
-"octets": 4402480,
+"octets": 4073700,
 "actions": [],
 "source": "atelier",
 "finition": "loupe"
@@ -4381,13 +4381,13 @@
 "categorie": "taverne",
 "fichier": "taverne/enseigne-taverne.glb",
 "quoi": "enseigne pendue à sa potence de fer forgé, le porc de marche en or",
-"triangles": 292234,
+"triangles": 293218,
 "dimensions": [
 0.048,
 0.836,
 0.707
 ],
-"octets": 11106376,
+"octets": 11182264,
 "actions": [],
 "source": "atelier",
 "finition": "loupe"
@@ -4509,13 +4509,13 @@
 "categorie": "taverne",
 "fichier": "taverne/tonneau.glb",
 "quoi": "tonneau debout : vingt douves sculptées, cercles de fer rivetés, fond au pochoir « DOUZI AMBRÉE »",
-"triangles": 245133,
+"triangles": 244424,
 "dimensions": [
 0.571,
 0.584,
 0.744
 ],
-"octets": 10615788,
+"octets": 10573988,
 "actions": [],
 "source": "atelier",
 "finition": "loupe"
@@ -4525,13 +4525,13 @@
 "categorie": "taverne",
 "fichier": "taverne/tonneau-en-perce.glb",
 "quoi": "tonneau de Douzi Ambrée couché sur son chantier, douves de chêne, cercles rivetés, robinet de laiton",
-"triangles": 306621,
+"triangles": 319910,
 "dimensions": [
 0.61,
 0.886,
 0.695
 ],
-"octets": 12066092,
+"octets": 13572952,
 "actions": [],
 "source": "atelier",
 "finition": "loupe"
@@ -4605,13 +4605,13 @@
 "categorie": "vehicules",
 "fichier": "vehicules/gras-fond-2.glb",
 "quoi": "le sous-marin de croisière « LE GRAS-FOND II » : coque rivetée bordeaux, liseré d’or, hublots allumés, hélice de bronze",
-"triangles": 464899,
+"triangles": 461778,
 "dimensions": [
 9.6,
 37.004,
 11.87
 ],
-"octets": 15807276,
+"octets": 15444544,
 "actions": [],
 "source": "atelier",
 "finition": "loupe"

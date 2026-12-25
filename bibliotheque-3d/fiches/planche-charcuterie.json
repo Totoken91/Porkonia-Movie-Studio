@@ -3,13 +3,13 @@
  "categorie": "charcuterie",
  "fichier": "charcuterie/planche-charcuterie.glb",
  "quoi": "planche d'olivier garnie : saucisson, jambon, cornichons, moutarde, couteau",
- "triangles": 180612,
+ "triangles": 179086,
  "dimensions": [
   0.577,
   0.241,
   0.077
  ],
- "octets": 7354624,
+ "octets": 7276636,
  "actions": [],
  "source": "atelier",
  "finition": "loupe"

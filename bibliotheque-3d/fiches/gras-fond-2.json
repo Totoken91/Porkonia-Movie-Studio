@@ -3,13 +3,13 @@
  "categorie": "vehicules",
  "fichier": "vehicules/gras-fond-2.glb",
  "quoi": "le sous-marin de croisière « LE GRAS-FOND II » : coque rivetée bordeaux, liseré d’or, hublots allumés, hélice de bronze",
- "triangles": 464899,
+ "triangles": 461778,
  "dimensions": [
   9.6,
   37.004,
   11.87
  ],
- "octets": 15807276,
+ "octets": 15444544,
  "actions": [],
  "source": "atelier",
  "finition": "loupe"

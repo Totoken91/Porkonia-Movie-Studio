@@ -137,15 +137,16 @@ def _lucarne(x, y, z, volet, toit):
     w, h = 1.15, 1.25; d = 1.9; t = TUFFEAU(); b = peint((.62, .57, .46), .7); q = [(-w / 2, 0), (w / 2, 0), (w / 2, h), (0, h + .52), (-w / 2, h)]; contour('fronton', q, .16, t, (x, y, z), trous=[[(-.36, .16), (.36, .16), (.36, 1.16), (-.36, 1.16)]], ar=.008); _fenetre(x, z + .16, .72, 1.0, None, cadre=False); [place(o, (0, y - .06, 0)) for o in A.PIECES[-9:] if o.name.split('.')[0] in ('dormant', 'battement', 'petit-bois', 'carreau')]
     for s in (-1, 1): contour('joue', [(0, 0), (d, 0), (d, h), (0, h)], .06, uni('ardoise-joue', (.10, .11, .125), .6, .1, 30, .003), (x + s * (w / 2 - .03), y + .04, z), (0, 0, PI / 2)); a = math.atan2(.52, w / 2); l = (w / 2 + .10) / math.cos(a); v = np.array([-s * math.cos(a), 0, math.sin(a)]); u = np.array([0, 1.0 if s > 0 else -1.0, 0]); e = np.array([x + s * (w / 2 + .10), y - .16 if s > 0 else y + d, z + h - .09]); tuiles(e + [0, 0, .03], u, v, d + .16, l, terre(toit), w=.16, e=.11); zz = np.cross(u, v); blocs('sous', [e + u * (d + .16) / 2 + v * l / 2], (d + .16, l, .03), bois('fonce'), axes(u[None], zz[None]), bas=True)
     faitiere((x, y - .16, z + h + .55), (x, y + d, z + h + .55), terre(toit), .075, .28)
+HC = [1.05]      # la hauteur des souches
 def maison(W, enduit, volet, toit='brune', H1=3.15, H2=2.75, P=7.2, xs=(), bas=(), lucarnes=(), chem=(), fleurs=(), boutique=None, colombage=False):
     Zt = H1 + H2; cr = crepi(enduit); t = TUFFEAU(); trous = []; r = lambda x, z, w, h: [(x - w / 2, z), (x + w / 2, z), (x + w / 2, z + h), (x - w / 2, z + h)]; seuils = []
     for i, x in enumerate(xs): trous.append(r(x, H1 + .60, .98, 1.50)); _fenetre(x, H1 + .60, .98, 1.50, volet, i in fleurs, not colombage)
     for k, x in bas:
         if k == 'porte': trous.append(r(x, .02, 1.0, 2.25)); _porte(x, 1.0, 2.25, volet or VERT); seuils.append((x - .67, x + .67))
         else: trous.append(r(x, .95, .98, 1.45)); _fenetre(x, .95, .98, 1.45, volet, k == 'fleurie')
-    if boutique: a, b = _vitrine(**boutique); trous.append([(a + .06, .02), (b - .06, .02), (b - .06, 2.62), (a + .06, 2.62)]); seuils.append((a, b))
+    for bt in [boutique] if isinstance(boutique, dict) else boutique or (): a, b = _vitrine(**bt); trous.append([(a + .06, .02), (b - .06, .02), (b - .06, 2.62), (a + .06, 2.62)]); seuils.append((a, b))
     _monde(contour('facade', r(0, 0, W, Zt), .34, cr, (0, .17, 0), trous=trous)); R_ = P / 2 * 1.02
-    for s in (-1, 1): _monde(contour('pignon', [(.02, 0), (P, 0), (P, Zt), (P / 2, Zt + R_ - .05), (.02, Zt)], .30, cr, (s * (W / 2 - .15), 0, 0), (0, 0, PI / 2)))
+    for s in (-1, 1): _monde(contour('pignon', [(.32, 0), (P - .28, 0), (P - .28, Zt), (P, Zt), (P / 2, Zt + R_ - .05), (.02, Zt), (.32, Zt)], .30, cr, (s * (W / 2 - .15), 0, 0), (0, 0, PI / 2)))
     _monde(planche('arriere', (W, .30, Zt), cr, (0, P - .15, Zt / 2), jeu=.004)); so = sorted(seuils); g = [-W / 2] + [v for a, b in so for v in (a, b)] + [W / 2]
     for a, b in zip(g[::2], g[1::2]):
         if b - a > .15: planche('plinthe', (b - a, .07, .52), pierre((.36, .325, .27), (.21, .185, .15)), ((a + b) / 2, -.02, .26), ar=.014, jeu=.004, coupes=max(2, int((b - a) / .2)))
@@ -158,7 +159,7 @@ def maison(W, enduit, volet, toit='brune', H1=3.15, H2=2.75, P=7.2, xs=(), bas=(
     an = math.atan(1.02); de = .42; l = (P / 2 + de) / math.cos(an); te = terre(toit)
     for s in (-1, 1): u = np.array([-s * 1.0, 0, 0]); v = np.array([0, -s * math.cos(an), math.sin(an)]); e = np.array([s * W / 2, P / 2 + s * (P / 2 + de), Zt - de * 1.02 + .03]); tuiles(e, u, v, W, l, te, w=.19, e=.135); zz = np.cross(u, v); blocs('volige', [e + u * W / 2 + v * l / 2 - zz * .04], (W - .02, l, .06), bois('fonce'), axes(u[None], zz[None]), bas=True)
     faitiere((-W / 2, P / 2, Zt + R_ + .05), (W / 2, P / 2, Zt + R_ + .05), te, .11, .34); z = zinc(); y = -de - .05; h = Zt - de * 1.02 - .02; tube('gouttiere', [(-W / 2, y, h), (W / 2, y, h)], .068, z, section=[(math.cos(a) * k, math.sin(a) * k) for k, w in ((1, 1), (.93, -1)) for a in np.linspace(-PI / 2 - PI / 2, PI / 2 - PI / 2, 9)[::w]] if False else None); tube('descente', courbe([(W / 2 - .14, y, h), (W / 2 - .14, y + .05, h - .16), (W / 2 - .14, -.075, h - .42), (W / 2 - .14, -.075, h - .60), (W / 2 - .14, -.075, .30), (W / 2 - .14, -.075, .10)], 60), .043, z, 14); [tour('collier', [(.050, -.012), (.056, 0), (.050, .012)], z, (W / 2 - .14, -.075, k), n=18, lis=2) for k in (.9, 2.4, 3.9)]
-    for x, p in chem: _cheminee(x, P / 2, Zt + R_ - .45, 1.05, tuple(c * .85 for c in enduit), p)
+    for x, p in chem: _cheminee(x, P / 2, Zt + R_ - .45, HC[0], tuple(c * .85 for c in enduit), p)
     for x in lucarnes: _lucarne(x, .75, Zt + .62, volet, toit)
 @asset('maison-boucherie', 'maisons', 'maison de la place : boucherie au rez-de-chaussée, volets bleus, lucarne', 4096)
 def _(): maison(7.0, (.62, .54, .41), BLEU, xs=(-2.2, 0, 2.2), lucarnes=(-1.1,), chem=((2.6, 4),), bas=(('porte', 2.55),), boutique=dict(x=-1.05, w=2.9, c=BORDEAUX, nom='BOUCHERIE', store=toile((.42, .030, .030), (.72, .64, .50), 2.5), quoi='boucherie'))
@@ -286,7 +287,7 @@ def _(): maison(4.8, (.52, .49, .43), (.29, .34, .38), 'ardoise', H1=3.3, H2=2.9
 @asset('depot-douzibuild', 'maisons', 'le garage Douzibuild, ancien dépôt communal : deux rideaux bordeaux, une gouttière qui n’a jamais tenu droit', 4096)
 def _():
     W, H, P = 12.0, 4.3, 8.0; cr = crepi((.50, .46, .39), 1.0); t = TUFFEAU(); tr = [[(x - 1.7, .02), (x + 1.7, .02), (x + 1.7, 3.2), (x - 1.7, 3.2)] for x in (-3.4, 1.0)]; tr += [[(3.75, .02), (4.75, .02), (4.75, 2.15), (3.75, 2.15)]]; _monde(contour('facade', [(-W / 2, 0), (W / 2, 0), (W / 2, H), (-W / 2, H)], .34, cr, (0, .17, 0), trous=tr)); deb = len(A.PIECES); _porte(0, 1.0, 2.15, (.09, .10, .11)); bouge(deb, (4.25, 0, 0)); R_ = P / 2 * .5
-    for s in (-1, 1): _monde(contour('pignon', [(.02, 0), (P, 0), (P, H), (P / 2, H + R_ - .05), (.02, H)], .30, cr, (s * (W / 2 - .15), 0, 0), (0, 0, PI / 2)))
+    for s in (-1, 1): _monde(contour('pignon', [(.32, 0), (P - .28, 0), (P - .28, H), (P, H), (P / 2, H + R_ - .05), (.02, H), (.32, H)], .30, cr, (s * (W / 2 - .15), 0, 0), (0, 0, PI / 2)))
     _monde(planche('arriere', (W, .30, H), cr, (0, P - .15, H / 2), jeu=.004)); bo = peint(BORDEAUX, 1.0); fe = metal('fer', rouille=.5)
     for x, ouv in ((-3.4, 0), (1.0, .22)):      # le second rideau reste un peu levé
         zs = np.arange(ouv + .06, 3.2, .085); n = len(zs); blocs('lames', np.c_[np.full(n, x), np.full(n, .13), zs], (3.38, .082, .030), bo, axes(np.tile([1.0, 0, 0], (n, 1)), np.tile([0, -1.0, 0], (n, 1))), ch=.014, jeu=.001); planche('barre', (3.38, .06, .09), fe, (x, .12, ouv + .05), ar=.008); [planche('glissiere', (3.2, .10, .08), fe, (x + s * 1.68, .10, 1.6), (0, PI / 2, 0), .006, 0) for s in (-1, 1)]; planche('poignee', (.18, .05, .02), fe, (x, .075, ouv + .30), ar=.004, jeu=0); planche('linteau', (3.8, .10, .30), t, (x, -.01, 3.36), ar=.016, jeu=.005); planche('interieur', (3.4, .02, 1.0), uni('noir', (.008, .008, .009), .9), (x, .30, .5), ar=.001)

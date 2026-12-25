@@ -65,6 +65,8 @@ bash file.sh 3 /tmp/final liste.txt            # une série, trois à la fois
 | `pilote.py`, `refaits.py` | le lot taverne ; les objets du moteur remodelés (`serie.py` les reprend à la loupe) |
 | `arpagnon.py`, `arpagnon2.py` | les pièces d'Arpagnon : halle, sol, étals, légumes ; grec, maisons, canal, rue, fourgonnettes |
 | `place_arpagnon.py` | la place d'Arpagnon montée, six plans |
+| `arpagnon3.py`, `vue_arpagnon.py` | second dessin de la place, calé sur une photo de halle ; matières calculées, pas encore des `.glb`, à valider |
+| `decoller.py`, `superposees.py` | écarter et mesurer les faces dans le même plan |
 | `voir.py` | photo rapide de quelques modèles posés où l'on veut |
 | `pont.c`, `maille.py`, `blend.py` | sortent un modèle du moteur maison : maillage, textures, squelette |
 | `personnages.py`, `objets.py` | tout ce qui vient du moteur maison |
@@ -80,6 +82,7 @@ bash file.sh 3 /tmp/final liste.txt            # une série, trois à la fois
 - `tour` ferme ses deux bouts : pour un anneau ou un cadran visible, prendre `bague`, sinon un disque cache l'intérieur.
 - Les faces cachées sont retirées avant la cuisson. Une longue face visible seulement en son milieu peut disparaître avec elles : `loupe.longues` la garde.
 - Une surface ouverte (un toit d'une seule feuille) tournée vers l'intérieur passait pour cachée et sortait trouée. Même chose pour un volume fermé cousu à l'envers. `envers.py` les retourne avant la cuisson ; lancé seul, il liste les pièces concernées.
+- Deux faces dans le même plan scintillent dès que la caméra bouge, dans une page web comme dans tout moteur temps réel, alors que les images de Blender paraissent propres. `superposees.py` les mesure, `decoller.py` les écarte avant la cuisson (`serie.py` l'appelle). Écarter après la cuisson laisse des bandes noires : la zone commune a déjà été cuite dans l'ombre.
 - Un grand objet a de gros points de texture (8 mm sur un sous-marin de 37 m) : un rivet doit y faire au moins 4 cm.
 - Une scène entière en textures 4096 demande 14 Go de mémoire. `scene.render.use_simplify = True` et `scene.cycles.texture_limit_render = '2048'` la ramènent à 3 Go, sans différence visible en plan large.
 - Cuisson : trois à dix minutes par pièce en 4096 sur 4 cœurs sans carte graphique, trois à la fois.

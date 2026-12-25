@@ -3,13 +3,13 @@
  "categorie": "maisons",
  "fichier": "maisons/maison-rose.glb",
  "quoi": "maison rose passé, volets bruns, deux lucarnes",
- "triangles": 639053,
+ "triangles": 639113,
  "dimensions": [
   7.428,
   8.242,
   10.937
  ],
- "octets": 26718896,
+ "octets": 26828248,
  "actions": [],
  "source": "atelier",
  "finition": "loupe"
