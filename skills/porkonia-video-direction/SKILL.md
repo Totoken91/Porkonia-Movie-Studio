@@ -11,7 +11,7 @@ Lire [voix françaises et budget](references/voix-francaises.md) pour prompter E
 
 ## Habiller une vidéo ou un clip Canal Pork
 
-Lire [habillage Canal Pork et clips musicaux](references/habillage-canal-pork.md) puis le README du rendu choisi (VHS ou digicam). Utiliser les scripts du dépôt tels quels (intro, titrages, effets, fin) ; un clip musical digicam part du modèle `habillage-canal-pork-digicam/clips/casa_deraille.py`. Respecter la liste des refus de Kenny.
+Lire [habillage Canal Pork et clips musicaux](references/habillage-canal-pork.md) puis le README du rendu choisi (VHS, digicam ou 3000). Utiliser les scripts du dépôt tels quels (intro, titrages, effets, fin) ; un clip musical digicam part du modèle `habillage-canal-pork-digicam/clips/casa_deraille.py`. Respecter la liste des refus de Kenny.
 
 ## Préparer le film
 
