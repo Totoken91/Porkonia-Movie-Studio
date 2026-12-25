@@ -1,7 +1,7 @@
 """Le jeu des figures historiques. Chaque fonction donne la pose à l'instant t (secondes)."""
 import bouge
 from joue import S, C, lis, mix, bosse, clin
-bouge.Acteur.RESSORTS.update({'afro': (320, 10, 9), 'papier': (150, 7, 24), 'papier2': (110, 6, 30), 'locks1': (170, 9, 18), 'locks2': (130, 8, 26)}); bouge.Acteur.AXE = dict(bouge.Acteur.AXE, afro=(0, 0, .3), papier=(0, 0, -.2), papier2=(0, 0, -.2))
+bouge.Acteur.RESSORTS.update({'afro': (320, 10, 9), 'papier': (150, 7, 24), 'papier2': (110, 6, 30), 'locks1': (170, 9, 18), 'locks2': (130, 8, 26), 'mouchoir': (140, 7, 30)}); bouge.Acteur.AXE = dict(bouge.Acteur.AXE, afro=(0, 0, .3), papier=(0, 0, -.2), papier2=(0, 0, -.2), mouchoir=(0, 0, -.1))
 def kenny(t, ou=(0, 0, 0), lacet=0, regard=(2, 0)):
     """Rien ne l'étonne : il écoute la panne, la chope à la main, et a déjà compris."""
     b = S(t / 2.4); k = .5 + .5 * S(t / 1.2)
@@ -20,3 +20,9 @@ def martin(t, ou=(0, 0, 0), lacet=0, regard=(-8, 1)):
     return dict(ou=ou, lacet=lacet, bassin=(-5, -9 * b, 8 * C(t / 2.2)), bassin_d=(.075 * b, -.015, -.030 - .008 * abs(b)), buste=(4, 15 * b, -8 * C(t / 2.2)), tete=(-3, -11 * d, -6 * b),
         **{'main.R': dict(p=(-.430, -.150, 1.205 + .045 * d), vers=(-.70, -.45, -.62), dos=(-.45, -.35, .80), coude=(-.5, .5, 1), sur='buste'), 'main.L': dict(p=(.405, -.190, 1.130 - .05 * d), vers=(.35, -.25, 1), dos=(.45, 1, .10), coude=(.7, .4, -1), sur='buste'), 'pied.L': dict(p=(.150, -.05, .13 + .046 * max(-b, 0)), rx=16 * max(-b, 0), rz=14, genou=(.1 - .45 * max(-b, 0), -1, 0)), 'pied.R': dict(p=(-.135, .02, .13 + .046 * max(b, 0)), rx=16 * max(b, 0), rz=-14, genou=(-.1 + .45 * max(b, 0), -1, 0))},
         ouvre=(.86 * clin(t, (2.9,), .2), .62 * clin(t, (2.9,), .2)), regard=regard, sourcils={'R': (.008, -8), 'L': (.0, 2)})
+def kevin(t, ou=(0, 0, 0), lacet=0, regard=(-3, 2)):
+    """Il montre l'épisode quarante-huit à quelqu'un qui n'a rien demandé, la spatule encore pleine de curry."""
+    b = S(t / 2.6); h = .35 * S(t / .31) * bosse(1.2, 1.5, 2.2, 2.6, t % 4)
+    return dict(ou=ou, lacet=lacet, bassin=(3, -2 + b, 0), bassin_d=(-.010 + .006 * b, 0, -.006), buste=(5 + b, 3 - b, -3), tete=(-4 + 1.5 * b, 8 + 1.5 * S(t / 2.6 - .1), 3 + 3 * h),
+        **{'main.R': dict(p=(-.290, -.235, .655 + .006 * b), vers=(.70, -.70, .06), dos=(-.70, -.70, .10), coude=(-1, .35, -.6), sur='buste'), 'main.L': dict(p=(.335, -.250, .770 + .006 * b), vers=(.10, -.10, 1), dos=(1, .16, -.10), coude=(1, .25, -.8), sur='buste'), 'pied.L': dict(p=(.105, -.01, .11), rz=-22), 'pied.R': dict(p=(-.105, -.01, .11), rz=18)},
+        ouvre=(.80 * clin(t, (1.9, 3.7)), 1.08 * clin(t, (1.9, 3.7))), regard=regard, sourcils={'R': (-.002, 12), 'L': (.007, 16)})
