@@ -59,3 +59,7 @@ Le dossier [intro-tapisserie/](intro-tapisserie/README.md) contient l'intro de 2
 ## Remise de médaille de Maman Boule
 
 Le dossier [medaille-maman-boule/](medaille-maman-boule/README.md) contient les sources 3D, le son et le montage 3000 de la remise de médaille. C'est le modèle à reprendre pour une autre médaille réaliste.
+
+## Pombardeur Turbo Ambré 3000 (asset 3D)
+
+Le dossier [pombardeur-3000/](pombardeur-3000/README.md) contient le modèle Blender fermé et en coupe, sa page 3D interactive et le code qui le fabrique.
