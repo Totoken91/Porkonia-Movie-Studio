@@ -18,7 +18,7 @@ t0 = time.time()
 def dit(x): print(f'{time.time() - t0:5.0f} s  {x}', flush=True)
 
 # ------------------------------------------------------------------ les matières
-POUTRE = mat_bois('vieille poutre', lin('#2c1a0f'), lin('#6b452a'), lin('#94694a'), .62, .12)
+POUTRE = mat_bois('vieille poutre', lin('#50341f'), lin('#9a6a42'), lin('#bd9168'), .62, .12)
 SOL = mat_bois('plancher usé', lin('#4a2f1b'), lin('#9c6f48'), lin('#c09a70'), .52, .22)
 TABLE = mat_bois('table grasse', lin('#4a2a17'), lin('#a56d40'), lin('#cda270'), .42, .22)
 CHARBON = mat_bois('bûche brûlée', lin('#080504'), lin('#1d1510'), lin('#2e241d'), .95)
@@ -297,7 +297,7 @@ dit('meubles')
 
 # ------------------------------------------------------------------ le fût de l'alcôve
 def fut(p, r, L, g, rot=(90, 0, 0)):
-    N = 22; rr = np.random.default_rng(g); w = np.cumsum(rr.uniform(.8, 1.2, N)); w = w / w[-1] * TAU; te = rr.uniform(.7, 1.25, N); ds = rr.normal(0, .003, N)
+    N = 22; rr = np.random.default_rng(g); w = np.cumsum(rr.uniform(.8, 1.2, N)); w = w / w[-1] * TAU; te = rr.uniform(.9, 1.35, N); ds = rr.normal(0, .003, N)
     def douve(a): i = np.searchsorted(w, a % TAU) % N; b0 = np.where(i > 0, w[i - 1], 0); d = np.minimum(a % TAU - b0, w[i] - a % TAU) * r; return i, d
     ven = lambda z: r * (.84 + .16 * (1 - (2 * z / L) ** 2))
     def f(v, a): i, d = douve(a); k = 1 + (ds[i] - .007 * np.exp(-(d / .004) ** 2) + .0025 * fbm(p3(a * 9, v[:, 2] * 2, g), 2, g)) / r; v = v.copy(); v[:, :2] *= k[:, None]; return v
@@ -307,8 +307,10 @@ def fut(p, r, L, g, rot=(90, 0, 0)):
     ob.append(tourne('douves', [(ven(-L / 2) - .036, -L / 2 + .045), (ven(-L / 2) - .028, -L / 2), (ven(-L / 2), -L / 2)], 420, DOUVE, at, f=f))
     # le fond : des planches
     R0 = ven(L / 2) - .030; x, y = np.meshgrid(np.linspace(-R0, R0, 220), np.linspace(-R0, R0, 220)); i = np.floor((y + R0) / .105); d = np.abs((y + R0) / .105 - i - .5) * .105; d = .0525 - d; k = np.maximum(1, np.hypot(x, y) / R0); x, y = x / k, y / k; n = x.size
-    z = L / 2 - .045 - .006 * np.exp(-(d / .003) ** 2) + .002 * bruit(p3(0, i, g), 1.7, g); ob.append(maillage('fond', p3(x, y, z).reshape(-1, 3), quads(220, 220), DOUVE, dict(rep=np.stack([x + i * 2, y, i * 1.3], -1).reshape(-1, 3), noir=np.exp(-(d / .003) ** 2).ravel(), usure=np.zeros(n), sale=.2 * lisse(np.hypot(x, y) / R0, .75, 1).ravel(), teinte=(1.65 + .3 * bruit(p3(i, 0, g), 1.3, g)).ravel(), bout=np.zeros(n), cer=np.zeros(n), alea=np.zeros(n))))
-    ob.append(bois('barre', R0 * 1.62, .075, .028, (0, -.185, L / 2 - .030), (0, 0, 0), DOUVE, .008, .007, .008, .002, 3))
+    z = L / 2 - .045 - .006 * np.exp(-(d / .003) ** 2) + .002 * bruit(p3(0, i, g), 1.7, g)
+    for s, nom in ((1, 'fond'), (-1, 'arrière')):      # les deux bouts du tonneau : le second est le premier, retourné
+        ob.append(maillage(nom + ' du fût' if s < 0 else nom, p3(s * x, y, s * z).reshape(-1, 3), quads(220, 220), DOUVE, dict(rep=np.stack([x + i * 2 + 5 * (s < 0), y, i * 1.3], -1).reshape(-1, 3), noir=np.exp(-(d / .003) ** 2).ravel(), usure=np.zeros(n), sale=.2 * lisse(np.hypot(x, y) / R0, .75, 1).ravel(), teinte=((1.65 if s > 0 else 1.25) + .3 * bruit(p3(i, 0, g), 1.3, g)).ravel(), bout=np.zeros(n), cer=np.zeros(n), alea=np.zeros(n))))
+        ob.append(bois('barre', R0 * 1.62, .075, .028, (0, -.185, s * (L / 2 - .030)), (0, 0, 0), DOUVE, .008, .007, .008, .002, 3))
     for z, l in ((L / 2 - .025, .040), (L / 2 - .15, .034), (.13, .034), (-.13, .034), (-L / 2 + .15, .034), (-L / 2 + .025, .04)):
         ob.append(tourne('cercle', [(ven(z - l / 2) + .001, z - l / 2), (ven(z - l / 2) + .006, z - l / 2 + .002), (ven(z + l / 2) + .006, z + l / 2 - .002), (ven(z + l / 2) + .001, z + l / 2)], 96, FERR, f=lambda v, a: v * np.array([1, 1, 1]) + .0012 * fbm(v, 12, 3)[:, None] * [1, 1, 0]))
     for o in ob: o.parent = racine

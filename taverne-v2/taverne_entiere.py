@@ -93,6 +93,8 @@ for o in S.objects:
 for p, w, c, t in LUM: lampe(p, w, c, t)
 lampe((3.62, -2.75, 1.65), 16, (.36, .52, 1), .5, (3.0, -2.9, .3)); lampe((-3.62, .6, 1.70), 18, (.36, .52, 1), .6, (-2.4, .5, .3))      # un reste de nuit bleue par les fenêtres
 lampe((-1.2, 3.0, 2.25), 18, OR, .5, (-1.2, 3.6, 1.2)); lampe((0, -1.0, 2.30), 60, (1, .74, .50), 1.8, (0, -.6, 0)); lampe((.2, -4.6, 2.30), 38, (1, .74, .50), 1.6, (0, -4.6, 0))
+for x, y, q in ((-1.9, 2.0, 1), (1.9, 1.6, 1), (-1.9, -1.6, 1), (1.9, -1.8, 1), (-1.9, -4.6, .9), (1.9, -4.6, .9)): lampe((x, y, 1.15), 19 * q, (1, .72, .46), 1.5, (x, y, 3))      # la lueur du feu et des bougies qui remonte au plafond
+lampe((-1.3, .1, 1.75), 16, (1, .74, .50), 1.0, (-1.3, 1.9, .35)); lampe((-3.35, -2.85, 1.35), 7, (1, .72, .46), .35, (-4.1, -3.0, .60))      # la façade du comptoir, le fût dans son alcôve
 w = bpy.data.worlds.new('w'); S.world = w; w.use_nodes = True; w.node_tree.nodes['Background'].inputs[0].default_value = (.05, .06, .10, 1); w.node_tree.nodes['Background'].inputs[1].default_value = .10
 PLANS = {'entree': ((1.9, -5.55, 1.62), (-.6, 1.2, .95), 22), 'comptoir': ((-.9, -.55, 1.35), (-1.7, 3.0, 1.10), 24), 'feu': ((-.6, -.4, 1.40), (2.6, 3.2, .95), 26), 'alcove': ((-.5, -1.9, 1.35), (-4.1, -3.4, .95), 25), 'estrade': ((.7, -1.4, 1.40), (3.7, -3.1, .95), 26), 'porte': ((-1.8, -1.7, 1.45), (1.9, -5.9, 1.05), 24), 'discours': ((.05, -4.35, 1.42), (.08, 0, .98), 29.5)}
 for n, (p, v, f) in PLANS.items(): n = 'vue-' + n; c = bpy.data.cameras.new(n); c.lens = f; c.clip_start = .03; o = bpy.data.objects.new(n, c); S.collection.objects.link(o); o.location = p; o.rotation_euler = (Vector(v) - Vector(p)).to_track_quat('-Z', 'Y').to_euler(); S.camera = S.camera or o
