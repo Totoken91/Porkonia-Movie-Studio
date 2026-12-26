@@ -1,1 +1,16 @@
-{"nom": "bonhomme-de-neige", "categorie": "rue", "fichier": "rue/bonhomme-de-neige.glb", "quoi": "le bonhomme de neige, un porc", "triangles": 11999, "dimensions": [1.24, 1.239, 2.33], "octets": 582320, "actions": [], "source": "moteur-3d"}
+{
+ "nom": "bonhomme-de-neige",
+ "categorie": "rue",
+ "fichier": "rue/bonhomme-de-neige.glb",
+ "quoi": "le bonhomme de neige, un porc : neige tassée à la main, écharpe tricotée, boutons de charbon, couronne de laiton",
+ "triangles": 264932,
+ "dimensions": [
+  1.445,
+  1.524,
+  2.345
+ ],
+ "octets": 11478484,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

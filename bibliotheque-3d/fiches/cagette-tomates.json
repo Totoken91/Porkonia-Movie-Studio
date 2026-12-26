@@ -1,0 +1,16 @@
+{
+ "nom": "cagette-tomates",
+ "categorie": "marche",
+ "fichier": "marche/cagette-tomates.glb",
+ "quoi": "cagette de tomates : peuplier agrafé, tampon du marché, tomates encore sur leur pédoncule",
+ "triangles": 619281,
+ "dimensions": [
+  0.501,
+  0.364,
+  0.202
+ ],
+ "octets": 23197744,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

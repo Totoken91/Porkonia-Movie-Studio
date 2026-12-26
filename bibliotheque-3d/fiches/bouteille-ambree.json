@@ -1,1 +1,16 @@
-{"nom": "bouteille-ambree", "categorie": "taverne", "fichier": "taverne/bouteille-ambree.glb", "quoi": "bouteille de Douzi Ambrée, verre brun", "triangles": 8494, "dimensions": [0.069, 0.069, 0.254], "octets": 525696, "actions": [], "source": "atelier", "lot": "pilote"}
+{
+ "nom": "bouteille-ambree",
+ "categorie": "taverne",
+ "fichier": "taverne/bouteille-ambree.glb",
+ "quoi": "bouteille de Douzi Ambrée, verre brun",
+ "triangles": 35158,
+ "dimensions": [
+  0.069,
+  0.069,
+  0.254
+ ],
+ "octets": 1048324,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

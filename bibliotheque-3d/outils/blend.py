@@ -137,16 +137,17 @@ def _grille(nu, nv, boucle=False):
         for i in range(nu - (0 if boucle else 1)):
             a, b, c, d = j * nu + i, j * nu + (i + 1) % nu, (j + 1) * nu + (i + 1) % nu, (j + 1) * nu + i; f += [(a, b, c), (a, c, d)]
     return np.array(f)
+TAILLE_OEIL = 512
 def visage(nom, arm, danseur=False):
     c = np.empty(6, np.float32); M.C.pont_yeux(M.ptr(c)); inf = np.empty(5, np.float32); M.C.pont_info(M.ptr(inf)); C0, Ra = c[:3].astype(float), c[3:].astype(float); W = _tete(); out = []
     # les yeux : une calotte d'ellipsoïde, peinte vue de face
-    nu, nv, TM = 40, 22, 2.0; th = np.linspace(0, TM, nv)[:, None]; ph = np.linspace(0, 2 * np.pi, nu, False)[None]; S = np.stack([np.sin(th) * np.cos(ph), np.sin(th) * np.sin(ph), np.cos(th) * np.ones_like(ph)], -1).reshape(-1, 3); G = _grille(nu, nv, True); uv0 = np.stack([th / TM * np.cos(ph), th / TM * np.sin(ph)], -1).reshape(-1, 2) * 0.49 + 0.5
+    nu, nv, TM = 64, 40, 2.0; th = np.linspace(.004, TM, nv)[:, None]; ph = np.linspace(0, 2 * np.pi, nu, False)[None]; S = np.stack([np.sin(th) * np.cos(ph), np.sin(th) * np.sin(ph), np.cos(th) * np.ones_like(ph)], -1).reshape(-1, 3); G = _grille(nu, nv, True); uv0 = np.stack([th / TM * np.cos(ph), th / TM * np.sin(ph)], -1).reshape(-1, 2) * 0.49 + 0.5
     v, f, uv, s = [], [], [], []
     for k, cote in enumerate((1, -1)):
         v.append(C0 * [cote, 1, 1] + S * Ra); f.append(G + k * len(S)); uv.append(uv0 * [0.5, 1] + [0.5 * k, 0]); s.append(S)
-    n = 512; y, x = np.mgrid[0:n, 0:n]; q = (np.stack([x, y], -1) + 0.5) / n * 2 - 1; r = np.linalg.norm(q, axis=-1).clip(1e-6); t = np.minimum(r / 0.98, 1) * TM; e = np.stack([np.sin(t) * q[..., 0] / r, np.sin(t) * q[..., 1] / r, np.cos(t)], -1).reshape(-1, 3).astype(np.float32); im = []
+    n = TAILLE_OEIL; y, x = np.mgrid[0:n, 0:n]; q = (np.stack([x, y], -1) + 0.5) / n * 2 - 1; r = np.linalg.norm(q, axis=-1).clip(1e-6); t = np.minimum(r / 0.98, 1) * TM; e = np.stack([np.sin(t) * q[..., 0] / r, np.sin(t) * q[..., 1] / r, np.cos(t)], -1).reshape(-1, 3).astype(np.float32); im = []
     for cote in (1, -1): o = np.empty_like(e); M.C.pont_oeil_tex(len(e), M.ptr(np.ascontiguousarray(e)), cote, M.ptr(o)); im.append((M.srgb(o) * 255 + 0.5).astype(np.uint8).reshape(n, n, 3)[::-1])
-    v, f, uv, s = np.concatenate(v), np.concatenate(f), np.concatenate(uv), np.concatenate(s); me = maillage(nom + '_yeux', W(v), f[:, ::-1], uv); mt = matiere(nom + '_yeux', (1, 1, 1), 0.06); N, L = mt.node_tree.nodes, mt.node_tree.links; ti = N.new('ShaderNodeTexImage'); ti.image = image(nom + '_yeux', np.concatenate(im, 1)); L.new(ti.outputs[0], N['Principled BSDF'].inputs['Base Color']); me.materials.append(mt)
+    v, f, uv, s = np.concatenate(v), np.concatenate(f), np.concatenate(uv), np.concatenate(s); no_ = s / Ra; no_ = W(v + 1e-3 * no_ / np.linalg.norm(no_, axis=1)[:, None]) - W(v); me = maillage(nom + '_yeux', W(v), f[:, ::-1], uv, no_ / np.linalg.norm(no_, axis=1)[:, None]); mt = matiere(nom + '_yeux', (1, 1, 1), 0.06); N, L = mt.node_tree.nodes, mt.node_tree.links; ti = N.new('ShaderNodeTexImage'); ti.image = image(nom + '_yeux', np.concatenate(im, 1)); L.new(ti.outputs[0], N['Principled BSDF'].inputs['Base Color']); me.materials.append(mt)
     o = lier(bpy.data.objects.new(nom + '_yeux', me)); cc = np.repeat([C0, C0 * [-1, 1, 1]], len(S), 0); a = 0.42; ca, sa = np.cos(a), np.sin(a)
     for no, Q in (('regard_gauche', [[ca, 0, sa], [0, 1, 0], [-sa, 0, ca]]), ('regard_droite', [[ca, 0, -sa], [0, 1, 0], [sa, 0, ca]]), ('regard_haut', [[1, 0, 0], [0, ca, sa], [0, -sa, ca]]), ('regard_bas', [[1, 0, 0], [0, ca, -sa], [0, sa, ca]])): clef(o, no, W(cc + (s @ np.array(Q).T) * Ra))
     tout_a(o, arm, 'tete'); out.append(o)

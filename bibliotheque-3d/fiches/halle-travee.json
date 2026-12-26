@@ -1,0 +1,16 @@
+{
+ "nom": "halle-travee",
+ "categorie": "halle",
+ "fichier": "halle/halle-travee.glb",
+ "quoi": "une travée du toit de la halle : ferme, pannes, chevrons, petites tuiles (4,60 m)",
+ "triangles": 464820,
+ "dimensions": [
+  4.835,
+  11.571,
+  5.872
+ ],
+ "octets": 20661160,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

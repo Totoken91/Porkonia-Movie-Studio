@@ -1,1 +1,16 @@
-{"nom": "capsule-de-biere", "categorie": "taverne", "fichier": "taverne/capsule-de-biere.glb", "quoi": "la capsule de Douzi Ambrée", "triangles": 7999, "dimensions": [5.904, 6.857, 3.401], "octets": 499304, "actions": [], "source": "moteur-3d"}
+{
+ "nom": "capsule-de-biere",
+ "categorie": "taverne",
+ "fichier": "taverne/capsule-de-biere.glb",
+ "quoi": "la capsule géante de Douzi Ambrée, vingt et une dents, imprimée et un peu cabossée",
+ "triangles": 87600,
+ "dimensions": [
+  7.13,
+  7.146,
+  1.819
+ ],
+ "octets": 3963916,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

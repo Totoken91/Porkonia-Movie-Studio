@@ -1,1 +1,16 @@
-{"nom": "tonneau", "categorie": "taverne", "fichier": "taverne/tonneau.glb", "quoi": "tonneau debout, douves de chêne et cercles de fer", "triangles": 8906, "dimensions": [0.6, 0.615, 0.78], "octets": 3619892, "actions": [], "source": "atelier", "lot": "pilote"}
+{
+ "nom": "tonneau",
+ "categorie": "taverne",
+ "fichier": "taverne/tonneau.glb",
+ "quoi": "tonneau debout : vingt douves sculptées, cercles de fer rivetés, fond au pochoir « DOUZI AMBRÉE »",
+ "triangles": 244424,
+ "dimensions": [
+  0.571,
+  0.584,
+  0.744
+ ],
+ "octets": 10573988,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

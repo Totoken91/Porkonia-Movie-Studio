@@ -1,1 +1,16 @@
-{"nom": "poteau", "categorie": "decor", "fichier": "decor/poteau.glb", "quoi": "poteau de bois chanfreiné sur son dé de pierre (2,50 m)", "triangles": 1196, "dimensions": [0.34, 0.361, 2.504], "octets": 2583704, "actions": [], "source": "atelier", "lot": "pilote"}
+{
+ "nom": "poteau",
+ "categorie": "decor",
+ "fichier": "decor/poteau.glb",
+ "quoi": "poteau de bois chanfreiné sur son dé de pierre (2,50 m)",
+ "triangles": 179954,
+ "dimensions": [
+  0.345,
+  0.365,
+  2.504
+ ],
+ "octets": 6058412,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

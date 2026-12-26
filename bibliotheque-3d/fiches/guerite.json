@@ -1,1 +1,16 @@
-{"nom": "guerite", "categorie": "rue", "fichier": "rue/guerite.glb", "quoi": "la guérite des gardes, remodelée", "triangles": 66970, "dimensions": [2.004, 2.101, 3.442], "octets": 5425736, "actions": [], "source": "atelier", "lot": "remodelé"}
+{
+ "nom": "guerite",
+ "categorie": "rue",
+ "fichier": "rue/guerite.glb",
+ "quoi": "la guérite des gardes, remodelée",
+ "triangles": 494838,
+ "dimensions": [
+  2.003,
+  2.105,
+  3.449
+ ],
+ "octets": 17625308,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

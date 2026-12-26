@@ -1,1 +1,16 @@
-{"nom": "poutre", "categorie": "decor", "fichier": "decor/poutre.glb", "quoi": "poutre de plafond (4 m)", "triangles": 660, "dimensions": [4.0, 0.211, 0.228], "octets": 1135060, "actions": [], "source": "atelier", "lot": "pilote"}
+{
+ "nom": "poutre",
+ "categorie": "decor",
+ "fichier": "decor/poutre.glb",
+ "quoi": "poutre de plafond (4 m)",
+ "triangles": 60000,
+ "dimensions": [
+  4.005,
+  0.21,
+  0.23
+ ],
+ "octets": 1898276,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

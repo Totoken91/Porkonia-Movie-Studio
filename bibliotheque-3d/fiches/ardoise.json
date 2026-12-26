@@ -1,1 +1,16 @@
-{"nom": "ardoise", "categorie": "taverne", "fichier": "taverne/ardoise.glb", "quoi": "ardoise du jour, cadre de bois", "triangles": 2150, "dimensions": [0.49, 0.061, 0.689], "octets": 2631476, "actions": [], "source": "atelier", "lot": "pilote"}
+{
+ "nom": "ardoise",
+ "categorie": "taverne",
+ "fichier": "taverne/ardoise.glb",
+ "quoi": "ardoise du jour, cadre de bois",
+ "triangles": 188494,
+ "dimensions": [
+  0.491,
+  0.062,
+  0.69
+ ],
+ "octets": 6952800,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

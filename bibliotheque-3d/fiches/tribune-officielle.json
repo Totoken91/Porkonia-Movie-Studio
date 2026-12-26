@@ -1,1 +1,16 @@
-{"nom": "tribune-officielle", "categorie": "rue", "fichier": "rue/tribune-officielle.glb", "quoi": "la tribune de la Grande Parade", "triangles": 10377, "dimensions": [16.6, 7.8, 5.585], "octets": 1181616, "actions": [], "source": "moteur-3d"}
+{
+ "nom": "tribune-officielle",
+ "categorie": "rue",
+ "fichier": "rue/tribune-officielle.glb",
+ "quoi": "la tribune officielle de la Grande Parade : tentures bordeaux, dais rayé, potelets dorés, « PORKONIA » en lettres",
+ "triangles": 588403,
+ "dimensions": [
+  16.3,
+  8.642,
+  5.522
+ ],
+ "octets": 23299552,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

@@ -1,0 +1,16 @@
+{
+ "nom": "depot-douzibuild",
+ "categorie": "maisons",
+ "fichier": "maisons/depot-douzibuild.glb",
+ "quoi": "le garage Douzibuild, ancien dépôt communal : deux rideaux bordeaux, une gouttière qui n’a jamais tenu droit",
+ "triangles": 521107,
+ "dimensions": [
+  12.029,
+  9.172,
+  6.477
+ ],
+ "octets": 22167252,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

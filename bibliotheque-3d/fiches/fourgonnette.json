@@ -1,0 +1,16 @@
+{
+ "nom": "fourgonnette",
+ "categorie": "vehicules",
+ "fichier": "vehicules/fourgonnette.glb",
+ "quoi": "fourgonnette grise des années 2000, un peu crottée",
+ "triangles": 407469,
+ "dimensions": [
+  2.17,
+  4.264,
+  2.376
+ ],
+ "octets": 14415668,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

@@ -1,0 +1,7 @@
+// copie compacte : node meshopt.mjs entrée.glb sortie.glb [bitsPosition] [bitsNormale] [bitsUV]
+import { NodeIO } from '@gltf-transform/core'; import { ALL_EXTENSIONS, EXTMeshoptCompression } from '@gltf-transform/extensions'; import { reorder, quantize, dequantize } from '@gltf-transform/functions'; import { MeshoptEncoder, MeshoptDecoder } from 'meshoptimizer';
+await MeshoptEncoder.ready; await MeshoptDecoder.ready; const [, , a, b, p = 15, n = 8, t = 13] = process.argv, io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({ 'meshopt.encoder': MeshoptEncoder, 'meshopt.decoder': MeshoptDecoder }), d = await io.read(a);
+await d.transform(reorder({ encoder: MeshoptEncoder, target: 'size' }));
+for (const m of d.getRoot().listMeshes()) for (const q of m.listPrimitives()) { const u = q.getAttribute('TEXCOORD_1'); if (u && u.getComponentType() === 5126) { const x = u.getArray().slice(); for (let i = 0; i < x.length; i++) x[i] = Math.round(x[i] * 512) / 512; u.setArray(x) } }
+if (+n === 8) for (const q of new Set(d.getRoot().listMeshes().flatMap(m => m.listPrimitives()).map(q => q.getAttribute('NORMAL')))) if (q) { const x = q.getArray(), y = new Int8Array(x.length), k = x instanceof Int16Array ? 127 / 32767 : x instanceof Int8Array ? 1 : 127; for (let i = 0; i < x.length; i++) y[i] = Math.round(x[i] * k); q.setArray(y).setNormalized(true) }
+await io.write(b, d);

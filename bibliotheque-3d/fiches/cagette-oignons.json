@@ -1,0 +1,16 @@
+{
+ "nom": "cagette-oignons",
+ "categorie": "marche",
+ "fichier": "marche/cagette-oignons.glb",
+ "quoi": "cagette d'oignons jaunes",
+ "triangles": 421344,
+ "dimensions": [
+  0.5,
+  0.364,
+  0.217
+ ],
+ "octets": 21060940,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

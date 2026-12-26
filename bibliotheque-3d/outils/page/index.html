@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>La loupe Porkonia</title>
+<meta name="claude:search" content="Visionneuse 3D de la bibliothèque d'objets Porkonia : une centaine de pièces de taverne, de marché, de village, de rue, des véhicules et des monuments, dont toute la ville d'Arpagnon. On cherche un objet, on tourne autour, on zoome jusqu'au grain de la matière et on change la lumière. Fond bordeaux de studio photo. Aussi appelée vitrine 3D, model viewer, catalogue d'assets.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:dark;--fond:#2c0a13;--clair:#f7ead2;--or:#e8b04a;--doux:#d9b9a6}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--fond);color:var(--clair);font:16px/1.5 Poppins,system-ui,sans-serif;display:grid;grid-template-rows:minmax(0,1fr) auto;overflow:hidden}
+#scene{position:relative;touch-action:none;background:radial-gradient(circle at 50% 46%,#a5525a 0,#71242f 42%,#3a0e18 100%)}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block;outline-offset:-4px}
+header{z-index:1;position:absolute;top:0;left:0;right:0;padding:16px 16px 0;pointer-events:none;display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+h1{font-size:clamp(24px,4.2vw,40px);line-height:1.08;font-weight:700;margin:0;text-wrap:balance}
+header p{margin:6px 0 0;font-size:14px;max-width:34ch}
+.pres header p{display:none}
+header::before{content:'';position:absolute;inset:0 0 -40px;background:linear-gradient(#2c0a13d9,#2c0a1300);z-index:-1;opacity:0}.pres header::before{opacity:1}
+button{font:500 14px/1.2 Poppins,system-ui,sans-serif;color:var(--clair);background:#2c0a13cc;border:0;border-radius:22px;min-height:44px;padding:0 16px;cursor:pointer;pointer-events:auto;white-space:nowrap;flex:none}
+button[aria-pressed=true]{background:var(--clair);color:#2c0a13}
+button:focus-visible,canvas:focus-visible{outline:3px solid var(--or)}
+#outils{position:absolute;left:0;right:0;bottom:0;padding:0 16px 12px;display:flex;flex-wrap:wrap;gap:8px;pointer-events:none}
+#aide{flex:0 0 100%;margin:0;font-size:13px}.pres #aide{display:none}
+#outils span:empty{display:none}
+#outils span{display:flex;flex-wrap:wrap;gap:8px}
+#attente{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(260px,70vw);text-align:center;font-size:15px;pointer-events:none}
+#attente i{display:block;height:6px;border-radius:3px;background:#2c0a13;margin-top:10px;overflow:hidden}
+#attente b{display:block;height:100%;width:0;background:var(--or)}
+#tri{display:flex;gap:8px;padding:10px 16px 0;align-items:center}
+#groupes{display:flex;gap:4px;overflow-x:auto;flex:1;scrollbar-width:none}
+#groupes button{background:none;color:var(--doux);padding:0 12px}#groupes a{flex:none;color:var(--doux);font:500 14px/44px Poppins,system-ui,sans-serif;padding:0 12px;white-space:nowrap;text-decoration:none}
+#groupes button[aria-pressed=true]{background:var(--clair);color:#2c0a13}
+#cherche{font:500 16px/1.2 Poppins,system-ui,sans-serif;color:var(--clair);background:#4a1420;border:0;border-radius:22px;height:44px;padding:0 16px;width:min(230px,34vw);flex:none}
+#cherche::placeholder{color:var(--doux)}#cherche:focus-visible{outline:3px solid var(--or)}
+#rien{margin:0;padding:24px 0;color:var(--doux);flex:1;text-align:center}
+nav{display:flex;gap:8px;overflow-x:auto;padding:8px 16px 12px;scrollbar-color:#7a3340 transparent;scrollbar-width:thin}
+nav button{flex:none;width:112px;padding:0 0 8px;border-radius:12px;background:none;font-size:13px;color:var(--doux)}
+nav img{display:block;background:#4a1420;width:112px;height:84px;object-fit:cover;border-radius:12px;margin-bottom:6px;border:3px solid transparent}
+nav button[aria-pressed=true]{background:none;color:var(--clair)}
+nav button[aria-pressed=true] img{border-color:var(--or)}
+[hidden]{display:none!important}
+@media(max-width:600px){nav button,nav img{width:84px}nav img{height:63px}header p{font-size:13px}#cherche{width:40px;padding:0 0 0 40px;background:#4a1420 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23d9b9a6' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='m15.5 15.5 5 5'/%3E%3C/svg%3E") 10px 50%/22px no-repeat}#cherche:focus,#cherche:not(:placeholder-shown){width:52vw;padding-right:12px}button{padding:0 13px}}
+@media(max-height:560px){nav img{display:none}nav button{width:auto;padding:0 10px;min-height:44px}}
+</style></head><body>
+<main id="scene"><canvas id="vue" tabindex="0" aria-label="Objet en 3D. Glisser pour tourner, pincer ou faire défiler pour zoomer, toucher deux fois pour s'approcher d'un point."></canvas>
+<header><div><h1 id="nom">Tonneau en perce</h1><p id="quoi"></p></div><button id="recadrer">Vue entière</button></header>
+<div id="attente" role="status"><span id="mot">Chargement</span><i><b id="barre"></b></i></div>
+<div id="outils"><p id="aide">Glisse pour tourner, pince pour zoomer, touche deux fois pour viser un endroit.</p><span id="points"></span><span id="gestes"></span><span><button id="lumiere">Lumière rasante</button><button id="avant" aria-pressed="false">Ancienne version</button></span></div></main>
+<div id="bas"><div id="tri"><div id="groupes" role="group" aria-label="Catégories"></div><input id="cherche" type="search" placeholder="Chercher un objet" aria-label="Chercher un objet" autocomplete="off"></div><nav id="choix" aria-label="Objets"></nav></div>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module">
+self.createImageBitmap = undefined;      // le chargeur passe alors par de simples images, permises dans une page publiée
+const $ = i => document.getElementById(i), dire = t => { $('mot').textContent = t; $('attente').hidden = false };
+const [THREE, { GLTFLoader }, { OrbitControls }, { MeshoptDecoder }] = await Promise.all([import('three'), import('three/addons/loaders/GLTFLoader.js'), import('three/addons/controls/OrbitControls.js'), import('three/addons/libs/meshopt_decoder.module.js')]).catch(e => { dire('La 3D n’a pas pu se charger. Recharge la page.'); throw e });
+const LISTE = await (await fetch('liste.json')).json(), AILLEURS = await (await fetch('ailleurs.json')).json();      // les catégories de l'autre page
+// taille du carreau (m), force du relief, de la couleur, de la rugosité : les réglages de outils/loupe.py
+const DETAIL = { bois: [.040, .55, .55, .30], metal: [.045, .30, .18, .45], peau: [.050, .35, .16, .25], tissu: [.022, .90, .55, .20], pierre: [.070, .80, .50, .25], croute: [.030, .75, .45, .25], lisse: [.050, .12, .10, .22], papier: [.030, .45, .20, .15], plante: [.018, .55, .35, .25], poil: [.030, .85, .60, .20] };
+const R = new THREE.WebGLRenderer({ canvas: $('vue'), antialias: true, alpha: true, powerPreference: 'high-performance' });
+R.setPixelRatio(Math.min(devicePixelRatio, 2)); R.toneMapping = THREE.NeutralToneMapping; R.toneMappingExposure = 1.3; R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap;
+const S = new THREE.Scene(), C = new THREE.PerspectiveCamera(32, 1, .001, 50), O = new OrbitControls(C, R.domElement);
+O.enableDamping = true; O.dampingFactor = .09; O.zoomToCursor = true; O.zoomSpeed = 1.3; O.rotateSpeed = .75;
+// le studio : trois grandes boîtes à lumière, un sol chaud
+const studio = () => { const s = new THREE.Scene(), b = (c, f, p, t) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(...t), new THREE.MeshBasicMaterial({ color: new THREE.Color(c).multiplyScalar(f), side: 2 })); m.position.set(...p); m.lookAt(0, 0, 0); s.add(m) };
+  s.add(new THREE.Mesh(new THREE.SphereGeometry(20, 32, 16), new THREE.MeshBasicMaterial({ color: new THREE.Color('#8d7a74').multiplyScalar(.42), side: 1 })));
+  b('#fff1dc', 7, [-6, 6, 7], [7, 5]); b('#dfe9ff', 4, [8, 3, 2], [2.4, 7]); b('#ffffff', 6, [1, 9, -6], [8, 3]); b('#ffd9b0', 1.4, [0, -7, 2], [12, 12]); const g = new THREE.PMREMGenerator(R), t = g.fromScene(s, .02).texture; g.dispose(); return t };
+S.environment = studio();
+const cle = new THREE.DirectionalLight('#fff0db', 2.2), sol = new THREE.Mesh(new THREE.CircleGeometry(1, 64), new THREE.ShadowMaterial({ opacity: .42 }));
+cle.castShadow = true; cle.shadow.mapSize.set(2048, 2048); cle.shadow.radius = 5; sol.rotation.x = -Math.PI / 2; sol.receiveShadow = true; S.add(cle, cle.target, sol); const face = new THREE.DirectionalLight('#fff4e6', .8); S.add(face, face.target);
+const cartes = {}, carte = f => cartes[f] ??= (() => { const t = new THREE.TextureLoader().load('details/' + f + '.jpg', voir); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; return t })();
+function detailler(m) {
+  const f = m.userData.detail, d = DETAIL[f]; if (!d || m.detailFait) return; m.detailFait = 1; const k = m.userData.force ?? 1, t = carte(f), peau = m.userData.peau || 0;
+  m.onBeforeCompile = s => {
+    Object.assign(s.uniforms, { dTex: { value: t }, dK: { value: new THREE.Vector4(1 / d[0], d[1] * k, d[2] * k, d[3] * k) } });
+    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec2 duv; varying vec2 vD;').replace('#include <uv_vertex>', '#include <uv_vertex>\nvD = duv;');
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec2 vD; uniform sampler2D dTex; uniform vec4 dK; vec3 dV;\nmat3 repereD(vec3 e, vec3 n, vec2 u) { vec3 a = dFdx(e), b = dFdy(e); vec2 s = dFdx(u), t = dFdy(u); vec3 p = cross(b, n), q = cross(n, a), T = p * s.x + q * t.x, B = p * s.y + q * t.y; float d = max(dot(T, T), dot(B, B)), k = d == 0.0 ? 0.0 : inversesqrt(d); return mat3(T * k, B * k, n); }')
+      .replace('#include <map_fragment>', '#include <map_fragment>\n vec2 dU = vec2(vD.x, 1.0 - vD.y) * dK.x; dV = texture2D(dTex, dU).rgb; diffuseColor.rgb *= max(0.0, 1.0 + (dV.b - .5) * 2.0 * dK.z);')
+      .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n roughnessFactor = clamp(roughnessFactor + (.5 - dV.b) * dK.w, .03, 1.0);')
+      .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n { mat3 dT = repereD(-vViewPosition, normal, dU); vec2 dN = (dV.rg * 2.0 - 1.0) * dK.y; normal = normalize(normal + dT[0] * dN.x + dT[1] * dN.y); }')
+      .replace('#include <opaque_fragment>', peau ? 'outgoingLight += diffuseColor.rgb * vec3(.16, .045, .03) * ' + (peau * (.6)).toFixed(3) + ' * (1.0 - .5 * abs(dot(normal, normalize(vViewPosition))));\n#include <opaque_fragment>' : '#include <opaque_fragment>') };
+  m.customProgramCacheKey = () => 'loupe' + (peau ? peau.toFixed(2) : ''); m.needsUpdate = true;
+}
+let objet, haut = false, taille = 1, centre = new THREE.Vector3(), mix, horloge = new THREE.Clock(), actuel = 0, vieux = false, vol, rasante = false, tour = 0, sale = 1; const voir = () => { sale = 2 };
+let lueurs = []; const halo = () => { const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d'), g = x.createRadialGradient(64, 64, 0, 64, 64, 64); g.addColorStop(0, 'rgba(255,170,80,.42)'); g.addColorStop(.3, 'rgba(255,130,50,.15)'); g.addColorStop(1, 'rgba(255,110,40,0)'); x.fillStyle = g; x.fillRect(0, 0, 128, 128); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t };
+function jeter(o) { o?.traverse(x => { if (!x.isMesh) return; x.geometry.dispose(); for (const m of [x.material].flat()) { for (const k in m) if (m[k]?.isTexture) m[k].dispose(); m.dispose() } }); if (o) S.remove(o) }
+async function lire(u, poids) { const r = await fetch(u), p = []; let n = 0; if (!r.ok) throw Error(r.status); if (!r.body) return r.arrayBuffer(); const l = r.body.getReader(); for (;;) { const { done, value } = await l.read(); if (done) break; p.push(value); n += value.length; $('barre').style.width = Math.min(96, 100 * n / poids) + '%' } return new Blob(p).arrayBuffer() }
+async function montrer(i, anc = false) {
+  const f = LISTE[i], ceci = ++tour; actuel = i; vieux = anc; $('nom').textContent = f.titre; $('quoi').textContent = f.quoi[0].toUpperCase() + f.quoi.slice(1) + '. ' + f.taille.map(v => v.toFixed(v < 1 ? 2 : 1).replace('.', ',')).join(' × ') + ' m.'; $('barre').style.width = 0; dire(`Chargement (${Math.round((anc ? f.poidsAvant : f.poids) / 1e6)} Mo)`); $('avant').hidden = !f.poidsAvant; $('avant').setAttribute('aria-pressed', anc); marquer(); try { history.replaceState(null, '', '#' + f.nom) } catch {}
+  let pas = 0; $('points').replaceChildren(...(f.points[0]?.t ? f.points.map(p => bouton(p.t, () => aller(p))) : f.points.length ? [bouton('Voir de près', () => aller(f.points[pas++ % f.points.length]))] : [])); $('gestes').replaceChildren();
+  let g; try { g = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).parseAsync(await lire((anc ? 'avant/' : 'modeles/') + f.nom + '.glb', anc ? f.poidsAvant : f.poids), '') } catch (e) { console.error(e); if (ceci === tour) dire('Ce modèle ne s’est pas chargé. Touche-le à nouveau pour réessayer.'); return }
+  if (ceci !== tour) return jeter(g.scene); jeter(objet); S.remove(...lueurs); lueurs = []; objet = g.scene; mix = null;
+  objet.traverse(x => { if (!x.isMesh) return; x.frustumCulled = false; const a = x.geometry.getAttribute('uv1'); for (const m of [x.material].flat()) { if (m.transmission) { const c = m.color, teinte = Math.max(c.r, c.g, c.b) - Math.min(c.r, c.g, c.b) > .25, jus = /liquide/.test(m.name); Object.assign(m, { transmission: 0, transparent: true, opacity: teinte ? (jus ? .82 : .62) : .06, depthWrite: false, roughness: teinte ? .06 : .14, envMapIntensity: 2.2, verre: 1 }); if (!teinte) c.set('#000'); else if (!jus) c.multiplyScalar(.55); x.renderOrder = jus ? 1 : 2 } if (/feu\b|braise/.test(m.name)) { m.emissiveIntensity = 1; m.toneMapped = false; m.vif = 1 } else if (m.emissiveIntensity > 2.2) { m.emissiveIntensity = 2.2; m.vif = 1 } x.receiveShadow = !m.verre && !(m.vif || m.emissiveIntensity > 1.5); x.castShadow = x.receiveShadow || (m.verre && m.opacity > .3); if (!m.roughnessMap) m.roughness = Math.max(.14, m.roughness); for (const k of ['map', 'normalMap', 'roughnessMap']) if (m[k]) m[k].anisotropy = 8; if (a) { x.geometry.setAttribute('duv', a); detailler(m) } } });
+  objet.updateMatrixWorld(true); objet.traverse(x => { if (!x.isMesh || !/flamme|coeur/.test(x.material.name)) return; x.material.toneMapped = false; x.material.emissiveIntensity = 1.15; x.castShadow = x.receiveShadow = false; if (!/flamme/.test(x.material.name)) { x.visible = false; return } const b = new THREE.Box3().setFromObject(x), h = b.max.y - b.min.y, c = b.getCenter(new THREE.Vector3()), l = new THREE.PointLight('#ff9238', h * h * 26, 0, 2), s = new THREE.Sprite(new THREE.SpriteMaterial({ map: halo(), blending: THREE.AdditiveBlending, depthWrite: false, transparent: true, toneMapped: false })); l.position.copy(c); s.position.copy(c); s.scale.setScalar(h * 5); lueurs.push(l, s); S.add(l, s) });
+  S.add(objet); if (g.animations.length) { mix = new THREE.AnimationMixer(objet); const noms = { attente: 'Au repos', salut: 'Salut', marche: 'Marche', danse: 'Danse' }; let act; const jouer = (n, b) => { const c = g.animations.find(x => x.name.startsWith(n)); if (!c) return; const s = mix.clipAction(c); if (act && act !== s) act.fadeOut(.3); s.reset().fadeIn(.3).play(); act = s; [...$('gestes').children].forEach(x => x.setAttribute('aria-pressed', x === b)) }; for (const n in noms) { const b = bouton(noms[n], () => jouer(n, b)); $('gestes').append(b) } jouer('attente', $('gestes').firstChild); mix.update(.01) }
+  objet.updateMatrixWorld(true); const b = new THREE.Box3(); objet.traverse(x => { if (x.isMesh) { x.geometry.computeBoundingBox(); if (!x.isSkinnedMesh) b.expandByObject(x); else b.union(x.geometry.boundingBox.clone().applyMatrix4(x.matrixWorld)) } }); if (f.hauteur) b.set(new THREE.Vector3(-.5, 0, -.45), new THREE.Vector3(.5, f.hauteur + .06, .45)); b.getCenter(centre); taille = b.getSize(new THREE.Vector3()).length();
+  haut = b.max.y - b.min.y > .8 * taille; sol.position.set(centre.x, b.min.y - .0005, centre.z); sol.scale.setScalar(taille * 3); eclairer(); O.minDistance = Math.max(.012, taille * (taille > 60 ? .025 : .012)); O.maxDistance = taille * 5; C.far = taille * 12; entier(true); $('barre').style.width = '100%'; $('attente').hidden = true; voir();
+}
+function eclairer() { const d = rasante ? [-1.6, .42, .55] : [-.9, 1.5, 1.1]; cle.position.copy(centre).add(new THREE.Vector3(...d).multiplyScalar(taille)); cle.target.position.copy(centre); cle.intensity = rasante ? 5 : 2.4; S.environmentIntensity = rasante ? .28 : .95; const s = cle.shadow.camera; s.left = s.bottom = -taille * .62; s.right = s.top = taille * .62; s.near = .01; s.far = taille * 5; s.updateProjectionMatrix(); cle.shadow.normalBias = taille * .0012; cle.shadow.bias = -.0002; voir() }
+function pose(p, d, lac, haut) { const a = lac * Math.PI / 180, h = haut * Math.PI / 180; return { t: p, o: p.clone().add(new THREE.Vector3(Math.sin(a) * Math.cos(h), Math.sin(h), Math.cos(a) * Math.cos(h)).multiplyScalar(d)) } }
+function voler(q, sec) { vol = null; if (!sec || matchMedia('(prefers-reduced-motion:reduce)').matches) { O.target.copy(q.t); C.position.copy(q.o); O.update(); return voir() } vol = { t0: O.target.clone(), o0: C.position.clone(), ...q, n: performance.now(), d: sec * 1e3 } }
+const recul = () => { const v = Math.tan(C.fov * Math.PI / 360); return taille * .5 / v / Math.min(1, C.aspect * 1.05) * (C.aspect < 1 ? 1.06 : haut ? 1.2 : .97) };
+function entier(net) { voler(pose(centre.clone(), recul() * (LISTE[actuel].marge || 1), ...(LISTE[actuel].vue || [28, 14])), net ? 0 : .8) }
+function aller(p) { voler(pose(new THREE.Vector3(p.p[0], p.p[2], -p.p[1]), p.d * Math.max(1, .9 / C.aspect), p.l, p.h), 1.1) }
+function bouton(t, f) { const b = document.createElement('button'); b.textContent = t; b.onclick = f; return b }
+// deux touches : on vole vers le point touché
+const rayon = new THREE.Raycaster(); let der = 0, dp = [0, 0], bas; function viser(x, y) { const r = R.domElement.getBoundingClientRect(); rayon.setFromCamera(new THREE.Vector2((x - r.left) / r.width * 2 - 1, 1 - (y - r.top) / r.height * 2), C); const h = objet && rayon.intersectObject(objet, true)[0]; if (!h) return entier(); const v = C.position.clone().sub(O.target).normalize(); voler({ t: h.point.clone(), o: h.point.clone().addScaledVector(v, Math.max(O.minDistance * 2.5, C.position.distanceTo(h.point) * .32)) }, .7) }
+R.domElement.addEventListener('pointerdown', e => { bas = [e.clientX, e.clientY]; vol = null; $('aide').hidden = true });
+R.domElement.addEventListener('pointerup', e => { if (!bas || Math.hypot(e.clientX - bas[0], e.clientY - bas[1]) > 8) return; const n = performance.now(); if (n - der < 350 && Math.hypot(e.clientX - dp[0], e.clientY - dp[1]) < 30) { viser(e.clientX, e.clientY); der = 0 } else { der = n; dp = [e.clientX, e.clientY] } });
+R.domElement.addEventListener('keydown', e => { const k = { ArrowLeft: [-.15, 0, 1], ArrowRight: [.15, 0, 1], ArrowUp: [0, -.1, 1], ArrowDown: [0, .1, 1], '+': [0, 0, .85], '=': [0, 0, .85], '-': [0, 0, 1.18] }[e.key]; if (!k) return; e.preventDefault(); vol = null; const s = new THREE.Spherical().setFromVector3(C.position.clone().sub(O.target)); s.theta += k[0]; s.phi = Math.min(3, Math.max(.1, s.phi + k[1])); s.radius *= k[2]; C.position.setFromSpherical(s).add(O.target); voir() });
+O.addEventListener('change', voir); $('recadrer').onclick = () => entier(); $('avant').onclick = () => montrer(actuel, !vieux); $('lumiere').onclick = () => { rasante = !rasante; $('lumiere').textContent = rasante ? 'Lumière douce' : 'Lumière rasante'; eclairer() };
+const cadre = new ResizeObserver(() => { const r = $('scene').getBoundingClientRect(); R.setSize(r.width, r.height, false); C.aspect = r.width / r.height; C.setViewOffset(r.width, r.height, 0, r.height * .05, r.width, r.height); C.updateProjectionMatrix(); voir() }); cadre.observe($('scene'));
+const cartons = LISTE.map((f, i) => { const b = document.createElement('button'), m = new Image(); m.loading = 'lazy'; m.src = 'vues/' + f.nom + '.jpg'; m.alt = ''; b.append(m, f.court); b.onclick = () => montrer(i); return b }); $('choix').replaceChildren(...cartons);
+const plat = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(), textes = LISTE.map(f => plat([f.titre, f.court, f.groupe, f.quoi].join(' '))); let groupe = '';
+function marquer() { cartons.forEach((b, k) => b.setAttribute('aria-pressed', k === actuel)); const b = cartons[actuel]; if (!b.hidden) $('choix').scrollTo({ left: b.offsetLeft - ($('choix').clientWidth - b.offsetWidth) / 2 }) }
+function trier() { const q = plat($('cherche').value.trim()).split(/\s+/); let n = 0; cartons.forEach((b, i) => { b.hidden = !((!groupe || LISTE[i].groupe === groupe) && q.every(m => textes[i].includes(m))); n += !b.hidden }); $('rien')?.remove(); if (!n) { const p = document.createElement('p'); p.id = 'rien'; p.textContent = 'Aucun objet ne correspond.'; $('choix').append(p) } $('choix').scrollLeft = 0 }
+const noms = ['', ...new Set(LISTE.map(f => f.groupe))]; $('groupes').replaceChildren(...noms.map(g => { const b = bouton(g || 'Tout', () => { groupe = g; [...$('groupes').children].forEach(x => x.setAttribute('aria-pressed', x === b)); trier() }); b.setAttribute('aria-pressed', !g); return b }), ...AILLEURS.filter(x => x.url).map(x => { const a = document.createElement('a'); a.textContent = x.groupe + ' ↗'; a.href = x.url; a.target = '_blank'; a.rel = 'noopener'; a.title = 'Sur l’autre page'; return a })); $('cherche').oninput = trier; $('cherche').onkeydown = e => { if (e.key === 'Enter') { cartons.find(b => !b.hidden)?.click(); e.target.blur() } };
+R.setAnimationLoop(() => { const dt = Math.min(.1, horloge.getDelta()); if (mix && !document.hidden) { mix.update(dt); sale = Math.max(sale, 1) } if (vol) { let u = Math.min(1, (performance.now() - vol.n) / vol.d); const e = u * u * (3 - 2 * u); O.target.lerpVectors(vol.t0, vol.t, e); const a = vol.o0.clone().sub(vol.t0), b = vol.o.clone().sub(vol.t), l = Math.exp(Math.log(a.length()) * (1 - e) + Math.log(b.length()) * e); C.position.copy(O.target).addScaledVector(a.normalize().lerp(b.normalize(), e).normalize(), l); if (u === 1) vol = null; sale = 2 } O.update(); if (sale > 0) { face.position.copy(C.position).add(new THREE.Vector3(0, taille * .15, 0)); face.target.position.copy(O.target); face.target.updateMatrixWorld(); face.intensity = rasante ? .12 : .8; $('scene').classList.toggle('pres', C.position.distanceTo(O.target) < recul() * .7); C.near = Math.max(.0008, C.position.distanceTo(O.target) * .02); C.updateProjectionMatrix(); R.render(S, C); sale-- } });
+setTimeout(() => { $('aide').hidden = true }, 7000);
+self.__loupe = { aller, montrer, entier, C, LISTE, get pret() { return $('attente').hidden } };
+const h0 = LISTE.findIndex(f => '#' + f.nom === location.hash); montrer(h0 < 0 ? 0 : h0); addEventListener('hashchange', () => { const i = LISTE.findIndex(f => '#' + f.nom === location.hash); if (i >= 0 && i !== actuel) montrer(i) });
+</script></body></html>

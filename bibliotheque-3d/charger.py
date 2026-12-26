@@ -24,6 +24,27 @@ def _peau(mats):
         n = next((x for x in m.node_tree.nodes if x.type == 'SEPARATE_COLOR'), None); b = next((x for x in m.node_tree.nodes if x.type == 'BSDF_PRINCIPLED'), None)
         if n and b and not b.inputs['Subsurface Weight'].is_linked:
             k = m.node_tree.nodes.new('ShaderNodeMath'); k.operation = 'MULTIPLY'; k.inputs[1].default_value = .35; m.node_tree.links.new(n.outputs[0], k.inputs[0]); m.node_tree.links.new(k.outputs[0], b.inputs['Subsurface Weight']); b.inputs['Subsurface Radius'].default_value = (1, .35, .25); b.inputs['Subsurface Scale'].default_value = .02
+# la couche de détail de la finition « loupe » : taille du carreau (m), force du relief, de la couleur, de la rugosité (les mêmes réglages que outils/loupe.py)
+DETAIL = {'bois': (.040, .55, .55, .30), 'metal': (.045, .30, .18, .45), 'peau': (.050, .35, .16, .25), 'tissu': (.022, .90, .55, .20), 'pierre': (.070, .80, .50, .25), 'croute': (.030, .75, .45, .25), 'lisse': (.050, .12, .10, .22), 'papier': (.030, .45, .20, .15), 'plante': (.018, .55, .35, .25), 'poil': (.030, .85, .60, .20)}
+def detailler(objs):
+    """Branche la texture de détail (dossier details/) sur les matières « loupe », par le second dépliage."""
+    for o in objs:
+        if o.type != 'MESH' or len(o.data.uv_layers) < 2: continue
+        for m in o.data.materials:
+            if not m or not m.get('detail') or m.get('detail_fait'): continue
+            f = m['detail']; t, kn, kc, kr = DETAIL[f]; k = m.get('force', 1.0); T = m.node_tree; N, L = T.nodes, T.links; b = next(x for x in N if x.type == 'BSDF_PRINCIPLED'); m['detail_fait'] = 1; p = os.path.join(ICI, 'details', f + '.jpg')
+            if not os.path.exists(p): continue
+            u = N.new('ShaderNodeUVMap'); u.uv_map = o.data.uv_layers[1].name; e = N.new('ShaderNodeVectorMath'); e.operation = 'SCALE'; e.inputs['Scale'].default_value = 1 / t; L.new(u.outputs[0], e.inputs[0]); i = N.new('ShaderNodeTexImage'); i.image = bpy.data.images.load(p, check_existing=True); i.image.colorspace_settings.name = 'Non-Color'; L.new(e.outputs[0], i.inputs[0]); s = N.new('ShaderNodeSeparateColor'); L.new(i.outputs[0], s.inputs[0])
+            def calc(op, a, c, d=0.0):
+                x = N.new('ShaderNodeMath'); x.operation = op
+                for q, v in zip(x.inputs, (a, c, d)): L.new(v, q) if hasattr(v, 'is_output') else setattr(q, 'default_value', v)
+                return x.outputs[0]
+            def brancher(nom, faire):
+                q = b.inputs[nom]
+                if q.is_linked: v = q.links[0].from_socket; L.new(faire(v), q)
+            g = calc('MULTIPLY_ADD', s.outputs[2], 2 * kc * k, 1 - kc * k); c = N.new('ShaderNodeCombineColor'); [L.new(g, q) for q in c.inputs[:3]]; x = N.new('ShaderNodeMix'); x.data_type = 'RGBA'; x.blend_type = 'MULTIPLY'; x.inputs[0].default_value = 1; L.new(c.outputs[0], x.inputs[7]); brancher('Base Color', lambda v: (L.new(v, x.inputs[6]), x.outputs[2])[1])
+            brancher('Roughness', lambda v: calc('ADD', v, calc('MULTIPLY', calc('SUBTRACT', .5, s.outputs[2]), kr * k))); h = N.new('ShaderNodeBump'); h.inputs['Distance'].default_value = t * .012; h.inputs['Strength'].default_value = min(1, kn * k); L.new(s.outputs[2], h.inputs['Height']); brancher('Normal', lambda v: (L.new(v, h.inputs['Normal']), h.outputs[0])[1])
+            if m.get('peau'): b.inputs['Subsurface Weight'].default_value = .35 * m['peau']; b.inputs['Subsurface Radius'].default_value = (1, .35, .25); b.inputs['Subsurface Scale'].default_value = .012
 def _lire(nom):
     if nom in _lus: return _lus[nom]
     f = catalogue()[nom]; bpy.context.scene.render.fps = 25; avant, actes = set(bpy.data.objects), set(bpy.data.actions); p = os.path.join(ICI, f['fichier']); v2 = p.endswith('.blend')
@@ -34,9 +55,9 @@ def _lire(nom):
     else: bpy.ops.import_scene.gltf(filepath=p)
     ob = [o for o in bpy.data.objects if o not in avant]
     for o in [o for o in ob if o.name.startswith('Icosphere')]: ob.remove(o); bpy.data.objects.remove(o, do_unlink=True)      # la forme que l'importateur ajoute aux os
-    A = {a.name.split('.')[0]: a for a in bpy.data.actions if a not in actes}
+    detailler(ob); A = {a.name.split('.')[0]: a for a in bpy.data.actions if a not in actes}
     for a in A.values(): a.use_fake_user = True
-    if f['categorie'] == 'personnages' and f.get('source') != 'la-repet' and not v2: _peau({s.material for o in ob if o.type == 'MESH' for s in o.material_slots})
+    if f['categorie'] == 'personnages' and f.get('source') != 'la-repet' and f.get('finition') != 'loupe' and not v2: _peau({s.material for o in ob if o.type == 'MESH' for s in o.material_slots})
     c = bpy.data.collections.get('modèles') or bpy.data.collections.new('modèles')      # hors de la scène : seules les copies se voient
     for o in ob: [q.objects.unlink(o) for q in list(o.users_collection)]; c.objects.link(o)
     _lus[nom] = ob, A; return _lus[nom]

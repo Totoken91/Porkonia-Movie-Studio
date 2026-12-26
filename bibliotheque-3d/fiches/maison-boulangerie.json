@@ -1,0 +1,16 @@
+{
+ "nom": "maison-boulangerie",
+ "categorie": "maisons",
+ "fichier": "maisons/maison-boulangerie.glb",
+ "quoi": "maison de la place : boulangerie, store jaune, enduit clair",
+ "triangles": 499133,
+ "dimensions": [
+  6.228,
+  9.067,
+  10.937
+ ],
+ "octets": 21234592,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

@@ -1,1 +1,16 @@
-{"nom": "cheminee", "categorie": "decor", "fichier": "decor/cheminee.glb", "quoi": "cheminée de pierre, poutre en linteau, le feu dedans", "triangles": 24040, "dimensions": [1.96, 0.873, 2.105], "octets": 5054848, "actions": [], "source": "atelier", "lot": "pilote"}
+{
+ "nom": "cheminee",
+ "categorie": "decor",
+ "fichier": "decor/cheminee.glb",
+ "quoi": "cheminée de pierre, poutre en linteau, le feu dedans",
+ "triangles": 256389,
+ "dimensions": [
+  1.962,
+  0.881,
+  2.108
+ ],
+ "octets": 9406304,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}
