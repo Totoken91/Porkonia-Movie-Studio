@@ -1,0 +1,16 @@
+{
+ "nom": "chope-gres",
+ "categorie": "taverne",
+ "fichier": "taverne/chope-gres.glb",
+ "quoi": "chope de grès gris au sel, décor bleu de cobalt, bord ébréché (vide)",
+ "triangles": 288380,
+ "dimensions": [
+  0.21,
+  0.177,
+  0.227
+ ],
+ "octets": 10915484,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

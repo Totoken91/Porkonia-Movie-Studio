@@ -21,6 +21,31 @@ enseigne-taverne|Enseigne du Porc couronné|Enseigne
 bougeoir|Bougeoir d'étain|Bougeoir
 grill-a-saucisses|Gril à saucisses|Gril
 capsule-de-biere|Capsule géante|Capsule
+fut-perpetuel|Fût Perpétuel|Fût Perpétuel
+petite-table|Petite table pour un|Petite table
+chaise-paillee|Chaise paillée|Chaise
+chope-gres|Chope de grès|Chope de grès
+chope-gres-pleine|Chope de grès pleine|Pleine
+chope-gres-brune|Chope de grès brune|Brune
+bougie|Bougie|Bougie
+bougies-fondues|Bougies fondues|Bougies
+assiette-etain|Assiette d'étain|Assiette
+bol-de-soupe|Bol de soupe|Soupe
+chaudron-cremaillere|Chaudron à crémaillère|Chaudron
+poele-cuivre|Poêle de cuivre|Poêle
+tresse-ail|Tresse d'ail|Ail
+tresse-oignons|Tresse d'oignons|Oignons
+guirlande-houblon|Guirlande de houblon|Houblon
+tas-de-bois|Tas de bois|Bois
+balai-de-brindilles|Balai de brindilles|Balai
+seau-de-zinc|Seau de zinc|Seau
+tisonnier-et-pelle|Tisonnier et pelle|Tisonnier
+affiche-mille-chopes|Affiche des Mille Chopes|Affiche
+cadre-carte|Carte encadrée|Carte
+cadre-brassefort|Brassefort encadrée|Brassefort
+rideau-dentelle|Rideau de dentelle|Dentelle
+toile-araignee|Toile d'araignée|Toile
+cartes-et-mise|Partie de cartes|Cartes
 jambon|Jambon|Jambon
 chapelet-saucisses|Chapelet de saucisses|Saucisses
 saucisson|Saucisson|Saucisson
@@ -35,6 +60,13 @@ poutre|Poutre|Poutre
 aisselier|Aisselier|Aisselier
 poteau|Poteau|Poteau
 cheminee|Cheminée|Cheminée
+mur-moellons|Mur de moellons|Moellons
+mur-alcove|Mur à alcôve|Alcôve
+dalles-taverne|Dalles usées|Dalles
+dalles-biere|Dalles et bière renversée|Bière au sol
+plafond-solives|Plafond à solives|Plafond
+estrade|Estrade|Estrade
+poteau-mille-chopes|Poteau des Mille Chopes|Poteau à chopes
 reverbere-neige|Réverbère sous la neige|Réverbère
 lampadaire-douzi|Lampadaire de Douzi City|Lampadaire
 candelabre|Candélabre|Candélabre
@@ -123,7 +155,7 @@ ministere-du-porc|Ministère du Porc|Ministère
 senat-des-taverniers|Sénat des Taverniers|Sénat
 halles|Les Halles|Halles'''.split('\n'): a, b, c = l.split('|'); T[a] = (b, c)
 PLACE = {n for n in T if n.startswith(('halle-', 'paves-', 'bordure'))} | {'maison-des-commerces', 'maison-cremerie', 'maison-cafe', 'maison-mercerie', 'maison-tabac', 'maison-volets-bruns', 'maison-volets-sauge', 'maison-volets-bleus', 'maison-longue'}      # la place, deuxième dessin
-GROUPES = (('Taverne', ('taverne', 'charcuterie', 'decor')), ('Marché', ('marche', 'grec', 'halle')), ('Village', ('maisons', 'eau', 'sol', 'vegetation')), ('Rue', ('rue', 'scene')), ('Véhicules', ('vehicules',)), ('Monuments', ('monuments', 'batiments')))
+GROUPES = (('Taverne', ('taverne',)), ('Murs et sols', ('decor',)), ('Charcuterie', ('charcuterie',)), ('Marché', ('marche', 'grec', 'halle')), ('Village', ('maisons', 'eau', 'sol', 'vegetation')), ('Rue', ('rue', 'scene')), ('Véhicules', ('vehicules',)), ('Monuments', ('monuments', 'batiments')))
 NOMMES = {'tonneau-en-perce': [('Marque au pochoir', 0, -.42, .42, .42, 0, 4), ('Robinet', 0, -.47, .17, .26, 30, 12), ('Cercle rouillé', -.02, -.26, .64, .26, 15, 42)], 'lanterne': [('Bougie', 0, 0, .15, .17, 0, 12), ('Fer martelé', .03, -.05, .25, .11, 25, 28)],
     'grec-au-porc': [('Garniture', .01, .005, .155, .24, 14, 46), ('Pain grillé', 0, -.035, .115, .15, 6, 16), ('Papier', .03, -.05, .04, .13, -25, 14)], 'cagette-tomates': [('Une tomate', .05, -.03, .19, .17, 20, 34), ('Agrafes', .21, -.17, .07, .15, 20, 8)], 'tabouret': [('Assise', .03, -.04, .345, .17, 20, 38), ('Pied tourné', -.025, -.10, .14, .24, 15, 6)]}
 def points(glb):
@@ -168,8 +200,8 @@ for j in glob.glob(D + '/fiches/*.json'):
     if os.path.exists(P + f'avant/{n}.glb'): e['poidsAvant'] = os.path.getsize(P + f'avant/{n}.glb')
     L.append(e)
 L.sort(key=lambda e: ordre.index(e['nom']))
-# cinq pages, qui se renvoient l'une à l'autre
-PAGES = {'objets': ('Taverne', 'Rue'), 'place': ('Place',), 'arpagnon': ('Marché',), 'village': ('Village',), 'monuments': ('Véhicules', 'Monuments')}; adr = json.load(open(P + 'adresses.json')) if os.path.exists(P + 'adresses.json') else {}
+# six pages, qui se renvoient l'une à l'autre
+PAGES = {'objets': ('Murs et sols', 'Charcuterie', 'Rue'), 'taverne': ('Taverne',), 'place': ('Place',), 'arpagnon': ('Marché',), 'village': ('Village',), 'monuments': ('Véhicules', 'Monuments')}; adr = json.load(open(P + 'adresses.json')) if os.path.exists(P + 'adresses.json') else {}
 for k, G in PAGES.items():
     l = [e for e in L if e['groupe'] in G]; q = f'{P}../page-{k}/'; os.makedirs(q, exist_ok=True); json.dump(l, open(q + 'liste.json', 'w'), ensure_ascii=False)
     json.dump([dict(groupe=g, url=adr.get(x, '')) for x in PAGES if x != k for g in PAGES[x]], open(q + 'ailleurs.json', 'w'), ensure_ascii=False)

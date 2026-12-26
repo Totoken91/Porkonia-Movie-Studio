@@ -1,0 +1,16 @@
+{
+ "nom": "petite-table",
+ "categorie": "taverne",
+ "fichier": "taverne/petite-table.glb",
+ "quoi": "petite table pour une seule personne, celle du Cochon Pensif",
+ "triangles": 155213,
+ "dimensions": [
+  0.632,
+  0.559,
+  0.613
+ ],
+ "octets": 6339608,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

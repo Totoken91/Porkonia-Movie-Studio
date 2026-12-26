@@ -2,14 +2,14 @@
  "nom": "cheminee",
  "categorie": "decor",
  "fichier": "decor/cheminee.glb",
- "quoi": "cheminée de pierre, poutre en linteau, le feu dedans",
- "triangles": 256389,
+ "quoi": "grande cheminée de taverne : jambages de pierre, manteau tordu, hotte de brique enfumée jusqu’au plafond (2,60 m), le feu dedans",
+ "triangles": 670369,
  "dimensions": [
-  1.962,
-  0.881,
-  2.108
+  1.988,
+  0.894,
+  2.6
  ],
- "octets": 9406304,
+ "octets": 21994188,
  "actions": [],
  "source": "atelier",
  "finition": "loupe"

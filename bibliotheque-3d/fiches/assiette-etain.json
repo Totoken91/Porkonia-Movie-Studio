@@ -1,0 +1,16 @@
+{
+ "nom": "assiette-etain",
+ "categorie": "taverne",
+ "fichier": "taverne/assiette-etain.glb",
+ "quoi": "assiette d'étain cabossée, bord mouluré",
+ "triangles": 84480,
+ "dimensions": [
+  0.242,
+  0.244,
+  0.028
+ ],
+ "octets": 2809232,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

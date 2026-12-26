@@ -1,0 +1,16 @@
+{
+ "nom": "dalles-taverne",
+ "categorie": "decor",
+ "fichier": "decor/dalles-taverne.glb",
+ "quoi": "sol de grandes dalles usées, joints de terre (module de 2 m x 2 m, se raccorde sur les quatre côtés)",
+ "triangles": 401376,
+ "dimensions": [
+  2.0,
+  2.0,
+  0.068
+ ],
+ "octets": 13998084,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

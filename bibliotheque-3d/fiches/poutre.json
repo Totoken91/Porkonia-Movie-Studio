@@ -2,14 +2,14 @@
  "nom": "poutre",
  "categorie": "decor",
  "fichier": "decor/poutre.glb",
- "quoi": "poutre de plafond (4 m)",
- "triangles": 60000,
+ "quoi": "vieille poutre de plafond tordue, équarrie à la hache, fendue (4 m)",
+ "triangles": 158100,
  "dimensions": [
-  4.005,
-  0.21,
-  0.23
+  4.006,
+  0.251,
+  0.261
  ],
- "octets": 1898276,
+ "octets": 5383344,
  "actions": [],
  "source": "atelier",
  "finition": "loupe"

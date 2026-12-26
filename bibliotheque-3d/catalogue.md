@@ -1,4 +1,4 @@
-# Catalogue : 218 modèles
+# Catalogue : 250 modèles
 
 Fait par `outils/catalogue.py`. Le nom est celui à donner à `charger.poser`.
 
@@ -87,30 +87,55 @@ Fait par `outils/catalogue.py`. Le nom est celui à donner à `charger.poser`.
 | `porc-de-marche-chrome` | le porc de marche de la Grande Parade, modèle figé | 1,24 × 2,71 × 1,75 | 13 994 | marche |
 | `porc-de-marche-or` | le porc de marche de la Grande Parade, modèle figé | 1,24 × 2,71 × 1,75 | 13 994 | marche |
 
-## Taverne (20)
+## Taverne (45)
 
 | Nom | Quoi | Taille (m) | Triangles | Actions |
 |---|---|---|---|---|
+| `affiche-mille-chopes` | affiche « Nuit des Mille Chopes », papier piqué, un coin qui rebique (dos au mur) | 0,40 × 0,06 × 0,57 | 49 800 |  |
 | `ardoise` | ardoise du jour, cadre de bois | 0,49 × 0,06 × 0,69 | 188 494 |  |
-| `banc` | banc de taverne, assise patinée | 1,24 × 0,26 × 0,36 | 236 987 |  |
+| `assiette-etain` | assiette d'étain cabossée, bord mouluré | 0,24 × 0,24 × 0,03 | 84 480 |  |
+| `balai-de-brindilles` | balai de brindilles liées à la corde, manche de travers | 0,31 × 0,20 × 1,32 | 83 176 |  |
+| `banc` | banc de taverne, assise creusée par l'usage, pieds écartés | 1,25 × 0,28 × 0,38 | 94 192 |  |
+| `bol-de-soupe` | bol de terre vernissée, soupe épaisse, cuillère d'étain | 0,26 × 0,20 × 0,11 | 174 364 |  |
 | `bougeoir` | bougeoir d'étain, bougie qui coule | 0,14 × 0,11 × 0,26 | 33 526 |  |
+| `bougie` | bougie de suif allumée, coulures épaisses, sa flaque de cire | 0,10 × 0,09 × 0,20 | 56 625 |  |
+| `bougies-fondues` | trois bougies qui se sont fondues ensemble, allumées | 0,17 × 0,16 × 0,22 | 176 466 |  |
 | `bouteille-ambree` | bouteille de Douzi Ambrée, verre brun | 0,07 × 0,07 × 0,25 | 35 158 |  |
 | `bouteille-eau-de-vie` | bouteille d'eau-de-vie de mirabelle | 0,07 × 0,07 × 0,25 | 33 238 |  |
+| `cadre-brassefort` | gravure de la forteresse de Brassefort sous cadre de bois (dos au mur) | 0,43 × 0,03 × 0,31 | 36 419 |  |
+| `cadre-carte` | vieille carte de Porkonia sous cadre de bois (dos au mur) | 0,63 × 0,03 × 0,43 | 50 412 |  |
 | `capsule-de-biere` | la capsule géante de Douzi Ambrée, vingt et une dents, imprimée et un peu cabossée | 7,13 × 7,15 × 1,82 | 87 600 |  |
+| `cartes-et-mise` | partie de cartes abandonnée : neuf cartes, sept pièces de mise | 0,30 × 0,21 × 0,02 | 54 445 |  |
+| `chaise-paillee` | chaise de campagne à assise de paille tressée | 0,38 × 0,42 × 0,85 | 111 583 |  |
+| `chaudron-cremaillere` | chaudron de fonte plein de potée, pendu à sa chaîne (accroche en haut) | 0,39 × 0,36 × 1,05 | 234 807 |  |
 | `chope-douzi-entamee` | la Douzi Ambrée, entamée | 0,16 × 0,12 × 0,17 | 26 000 |  |
 | `chope-douzi-pleine` | la Douzi Ambrée, pleine, la mousse qui déborde | 0,16 × 0,12 × 0,20 | 26 000 |  |
 | `chope-douzi-vide` | la chope vide | 0,15 × 0,10 × 0,17 | 16 000 |  |
+| `chope-gres` | chope de grès gris au sel, décor bleu de cobalt, bord ébréché (vide) | 0,21 × 0,18 × 0,23 | 288 380 |  |
+| `chope-gres-brune` | chope de grès brun, frise tracée au noir (vide) | 0,21 × 0,18 × 0,23 | 288 407 |  |
+| `chope-gres-pleine` | chope de grès à décor bleu, pleine, la mousse qui déborde | 0,21 × 0,18 × 0,26 | 189 455 |  |
 | `comptoir` | comptoir à panneaux, plateau épais et barre de pied en laiton (modules de 2,40 m) | 2,42 × 0,65 × 0,80 | 330 055 |  |
 | `enseigne-taverne` | enseigne pendue à sa potence de fer forgé, le porc de marche en or | 0,05 × 0,84 × 0,71 | 293 218 |  |
 | `etagere` | étagère murale à deux planches, consoles de fer forgé | 1,20 × 0,18 × 0,54 | 208 625 |  |
+| `fut-perpetuel` | le Fût Perpétuel couché sur ses chantiers : cochon couronné au fer, robinet, étiquette | 0,85 × 0,87 × 1,01 | 395 159 |  |
 | `grill-a-saucisses` | le grill du Bal : cuve de tôle, braises sous la grille, cinq saucisses marquées au feu | 1,76 × 0,86 × 0,89 | 405 228 |  |
+| `guirlande-houblon` | guirlande de houblon sec, 1,20 m, à courir le long d’une poutre (accroche en haut) | 1,23 × 0,14 × 0,16 | 253 802 |  |
 | `horloge-coucou` | horloge à coucou : c'est un porc doré qui sort | 0,38 × 0,23 × 0,92 | 299 079 |  |
 | `lanterne` | lanterne de fer forgé martelé, vitres soufflées, bougie qui coule | 0,14 × 0,14 × 0,37 | 206 829 |  |
-| `table-taverne` | table de taverne en chêne, tréteaux chevillés | 1,45 × 0,70 × 0,63 | 348 813 |  |
+| `petite-table` | petite table pour une seule personne, celle du Cochon Pensif | 0,63 × 0,56 × 0,61 | 155 213 |  |
+| `poele-cuivre` | poêle de cuivre patinée à queue de fer, pendue à son clou (dos au mur) | 0,22 × 0,06 × 0,46 | 82 333 |  |
+| `rideau-dentelle` | paire de rideaux de dentelle jaunie sur leur tringle de laiton (dos au mur) | 1,01 × 0,06 × 0,49 | 79 260 |  |
+| `seau-de-zinc` | seau de zinc cabossé, un fond de bière | 0,27 × 0,24 × 0,29 | 97 103 |  |
+| `table-taverne` | table de taverne en vieilles planches grasses, tréteaux chevillés, ronds de chope et coups de couteau | 1,42 × 0,70 × 0,64 | 241 159 |  |
 | `tabouret` | tabouret à trois pieds tournés, assise creusée par des années de service | 0,35 × 0,35 × 0,35 | 171 056 |  |
+| `tas-de-bois` | tas de bûches, moitié rondins sous écorce, moitié quartiers fendus | 0,78 × 0,54 × 0,54 | 420 021 |  |
 | `tireuse` | tireuse à bière en laiton, trois becs, poignées de porcelaine et porc doré | 0,49 × 0,31 × 0,59 | 140 785 |  |
+| `tisonnier-et-pelle` | tisonnier et pelle à cendres en fer forgé, contre un mur (dos au mur) | 0,28 × 0,22 × 1,04 | 34 780 |  |
+| `toile-araignee` | toile d'araignée d'angle, à glisser dans un coin de poutre (accroche en haut à gauche) | 0,44 × 0,07 × 0,42 | 32 916 |  |
 | `tonneau` | tonneau debout : vingt douves sculptées, cercles de fer rivetés, fond au pochoir « DOUZI AMBRÉE » | 0,57 × 0,58 × 0,74 | 244 424 |  |
 | `tonneau-en-perce` | tonneau de Douzi Ambrée couché sur son chantier, douves de chêne, cercles rivetés, robinet de laiton | 0,61 × 0,89 × 0,69 | 319 910 |  |
+| `tresse-ail` | tresse d'ail violet, treize têtes (accroche en haut) | 0,14 × 0,13 × 0,59 | 206 695 |  |
+| `tresse-oignons` | tresse d'oignons dorés, dix têtes (accroche en haut) | 0,16 × 0,16 × 0,48 | 161 202 |  |
 
 ## Charcuterie et table (7)
 
@@ -124,17 +149,24 @@ Fait par `outils/catalogue.py`. Le nom est celui à donner à `charger.poser`.
 | `planche-charcuterie` | planche d'olivier garnie : saucisson, jambon, cornichons, moutarde, couteau | 0,58 × 0,24 × 0,08 | 179 086 |  |
 | `saucisson` | saucisson sec, fleur blanche et filet de ficelle | 0,30 × 0,06 × 0,06 | 22 772 |  |
 
-## Éléments de décor (7)
+## Éléments de décor (14)
 
 | Nom | Quoi | Taille (m) | Triangles | Actions |
 |---|---|---|---|---|
-| `aisselier` | l'équerre de bois courbe entre un mur et une poutre | 0,52 × 0,12 × 0,60 | 61 824 |  |
-| `cheminee` | cheminée de pierre, poutre en linteau, le feu dedans | 1,96 × 0,88 × 2,11 | 256 389 |  |
-| `fenetre` | fenêtre à petits carreaux de verre soufflé, cadre de chêne (1,00 x 1,20 m) | 1,10 × 0,19 × 1,23 | 325 251 |  |
-| `mur-colombage` | pan de mur : colombage, chaux, lambris (module de 2 m x 2,60 m) | 2,01 × 0,13 × 2,61 | 291 939 |  |
-| `plancher` | plancher de larges lames cloutées (module de 2 m x 2 m) ; retourné, il sert de plafond | 2,00 × 2,00 × 0,04 | 395 325 |  |
-| `poteau` | poteau de bois chanfreiné sur son dé de pierre (2,50 m) | 0,34 × 0,36 × 2,50 | 179 954 |  |
-| `poutre` | poutre de plafond (4 m) | 4,00 × 0,21 × 0,23 | 60 000 |  |
+| `aisselier` | l'équerre de vieux bois courbe entre un mur et une poutre | 0,53 × 0,14 × 0,61 | 42 872 |  |
+| `cheminee` | grande cheminée de taverne : jambages de pierre, manteau tordu, hotte de brique enfumée jusqu’au plafond (2,60 m), le feu dedans | 1,99 × 0,89 × 2,60 | 670 369 |  |
+| `dalles-biere` | les mêmes dalles, avec la bière renversée (se raccorde aux dalles-taverne) | 2,00 × 2,00 × 0,07 | 401 376 |  |
+| `dalles-taverne` | sol de grandes dalles usées, joints de terre (module de 2 m x 2 m, se raccorde sur les quatre côtés) | 2,00 × 2,00 × 0,07 | 401 376 |  |
+| `estrade` | estrade basse de planches clouées, une rustine de tôle (2,40 m x 1,20 m) | 2,44 × 1,26 × 0,20 | 361 470 |  |
+| `fenetre` | petite fenêtre de taverne : bois taillé à la main, douze carreaux de verre soufflé, deux culs-de-bouteille (1,00 x 1,20 m) | 1,10 × 0,20 × 1,24 | 416 730 |  |
+| `mur-alcove` | le même mur de moellons, percé d’une alcôve voûtée à claveaux (module de 2 m x 2,60 m, 0,90 m de profondeur derrière le mur) ; le Fût Perpétuel y loge | 2,00 × 1,04 × 2,61 | 567 943 |  |
+| `mur-colombage` | pan de mur : vieux colombage tordu, torchis crevé jusqu’au clayonnage, soubassement de pierre (module de 2 m x 2,60 m) | 2,01 × 0,16 × 2,61 | 491 516 |  |
+| `mur-moellons` | pan de mur en moellons, l'enduit de chaux qui tombe par plaques (module de 2 m x 2,60 m) | 2,00 × 0,11 × 2,60 | 520 544 |  |
+| `plafond-solives` | plafond bas : solives équarries sous planches enfumées (module de 2 m x 2 m, dessus à z = 0) | 2,01 × 2,01 × 0,18 | 412 144 |  |
+| `plancher` | vieux plancher de larges lames clouées, usé au passage (module de 2 m x 2 m) ; retourné, il sert de plafond | 2,00 × 2,00 × 0,05 | 405 900 |  |
+| `poteau` | poteau de vieux bois taillé à la hache sur son dé de pierre, collier de fer et crochet (2,50 m) | 0,38 × 0,37 × 2,50 | 143 197 |  |
+| `poteau-mille-chopes` | le même poteau, avec les comptes à la craie de la Nuit des Mille Chopes | 0,38 × 0,38 × 2,50 | 143 469 |  |
+| `poutre` | vieille poutre de plafond tordue, équarrie à la hache, fendue (4 m) | 4,01 × 0,25 × 0,26 | 158 100 |  |
 
 ## Bâtiments (5)
 

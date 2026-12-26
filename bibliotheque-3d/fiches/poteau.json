@@ -2,14 +2,14 @@
  "nom": "poteau",
  "categorie": "decor",
  "fichier": "decor/poteau.glb",
- "quoi": "poteau de bois chanfreiné sur son dé de pierre (2,50 m)",
- "triangles": 179954,
+ "quoi": "poteau de vieux bois taillé à la hache sur son dé de pierre, collier de fer et crochet (2,50 m)",
+ "triangles": 143197,
  "dimensions": [
-  0.345,
-  0.365,
-  2.504
+  0.384,
+  0.373,
+  2.503
  ],
- "octets": 6058412,
+ "octets": 5545804,
  "actions": [],
  "source": "atelier",
  "finition": "loupe"

@@ -1,0 +1,16 @@
+{
+ "nom": "rideau-dentelle",
+ "categorie": "taverne",
+ "fichier": "taverne/rideau-dentelle.glb",
+ "quoi": "paire de rideaux de dentelle jaunie sur leur tringle de laiton (dos au mur)",
+ "triangles": 79260,
+ "dimensions": [
+  1.006,
+  0.062,
+  0.492
+ ],
+ "octets": 1651424,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

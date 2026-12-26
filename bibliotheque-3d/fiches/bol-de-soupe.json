@@ -1,0 +1,16 @@
+{
+ "nom": "bol-de-soupe",
+ "categorie": "taverne",
+ "fichier": "taverne/bol-de-soupe.glb",
+ "quoi": "bol de terre vernissée, soupe épaisse, cuillère d'étain",
+ "triangles": 174364,
+ "dimensions": [
+  0.262,
+  0.201,
+  0.107
+ ],
+ "octets": 8860244,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

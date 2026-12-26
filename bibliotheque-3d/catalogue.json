@@ -249,14 +249,14 @@
 "nom": "aisselier",
 "categorie": "decor",
 "fichier": "decor/aisselier.glb",
-"quoi": "l'équerre de bois courbe entre un mur et une poutre",
-"triangles": 61824,
+"quoi": "l'équerre de vieux bois courbe entre un mur et une poutre",
+"triangles": 42872,
 "dimensions": [
-0.521,
-0.125,
-0.602
+0.528,
+0.145,
+0.608
 ],
-"octets": 2872868,
+"octets": 2252944,
 "actions": [],
 "source": "atelier",
 "finition": "loupe"
@@ -265,14 +265,62 @@
 "nom": "cheminee",
 "categorie": "decor",
 "fichier": "decor/cheminee.glb",
-"quoi": "cheminée de pierre, poutre en linteau, le feu dedans",
-"triangles": 256389,
+"quoi": "grande cheminée de taverne : jambages de pierre, manteau tordu, hotte de brique enfumée jusqu’au plafond (2,60 m), le feu dedans",
+"triangles": 670369,
 "dimensions": [
-1.962,
-0.881,
-2.108
+1.988,
+0.894,
+2.6
 ],
-"octets": 9406304,
+"octets": 21994188,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "dalles-biere",
+"categorie": "decor",
+"fichier": "decor/dalles-biere.glb",
+"quoi": "les mêmes dalles, avec la bière renversée (se raccorde aux dalles-taverne)",
+"triangles": 401376,
+"dimensions": [
+2.0,
+2.0,
+0.068
+],
+"octets": 14951024,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "dalles-taverne",
+"categorie": "decor",
+"fichier": "decor/dalles-taverne.glb",
+"quoi": "sol de grandes dalles usées, joints de terre (module de 2 m x 2 m, se raccorde sur les quatre côtés)",
+"triangles": 401376,
+"dimensions": [
+2.0,
+2.0,
+0.068
+],
+"octets": 13998084,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "estrade",
+"categorie": "decor",
+"fichier": "decor/estrade.glb",
+"quoi": "estrade basse de planches clouées, une rustine de tôle (2,40 m x 1,20 m)",
+"triangles": 361470,
+"dimensions": [
+2.445,
+1.257,
+0.199
+],
+"octets": 11882580,
 "actions": [],
 "source": "atelier",
 "finition": "loupe"
@@ -281,14 +329,30 @@
 "nom": "fenetre",
 "categorie": "decor",
 "fichier": "decor/fenetre.glb",
-"quoi": "fenêtre à petits carreaux de verre soufflé, cadre de chêne (1,00 x 1,20 m)",
-"triangles": 325251,
+"quoi": "petite fenêtre de taverne : bois taillé à la main, douze carreaux de verre soufflé, deux culs-de-bouteille (1,00 x 1,20 m)",
+"triangles": 416730,
 "dimensions": [
-1.102,
-0.19,
-1.233
+1.105,
+0.2,
+1.243
 ],
-"octets": 12177036,
+"octets": 11956924,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "mur-alcove",
+"categorie": "decor",
+"fichier": "decor/mur-alcove.glb",
+"quoi": "le même mur de moellons, percé d’une alcôve voûtée à claveaux (module de 2 m x 2,60 m, 0,90 m de profondeur derrière le mur) ; le Fût Perpétuel y loge",
+"triangles": 567943,
+"dimensions": [
+2.0,
+1.037,
+2.607
+],
+"octets": 20420152,
 "actions": [],
 "source": "atelier",
 "finition": "loupe"
@@ -297,14 +361,46 @@
 "nom": "mur-colombage",
 "categorie": "decor",
 "fichier": "decor/mur-colombage.glb",
-"quoi": "pan de mur : colombage, chaux, lambris (module de 2 m x 2,60 m)",
-"triangles": 291939,
+"quoi": "pan de mur : vieux colombage tordu, torchis crevé jusqu’au clayonnage, soubassement de pierre (module de 2 m x 2,60 m)",
+"triangles": 491516,
 "dimensions": [
-2.013,
-0.132,
-2.607
+2.007,
+0.161,
+2.611
 ],
-"octets": 11246768,
+"octets": 17015160,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "mur-moellons",
+"categorie": "decor",
+"fichier": "decor/mur-moellons.glb",
+"quoi": "pan de mur en moellons, l'enduit de chaux qui tombe par plaques (module de 2 m x 2,60 m)",
+"triangles": 520544,
+"dimensions": [
+2.0,
+0.113,
+2.6
+],
+"octets": 18893684,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "plafond-solives",
+"categorie": "decor",
+"fichier": "decor/plafond-solives.glb",
+"quoi": "plafond bas : solives équarries sous planches enfumées (module de 2 m x 2 m, dessus à z = 0)",
+"triangles": 412144,
+"dimensions": [
+2.006,
+2.006,
+0.182
+],
+"octets": 13634224,
 "actions": [],
 "source": "atelier",
 "finition": "loupe"
@@ -313,14 +409,14 @@
 "nom": "plancher",
 "categorie": "decor",
 "fichier": "decor/plancher.glb",
-"quoi": "plancher de larges lames cloutées (module de 2 m x 2 m) ; retourné, il sert de plafond",
-"triangles": 395325,
+"quoi": "vieux plancher de larges lames clouées, usé au passage (module de 2 m x 2 m) ; retourné, il sert de plafond",
+"triangles": 405900,
 "dimensions": [
-2.001,
-2.002,
-0.037
+2.003,
+1.997,
+0.046
 ],
-"octets": 14303340,
+"octets": 14186312,
 "actions": [],
 "source": "atelier",
 "finition": "loupe"
@@ -329,14 +425,30 @@
 "nom": "poteau",
 "categorie": "decor",
 "fichier": "decor/poteau.glb",
-"quoi": "poteau de bois chanfreiné sur son dé de pierre (2,50 m)",
-"triangles": 179954,
+"quoi": "poteau de vieux bois taillé à la hache sur son dé de pierre, collier de fer et crochet (2,50 m)",
+"triangles": 143197,
 "dimensions": [
-0.345,
-0.365,
-2.504
+0.384,
+0.373,
+2.503
 ],
-"octets": 6058412,
+"octets": 5545804,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "poteau-mille-chopes",
+"categorie": "decor",
+"fichier": "decor/poteau-mille-chopes.glb",
+"quoi": "le même poteau, avec les comptes à la craie de la Nuit des Mille Chopes",
+"triangles": 143469,
+"dimensions": [
+0.378,
+0.377,
+2.503
+],
+"octets": 4903416,
 "actions": [],
 "source": "atelier",
 "finition": "loupe"
@@ -345,14 +457,14 @@
 "nom": "poutre",
 "categorie": "decor",
 "fichier": "decor/poutre.glb",
-"quoi": "poutre de plafond (4 m)",
-"triangles": 60000,
+"quoi": "vieille poutre de plafond tordue, équarrie à la hache, fendue (4 m)",
+"triangles": 158100,
 "dimensions": [
-4.005,
-0.21,
-0.23
+4.006,
+0.251,
+0.261
 ],
-"octets": 1898276,
+"octets": 5383344,
 "actions": [],
 "source": "atelier",
 "finition": "loupe"
@@ -4473,6 +4585,22 @@
 "finition": "loupe"
 },
 {
+"nom": "affiche-mille-chopes",
+"categorie": "taverne",
+"fichier": "taverne/affiche-mille-chopes.glb",
+"quoi": "affiche « Nuit des Mille Chopes », papier piqué, un coin qui rebique (dos au mur)",
+"triangles": 49800,
+"dimensions": [
+0.4,
+0.056,
+0.57
+],
+"octets": 1754800,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
 "nom": "ardoise",
 "categorie": "taverne",
 "fichier": "taverne/ardoise.glb",
@@ -4489,17 +4617,65 @@
 "finition": "loupe"
 },
 {
+"nom": "assiette-etain",
+"categorie": "taverne",
+"fichier": "taverne/assiette-etain.glb",
+"quoi": "assiette d'étain cabossée, bord mouluré",
+"triangles": 84480,
+"dimensions": [
+0.242,
+0.244,
+0.028
+],
+"octets": 2809232,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "balai-de-brindilles",
+"categorie": "taverne",
+"fichier": "taverne/balai-de-brindilles.glb",
+"quoi": "balai de brindilles liées à la corde, manche de travers",
+"triangles": 83176,
+"dimensions": [
+0.308,
+0.202,
+1.321
+],
+"octets": 6207320,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
 "nom": "banc",
 "categorie": "taverne",
 "fichier": "taverne/banc.glb",
-"quoi": "banc de taverne, assise patinée",
-"triangles": 236987,
+"quoi": "banc de taverne, assise creusée par l'usage, pieds écartés",
+"triangles": 94192,
 "dimensions": [
-1.243,
-0.262,
-0.359
+1.245,
+0.285,
+0.377
 ],
-"octets": 9298672,
+"octets": 3336736,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "bol-de-soupe",
+"categorie": "taverne",
+"fichier": "taverne/bol-de-soupe.glb",
+"quoi": "bol de terre vernissée, soupe épaisse, cuillère d'étain",
+"triangles": 174364,
+"dimensions": [
+0.262,
+0.201,
+0.107
+],
+"octets": 8860244,
 "actions": [],
 "source": "atelier",
 "finition": "loupe"
@@ -4516,6 +4692,38 @@
 0.261
 ],
 "octets": 1328292,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "bougie",
+"categorie": "taverne",
+"fichier": "taverne/bougie.glb",
+"quoi": "bougie de suif allumée, coulures épaisses, sa flaque de cire",
+"triangles": 56625,
+"dimensions": [
+0.103,
+0.091,
+0.198
+],
+"octets": 1708884,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "bougies-fondues",
+"categorie": "taverne",
+"fichier": "taverne/bougies-fondues.glb",
+"quoi": "trois bougies qui se sont fondues ensemble, allumées",
+"triangles": 176466,
+"dimensions": [
+0.175,
+0.164,
+0.216
+],
+"octets": 6150408,
 "actions": [],
 "source": "atelier",
 "finition": "loupe"
@@ -4553,6 +4761,38 @@
 "finition": "loupe"
 },
 {
+"nom": "cadre-brassefort",
+"categorie": "taverne",
+"fichier": "taverne/cadre-brassefort.glb",
+"quoi": "gravure de la forteresse de Brassefort sous cadre de bois (dos au mur)",
+"triangles": 36419,
+"dimensions": [
+0.431,
+0.033,
+0.311
+],
+"octets": 2408592,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "cadre-carte",
+"categorie": "taverne",
+"fichier": "taverne/cadre-carte.glb",
+"quoi": "vieille carte de Porkonia sous cadre de bois (dos au mur)",
+"triangles": 50412,
+"dimensions": [
+0.631,
+0.033,
+0.428
+],
+"octets": 2697760,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
 "nom": "capsule-de-biere",
 "categorie": "taverne",
 "fichier": "taverne/capsule-de-biere.glb",
@@ -4564,6 +4804,54 @@
 1.819
 ],
 "octets": 3963916,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "cartes-et-mise",
+"categorie": "taverne",
+"fichier": "taverne/cartes-et-mise.glb",
+"quoi": "partie de cartes abandonnée : neuf cartes, sept pièces de mise",
+"triangles": 54445,
+"dimensions": [
+0.303,
+0.206,
+0.017
+],
+"octets": 1688064,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "chaise-paillee",
+"categorie": "taverne",
+"fichier": "taverne/chaise-paillee.glb",
+"quoi": "chaise de campagne à assise de paille tressée",
+"triangles": 111583,
+"dimensions": [
+0.381,
+0.418,
+0.846
+],
+"octets": 6377292,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "chaudron-cremaillere",
+"categorie": "taverne",
+"fichier": "taverne/chaudron-cremaillere.glb",
+"quoi": "chaudron de fonte plein de potée, pendu à sa chaîne (accroche en haut)",
+"triangles": 234807,
+"dimensions": [
+0.391,
+0.364,
+1.053
+],
+"octets": 11581832,
 "actions": [],
 "source": "atelier",
 "finition": "loupe"
@@ -4617,6 +4905,54 @@
 "note": "taille réelle 16,5 cm ; échelle 1,5 à 2,4 près d'un citoyen"
 },
 {
+"nom": "chope-gres",
+"categorie": "taverne",
+"fichier": "taverne/chope-gres.glb",
+"quoi": "chope de grès gris au sel, décor bleu de cobalt, bord ébréché (vide)",
+"triangles": 288380,
+"dimensions": [
+0.21,
+0.177,
+0.227
+],
+"octets": 10915484,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "chope-gres-brune",
+"categorie": "taverne",
+"fichier": "taverne/chope-gres-brune.glb",
+"quoi": "chope de grès brun, frise tracée au noir (vide)",
+"triangles": 288407,
+"dimensions": [
+0.21,
+0.177,
+0.227
+],
+"octets": 9985632,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "chope-gres-pleine",
+"categorie": "taverne",
+"fichier": "taverne/chope-gres-pleine.glb",
+"quoi": "chope de grès à décor bleu, pleine, la mousse qui déborde",
+"triangles": 189455,
+"dimensions": [
+0.21,
+0.178,
+0.262
+],
+"octets": 7631032,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
 "nom": "comptoir",
 "categorie": "taverne",
 "fichier": "taverne/comptoir.glb",
@@ -4665,6 +5001,22 @@
 "finition": "loupe"
 },
 {
+"nom": "fut-perpetuel",
+"categorie": "taverne",
+"fichier": "taverne/fut-perpetuel.glb",
+"quoi": "le Fût Perpétuel couché sur ses chantiers : cochon couronné au fer, robinet, étiquette",
+"triangles": 395159,
+"dimensions": [
+0.848,
+0.869,
+1.014
+],
+"octets": 14883624,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
 "nom": "grill-a-saucisses",
 "categorie": "taverne",
 "fichier": "taverne/grill-a-saucisses.glb",
@@ -4676,6 +5028,22 @@
 0.893
 ],
 "octets": 17355916,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "guirlande-houblon",
+"categorie": "taverne",
+"fichier": "taverne/guirlande-houblon.glb",
+"quoi": "guirlande de houblon sec, 1,20 m, à courir le long d’une poutre (accroche en haut)",
+"triangles": 253802,
+"dimensions": [
+1.227,
+0.142,
+0.16
+],
+"octets": 14764876,
 "actions": [],
 "source": "atelier",
 "finition": "loupe"
@@ -4713,17 +5081,81 @@
 "finition": "loupe"
 },
 {
+"nom": "petite-table",
+"categorie": "taverne",
+"fichier": "taverne/petite-table.glb",
+"quoi": "petite table pour une seule personne, celle du Cochon Pensif",
+"triangles": 155213,
+"dimensions": [
+0.632,
+0.559,
+0.613
+],
+"octets": 6339608,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "poele-cuivre",
+"categorie": "taverne",
+"fichier": "taverne/poele-cuivre.glb",
+"quoi": "poêle de cuivre patinée à queue de fer, pendue à son clou (dos au mur)",
+"triangles": 82333,
+"dimensions": [
+0.22,
+0.057,
+0.458
+],
+"octets": 2538432,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "rideau-dentelle",
+"categorie": "taverne",
+"fichier": "taverne/rideau-dentelle.glb",
+"quoi": "paire de rideaux de dentelle jaunie sur leur tringle de laiton (dos au mur)",
+"triangles": 79260,
+"dimensions": [
+1.006,
+0.062,
+0.492
+],
+"octets": 1651424,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "seau-de-zinc",
+"categorie": "taverne",
+"fichier": "taverne/seau-de-zinc.glb",
+"quoi": "seau de zinc cabossé, un fond de bière",
+"triangles": 97103,
+"dimensions": [
+0.267,
+0.243,
+0.288
+],
+"octets": 4163716,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
 "nom": "table-taverne",
 "categorie": "taverne",
 "fichier": "taverne/table-taverne.glb",
-"quoi": "table de taverne en chêne, tréteaux chevillés",
-"triangles": 348813,
+"quoi": "table de taverne en vieilles planches grasses, tréteaux chevillés, ronds de chope et coups de couteau",
+"triangles": 241159,
 "dimensions": [
-1.447,
-0.701,
-0.627
+1.418,
+0.7,
+0.635
 ],
-"octets": 13156444,
+"octets": 9836744,
 "actions": [],
 "source": "atelier",
 "finition": "loupe"
@@ -4745,6 +5177,22 @@
 "finition": "loupe"
 },
 {
+"nom": "tas-de-bois",
+"categorie": "taverne",
+"fichier": "taverne/tas-de-bois.glb",
+"quoi": "tas de bûches, moitié rondins sous écorce, moitié quartiers fendus",
+"triangles": 420021,
+"dimensions": [
+0.777,
+0.544,
+0.539
+],
+"octets": 16736764,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
 "nom": "tireuse",
 "categorie": "taverne",
 "fichier": "taverne/tireuse.glb",
@@ -4756,6 +5204,38 @@
 0.586
 ],
 "octets": 5940780,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "tisonnier-et-pelle",
+"categorie": "taverne",
+"fichier": "taverne/tisonnier-et-pelle.glb",
+"quoi": "tisonnier et pelle à cendres en fer forgé, contre un mur (dos au mur)",
+"triangles": 34780,
+"dimensions": [
+0.284,
+0.219,
+1.036
+],
+"octets": 1226948,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "toile-araignee",
+"categorie": "taverne",
+"fichier": "taverne/toile-araignee.glb",
+"quoi": "toile d'araignée d'angle, à glisser dans un coin de poutre (accroche en haut à gauche)",
+"triangles": 32916,
+"dimensions": [
+0.44,
+0.068,
+0.421
+],
+"octets": 2860304,
 "actions": [],
 "source": "atelier",
 "finition": "loupe"
@@ -4788,6 +5268,38 @@
 0.695
 ],
 "octets": 13572952,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "tresse-ail",
+"categorie": "taverne",
+"fichier": "taverne/tresse-ail.glb",
+"quoi": "tresse d'ail violet, treize têtes (accroche en haut)",
+"triangles": 206695,
+"dimensions": [
+0.14,
+0.127,
+0.593
+],
+"octets": 7960744,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "tresse-oignons",
+"categorie": "taverne",
+"fichier": "taverne/tresse-oignons.glb",
+"quoi": "tresse d'oignons dorés, dix têtes (accroche en haut)",
+"triangles": 161202,
+"dimensions": [
+0.164,
+0.161,
+0.485
+],
+"octets": 7072292,
 "actions": [],
 "source": "atelier",
 "finition": "loupe"

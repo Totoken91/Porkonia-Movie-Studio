@@ -2,14 +2,14 @@
  "nom": "table-taverne",
  "categorie": "taverne",
  "fichier": "taverne/table-taverne.glb",
- "quoi": "table de taverne en chêne, tréteaux chevillés",
- "triangles": 348813,
+ "quoi": "table de taverne en vieilles planches grasses, tréteaux chevillés, ronds de chope et coups de couteau",
+ "triangles": 241159,
  "dimensions": [
-  1.447,
-  0.701,
-  0.627
+  1.418,
+  0.7,
+  0.635
  ],
- "octets": 13156444,
+ "octets": 9836744,
  "actions": [],
  "source": "atelier",
  "finition": "loupe"
