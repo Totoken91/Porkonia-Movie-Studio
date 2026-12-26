@@ -30,3 +30,16 @@ bash montage.sh film-lisse steaky.mp4
 Os : `racine`, `corps`, `tete` (la moitié haute), `oeil_g/d`, `paup_haut_g/d`, `paup_bas_g/d`, `langue_0` à `langue_9`.
 Pour la langue, une rotation x positive la soulève, une rotation z la tourne. Une rotation x négative la fait passer à travers l'assiette.
 Le film ne recalcule que la zone autour de Steaky (`ZONE` dans `film.py`) ; le reste vient de `fond.png`.
+
+## En 3D dans le navigateur
+
+Le dossier `web/` fabrique une page où Steaky vit tout seul : il respire, cligne, regarde celui qui le regarde, remue la langue et se lèche de temps en temps. On le fait tourner et on le touche pour le faire réagir.
+
+```
+python3 web/leger.py steaky.blend peintures leger        # steaky.glb : 246 000 triangles affichés, textures et squelette compris
+python3 web/panorama.py steaky.blend peintures cuisine.jpg
+npm pack three@0.180.0 && tar xzf three-0.180.0.tgz
+bash web/page.sh leger/steaky.glb cuisine.jpg package page
+```
+
+`steaky.glb` s'ouvre aussi dans un autre moteur 3D (Unity, Godot, Unreal) ; l'animation d'attente, elle, est calculée par `web/steaky.js` (fonction `vivre`).
