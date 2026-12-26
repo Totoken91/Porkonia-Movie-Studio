@@ -1,4 +1,4 @@
-# La vieille taverne (essai : le coin cheminée)
+# La vieille taverne
 
 La taverne de la bibliothèque 3D, refaite pour ne plus être « plate et smooth » : le relief est dans la géométrie
 (fentes, coups d'herminette, moellons, éclats, fissures) et la lumière vient du feu, des bougies et des lanternes.
@@ -21,4 +21,23 @@ dossier `bibliotheque-3d/`), qui fournit jambons, saucisses, pain, lanternes, to
     BIB=<dossier bibliotheque-3d> python coin.py coin.blend 1      # 40 s, 6,7 millions de faces ; 2.5 pour un essai rapide
     EXPO=.75 python rendre.py coin.blend image.png coin 1440 110   # 8 min sur 4 cœurs
 
-Les matières sont calculées par Blender : la scène se filme dans Blender, elle n'existe pas en `.glb`.
+Les matières de `coin.py` sont calculées par Blender : cette scène-là se filme dans Blender.
+
+## Les pièces, une par une (`.glb`)
+
+`pieces.py` refait le décor en 41 pièces pour la bibliothèque, à la finition « loupe » : 9 remplacent les anciennes
+(table, banc, cheminée, mur à colombage, poutre, poteau, aisselier, plancher, fenêtre), les autres sont nouvelles.
+Les murs, les dalles, le plafond et l'estrade sont des modules qui se raccordent à eux-mêmes.
+
+| Fichier | Rôle |
+| --- | --- |
+| `pieces.py` | sculpte une pièce, cuit ses textures (4096) et l'exporte avec sa fiche |
+| `cuire.sh` | en cuit plusieurs à la fois |
+| `voir.py`, `planche.py` | gros plans d'un `.glb` ou d'un `.blend`, planche d'images |
+| `salle.py` | remonte le coin cheminée avec les seules pièces de la bibliothèque |
+
+    export OUTILS=<bibliotheque-3d/outils> PONT=<dossier de pont.so>
+    APERCU=1 python pieces.py dossier chope-gres     # un .blend sans cuisson
+    ./cuire.sh 3 dossier chope-gres banc             # 1 à 13 min par pièce
+
+Les `.glb` finis sont rangés avec la bibliothèque, branche `claude/project-thread-s3z7ej`.

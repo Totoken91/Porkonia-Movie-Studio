@@ -266,15 +266,15 @@ cordon('tringle', [(4.20, fu[0] - .02, zc + .06), (4.20, yc, zc + .052), (4.20, 
 for c in (-1, 1): feuille('rideau', .42, .44, mat_image('dentelle', IM + 'dentelle.png', .9, True), (4.20, yc + c * .215, zc - .165), (0, 0, -90), 60, lambda x, z, c=c: .018 * np.sin(x * 62 + c) * (1 - z * .7) + .006 * np.sin(x * 25))
 
 # ------------------------------------------------------------------ meubles
-def plateau(L, W, H, p, lac, n, mat, g, epais=.055, etre=.035):
+def plateau(L, W, H, p, lac, n, mat, g, epais=.055, bord=.24):
     """Une table de planches sur deux tréteaux."""
     c, s = math.cos(math.radians(lac)), math.sin(math.radians(lac)); l = lambda a, b_, z: (p[0] + a * c - b_ * s, p[1] + a * s + b_ * c, p[2] + z)
     w = W / n
     for i in range(n): bois('plateau', L + R.uniform(-.03, .03), w - R.uniform(.003, .008), epais, l(R.normal(0, .008), (i - (n - 1) / 2) * w, H - epais / 2 + R.uniform(-.002, .002)), (R.normal(0, .6), 0, lac), mat, .007 * fin, .006 * fin, .012, .0015, 6, R.uniform(0, .004), .015, .003, .009, eclats=1.0, graine=g + i, teinte=R.uniform(.85, 1.15))
     for a in (-1, 1):
-        x = a * (L / 2 - .24); bois('semelle', W * .92, .10, .07, l(x, 0, .035), (0, 0, lac + 90), mat, .010 * fin, .008 * fin, .02, .005, 3, 0, 0, .006, teinte=.7); bois('chapeau', W * .86, .08, .06, l(x, 0, H - epais - .03), (0, 0, lac + 90), mat, .010 * fin, .008 * fin, .012, .004, 3, 0, 0, .004, teinte=.7)
+        x = a * (L / 2 - bord); bois('semelle', W * .92, .10, .07, l(x, 0, .035), (0, 0, lac + 90), mat, .010 * fin, .008 * fin, .02, .005, 3, 0, 0, .006, teinte=.7); bois('chapeau', W * .86, .08, .06, l(x, 0, H - epais - .03), (0, 0, lac + 90), mat, .010 * fin, .008 * fin, .012, .004, 3, 0, 0, .004, teinte=.7)
         for k in (-1, 1): bois('jambe', H - .16, .085, .075, l(x, k * W * .19, (H - epais) / 2), (0, -90 + 0, lac + 90) if False else (k * 13, -90, lac), mat, .010 * fin, .008 * fin, .018, .006, 3, 0, .1, .006, teinte=.75)
-    bois('entretoise', L - .36, .05, .085, l(0, 0, H * .36), (0, 0, lac), mat, .010 * fin, .008 * fin, .012, .005, 3, .012, .05, .006, teinte=.75); return l
+    bois('entretoise', L - bord * 1.5, .05, .085, l(0, 0, H * .36), (0, 0, lac), mat, .010 * fin, .008 * fin, .012, .005, 3, .012, .05, .006, teinte=.75); return l
 def banc(L, p, lac, g, rot=0):
     c, s = math.cos(math.radians(lac)), math.sin(math.radians(lac)); l = lambda a, b_, z: (p[0] + a * c - b_ * s, p[1] + a * s + b_ * c, p[2] + z)
     bois('assise', L, .27, .065, l(0, 0, .335), (0, 0, lac), TABLE, .008 * fin, .007 * fin, .024, .005, 6, .010, .03, .008, .014, eclats=1.2, graine=g)

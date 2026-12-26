@@ -243,7 +243,8 @@ def cordon(nom, C, r, mat=None, n=10, attrs=None, pos=(0, 0, 0), rot=(0, 0, 0), 
     v = np.concatenate(V)
     q = quads(len(C), n, True)
     x = np.repeat(np.r_[0, np.cumsum(np.linalg.norm(np.diff(C, axis=0), axis=1))], n)
-    at = dict(rep=np.stack([x, v[:, 1], v[:, 2]], -1))
+    w = np.tile(np.arange(n) / n * TAU, len(C)); k = np.repeat(np.maximum(r, r.max() * .6), n)      # le fil suit la tige, où qu'elle aille
+    at = dict(rep=np.stack([x, k * np.cos(w), k * np.sin(w)], -1))
     at.update(attrs(v) if callable(attrs) else (attrs or {}))
     return maillage(nom, v, q, mat, at, pos, rot)
 
@@ -406,20 +407,23 @@ class Noeuds:
         return n.outputs[0]
 
 
+FINESSE = 1.0      # moins de 1 : grandes pièces, dont la texture ne peut pas rendre les pores (sinon ils font des pointillés)
+
+
 def mat_bois(nom, sombre, clair, use, rug=.55, brillant=.0):
     """Vieux bois : fil, pores, nœuds, arêtes usées plus claires, crasse dans les creux, plaques lustrées par les mains."""
     m, T, b = _arbre(nom); K = Noeuds(T)
     r = K.attr('rep', True)
-    fil = K.bruit(K.ech(r, (1.1, 26, 26)), 1, 5, .62, .35)
-    fin = K.bruit(K.ech(r, (5, 190, 190)), 1, 3, .6)
+    fil = K.bruit(K.ech(r, (1.1, 26, 26)), 1, 5 if FINESSE == 1 else 3, .62, .35)
+    fin = K.bruit(K.ech(r, (5 * FINESSE, 190 * FINESSE, 190 * FINESSE)), 1, 3 if FINESSE == 1 else 1, .6)
     tache = K.bruit(K.ech(r, (1.6, 4, 4)), 1, 4, .6)
-    pores = K.bruit(K.ech(r, (9, 340, 340)), 1, 2, .5)
+    pores = K.bruit(K.ech(r, (9 * FINESSE, 340 * FINESSE ** 1.5, 340 * FINESSE ** 1.5)), 1, 2 if FINESSE == 1 else 0, .5)
     c = K.rampe(fil, (.30, sombre * .55), (.48, sombre), (.60, (sombre + clair) / 2), (.78, clair))
     c = K.mel(.55, c, K.rampe(fin, (.25, .45), (.7, 1.25)), 'MULTIPLY')
     c = K.mel(.7, c, K.rampe(tache, (.3, .5), (.68, 1.2)), 'MULTIPLY')
     # bois de bout : les cernes, et les fentes qui rayonnent
-    ce = K.m('SINE', K.m('MULTIPLY_ADD', K.attr('cer'), 900, K.m('MULTIPLY', tache, 9)))
-    c = K.mel(K.attr('bout'), c, K.mel(K.rampe(ce, (.0, 0), (.9, 1)), sombre * .9, clair * 1.05))
+    ce = K.m('SINE', K.m('MULTIPLY_ADD', K.attr('cer'), 1500, K.m('MULTIPLY', tache, 9)))
+    c = K.mel(K.attr('bout'), c, K.mel(K.rampe(ce, (.0, .25), (.9, .85)), sombre * .9, clair * 1.05))
     c = K.mel(1, c, K.gris(K.attr('teinte')), 'MULTIPLY')
     # arêtes et bosses usées
     g = K.N.new('ShaderNodeNewGeometry').outputs['Pointiness']

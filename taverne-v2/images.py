@@ -19,7 +19,7 @@ def centre(d, y, t, f, c, w): b = d.textbbox((0, 0), t, font=f); d.text(((w - b[
 w, h = 700, 1000; im = Image.new('RGB', (w, h), '#d9c79c'); d = ImageDraw.Draw(im); r = '#6d1c17'; n = '#241710'
 d.rectangle((24, 24, w - 24, h - 24), outline=r, width=9); d.rectangle((42, 42, w - 42, h - 42), outline=n, width=3)
 centre(d, 80, 'NUIT', police(120), r, w); centre(d, 205, 'DES MILLE', police(84), n, w); centre(d, 295, 'CHOPES', police(128), r, w)
-x, y = 350, 610; d.rounded_rectangle((x - 105, y - 110, x + 85, y + 140), 18, fill='#b7741d', outline=n, width=8); d.arc((x + 50, y - 60, x + 175, y + 90), -90, 90, fill=n, width=20)
+x, y = 350, 610; d.rounded_rectangle((x - 105, y - 110, x + 85, y + 140), 18, fill='#b7741d', outline=n, width=8); d.arc((x + 15, y - 60, x + 150, y + 90), -90, 90, fill=n, width=20)
 for i in range(7): d.ellipse((x - 130 + i * 32, y - 165 + (i % 2) * 14, x - 60 + i * 32, y - 90 + (i % 2) * 14), fill='#efe4c6', outline=n, width=4)
 for i in range(3): d.line((x - 60 + i * 50, y - 60, x - 60 + i * 50, y + 110), fill='#d99a3a', width=12)
 centre(d, 800, 'une chope cassée', police(40, False), n, w); centre(d, 850, 'est une chope comptée', police(40, False), n, w)
@@ -63,3 +63,6 @@ f = police(30, False); d.text((36, 140), 'brassin : le même', font=f, fill=n); 
 # marque au fer
 w = 700; e = Image.open(D + 'embleme0.webp').convert('RGBA'); f0 = Image.new('RGBA', e.size, 'white'); f0.alpha_composite(e); g = f0.convert('L'); g.thumbnail((w, w)); k = Image.new('L', (w, w), 255); k.paste(g, ((w - g.width) // 2, (w - g.height) // 2)); z = 255 - np.asarray(k, float)
 z = np.where(z > 70, 225, 0) * np.clip(.55 + .7 * nuage(w, w, 40, 4), 0, 1); y, x = np.mgrid[:w, :w]; z *= np.hypot(x - w / 2, y - w / 2) < w * .49; col = Image.new('RGB', (w, w), '#130a05'); col.putalpha(Image.fromarray(z.astype(np.uint8)).filter(ImageFilter.GaussianBlur(1.5))); col.save(D + 'marque.png')
+# les mêmes images en grand, pour les cadres de la bibliothèque qu'on regarde de près
+c = Image.open(D + 'carte0.png').convert('RGB'); vieillir(Image.blend(c, c.convert('L').convert('RGB'), .55), 8, .6).save(D + 'carte-g.jpg', quality=92)
+c = Image.open(D + 'brassefort0.jpg').convert('L').convert('RGB'); vieillir(c, 9, .6).save(D + 'brassefort-g.jpg', quality=92)
