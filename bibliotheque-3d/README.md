@@ -38,13 +38,13 @@ La place entière fait 16 millions de triangles (22 avec les originaux) et peut 
 
 ## La finition « loupe »
 
-Cent cinquante pièces (taverne, table, décor, rue, scène, monuments, bâtiments, véhicules, Arpagnon) sont faites pour être filmées de tout près : formes sculptées, texture de couleur de 4096 points, relief de 2048, et par-dessus une texture de matière qui se répète (grain du bois, fibres, porosité de la pierre). `charger.poser` branche cette dernière tout seul, depuis `details/`. Un simple import du `.glb` marche aussi, sans ce dernier niveau de détail.
+Cent cinquante-cinq pièces (taverne, table, décor, rue, scène, monuments, bâtiments, véhicules, Arpagnon) sont faites pour être filmées de tout près : formes sculptées, texture de couleur de 4096 points, relief de 2048, et par-dessus une texture de matière qui se répète (grain du bois, fibres, porosité de la pierre). `charger.poser` branche cette dernière tout seul, depuis `details/`. Un simple import du `.glb` marche aussi, sans ce dernier niveau de détail.
 
 - Dans `catalogue.json`, ces pièces portent `"finition": "loupe"`.
 - Les textures sont en WebP pour que le dépôt reste raisonnable. Les originaux en 4096 PNG (trois fois plus lourds) sont dans les fichiers du projet, `bibliotheque-3d/originaux/` ; ceux de la vieille taverne sont dans `taverne-v2/pieces/`.
 - Elles pèsent 200 000 à 600 000 triangles. Pour une foule d'objets au loin, préférer des copies (`poser` partage la géométrie) à des modèles différents.
 - Pour les regarder de près sans Blender, six pages privées reliées entre elles : [place d'Arpagnon](https://claude.ai/artifact/ENwB4rcohEisWxeEgTKPAK), [taverne](https://claude.ai/artifact/7xot7WwSQTENu2Krv26EcT), [murs, charcuterie et rue](https://claude.ai/artifact/W8d4FSHeAWgK2zm6CNNG4z), [marché](https://claude.ai/artifact/YC2ruDYVjLee1zLNk9YPFk), [village](https://claude.ai/artifact/CKjTW3YK969nxCJ3R1yH3y), [véhicules et monuments](https://claude.ai/artifact/22dWsq4yQuQXYX5C3cyCTA).
-- La vieille taverne (41 pièces) se monte par modules de 2 m : murs `mur-colombage`, `mur-moellons` et `mur-alcove`, sol `dalles-taverne`, plafond `plafond-solives` posé à 2,62 m. La cheminée monte maintenant à 2,60 m au lieu de 2,10 m.
+- La vieille taverne (46 pièces) se monte par modules de 2 m : murs `mur-colombage`, `mur-moellons` et `mur-alcove`, sol `dalles-taverne`, plafond `plafond-solives` posé à 2,62 m. La cheminée monte maintenant à 2,60 m au lieu de 2,10 m.
 - Les porko-citoyens, les chopes de verre et le porc de marche n'ont pas été touchés.
 
 ![Les premières pièces](apercus/planche-loupe.jpg)

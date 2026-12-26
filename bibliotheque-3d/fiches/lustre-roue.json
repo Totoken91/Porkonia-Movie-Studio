@@ -1,0 +1,16 @@
+{
+ "nom": "lustre-roue",
+ "categorie": "taverne",
+ "fichier": "taverne/lustre-roue.glb",
+ "quoi": "lustre fait d’une roue de charrette, huit bougies qui coulent, trois chaînes (1,10 m de large, accroche en haut)",
+ "triangles": 529099,
+ "dimensions": [
+  1.077,
+  1.078,
+  0.728
+ ],
+ "octets": 19243928,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

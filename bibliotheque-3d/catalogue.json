@@ -422,6 +422,22 @@
 "finition": "loupe"
 },
 {
+"nom": "porte-taverne",
+"categorie": "decor",
+"fichier": "decor/porte-taverne.glb",
+"quoi": "lourde porte de taverne : planches cloutées, pentures de fer forgé, judas grillé, anneau, seuil de pierre creusé (1,20 x 2,20 m, dos au mur)",
+"triangles": 272932,
+"dimensions": [
+1.366,
+0.374,
+2.296
+],
+"octets": 9647336,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
 "nom": "poteau",
 "categorie": "decor",
 "fichier": "decor/poteau.glb",
@@ -4969,6 +4985,22 @@
 "finition": "loupe"
 },
 {
+"nom": "comptoir-de-douves",
+"categorie": "taverne",
+"fichier": "taverne/comptoir-de-douves.glb",
+"quoi": "comptoir de taverne monté dans de vieilles douves de tonneau cerclées de fer, plateau épais marqué par les chopes, rondin pour les pieds (2,40 m)",
+"triangles": 616908,
+"dimensions": [
+2.423,
+0.805,
+0.814
+],
+"octets": 21436620,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
 "nom": "enseigne-taverne",
 "categorie": "taverne",
 "fichier": "taverne/enseigne-taverne.glb",
@@ -5081,6 +5113,22 @@
 "finition": "loupe"
 },
 {
+"nom": "lustre-roue",
+"categorie": "taverne",
+"fichier": "taverne/lustre-roue.glb",
+"quoi": "lustre fait d’une roue de charrette, huit bougies qui coulent, trois chaînes (1,10 m de large, accroche en haut)",
+"triangles": 529099,
+"dimensions": [
+1.077,
+1.078,
+0.728
+],
+"octets": 19243928,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
 "nom": "petite-table",
 "categorie": "taverne",
 "fichier": "taverne/petite-table.glb",
@@ -5172,6 +5220,22 @@
 0.347
 ],
 "octets": 7810028,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "tabouret-rondin",
+"categorie": "taverne",
+"fichier": "taverne/tabouret-rondin.glb",
+"quoi": "tabouret taillé dans une tranche de rondin, écorce comprise, trois pieds de branche",
+"triangles": 89287,
+"dimensions": [
+0.369,
+0.38,
+0.408
+],
+"octets": 3977720,
 "actions": [],
 "source": "atelier",
 "finition": "loupe"
@@ -5300,6 +5364,22 @@
 0.485
 ],
 "octets": 7072292,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "vaisselier",
+"categorie": "taverne",
+"fichier": "taverne/vaisselier.glb",
+"quoi": "vaisselier de taverne tout de travers : buffet à deux portes, trois étages pour les chopes (1,90 x 2,10 m, dos au mur)",
+"triangles": 609994,
+"dimensions": [
+2.006,
+0.461,
+2.128
+],
+"octets": 20310232,
 "actions": [],
 "source": "atelier",
 "finition": "loupe"

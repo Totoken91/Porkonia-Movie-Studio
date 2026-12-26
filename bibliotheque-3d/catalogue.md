@@ -1,4 +1,4 @@
-# Catalogue : 250 modèles
+# Catalogue : 255 modèles
 
 Fait par `outils/catalogue.py`. Le nom est celui à donner à `charger.poser`.
 
@@ -87,7 +87,7 @@ Fait par `outils/catalogue.py`. Le nom est celui à donner à `charger.poser`.
 | `porc-de-marche-chrome` | le porc de marche de la Grande Parade, modèle figé | 1,24 × 2,71 × 1,75 | 13 994 | marche |
 | `porc-de-marche-or` | le porc de marche de la Grande Parade, modèle figé | 1,24 × 2,71 × 1,75 | 13 994 | marche |
 
-## Taverne (45)
+## Taverne (49)
 
 | Nom | Quoi | Taille (m) | Triangles | Actions |
 |---|---|---|---|---|
@@ -115,6 +115,7 @@ Fait par `outils/catalogue.py`. Le nom est celui à donner à `charger.poser`.
 | `chope-gres-brune` | chope de grès brun, frise tracée au noir (vide) | 0,21 × 0,18 × 0,23 | 288 407 |  |
 | `chope-gres-pleine` | chope de grès à décor bleu, pleine, la mousse qui déborde | 0,21 × 0,18 × 0,26 | 189 455 |  |
 | `comptoir` | comptoir à panneaux, plateau épais et barre de pied en laiton (modules de 2,40 m) | 2,42 × 0,65 × 0,80 | 330 055 |  |
+| `comptoir-de-douves` | comptoir de taverne monté dans de vieilles douves de tonneau cerclées de fer, plateau épais marqué par les chopes, rondin pour les pieds (2,40 m) | 2,42 × 0,81 × 0,81 | 616 908 |  |
 | `enseigne-taverne` | enseigne pendue à sa potence de fer forgé, le porc de marche en or | 0,05 × 0,84 × 0,71 | 293 218 |  |
 | `etagere` | étagère murale à deux planches, consoles de fer forgé | 1,20 × 0,18 × 0,54 | 208 625 |  |
 | `fut-perpetuel` | le Fût Perpétuel couché sur ses chantiers : cochon couronné au fer, robinet, étiquette | 0,85 × 0,87 × 1,01 | 395 159 |  |
@@ -122,12 +123,14 @@ Fait par `outils/catalogue.py`. Le nom est celui à donner à `charger.poser`.
 | `guirlande-houblon` | guirlande de houblon sec, 1,20 m, à courir le long d’une poutre (accroche en haut) | 1,23 × 0,14 × 0,16 | 253 802 |  |
 | `horloge-coucou` | horloge à coucou : c'est un porc doré qui sort | 0,38 × 0,23 × 0,92 | 299 079 |  |
 | `lanterne` | lanterne de fer forgé martelé, vitres soufflées, bougie qui coule | 0,14 × 0,14 × 0,37 | 206 829 |  |
+| `lustre-roue` | lustre fait d’une roue de charrette, huit bougies qui coulent, trois chaînes (1,10 m de large, accroche en haut) | 1,08 × 1,08 × 0,73 | 529 099 |  |
 | `petite-table` | petite table pour une seule personne, celle du Cochon Pensif | 0,63 × 0,56 × 0,61 | 155 213 |  |
 | `poele-cuivre` | poêle de cuivre patinée à queue de fer, pendue à son clou (dos au mur) | 0,22 × 0,06 × 0,46 | 82 333 |  |
 | `rideau-dentelle` | paire de rideaux de dentelle jaunie sur leur tringle de laiton (dos au mur) | 1,01 × 0,06 × 0,49 | 79 260 |  |
 | `seau-de-zinc` | seau de zinc cabossé, un fond de bière | 0,27 × 0,24 × 0,29 | 97 103 |  |
 | `table-taverne` | table de taverne en vieilles planches grasses, tréteaux chevillés, ronds de chope et coups de couteau | 1,42 × 0,70 × 0,64 | 241 159 |  |
 | `tabouret` | tabouret à trois pieds tournés, assise creusée par des années de service | 0,35 × 0,35 × 0,35 | 171 056 |  |
+| `tabouret-rondin` | tabouret taillé dans une tranche de rondin, écorce comprise, trois pieds de branche | 0,37 × 0,38 × 0,41 | 89 287 |  |
 | `tas-de-bois` | tas de bûches, moitié rondins sous écorce, moitié quartiers fendus | 0,78 × 0,54 × 0,54 | 420 021 |  |
 | `tireuse` | tireuse à bière en laiton, trois becs, poignées de porcelaine et porc doré | 0,49 × 0,31 × 0,59 | 140 785 |  |
 | `tisonnier-et-pelle` | tisonnier et pelle à cendres en fer forgé, contre un mur (dos au mur) | 0,28 × 0,22 × 1,04 | 34 780 |  |
@@ -136,6 +139,7 @@ Fait par `outils/catalogue.py`. Le nom est celui à donner à `charger.poser`.
 | `tonneau-en-perce` | tonneau de Douzi Ambrée couché sur son chantier, douves de chêne, cercles rivetés, robinet de laiton | 0,61 × 0,89 × 0,69 | 319 910 |  |
 | `tresse-ail` | tresse d'ail violet, treize têtes (accroche en haut) | 0,14 × 0,13 × 0,59 | 206 695 |  |
 | `tresse-oignons` | tresse d'oignons dorés, dix têtes (accroche en haut) | 0,16 × 0,16 × 0,48 | 161 202 |  |
+| `vaisselier` | vaisselier de taverne tout de travers : buffet à deux portes, trois étages pour les chopes (1,90 x 2,10 m, dos au mur) | 2,01 × 0,46 × 2,13 | 609 994 |  |
 
 ## Charcuterie et table (7)
 
@@ -149,7 +153,7 @@ Fait par `outils/catalogue.py`. Le nom est celui à donner à `charger.poser`.
 | `planche-charcuterie` | planche d'olivier garnie : saucisson, jambon, cornichons, moutarde, couteau | 0,58 × 0,24 × 0,08 | 179 086 |  |
 | `saucisson` | saucisson sec, fleur blanche et filet de ficelle | 0,30 × 0,06 × 0,06 | 22 772 |  |
 
-## Éléments de décor (14)
+## Éléments de décor (15)
 
 | Nom | Quoi | Taille (m) | Triangles | Actions |
 |---|---|---|---|---|
@@ -164,6 +168,7 @@ Fait par `outils/catalogue.py`. Le nom est celui à donner à `charger.poser`.
 | `mur-moellons` | pan de mur en moellons, l'enduit de chaux qui tombe par plaques (module de 2 m x 2,60 m) | 2,00 × 0,11 × 2,60 | 520 544 |  |
 | `plafond-solives` | plafond bas : solives équarries sous planches enfumées (module de 2 m x 2 m, dessus à z = 0) | 2,01 × 2,01 × 0,18 | 412 144 |  |
 | `plancher` | vieux plancher de larges lames clouées, usé au passage (module de 2 m x 2 m) ; retourné, il sert de plafond | 2,00 × 2,00 × 0,05 | 405 900 |  |
+| `porte-taverne` | lourde porte de taverne : planches cloutées, pentures de fer forgé, judas grillé, anneau, seuil de pierre creusé (1,20 x 2,20 m, dos au mur) | 1,37 × 0,37 × 2,30 | 272 932 |  |
 | `poteau` | poteau de vieux bois taillé à la hache sur son dé de pierre, collier de fer et crochet (2,50 m) | 0,38 × 0,37 × 2,50 | 143 197 |  |
 | `poteau-mille-chopes` | le même poteau, avec les comptes à la craie de la Nuit des Mille Chopes | 0,38 × 0,38 × 2,50 | 143 469 |  |
 | `poutre` | vieille poutre de plafond tordue, équarrie à la hache, fendue (4 m) | 4,01 × 0,25 × 0,26 | 158 100 |  |

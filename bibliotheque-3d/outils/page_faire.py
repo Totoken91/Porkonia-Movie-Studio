@@ -23,6 +23,10 @@ grill-a-saucisses|Gril à saucisses|Gril
 capsule-de-biere|Capsule géante|Capsule
 fut-perpetuel|Fût Perpétuel|Fût Perpétuel
 petite-table|Petite table pour un|Petite table
+comptoir-de-douves|Comptoir de douves|Comptoir de douves
+vaisselier|Vaisselier de guingois|Vaisselier
+tabouret-rondin|Tabouret en rondin|Rondin
+lustre-roue|Lustre en roue de charrette|Lustre
 chaise-paillee|Chaise paillée|Chaise
 chope-gres|Chope de grès|Chope de grès
 chope-gres-pleine|Chope de grès pleine|Pleine
@@ -67,6 +71,7 @@ dalles-biere|Dalles et bière renversée|Bière au sol
 plafond-solives|Plafond à solives|Plafond
 estrade|Estrade|Estrade
 poteau-mille-chopes|Poteau des Mille Chopes|Poteau à chopes
+porte-taverne|Porte de taverne|Porte
 reverbere-neige|Réverbère sous la neige|Réverbère
 lampadaire-douzi|Lampadaire de Douzi City|Lampadaire
 candelabre|Candélabre|Candélabre
