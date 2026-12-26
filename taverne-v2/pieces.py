@@ -33,7 +33,7 @@ def atelier_neuf(graine, finesse=1.0):
     return e
 
 
-FAM = {'bois': 'poutre plancher table bûche douves écorce carton', 'pierre': 'pierre', 'metal': 'fer fonte cuivre laiton étain zinc', 'papier': 'affiche carte image dos', 'tissu': 'ficelle dentelle balai',
+FAM = {'bois': 'rondin poutre plancher table bûche douves écorce carton', 'pierre': 'pierre', 'metal': 'fer fonte cuivre laiton étain zinc', 'papier': 'affiche carte image dos', 'tissu': 'ficelle dentelle balai',
        'plante': 'houblon fanes paille', 'lisse': 'cire grès mousse bière potée soupe ail oignon noir'}
 def famille_de(n):
     n = n.lower()
@@ -649,6 +649,114 @@ def _(e):
                 cul = (s, i, j) in ((-1, -1, -1), (1, 1, 0)); ww, hh = .175, .305; f = lambda x, z, q=(s * 3 + i * 5 + j * 7): (.0036 * fbm(p3(x, z, q), 9, 3) + .0013 * fbm(p3(x, z, q), 34, 4) + (.013 * np.exp(-(np.hypot(x, z) / .016) ** 2) + .0032 * np.cos(np.hypot(x, z) * 260) * np.exp(-np.hypot(x, z) / .05) if cul else 0)); o = feuille('verre', ww, hh, ve, (cx + i * .0935, -.012, H / 2 + j * .318), n=n, f=f); q = o.modifiers.new('e', 'SOLIDIFY'); q.thickness = .0035; figer(o)
         for z in (.23, H - .23): bois('penture', .11, .006, .024, (s * .415, -.038, z), (0, 0, 0), e['FER'], .004, .003, .002, .0006, 0, 0, 0, .0006); [clou((s * .415 + a, -.0415, z), (90, 0, 0), e['FER'], .005) for a in (-.038, 0, .038)]; cordon('gond', [(s * .468, -.044, z - .03), (s * .468, -.044, z + .03)], .008, e['FER'], 20)
     tourne('poignée', [(0, 0), (.012, .001), (.007, .008), (.012, .020), (.0145, .028), (.009, .037), (0, .038)], 44, e['LAITON'], pos=(.075, -.034, H / 2), rot=(90, 0, 0), doux=True); bois('loquet', .13, .010, .020, (.0, -.066, H / 2 + .055), (0, 4, 0), e['FER'], .004, .003, .003, .0008, 0, 0, 0, .0008); clou((-.045, -.072, H / 2 + .058), (90, 0, 0), e['FER'], .007)
+
+
+# ================================================================== le reste de la salle
+def planche_(e, nom, L, W, H, p, rot=(0, 0, 0), m='SOL', **k):
+    """Une planche ou un montant ordinaire, avec des réglages d'ensemble."""
+    q = dict(pas=e.get('gros', 1) * .0080, tour=e.get('gros', 1) * .0060, arrondi=.010, herminette=0, fentes=4, onde=.004, eclats=.8); q.update(k)
+    if rot[1] == -90 and abs(rot[0]) < 45: W, H = H, W      # debout : la largeur donnée va de gauche à droite
+    return bois(nom, L, W, H, p, rot, e[m], **q)
+@piece('comptoir-de-douves', 'taverne', 'comptoir de taverne monté dans de vieilles douves de tonneau cerclées de fer, plateau épais marqué par les chopes, rondin pour les pieds (2,40 m)', finesse=.55, res=4096)
+def _(e):
+    R = e['R']; H = .80; e['gros'] = 1.3; m = e['TABLE'].copy(); m.name = 'table du comptoir'; cernes(m, [(R.uniform(-1.1, 1.1), R.uniform(-.27, .16), .044) for _ in range(9)], H - .03); e['COMPT'] = m
+    for i, w in enumerate((.36, .31)): planche_(e, 'plateau', 2.42 + R.uniform(-.012, .012), w - .005, .072, (0, -.155 + i * .335, H - .037), (R.normal(0, .3), 0, 0), 'COMPT', pas=.0090, tour=.0068, arrondi=.017, onde=.008, fentes=9, creux=.008, vrille=.008, eclats=1.2, teinte=1.05)
+    # la façade : des douves debout, bombées, prises entre deux cercles de fer
+    x = -1.13; k = 0
+    while x < 1.12:
+        w = min(R.uniform(.085, .125), 1.135 - x)
+        if w < .05: break
+        g = R.uniform(-.004, .005); planche_(e, 'douve', .69, w - R.uniform(.003, .007), .030, (x + w / 2, -.262 + g, .372), (R.normal(0, .6), -90, 0), 'DOUVE', arrondi=.008, fentes=3, onde=.0035, sale=.25, teinte=R.uniform(.62, 1.1), forme=lambda v: v + np.c_[0 * v[:, 0], -.020 * (1 - (v[:, 0] / .345) ** 2), 0 * v[:, 0]]); x += w; k += 1
+    for z, d in ((.17, .0), (.58, .0)):
+        X = np.linspace(-1.145, 1.145, 460); bo = .0165 + .020 * (1 - ((z - .372) / .345) ** 2); pr = [(-.0225, .000), (-.0215, .0035), (-.017, .0050), (0, .0056), (.017, .0050), (.0215, .0035), (.0225, .000)]; V = np.concatenate([p3(X, -.262 - bo - .003 - y, z + a) for a, y in pr]); V += np.stack([fbm(V, 9, i, 3) for i in range(3)], -1) * [0, .0016, .0030] + np.stack([fbm(V, 60, i + 4, 3) for i in range(3)], -1) * .0005; maillage('cercle', V, quads(len(pr), 460)[:, ::-1], e['FER'])
+        [clou((q, -.262 - bo - .0082, z + R.normal(0, .003)), (90, 0, 0), e['FERR'], .0085) for q in np.linspace(-1.10, 1.10, 12)]
+    for a in (-1, 1):
+        planche_(e, 'montant', .74, .11, .10, (a * 1.150, -.250, .368), (0, -90, 0), 'POUTRE', herminette=.005, fentes=6, onde=.007, arrondi=.014)
+        planche_(e, 'montant', .74, .09, .09, (a * 1.150, .245, .368), (0, -90, 0), 'POUTRE', herminette=.005, fentes=5, onde=.007, arrondi=.014)
+        for i in range(4): planche_(e, 'joue', .41, .172, .024, (a * 1.150, -.002, .09 + i * .178), (90, 0, 90), 'SOL', arrondi=.006, fentes=2, teinte=R.uniform(.6, .85))
+    planche_(e, 'plinthe', 2.34, .10, .065, (0, -.262, .033), m='POUTRE', herminette=.005, fentes=8, onde=.006, arrondi=.012); planche_(e, 'sablière', 2.34, .085, .050, (0, -.250, .700), m='POUTRE', herminette=.004, fentes=6, onde=.004)
+    # derrière : deux tablettes pour les chopes
+    for z in (.10, .42): [planche_(e, 'tablette', 2.22, .205, .026, (0, -.09 + i * .21, z), fentes=5, onde=.004, arrondi=.006, teinte=R.uniform(.6, .9)) for i in range(2)]
+    planche_(e, 'montant', .62, .30, .034, (0, .06, .395), (90, -90, 90), 'SOL', arrondi=.006, teinte=.7)
+    # le rondin où l'on pose les pieds, usé au milieu
+    rondin(e, (0, -.405, .135), 2.20, .036, 0, 3)
+    for q in (-.92, 0, .92): cordon('patte', courbe([(q, -.285, .235), (q, -.330, .205), (q, -.360, .120), (q, -.405, .086), (q, -.452, .115), (q, -.456, .160)], 12), .0085, e['FER'], 16); clou((q, -.303, .236), (90, 0, 0), e['FER'], .012)
+@piece('vaisselier', 'taverne', 'vaisselier de taverne tout de travers : buffet à deux portes, trois étages pour les chopes (1,90 x 2,10 m, dos au mur)', finesse=.55, res=4096)
+def _(e):
+    R = e['R']; W = 1.90; S = 'SOL'; e['gros'] = 1.3
+    for a in (-1, 1): planche_(e, 'montant', .66, .085, .045, (a * .875, -.400, .39), (0, -90, 0), 'POUTRE', fentes=3, onde=.004)
+    for a in (-1, 1):
+        planche_(e, 'jouée', 1.42, .26, .042, (a * (W / 2 - .03), -.145, 1.38), (90, -90, 90), 'POUTRE', fentes=6, onde=.006, herminette=.003, fleche=.006); planche_(e, 'jouée', .74, .40, .045, (a * (W / 2 - .03), -.215, .37), (90, -90, 90), 'POUTRE', fentes=4, onde=.005, herminette=.003)
+    x = -W / 2 + .03
+    while x < W / 2 - .05: w = min(R.uniform(.15, .23), W / 2 - .03 - x); planche_(e, 'fond', 2.02, w - .005, .018, (x + w / 2, -.016, 1.04), (0, -90, 0), S, pas=.010, arrondi=.005, fentes=3, onde=.003, sale=.3, teinte=R.uniform(.45, .75)); x += w
+    for i, w in enumerate((.225, .225)): planche_(e, 'dessus', W + .06, w - .004, .046, (0, -.115 - i * .225, .762), (0, .15, 0), 'TABLE', fentes=7, onde=.006, creux=.005, arrondi=.012, eclats=1.1)
+    for i, z in enumerate((1.13, 1.50, 1.85)):
+        planche_(e, 'étage', W - .10, .235, .034, (0, -.150, z), (0, (.5, -.7, .35)[i], 0), S, fentes=7, onde=.006, fleche=(.010, .014, .006)[i], arrondi=.008, teinte=R.uniform(.8, 1.05)); planche_(e, 'rebord', W - .09, .016, .034, (0, -.272, z + .020), (0, (.5, -.7, .35)[i], 0), S, fentes=3, onde=.003, fleche=(.010, .014, .006)[i], arrondi=.005, teinte=.75)
+    planche_(e, 'corniche', W + .10, .33, .050, (0, -.165, 2.085), (0, .4, 0), 'POUTRE', fentes=8, onde=.007, herminette=.004, arrondi=.014); planche_(e, 'bandeau', W + .02, .034, .105, (0, -.285, 2.015), (0, .4, 0), 'POUTRE', fentes=6, onde=.005, herminette=.003)
+    planche_(e, 'socle', W, .05, .10, (0, -.395, .055), m='POUTRE', fentes=6, onde=.005, herminette=.003); planche_(e, 'traverse', W - .1, .045, .055, (0, -.400, .705), m='POUTRE', fentes=5, onde=.004); planche_(e, 'milieu', .60, .085, .045, (0, -.400, .39), (0, -90, 0), 'POUTRE', fentes=3, onde=.004)
+    for a in (-1, 1):
+        cx = a * .4425; l = .77
+        for i in range(4): planche_(e, 'porte', .56, l / 4 - .005, .024, (cx + (i - 1.5) * l / 4, -.402, .390), (0, -90, a * .4), S, fentes=2, onde=.003, arrondi=.006, teinte=R.uniform(.75, 1.05))
+        for z in (.21, .57): planche_(e, 'barre', l - .05, .022, .060, (cx, -.425, z), (0, a * .5, 0), S, fentes=3, onde=.003, arrondi=.007, teinte=.7); [clou((cx + q, -.4375, z + R.normal(0, .004)), (90, 0, 0), e['FER'], .006) for q in (-.29, -.10, .10, .29)]
+        tourne('bouton', [(0, 0), (.010, .001), (.008, .012), (.017, .022), (.019, .031), (.012, .040), (0, .041)], 40, e['DOUVE'], lambda v, a: dict(rep=v[:, [2, 0, 1]], teinte=np.full(len(v), .7)), (a * .105, -.412, .40), (90, 0, 0), doux=True)
+@piece('porte-taverne', 'decor', 'lourde porte de taverne : planches cloutées, pentures de fer forgé, judas grillé, anneau, seuil de pierre creusé (1,20 x 2,20 m, dos au mur)', finesse=.6, res=4096)
+def _(e):
+    R = e['R']; F = e['FER']; H = 2.02; w = .94; y0 = -.055; e['gros'] = 1.25
+    maillage('noir derrière', p3(np.array([-.46, .46, .46, -.46]), y0 + .040, np.array([.10, .10, 2.09, 2.09])), np.array([[0, 1, 2, 3]]), e['NOIR'])
+    for a in (-1, 1): planche_(e, 'huisserie', 2.10, .15, .125, (a * .54, -.062, 1.09), (0, -90, 0), 'POUTRE', herminette=.007, fentes=9, onde=.009, arrondi=.016, fleche=a * .006)
+    o = planche_(e, 'linteau', 1.36, .17, .165, (0, -.075, 2.175), (0, .8, 0), 'POUTRE', herminette=.008, fentes=8, onde=.010, arrondi=.018, fleche=-.012)
+    bloc('pierre de seuil', 1.16, .34, .095, (0, -.11, .045), (0, 0, 0), e['PIERRE'], lin('#857560'), .022, .0062, .008, forme=lambda v: v - [0, 0, 1] * (.020 * lisse(v[:, 2], 0, .04) * np.exp(-(v[:, 0] / .30) ** 2))[:, None])
+    x = -w / 2; L = []; ws = R.uniform(.9, 1.15, 5); ws = ws / ws.sum() * w
+    for i, l in enumerate(ws):
+        cx = x + l / 2; L.append(cx); q = dict(fentes=6, onde=.004, arrondi=.008, herminette=.002, teinte=R.uniform(.62, .95), sale=.15)
+        if i == 2: planche_(e, 'vantail', 1.38, l - .005, .050, (cx, y0, .095 + .69), (0, -90, 0), 'SOL', **q); planche_(e, 'vantail', .30, l - .005, .050, (cx, y0, 1.95), (0, -90, 0), 'SOL', **q)
+        else: planche_(e, 'vantail', H - .02, l - .005, .050, (cx, y0, .095 + H / 2 - .01), (0, -90, 0), 'SOL', **q)
+        x += l
+    c = L[2]; l = ws[2]        # le judas
+    for z in (1.482, 1.795): planche_(e, 'cadre', l + .085, .030, .040, (c, y0 - .036, z), (0, 0, 0), 'POUTRE', fentes=2, onde=.002, arrondi=.006)
+    for a in (-1, 1): planche_(e, 'cadre', .29, .030, .036, (c + a * (l / 2 + .022), y0 - .036, 1.638), (0, -90, 0), 'POUTRE', fentes=1, onde=.002, arrondi=.006)
+    for a in (-.055, 0, .055): cordon('barreau', courbe([(c + a, y0 - .012, 1.45), (c + a + R.normal(0, .003), y0 - .014, 1.62), (c + a, y0 - .012, 1.82)], 14), .0068, F, 14)
+    maillage('noir du judas', p3(np.array([c - .12, c + .12, c + .12, c - .12]), y0 + .030, np.array([1.44, 1.44, 1.84, 1.84])), np.array([[0, 1, 2, 3]]), e['NOIR'])
+    # les pentures : une lame de fer martelée qui s'affine et finit en feuille
+    for z, g in ((.40, 1), (1.34, 2)):
+        N, M = 200, 17; u, t = np.meshgrid(np.linspace(0, 1, N), np.linspace(-1, 1, M), indexing='ij'); la = .034 * (1 - .45 * u) * (1 - lisse(u, .86, .88)) + lisse(u, .85, .87) * .036 * np.sqrt(np.clip(1 - ((u - .93) / .07) ** 2, 0, 1)) + .0015; X = -w / 2 - .015 + u * .80; Z = z + t * la + .004 * fbm(p3(u, 0, g), 3, g); Y = y0 - .0285 - .0060 * (1 - np.abs(t) ** 6) - .0012 * fbm(p3(X, Z, g), 40, g); maillage('penture', p3(X, Y, Z).reshape(-1, 3), quads(N, M)[:, ::-1], F); [clou((-w / 2 + q, y0 - .0345, z + .004 * float(fbm(np.array([[(q + .015) / .8, 0, g]]), 3, g)[0])), (90, 0, 0), F, .0105) for q in (.05, .20, .35, .50, .62, .728)]
+        cordon('gond', [(-w / 2 - .028, y0 - .036, z - .055), (-w / 2 - .028, y0 - .036, z + .055)], .0145, F, 24)
+    for cx in L:
+        for z in (.20, .62, .92, 1.16, 1.86, 1.99):
+            if cx == c and z in (1.86,): continue
+            clou((cx + R.normal(0, .004), y0 - .0255, z + R.normal(0, .005)), (90, 0, 0), F, .0095)
+    # l'anneau et la serrure
+    tourne('rosace', [(0, .012), (.012, .012), (.018, .008), (.040, .006), (.046, .002), (.047, 0)], 70, F, pos=(.355, y0 - .026, 1.02), rot=(90, 0, 0), lisser=6, f=lambda v, a: v * np.c_[1 + .06 * np.cos(a * 8), 1 + .06 * np.cos(a * 8), np.ones(len(a))]); cordon('anneau', [(.355 + .058 * math.sin(a), y0 - .046 - .010 * (1 - math.cos(a)) / 2, 1.018 - .058 + .058 * math.cos(a)) for a in np.linspace(0, TAU, 49)], .0072, F, 18, bouts=False); cordon('tenon', [(.355, y0 - .030, 1.020), (.355, y0 - .054, 1.020)], .010, F, 18)
+    planche_(e, 'serrure', .085, .012, .135, (.372, y0 - .030, .835), m='FER', pas=.004, tour=.003, arrondi=.004, fentes=0, onde=.001, eclats=0); tourne('trou', [(0, 0), (.009, 0)], 30, e['NOIR'], pos=(.372, y0 - .0380, .850), rot=(90, 0, 0)); feuille('trou', .008, .034, e['NOIR'], (.372, y0 - .0380, .829), n=3); [clou((.372 + a, y0 - .0365, .835 + b), (90, 0, 0), F, .006) for a in (-.032, .032) for b in (-.056, .056)]
+@piece('lustre-roue', 'taverne', 'lustre fait d’une roue de charrette, huit bougies qui coulent, trois chaînes (1,10 m de large, accroche en haut)', res=4096, sombre=True)
+def _(e):
+    R = e['R']; Z = -.62; r0, r1 = .455, .525; n = 560; F = e['FER']
+    pr = [(r0 + .005, -.034), (r1 - .006, -.036), (r1, -.030), (r1, .030), (r1 - .006, .036), (r0 + .006, .034), (r0, .028), (r0, -.028), (r0 + .005, -.034)]
+    def jante(v, a): rr = np.hypot(v[:, 0], v[:, 1]); j = np.abs((a * 6 / TAU) % 1 - .5); d = .0035 * fbm(v, 5, 2) + .0012 * fbm(np.c_[a * 2, rr * 60, v[:, 2] * 60], 1, 4) - .006 * np.exp(-((.5 - j) * TAU / 6 * .49 / .0022) ** 2); s = np.sign(rr - .49)[:, None]; return v + np.c_[np.cos(a), np.sin(a), 0 * a] * d[:, None] * s + np.c_[0 * a, 0 * a, np.sign(v[:, 2]) * d]
+    tourne('jante', pr, n, e['POUTRE'], lambda v, a: dict(rep=np.c_[a * .49, np.hypot(v[:, 0], v[:, 1]), v[:, 2]], teinte=.75 + .35 * ((np.floor(a * 6 / TAU) * .37) % 1), alea=(np.floor(a * 6 / TAU) * .37) % 1), (0, 0, Z), lisser=5, f=jante)
+    tourne('bandage', [(r1 - .001, -.031), (r1 + .006, -.031), (r1 + .0075, -.028), (r1 + .0075, .028), (r1 + .006, .031), (r1 - .001, .031)], 420, F, pos=(0, 0, Z), lisser=5, f=lambda v, a: v * (1 + .0035 * fbm(v, 14, 5, 3))[:, None] * [1, 1, 1])
+    tourne('moyeu', [(0, -.105), (.040, -.105), (.052, -.098), (.056, -.060), (.082, -.045), (.088, -.020), (.088, .020), (.082, .045), (.056, .060), (.052, .098), (.040, .105), (0, .105)], 110, e['POUTRE'], lambda v, a: dict(rep=np.c_[v[:, 2], v[:, 0], v[:, 1]] + 3, teinte=np.full(len(v), .85), cer=np.hypot(v[:, 0], v[:, 1]), bout=(np.abs(v[:, 2]) > .1).astype(float)), (0, 0, Z), lisser=6, f=lambda v, a: v + .0022 * np.stack([fbm(v, 22, i, 3) for i in range(3)], -1))
+    for z in (-.066, .066): tourne('frette', [(.054, -.008), (.0600, -.008), (.0610, 0), (.0600, .008), (.054, .008)], 90, F, pos=(0, 0, Z + z), lisser=3)
+    for i in range(8):
+        a = (i + .5) / 8 * 360; q = math.radians(a); L = r0 - .076; planche_(e, 'rais', L + .02, .046, .040, ((.080 + L / 2) * math.cos(q), (.080 + L / 2) * math.sin(q), Z), (0, 0, a), 'POUTRE', pas=.0060, tour=.0045, arrondi=.013, fentes=2, onde=.004, teinte=R.uniform(.7, 1.05), forme=lambda v: v * np.c_[np.ones(len(v)), 1 - .28 * np.sin(v[:, 0] / L * math.pi + math.pi / 2) ** 2, 1 - .2 * np.sin(v[:, 0] / L * math.pi + math.pi / 2) ** 2])
+        a = i / 8 * TAU + R.normal(0, .03); p = (.49 * math.cos(a), .49 * math.sin(a), Z + .034); tourne('coupelle', [(0, .003), (.030, .003), (.040, .009), (.0415, .009), (.033, .000), (0, 0)], 70, F, pos=p, lisser=5, f=lambda v, w: v + .0008 * fbm(v + i, 50, i, 3)[:, None]); bougie(e, (p[0], p[1], p[2] + .003), (.085, .12, .065, .105, .13, .075, .11, .09)[i], (.0175, .0165, .019)[i % 3], 20 + i)
+        for k in range(3):       # la cire a coulé le long de la jante
+            if R.uniform() < .55: w = a + R.uniform(-.07, .07); d = r1 + .0085; l = R.uniform(.03, .10); cordon('coulure de cire', courbe([((d - .03) * math.cos(w), (d - .03) * math.sin(w), Z + .0375), ((d - .004) * math.cos(w), (d - .004) * math.sin(w), Z + .0365), (d * math.cos(w), d * math.sin(w), Z + .022), (d * math.cos(w), d * math.sin(w), Z + .03 - l)], 10), np.r_[np.full(20, .0040), np.linspace(.0034, .0056, 11)], e['CIRE'], 14)
+    for i in range(3):       # les chaînes
+        a = (i + .25) / 3 * TAU; A_ = np.array([.49 * math.cos(a), .49 * math.sin(a), Z + .050]); B_ = np.array([.018 * math.cos(a), .018 * math.sin(a), -.060]); D = B_ - A_; l = np.linalg.norm(D); D /= l; h = np.cross(D, [0, 0, 1.]); h /= np.linalg.norm(h); k = np.cross(h, D); nb = int(l / .038)
+        t = np.linspace(0, TAU, 25)
+        for j in range(nb + 1): c = A_ + D * l * j / nb; z_ = h if j % 2 else k; cordon('maillon', c + np.outer(np.sin(t) * .0265, D) + np.outer(np.cos(t) * .0125, z_), .0036, F, 10, bouts=False)
+        cordon('piton', courbe([tuple(A_ + [0, 0, -.02]), tuple(A_ + [0, 0, .004]), tuple(A_ + [.010 * math.cos(a), .010 * math.sin(a), .014]), tuple(A_ + [0, 0, .026]), tuple(A_ + [-.010 * math.cos(a), -.010 * math.sin(a), .014]), tuple(A_ + [0, 0, .004])], 8), .0042, F, 12)
+    cordon('anneau', [(.030 * math.cos(a), 0, -.034 + .030 * math.sin(a)) for a in np.linspace(0, TAU, 41)], .0058, F, 16, bouts=False)
+@piece('tabouret-rondin', 'taverne', 'tabouret taillé dans une tranche de rondin, écorce comprise, trois pieds de branche', finesse=.7)
+def _(e):
+    H = .40; r = .168; n = 300; g = 5; R = e['R']
+    def tronc(v, a): P = np.c_[np.cos(a) * 3, np.sin(a) * 3, v[:, 2] * 14] + g; k = np.hypot(v[:, 0], v[:, 1]) / r; b = lisse(k, .90, .99); cv = np.abs(fbm(P, 1.6, 3, 3)); d = .010 * np.cos(2 * a + 1) + .006 * np.cos(3 * a) + b * .007 * lisse(cv, .02, .25); v = v * np.c_[1 + d / r, 1 + d / r, np.ones(len(a))]; v[:, 2] += (v[:, 2] > .06) * (.0016 * fbm(v, 30, 2) - .010 * np.exp(-(k / .6) ** 2)); fe = np.exp(-(((a - 2.2 + .15 * np.sin(k * 9) + math.pi) % TAU - math.pi) * k * r / .0024) ** 2) * lisse(k, .15, .5) * lisse(v[:, 2], .0, .05); v[:, 2] -= .016 * fe; return v
+    at = lambda v, a: dict(rep=v + 9, cer=np.hypot(v[:, 0], v[:, 1]), bout=np.ones(len(v)), teinte=np.full(len(v), .95), noir=np.exp(-(((a - 2.2 + .15 * np.sin(np.hypot(v[:, 0], v[:, 1]) / r * 9) + math.pi) % TAU - math.pi) * np.hypot(v[:, 0], v[:, 1]) / .0024) ** 2) * lisse(np.hypot(v[:, 0], v[:, 1]), .03, .08) * .9)
+    tourne('assise de bûche', [(0, 0), (r * .93, 0), (r * .955, .004), (r * .955, .064), (r * .935, .0705), (0, .0715)], n, e['BUCHE'], at, (0, 0, H - .072), lisser=16, f=tronc)
+    t = np.linspace(.002, .066, 26); A_, T_ = np.meshgrid(np.arange(n) / n * TAU, t); v = p3(np.cos(A_) * r, np.sin(A_) * r, T_).reshape(-1, 3); a = A_.ravel(); P = np.c_[np.cos(a) * 3, np.sin(a) * 3, v[:, 2] * 14] + g; cv = np.abs(fbm(P, 1.6, 3, 3)); d = .010 * np.cos(2 * a + 1) + .006 * np.cos(3 * a) + .009 * lisse(cv, .02, .25) - .010 * (np.abs(v[:, 2] / .034 - 1) ** 6) + .0015 * fbm(P, 9, 4, 3); v[:, :2] *= (1 + d / r)[:, None]; c = lin('#3d2f22') * (.35 + 1.0 * lisse(cv, .02, .3) + .3 * fbm(P, 9, 6, 3))[:, None]; li = (lisse(fbm(P, 1.1, 8, 3), .25, .5) * .5)[:, None]; c = c * (1 - li) + lin('#7d8168') * li; maillage('écorce', v + [0, 0, H - .072], quads(26, n, True), mat_points('écorce vive', .92), dict(coul=np.clip(c, 0, 1)))
+    for i in range(3):
+        a = i / 3 * TAU + .5; q = R.normal(0, .010, 3); C = courbe([(.185 * math.cos(a), .185 * math.sin(a), 0), (.150 * math.cos(a) + q[0], .150 * math.sin(a) + q[1], .13), (.112 * math.cos(a) - q[1], .112 * math.sin(a) + q[2], .25), (.085 * math.cos(a), .085 * math.sin(a), H - .055)], 26); u = np.linspace(0, 1, len(C)); o = cordon('pied', C, (.0185 + .006 * u) * (1 + .13 * np.exp(-((u - .3 - .15 * i) / .035) ** 2)), e['DOUVE'], 34, lambda v: dict(teinte=np.full(len(v), .72))); points(o, lambda v: v + .0022 * np.stack([fbm(v, [34, 34, 9], i * 3 + j, 3) for j in range(3)], -1))
 
 
 # ================================================================== la fabrication

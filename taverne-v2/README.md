@@ -25,7 +25,7 @@ Les matières de `coin.py` sont calculées par Blender : cette scène-là se fil
 
 ## Les pièces, une par une (`.glb`)
 
-`pieces.py` refait le décor en 41 pièces pour la bibliothèque, à la finition « loupe » : 9 remplacent les anciennes
+`pieces.py` refait le décor en 46 pièces pour la bibliothèque, à la finition « loupe » : 9 remplacent les anciennes
 (table, banc, cheminée, mur à colombage, poutre, poteau, aisselier, plancher, fenêtre), les autres sont nouvelles.
 Les murs, les dalles, le plafond et l'estrade sont des modules qui se raccordent à eux-mêmes.
 
@@ -35,9 +35,24 @@ Les murs, les dalles, le plafond et l'estrade sont des modules qui se raccordent
 | `cuire.sh` | en cuit plusieurs à la fois |
 | `voir.py`, `planche.py` | gros plans d'un `.glb` ou d'un `.blend`, planche d'images |
 | `salle.py` | remonte le coin cheminée avec les seules pièces de la bibliothèque |
+| `taverne_entiere.py` | la salle entière, 8 m sur 10 |
 
     export OUTILS=<bibliotheque-3d/outils> PONT=<dossier de pont.so>
     APERCU=1 python pieces.py dossier chope-gres     # un .blend sans cuisson
     ./cuire.sh 3 dossier chope-gres banc             # 1 à 13 min par pièce
 
 Les `.glb` finis sont rangés avec la bibliothèque, branche `claude/project-thread-s3z7ej`.
+
+
+## La salle entière
+
+`taverne_entiere.py` monte toute la taverne : comptoir et vaisselier, cheminée, alcôve du Fût Perpétuel, estrade près
+de la fenêtre, tables, porte, lustre. Comptoir, cheminée et poteau sont aux mêmes places que dans l'ancienne
+`outils/taverne.py`. Avec `DISCOURS=1`, le milieu de la salle reste libre pour les citoyens.
+
+    export BIB=<bibliotheque-3d, avec les 46 pièces>
+    python taverne_entiere.py salle.blend                                          # la scène, caméras comprises
+    EXPO=1.0 python rendre.py taverne_entiere.py img.png entree,comptoir 1440 56 4  # donne img-entree.png, img-comptoir.png
+
+Plans : entree, comptoir, feu, alcove, estrade, porte, discours. Garder `texture_limit_render` à 2048 et ne rien
+lancer d'autre de lourd pendant un rendu : sur 15 Go de mémoire, un rendu et une cuisson ensemble sont tués.
