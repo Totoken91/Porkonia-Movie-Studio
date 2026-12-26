@@ -48,3 +48,20 @@ Kevin en costume de scène doré et ses six danseurs (à valider par Kenny). **U
 
 ![Les Ranga Boyz](apercus/ranga-boyz.jpg)
 ![Un par un](apercus/ranga-boyz-solos.jpg)
+
+### La danse sous la neige
+
+Les sept dansent le premier refrain de « Sous la neige de Douzi City » (battements 96 à 128, de 63,6 à 84,7 s ; 90,9 battements par minute, mesurés dans le fichier).
+
+- `danse_ranga.py` : la chorégraphie. `danser(i, b)` donne la pose du danseur `i` au battement `b` ; les pieds posés ne glissent jamais (`pas`), les places et les traversées sont dans `FORME` et `VOYAGE`.
+- `scene_neige.py` : la place enneigée. Les pièces viennent de la bibliothèque à la finition « loupe » (branche `claude/project-thread-s3z7ej`) ; donner son dossier dans `BIB` tant qu'elle n'est pas fusionnée.
+- `film_ranga.py` : les plans de caméra et le calcul des images. `NU=1 UN_SUR=8` donne un contrôle rapide sans décor, `SEUL=0` suit un seul danseur.
+- `montage_ranga.sh` : le montage avec le morceau (qui n'est pas dans le dépôt).
+
+Des modèles allégés (`FIN=1.8`) suffisent en plan large et divisent le temps de calcul ; compter environ une heure pour 581 images sur 4 cœurs.
+
+      BIB=/chemin/bibliotheque-3d python film_ranga.py /tmp/legers /tmp/film 0/2 768 9 &
+      BIB=/chemin/bibliotheque-3d python film_ranga.py /tmp/legers /tmp/film 1/2 768 9 & wait
+      ./montage_ranga.sh /tmp/film morceau.mp3 danse.mp4
+
+![La danse](apercus/ranga-boyz-danse.jpg)
