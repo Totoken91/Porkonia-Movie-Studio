@@ -3,7 +3,7 @@ import sys, os, math
 LOT, D, OUT, VUES, W, N = (sys.argv[1:] + ['960', '48'][len(sys.argv) - 5:])[:6]; ICI = os.path.dirname(os.path.abspath(__file__)); O = ICI + '/../outils/taverne.py'; src = open(O, encoding='utf-8').read(); i, j = src.index('# --- les tables'), src.index('# --- la lumière')
 t = src[i:j].split('# --- le monde')[0].replace('table(1.55, -.35, 6', 'table(2.75, 1.9, 14'); t = '\n'.join(l for l in t.split('\n') if not l.startswith('table(-1.75')); src = src[:i] + t + '\n' + src[j:].rsplit('s.frame_set', 1)[0]
 sys.argv = [O, 'x', 'large', W, N, '18']; g = {'__file__': O, '__name__': 'taverne'}; exec(compile(src, O, 'exec'), g)
-import bpy; from mathutils import Vector; sys.path.insert(0, ICI); import bouge, importlib; JEU = importlib.import_module('joue' + {'6': '5', '9': '5'}.get(LOT, LOT))      # 6 : six neutres de plus ; 9 : tous les neutres
+import bpy; from mathutils import Vector; sys.path.insert(0, ICI); import bouge, importlib; JEU = importlib.import_module('joue' + {k: '5' for k in ('6', '9', '10', '15')}.get(LOT, LOT))      # 6 et 10 : les deuxième et troisième vagues de neutres ; 9 et 15 : tous les neutres
 s, cam = g['s'], g['o']
 PLACES, C = {      # par lot : (place, direction, instant) de chacun ; caméras (position, visée, focale)
  '2': (dict(cuisinier_objets=((-.98, -.22, 0), 8, .95), pepe_objets=((.03, -.50, 0), -24, .5), punk=((1.08, -.15, 0), -14, .7)),
@@ -17,8 +17,12 @@ PLACES, C = {      # par lot : (place, direction, instant) de chacun ; caméras 
  '6': (dict(retraite=((-1.72, -.15, 0), 12, .7), mamie=((-1.10, -.42, 0), 8, .7), employe=((-.42, .0, 0), 3, .7), cliente=((.27, -.25, 0), -4, .7), etudiante=((.96, -.10, 0), -9, .7), lyceen=((1.62, -.22, 0), -14, .7)),
        dict(ensemble=((.0, -4.55, 1.15), (.0, 0, .76), 36), anciens=((-1.15, -2.75, 1.02), (-1.40, -.25, .68), 50), milieu=((-.05, -3.0, 1.05), (-.08, -.1, .72), 50), jeunes=((1.05, -3.0, 1.05), (1.28, -.15, .72), 50))),
  '9': (dict(voisin=((-1.62, .30, 0), 12, .7), employe=((-.80, .42, 0), 6, .9), voisine=((.0, .38, 0), -2, .7), passant=((.82, .40, 0), -8, .7), lyceen=((1.62, .28, 0), -14, .7), retraite=((-1.22, -.55, 0), 10, .7), mamie=((-.42, -.72, 0), 4, .7), cliente=((.40, -.66, 0), -5, .7), etudiante=((1.22, -.52, 0), -12, .7)),
-       dict(ensemble=((.0, -4.75, 1.62), (.0, 0, .76), 36)))}[LOT]
-SEULS = dict(neutres=('voisin', 'voisine', 'passant'), anciens=('retraite', 'mamie'), milieu=('employe', 'cliente'), jeunes=('etudiante', 'lyceen'))      # vues à plusieurs, sans les autres
+       dict(ensemble=((.0, -4.75, 1.62), (.0, 0, .76), 36))),
+ '10': (dict(papa=((-1.62, .0, 0), 13, .7), ecoliere=((-1.02, -.42, 0), 6, .7), institutrice=((-.42, -.05, 0), 3, .7), ecolier=((.20, -.45, 0), -4, .7), gardienne=((.88, -.12, 0), -9, .7), barbu=((1.62, .0, 0), -14, .7)),
+       dict(ensemble=((.0, -4.55, 1.15), (.0, 0, .76), 36), famille=((-1.05, -2.95, 1.00), (-1.32, -.2, .70), 50), classe=((-.05, -2.95, 1.00), (-.10, -.2, .70), 50), voisinage=((1.05, -3.0, 1.05), (1.26, -.05, .74), 50))),
+ '15': (dict(voisin=((-1.95, .70, 0), 12, .7), employe=((-1.15, .78, 0), 8, .9), passant=((-.35, .80, 0), 3, .7), papa=((.45, .80, 0), -3, .7), barbu=((1.22, .78, 0), -9, .7), lyceen=((1.98, .68, 0), -13, .7), retraite=((-1.58, .05, 0), 11, .7), institutrice=((-.76, .10, 0), 5, .7), voisine=((.05, .12, 0), 0, .7), cliente=((.84, .08, 0), -6, .7), etudiante=((1.62, .02, 0), -12, .7), mamie=((-1.12, -.62, 0), 9, .7), ecoliere=((-.36, -.72, 0), 4, .7), ecolier=((.42, -.72, 0), -4, .7), gardienne=((1.16, -.62, 0), -10, .7)),
+       dict(ensemble=((.0, -4.70, 2.05), (.0, .05, .74), 33)))}[LOT]
+SEULS = dict(neutres=('voisin', 'voisine', 'passant'), anciens=('retraite', 'mamie'), milieu=('employe', 'cliente'), jeunes=('etudiante', 'lyceen'), famille=('papa', 'ecoliere'), classe=('institutrice', 'ecolier'), voisinage=('gardienne', 'barbu'))      # vues à plusieurs, sans les autres
 ACT = {}
 for n, (ou, lac, t0) in PLACES.items(): A = bouge.charger(f'{D}/{n}.blend'); A.poser(A.jouer([getattr(JEU, n)(t0 - .8 + k * .08, ou=ou, lacet=lac) for k in range(11)], .08)[-1]); ACT[n] = A
 g['lampe']((-1.2, -2.6, 2.3), 70, (1, .86, .72), typ='AREA', vers=(0, 0, 1.0), taille=1.4); g['lampe']((.2, 2.6, 2.4), 60, (1, .75, .5), typ='AREA', vers=(0, .5, 1.4), taille=.7)

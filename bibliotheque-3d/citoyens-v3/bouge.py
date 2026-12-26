@@ -42,7 +42,7 @@ class Acteur:
     def resoudre(s, p):
         P, D = s.P, {}; z3 = (0, 0, 0); g = lambda k, d=z3: np.asarray(p.get(k, d), float)
         D['racine'] = T4(Rz(p.get('lacet', 0)), P['racine'], g('ou')); r = D['racine']; bd = lambda par, n, R, d=z3: D[par] @ T4(R, P[n], P[n] + np.asarray(d, float))
-        D['bassin'] = bd('racine', 'bassin', eul(g('bassin')), g('bassin_d')); D['buste'] = bd('bassin', 'buste', eul(g('buste'))); D['tete'] = bd('buste', 'tete', eul(g('tete')), g('tete_d'))
+        D['bassin'] = bd('racine', 'bassin', eul(g('bassin')), g('bassin_d')); D['buste'] = bd('bassin', 'buste', eul(g('buste'))); D['tete'] = bd('buste', 'tete', eul(g('tete')), g('tete_d')); kt = p.get('tete_k', 1.); D['tete'] = D['tete'] @ T4(np.eye(3) * kt, P['tete'], P['tete'])      # une tête plus grosse, pour les enfants
         for n, k in (('R', -1), ('L', 1)):
             q = p['main.' + n]; base = D[q.get('sur', 'racine')]; W = s.deux_os(D, 'bras.' + n, 'avant_bras.' + n, 'main.' + n, app(D['buste'], P['bras.' + n]), app(base, q['p']), base[:3, :3] @ np.asarray(q.get('coude', (k * .6, .5, -.6)), float), 'buste')
             m0 = unit(P['main.' + n] - P['avant_bras.' + n]); E0 = rep(m0, (0, -.3, 1)); E1 = rep(base[:3, :3] @ np.asarray(q['vers'], float), base[:3, :3] @ np.asarray(q['dos'], float)) if 'vers' in q else D['avant_bras.' + n][:3, :3] @ E0; D['main.' + n] = T4(E1 @ E0.T, P['main.' + n], W)

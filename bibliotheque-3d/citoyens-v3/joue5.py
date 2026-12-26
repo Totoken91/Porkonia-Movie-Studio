@@ -25,3 +25,14 @@ def etudiante(t, ou=(0, 0, 0), lacet=0, regard=(9, -1)):
     b = .004 * S(t / 1.5); return calme(t, ou, lacet, regard, 1, 2.2, {'main.R': dict(p=(-.215, -.075, .515 + b), vers=(.70, -.45, -.50), dos=(-.6, -.8, .2), coude=(-1, .5, .1), sur='buste')}, (0, -4, 7), (1.0, .90), .92)
 def employe(t, ou=(0, 0, 0), lacet=0, regard=(5, 1)): return calme(t, ou, lacet, regard, 1, 2.8, None, (0, 1, 3), (.90, .98), 1.0)
 def cliente(t, ou=(0, 0, 0), lacet=0, regard=(-9, 0)): return calme(t, ou, lacet, regard, -1, 2.5, None, (0, 3, -8), (.97, .86), 1.13)
+
+def barbu(t, ou=(0, 0, 0), lacet=0, regard=(7, -1)): return calme(t, ou, lacet, regard, -1, 3.0, None, (1, 2, 5), (.86, .96), 1.08)
+def institutrice(t, ou=(0, 0, 0), lacet=0, regard=(-5, -3)):
+    k = .004 * S(t / 1.5); return calme(t, ou, lacet, regard, 1, 2.5, {'main.R': dict(p=(-.115, -.255 + k, .540), vers=(.55, -.30, -.68), dos=(-.6, -1, .1), coude=(-1, .3, -.2), sur='buste'), 'main.L': dict(p=(.115, -.255 + k, .540), vers=(-.55, -.30, -.68), dos=(.6, -1, .1), coude=(1, .3, -.2), sur='buste')}, (3, -3, 5), (.97, .88), .93)
+def papa(t, ou=(0, 0, 0), lacet=0, regard=(-7, -4)):
+    """Une main sur la hanche, il surveille les petits."""
+    b = .004 * S(t / 1.7); return calme(t, ou, lacet, regard, 1, 2.8, {'main.L': dict(p=(.262, -.085, .530 + b), vers=(-.70, -.45, -.50), dos=(.6, -.8, .2), coude=(1, .5, .1), sur='buste')}, (2, 2, -4), (.88, .98), 1.12)
+def gardienne(t, ou=(0, 0, 0), lacet=0, regard=(9, 0)):
+    b = .004 * S(t / 1.6); return calme(t, ou, lacet, regard, -1, 2.6, {'main.' + n: dict(p=(k * .262, -.090, .530 + b), vers=(-k * .70, -.45, -.50), dos=(k * .6, -.8, .2), coude=(k, .5, .1), sur='buste') for n, k in (('R', -1), ('L', 1))}, (0, -2, 7), (.82, .95), 1.12)
+def ecoliere(t, ou=(0, 0, 0), lacet=0, regard=(5, 7)): return dict(calme(t, ou, lacet, regard, 1, 1.7, None, (-5, 4, 5), (1.0, .92), 1.02), tete_k=1.22)
+def ecolier(t, ou=(0, 0, 0), lacet=0, regard=(-6, 6)): return dict(calme(t, ou, lacet, regard, -1, 1.6, None, (-5, -4, -5), (.90, 1.0), 1.0), tete_k=1.22)

@@ -40,7 +40,7 @@ Yeux : garder une petite asymétrie entre les deux paupières, avec toujours un 
 Quatrième lot : le costaud en salopette (une armoire), le sportif au bandeau (une allumette), la chapka (une matriochka).
 Neutres (`lot5.py`) : voisin, voisine, passant. Kenny ne veut pas que tout le monde ait l'air du personnage principal : silhouette ordinaire, couleurs éteintes, jeu calme. Un nouveau voisin est une ligne de plus dans `GENS`.
 
-Neuf neutres validés ou à valider : voisin, voisine, passant (validés le 26 décembre 2026), retraite, mamie, employe, cliente, etudiante, lyceen. Options d'une ligne de `GENS` : `coiffe` (raie, carre, casquette, couronne, chignon, queue, brosse, frange, boucles), `jupe` (True ou 'longue'), `gilet`, `veste`, `cravate`, `capuche`, `roule`, `basket`, `lunettes`, `moustache`, `cils`, `taille` (l'échelle du personnage). Le jeu est dans `joue5.py`. `groupe.py` 6 photographie les six derniers, 9 les neuf ensemble.
+Quinze neutres : voisin, voisine, passant, retraite, mamie, employe, cliente, etudiante, lyceen (validés le 26 décembre 2026), puis barbu, institutrice, papa, gardienne, ecoliere, ecolier (à valider). Options d'une ligne de `GENS` : `coiffe` (raie, carre, casquette, couronne, chignon, queue, brosse, frange, boucles, bonnet, longs, arriere, foulard, couettes), `jupe` (True ou 'longue'), `gilet`, `veste`, `cravate`, `capuche`, `roule`, `basket`, `lunettes`, `moustache`, `barbe`, `court` (manches courtes), `ras`, `raies`, `cils`, `taille` (l'échelle du personnage). Le jeu est dans `joue5.py`. Les enfants ont une tête plus grosse grâce à `tete_k` dans leur pose. `groupe.py` 6 et 10 photographient les deux vagues de six, 9 et 15 tous les neutres.
 
 ## Mains libres ou objet
 
@@ -66,4 +66,4 @@ Une main qui tient quelque chose se referme autour (`poing=True` pour un manche 
 ![Le troisième lot](apercus/lot3-ensemble.jpg)
 ![Le quatrième lot](apercus/lot4-ensemble.jpg)
 ![Les neutres](apercus/lot5-neutres.jpg)
-![Les neuf neutres](apercus/neutres-les-neuf.jpg)
+![Les quinze neutres](apercus/neutres-les-quinze.jpg)
