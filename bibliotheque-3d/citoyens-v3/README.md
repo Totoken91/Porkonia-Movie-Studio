@@ -35,12 +35,12 @@ Yeux : garder une petite asymétrie entre les deux paupières, avec toujours un 
     python controle.py /tmp/b/enfant.blend enfant joue3 /tmp/enfant.jpg .5 lot3
     python groupe.py 3 /tmp/b /tmp/photos ensemble,enfant,chevelue,notable 1152 32
 
-## Quatrième lot et citoyens neutres (images à valider par Kenny)
+## Quatrième lot et citoyens neutres
 
 Quatrième lot : le costaud en salopette (une armoire), le sportif au bandeau (une allumette), la chapka (une matriochka).
 Neutres (`lot5.py`) : voisin, voisine, passant. Kenny ne veut pas que tout le monde ait l'air du personnage principal : silhouette ordinaire, couleurs éteintes, jeu calme. Un nouveau voisin est une ligne de plus dans `GENS`.
 
-Quinze neutres : voisin, voisine, passant, retraite, mamie, employe, cliente, etudiante, lyceen (validés le 26 décembre 2026), puis barbu, institutrice, papa, gardienne, ecoliere, ecolier (à valider). Options d'une ligne de `GENS` : `coiffe` (raie, carre, casquette, couronne, chignon, queue, brosse, frange, boucles, bonnet, longs, arriere, foulard, couettes), `jupe` (True ou 'longue'), `gilet`, `veste`, `cravate`, `capuche`, `roule`, `basket`, `lunettes`, `moustache`, `barbe`, `court` (manches courtes), `ras`, `raies`, `cils`, `taille` (l'échelle du personnage). Le jeu est dans `joue5.py`. Les enfants ont une tête plus grosse grâce à `tete_k` dans leur pose. `groupe.py` 6 et 10 photographient les deux vagues de six, 9 et 15 tous les neutres.
+Quinze neutres : voisin, voisine, passant, retraite, mamie, employe, cliente, etudiante, lyceen, barbu, institutrice, papa, gardienne, ecoliere, ecolier. Tous validés par Kenny le 26 décembre 2026. Options d'une ligne de `GENS` : `coiffe` (raie, carre, casquette, couronne, chignon, queue, brosse, frange, boucles, bonnet, longs, arriere, foulard, couettes), `jupe` (True ou 'longue'), `gilet`, `veste`, `cravate`, `capuche`, `roule`, `basket`, `lunettes`, `moustache`, `barbe`, `court` (manches courtes), `ras`, `raies`, `cils`, `taille` (l'échelle du personnage). Le jeu est dans `joue5.py`. Les enfants ont une tête plus grosse grâce à `tete_k` dans leur pose. `groupe.py` 6 et 10 photographient les deux vagues de six, 9 et 15 tous les neutres.
 
 ## Mains libres ou objet
 
@@ -50,6 +50,20 @@ L'objet tenu ne fait pas partie du modèle de base. `cuisinier.blend` a les main
     FIN=.85 python lot2.py cuisinier /tmp/b/cuisinier_objets.blend
 
 Une main qui tient quelque chose se referme autour (`poing=True` pour un manche fin, `main_poing` pour un objet épais). `mains.py` la photographie de près.
+
+## Une scène avec les neutres en fond : « Le discours »
+
+Le notable déclame, les neutres discutent, somnolent ou regardent ailleurs ; seul l'écolier écoute. Quand les bières passent, toutes les têtes les suivent, puis celle du notable aussi. 14 secondes, quatre plans. **Brouillon** (640 x 480) dans l'ancienne taverne : le rendu final attend le nouveau décor.
+
+`joue_soiree.py` contient le jeu et les caméras (`GENS` : place, direction et occupations de chaque neutre), `soiree.py` filme, `montage_soiree.py` fait le son.
+
+    CONTROLE=1 python soiree.py /tmp/b /tmp/x                # quels personnages se traversent, et quand
+    python soiree.py /tmp/b /tmp/film 0 1 640 8              # 178 images, environ une demi-heure en deux calculs ; compter 6 Go de mémoire par calcul
+    python montage_soiree.py /tmp/film taverne-vhs.mp4 sortie.mp4
+
+Les neutres dont la `taille` n'est pas 1 ont un squelette mis à l'échelle : leur place `ou` doit être divisée par cette échelle (`place` dans `soiree.py`), sinon ils se rapprochent du centre.
+
+![Le discours](apercus/le-discours.jpg)
 
 ## Vérifier un mouvement
 
