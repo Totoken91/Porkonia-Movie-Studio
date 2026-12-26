@@ -20,7 +20,7 @@ P('petite-table', (3.38, 1.75, .19), lacet=-4); P('chaise-paillee', (3.10, 1.22,
 # la tablette de la cheminée et le mur
 for x, n, l in ((.60, 'chope-gres', 200), (.76, 'chope-gres-brune', 300), (2.08, 'chope-gres-brune', 330)): P(n, (x, 3.25, 1.257), lacet=l)
 P('bougies-fondues', (1.02, 3.22, 1.257)); P('cadre-brassefort', (1.42, 3.235, 1.41), rot=(-8, 0, 0)); P('assiette-etain', (1.80, 3.27, 1.375), rot=(80, 0, 0)); P('bouteille-ambree', (1.95, 3.24, 1.257))
-P('affiche-mille-chopes', (-.45, 3.93, 1.35), rot=(0, 2, 0)); P('cadre-carte', (3.90, 2.95, 1.60), lacet=-90)
+P('affiche-mille-chopes', (-.45, 3.85, 1.35), rot=(0, 2, 0)); P('cadre-carte', (3.90, 2.95, 1.60), lacet=-90)
 for x, e in ((.50, 1), (2.22, .85)): P('poele-cuivre', (x, 3.085, 1.13), ech=e * .8)
 # ce qui pend, ce qui traîne
 P('tresse-ail', (2.15, 1.98, 2.23)); P('tresse-oignons', (2.42, 1.98, 2.23)); P('guirlande-houblon', (.65, 1.97, 2.33)); P('guirlande-houblon', (1.75, 1.97, 2.33)); P('jambon', (.85, 2.0, 1.45), ech=.9, lacet=20); P('chaudron-cremaillere', (1.20, 3.56, .30), ech=.62)
