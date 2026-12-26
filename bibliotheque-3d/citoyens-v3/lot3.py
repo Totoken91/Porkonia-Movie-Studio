@@ -14,15 +14,16 @@ def enfant():
     for n, k in (('R', -1), ('L', 1)):
         J = cote(J3, k); lier(membre('cuisse.' + n, 'tibia.' + n, *J, .03)); tube('jambe' + n, J, [.052, .044, .040], pm, .004, col=lambda v: {'c_peau': base(v, TE)}); tube('shortj' + n, [J[0], (J[1][0], J[1][1], .150)], [.068, .070], short, .004); lier('pied.' + n); basket('bas' + n, (k * .072, .03, 0), (k * .35, -1, 0), toile, gom, gom, .19, .056, .62); tube('chaus' + n, [(k * .070, .005, .098), (k * .070, .002, .118)], [.045, .047], gom, .0035)
         L = cote(A3, k); lier(membre('bras.' + n, 'avant_bras.' + n, *L, .04)); tube('bras' + n, L, [.042, .036, .031], pm, .004, col=lambda v: {'c_peau': base(v, TE)}); lier('bras.' + n); a, b = np.array(L[0]), np.array(L[1]); tube('manche' + n, [a, a + (b - a) * .80], [.066, .072], rayures, .0042, col=lambda v: {'q': np.stack([(v - V(*a)) @ V(*unit(b - a)), 0 * v[:, 0], 0 * v[:, 0]], 1)}, f2=lambda P, d: smax(d, (P - V(*a)) @ V(*unit(b - a)) - .112, .008))
-        q, vv, dd, E = prise(A3[2], A3[1], k); lier('main.' + n); main('main' + n, q + unit(b - a) * .005, vv, dd, (None, pm), (TE, CORNE), .45, .85 if k < 0 else .25, .86)
+        q, vv, dd, E = prise(A3[2], A3[1], k); lier('main.' + n); main('main' + n, q + unit(b - a) * .005, vv, dd, (None, pm), (TE, CORNE), .45, .4 if k < 0 else .25, .86, poing=OBJETS and k < 0)
     # le sac à dos
     lier('buste'); boite = lambda P, c, r, k: smax(smax(np.abs(P[:, 0] - c[0]) - r[0], np.abs(P[:, 1] - c[1]) - r[1], k), np.abs(P[:, 2] - c[2]) - r[2], k)
     piece('sac', lambda P: boite(P, (0, .185, .300), (.105, .062, .105), .05), (-.16, .08, .15), (.16, .30, .46), .0045, sac, None, 9000); piece('poche', lambda P: boite(P, (0, .245, .265), (.070, .026, .050), .03), (-.12, .18, .18), (.12, .30, .35), .004, cuir, None, 5000)
     for s in (-1, 1): L = [np.array(sur(T, (s * x, y, z), (0, 1, 0) if y < 0 else (0, -1, 0))[0]) for x, y, z in ((.082, -.6, .245), (.086, -.6, .33), (.078, -.6, .395))]; tube(f'sangle{s}', [(s * .095, .150, .228), (s * .160, .060, .226), (s * .148, -.075, .222), *L, (s * .070, .0, .437), (s * .070, .10, .405), (s * .070, .15, .38)], [.013] * 9, cuir, .0035)
     # la sucette, dans la main droite
-    q, _, _, E = prise(A3[2], A3[1], -1); g = lambda x, y, z: V(*q) + E @ V(x, y, z); lier('main.R'); a, b = g(-.07, -.041, .069), g(.15, -.041, .069); tube('baton', [a, b], [.0065, .0065], gom, .0025); c = b + E[:, 0] * .070; suc = pate('sucette', attr='c_peau', rug=.18, coat=1.)
-    def spirale(v): u = (v - c) @ E; r = np.hypot(u[:, 0], u[:, 1]); a = np.arctan2(u[:, 1], u[:, 0]); return {'c_peau': blend(np.tile(np.asarray(lin('#FFF4EC'), F), (len(v), 1)), lisse(-.15, .15, np.sin(a * 2 + r * 95)), '#E8315B')}
-    piece('sucette', lambda P: (lambda u: smax(np.hypot(u[:, 0], u[:, 1]) - .082, np.abs(u[:, 2]) - .017, .022))((P - c) @ E), c - .11, c + .11, .0028, suc, spirale, 20000)
+    if OBJETS:
+        q, _, _, E = prise(A3[2], A3[1], -1); g = lambda x, y, z: V(*q) + E @ V(x, y, z); lier('main.R'); a, b = g(-.07, -.041, .069), g(.15, -.041, .069); tube('baton', [a, b], [.0065, .0065], gom, .0025); c = b + E[:, 0] * .070; suc = pate('sucette', attr='c_peau', rug=.18, coat=1.)
+        def spirale(v): u = (v - c) @ E; r = np.hypot(u[:, 0], u[:, 1]); a = np.arctan2(u[:, 1], u[:, 0]); return {'c_peau': blend(np.tile(np.asarray(lin('#FFF4EC'), F), (len(v), 1)), lisse(-.15, .15, np.sin(a * 2 + r * 95)), '#E8315B')}
+        piece('sucette', lambda P: (lambda u: smax(np.hypot(u[:, 0], u[:, 1]) - .082, np.abs(u[:, 2]) - .017, .022))((P - c) @ E), c - .11, c + .11, .0028, suc, spirale, 20000)
     # la tête
     lier(oreilles_os((.21, .03, .14), t, .05)); oD, iD = oreille((.21, .03, .15), (.90, .0, -.30), (.1, -1, .1), .185, .080, .5, 1.6, .5, .020); oG, iG = oreille((-.21, .03, .15), (-.90, .0, -.20), (-.1, -1, .1), .185, .080, .5, 1.6, .5, .020); GRO = ((0, -.268, .108), (.062, .024, .047), rot('x', -10)); BO = ((.012, -.195, .022), (.052, .070, .024), rot('y', -6)); CR = lambda P: ell(P, (0, .02, .17), (.235, .215, .200))
     def tete(P):
@@ -56,7 +57,7 @@ def chevelue():
         d = ell(P, (0, .02, .515), (.168, .150, .095))
         for k in (-1, 1): d = smin(d, boudin(P, [(k * .080, .01, .50), (k * .100, -.012, .33), (k * .114, .005, .20), (k * .126, .0, .07)], [.098, .068, .080, .116]) + .007 * lisse(.32, .10, P[:, 2]) * np.sin(np.arctan2(P[:, 0] - k * .125, P[:, 1]) * 7), .028)
         return smax(smax(d, .052 + .012 * np.sin(P[:, 0] * 45) - P[:, 2], .008), P[:, 2] - .585, .01)
-    def pw(v): c = lisse(.50, .40, v[:, 2]); g = lisse(.34, .26, v[:, 2]); r = lisse(.012, -.012, v[:, 0]); return {'bassin': 1 - c, 'cuisse.R': c * (1 - g) * r, 'tibia.R': c * g * r, 'cuisse.L': c * (1 - g) * (1 - r), 'tibia.L': c * g * (1 - r)}
+    def pw(v): c = lisse(.545, .345, v[:, 2]); g = lisse(.375, .225, v[:, 2]); r = lisse(.012, -.012, v[:, 0]); return {'bassin': 1 - c, 'cuisse.R': c * (1 - g) * r, 'tibia.R': c * g * r, 'cuisse.L': c * (1 - g) * (1 - r), 'tibia.L': c * g * (1 - r)}
     lier(pw); piece('pantalon', pant, (-.34, -.24, .02), (.34, .24, .64), .0048, jean, None, 36000); lier('bassin')
     piece('ceinture', lambda P: smax(np.abs(np.minimum(pant(P + V(0, 0, .02)), T(P)) - .010) - .009, np.abs(P[:, 2] - .572) - .020, .006), lo, hi, .0042, ceint, None, 9000); p, n = sur(T, (0, -.6, .572), (0, 1, 0)); c = p + n * .022; piece('boucle', lambda P: np.hypot(np.hypot(P[:, 0], P[:, 2] - c[2]) - .026, P[:, 1] - c[1]) - .008, c - .05, c + .05, .003, or_, None, 3000)
     for n, k in (('R', -1), ('L', 1)):
@@ -82,7 +83,7 @@ def chevelue():
     def calotte(P):
         q = P - t; d = ell(q, (0, .030, .172), (.196, .186, .184)); a = np.arctan2(q[:, 0] - RA, q[:, 2] - .10); m = q[:, 1] * 30 + 2.2 * np.abs(a); d = d - .010 * np.abs(np.sin(m)) ** .7 + .004 + .016 * np.exp(-((q[:, 0] - RA) / .012) ** 2) * (q[:, 2] > .2)
         front = -.060 - q[:, 1] + .75 * np.maximum(q[:, 2] - .285, 0) * -1.6; bas = np.interp(q[:, 1], (-.10, .0, .06, .20), (.24, .13, .02, .0)) - q[:, 2]; return smax(smax(d, front, .02), bas, .02)
-    MV = [(.0, .07, 1.20), (.06, .17, 1.10), (.19, .20, .90), (.32, .19, .69), (.42, .16, .49), (.54, .12, .34), (.71, .08, .33), (.78, .06, .47), (.71, .05, .57), (.62, .05, .53)]; RV = [.12, .165, .20, .195, .175, .150, .115, .085, .055, .035]
+    MV = [(.0, .07, 1.20), (.05, .20, 1.11), (.15, .31, .93), (.27, .37, .72), (.38, .37, .51), (.52, .35, .36), (.71, .31, .32), (.85, .29, .44), (.81, .28, .59), (.71, .28, .58)]; RV = [.12, .165, .20, .195, .175, .150, .115, .085, .055, .035]
     cp, cr = courbe(MV, RV, 8); tg = np.gradient(cp, axis=0); tg /= np.linalg.norm(tg, axis=1, keepdims=True); e1 = np.zeros_like(cp); x = np.array((0, 1., 0))
     for i in range(len(cp)): x = x - tg[i] * (x @ tg[i]); x /= np.linalg.norm(x); e1[i] = x
     e2 = np.cross(tg, e1); S01 = np.linspace(0, 1, len(cp)); BR = []
@@ -98,9 +99,14 @@ def chevelue():
         d = np.full(len(P), 9., F)
         for p, r in BR: d = smin(d, tubes(P, p, r), .005)
         return d
-    os_neuf('chev1', 'tete', MV[2], MV[4]); os_neuf('chev2', 'chev1', MV[4], MV[6]); os_neuf('chev3', 'chev2', MV[6], MV[8]); arbre = cKDTree(cp)
-    def vw(v): s1 = S01[arbre.query(v)[1]]; a, b, c = lisse(.10, .30, s1), lisse(.36, .52, s1), lisse(.62, .76, s1); return {'tete': 1 - a, 'chev1': a * (1 - b), 'chev2': a * b * (1 - c), 'chev3': a * b * c}
-    lier('tete'); lier(vw); piece('chevelure', lambda P: smin(calotte(P), vague(P), .035), (-.30, -.26, .10), (1.0, .46, 1.42), .0056, chev, None, 120000); lier('tete')
+    # six os à la suite dans la vague ; bouge.Acteur.chaine les fait tomber, traîner et buter contre le corps
+    SN = np.array([.10, .22, .34, .46, .58, .70, .86]); XN = np.stack([np.interp(SN, S01, cp[:, k]) for k in range(3)], 1); PM = np.concatenate([p for p, _ in BR]); RM = np.concatenate([q for _, q in BR]); SM = np.concatenate([S01[:len(p)] for p, _ in BR])
+    for i in range(6): os_neuf(f'chev{i + 1}', f'chev{i}' if i else 'tete', XN[i], XN[i + 1])
+    def vw(v):
+        s1 = np.empty(len(v))      # la place le long de sa propre mèche : la boucle ne tire pas sur le tronc qu'elle frôle
+        for i in range(0, len(v), 4000): d = np.linalg.norm(v[i:i + 4000, None] - PM[None], axis=2) - RM; g = np.exp(-(d - d.min(1, keepdims=True)) / .012); s1[i:i + 4000] = (g * SM).sum(1) / g.sum(1)
+        a = [np.ones(len(v))] + [lisse(q - .085, q + .085, s1) for q in SN[:6]] + [np.zeros(len(v))]; return {n: a[i] - a[i + 1] for i, n in enumerate(['tete'] + [f'chev{i + 1}' for i in range(6)])}
+    lier('tete'); lier(vw); piece('chevelure', lambda P: smin(calotte(P), vague(P), .035), (-.30, -.26, .02), (1.16, .68, 1.42), .0060, chev, None, 120000); lier('tete')
     # deux grandes mèches qui encadrent le visage, une boucle rebelle
     for nom, pts, rs in (('mecheD', [(RA, -.030, .338), (-.045, -.098, .316), (-.128, -.098, .262), (-.184, -.072, .160), (-.182, -.088, .030), (-.212, -.125, -.070), (-.258, -.125, -.048)], [.026, .040, .044, .042, .036, .024, .005]), ('mecheG', [(RA, -.030, .338), (.108, -.082, .304), (.166, -.060, .232), (.194, -.020, .130), (.186, .020, .030)], [.026, .034, .038, .040, .026]), ('rebelle', [(.02, .02, .345), (-.01, -.02, .405), (-.055, -.045, .420), (-.080, -.050, .390)], [.018, .015, .010, .003])): pp(nom, pts, rs, chev, .0034, f2=lambda P, d, pts=pts: d - .0035 * np.sin(np.arctan2(P[:, 2] - .16, P[:, 0]) * 3 + P[:, 1] * 150))
     # une grosse marguerite au-dessus de l'oreille
@@ -121,7 +127,7 @@ def notable():
         d = smin(ell(P, (0, .035, .52), (.225, .180, .125)), ell(P, (0, -.07, .56), (.215, .185, .105)), .06)
         for k in (-1, 1): d = smin(d, boudin(P, [(k * .105, .02, .47), (k * .130, -.018, .33), (k * .138, -.012, .22), (k * .136, .022, .105)], [.142, .116, .088, .066]) + .006 * lisse(.24, .13, P[:, 2]) * np.sin(P[:, 2] * 150 + 8 * P[:, 0]), .035)
         return smax(d - .004 * np.exp(-((np.abs(P[:, 0]) - .125) / .008) ** 2) * (P[:, 1] < .02), P[:, 2] - .62, .01)
-    def pw(v): c = lisse(.48, .37, v[:, 2]); g = lisse(.33, .23, v[:, 2]); r = lisse(.012, -.012, v[:, 0]); return {'bassin': 1 - c, 'cuisse.R': c * (1 - g) * r, 'tibia.R': c * g * r, 'cuisse.L': c * (1 - g) * (1 - r), 'tibia.L': c * g * (1 - r)}
+    def pw(v): c = lisse(.53, .32, v[:, 2]); g = lisse(.355, .205, v[:, 2]); r = lisse(.012, -.012, v[:, 0]); return {'bassin': 1 - c, 'cuisse.R': c * (1 - g) * r, 'tibia.R': c * g * r, 'cuisse.L': c * (1 - g) * (1 - r), 'tibia.L': c * g * (1 - r)}
     lier(pw); piece('pantalon', pant, (-.32, -.32, .04), (.32, .28, .68), .005, gris, None, 36000); lier(TR)
     piece('plastron', lambda P: smax(E_(P) - .006, np.maximum(np.abs(P[:, 0]) - .34 * np.clip(P[:, 2] - .80, 0, 1), P[:, 1]), .006), lo, hi, .0045, blanc, None, 7000)
     ou = lambda P: np.interp(P[:, 2], (.28, .50, .66, .82, .98, 1.05), (.235, .215, .175, .115, .045, .03)).astype(F)
