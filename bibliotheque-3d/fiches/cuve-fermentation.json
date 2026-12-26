@@ -1,0 +1,16 @@
+{
+ "nom": "cuve-fermentation",
+ "categorie": "cuves",
+ "fichier": "cuves/cuve-fermentation.glb",
+ "quoi": "cuve de fermentation à fond conique sur quatre pieds, robinetterie de laiterie : 4,6 m",
+ "triangles": 60813,
+ "dimensions": [
+  2.128,
+  2.198,
+  4.339
+ ],
+ "octets": 2678432,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

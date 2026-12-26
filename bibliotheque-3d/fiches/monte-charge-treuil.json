@@ -1,0 +1,16 @@
+{
+ "nom": "monte-charge-treuil",
+ "categorie": "acier",
+ "fichier": "acier/monte-charge-treuil.glb",
+ "quoi": "treuil de monte-charge : poulie, réducteur, moteur, sur sa poutre",
+ "triangles": 44730,
+ "dimensions": [
+  2.02,
+  0.742,
+  1.111
+ ],
+ "octets": 2810460,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

@@ -1,0 +1,16 @@
+{
+ "nom": "tube-fluorescent",
+ "categorie": "usine",
+ "fichier": "usine/tube-fluorescent.glb",
+ "quoi": "réglette fluorescente jaunie de 1,3 m, à deux tubes",
+ "triangles": 2156,
+ "dimensions": [
+  1.28,
+  0.173,
+  0.442
+ ],
+ "octets": 535436,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

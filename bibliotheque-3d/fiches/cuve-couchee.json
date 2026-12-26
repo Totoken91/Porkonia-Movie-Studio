@@ -1,0 +1,16 @@
+{
+ "nom": "cuve-couchee",
+ "categorie": "cuves",
+ "fichier": "cuves/cuve-couchee.glb",
+ "quoi": "cuve de garde couchée sur ses berceaux, porte ronde : 4,8 m de long",
+ "triangles": 58872,
+ "dimensions": [
+  4.736,
+  2.255,
+  2.885
+ ],
+ "octets": 2958552,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

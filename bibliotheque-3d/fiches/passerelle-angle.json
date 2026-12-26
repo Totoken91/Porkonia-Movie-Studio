@@ -1,0 +1,16 @@
+{
+ "nom": "passerelle-angle",
+ "categorie": "acier",
+ "fichier": "acier/passerelle-angle.glb",
+ "quoi": "passerelle de caillebotis, angle droit",
+ "triangles": 9464,
+ "dimensions": [
+  1.102,
+  1.102,
+  1.241
+ ],
+ "octets": 1714204,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

@@ -1,0 +1,16 @@
+{
+ "nom": "fut-inox",
+ "categorie": "futs",
+ "fichier": "futs/fut-inox.glb",
+ "quoi": "fût de bière en inox de 50 litres, bandeau Douzi Ambrée",
+ "triangles": 39812,
+ "dimensions": [
+  0.425,
+  0.423,
+  0.53
+ ],
+ "octets": 1608548,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

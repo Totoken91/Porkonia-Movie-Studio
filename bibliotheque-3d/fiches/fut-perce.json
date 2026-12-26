@@ -1,0 +1,16 @@
+{
+ "nom": "fut-perce",
+ "categorie": "futs",
+ "fichier": "futs/fut-perce.glb",
+ "quoi": "fût en perce : tête de tirage, manomètre, tuyau de bière",
+ "triangles": 79853,
+ "dimensions": [
+  0.674,
+  0.87,
+  0.813
+ ],
+ "octets": 2782720,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

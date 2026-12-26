@@ -1,5 +1,149 @@
 [
 {
+"nom": "charpente",
+"categorie": "acier",
+"fichier": "acier/charpente.glb",
+"quoi": "travée de charpente d'acier contreventée : 4 m sur 3,5 m",
+"triangles": 7360,
+"dimensions": [
+4.4,
+0.361,
+3.501
+],
+"octets": 1607544,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "echelle-crinoline",
+"categorie": "acier",
+"fichier": "acier/echelle-crinoline.glb",
+"quoi": "échelle murale à crinoline, module de 4 m",
+"triangles": 9608,
+"dimensions": [
+0.728,
+0.904,
+4.0
+],
+"octets": 1446032,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "escalier-metal",
+"categorie": "acier",
+"fichier": "acier/escalier-metal.glb",
+"quoi": "escalier d'usine à marches de caillebotis : 3,5 m de haut",
+"triangles": 36582,
+"dimensions": [
+4.664,
+1.042,
+4.626
+],
+"octets": 2701552,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "monte-charge-cabine",
+"categorie": "acier",
+"fichier": "acier/monte-charge-cabine.glb",
+"quoi": "cabine de monte-charge grillagée, avec ses galets et sa barrière",
+"triangles": 19577,
+"dimensions": [
+1.262,
+1.228,
+2.36
+],
+"octets": 2124328,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "monte-charge-rails",
+"categorie": "acier",
+"fichier": "acier/monte-charge-rails.glb",
+"quoi": "rails de monte-charge contre un mur, module de 3,5 m",
+"triangles": 12822,
+"dimensions": [
+1.4,
+0.38,
+3.501
+],
+"octets": 2126452,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "monte-charge-treuil",
+"categorie": "acier",
+"fichier": "acier/monte-charge-treuil.glb",
+"quoi": "treuil de monte-charge : poulie, réducteur, moteur, sur sa poutre",
+"triangles": 44730,
+"dimensions": [
+2.02,
+0.742,
+1.111
+],
+"octets": 2810460,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "passerelle",
+"categorie": "acier",
+"fichier": "acier/passerelle.glb",
+"quoi": "passerelle de caillebotis à deux garde-corps, module de 2 m",
+"triangles": 11484,
+"dimensions": [
+2.102,
+1.102,
+1.241
+],
+"octets": 2079228,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "passerelle-angle",
+"categorie": "acier",
+"fichier": "acier/passerelle-angle.glb",
+"quoi": "passerelle de caillebotis, angle droit",
+"triangles": 9464,
+"dimensions": [
+1.102,
+1.102,
+1.241
+],
+"octets": 1714204,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "passerelle-ronde",
+"categorie": "acier",
+"fichier": "acier/passerelle-ronde.glb",
+"quoi": "passerelle circulaire qui ceinture une cuve de 2,3 m, plancher de caillebotis",
+"triangles": 67418,
+"dimensions": [
+4.042,
+4.042,
+1.828
+],
+"octets": 5013752,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
 "nom": "porc-de-marche",
 "categorie": "animaux",
 "fichier": "animaux/porc-de-marche.glb",
@@ -246,6 +390,166 @@
 "finition": "loupe"
 },
 {
+"nom": "chaudiere-cuivre",
+"categorie": "cuves",
+"fichier": "cuves/chaudiere-cuivre.glb",
+"quoi": "chaudière de brassage en cuivre à col de cygne, porte vitrée, socle de carreaux : 5,4 m",
+"triangles": 126878,
+"dimensions": [
+3.169,
+3.138,
+5.215
+],
+"octets": 7580688,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "citerne-sur-pieds",
+"categorie": "cuves",
+"fichier": "cuves/citerne-sur-pieds.glb",
+"quoi": "réservoir d'eau rouillé sur pylône de cornières, pour les toits : 6,2 m",
+"triangles": 55489,
+"dimensions": [
+2.585,
+2.423,
+5.96
+],
+"octets": 5536732,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "cuve-a-chapeau",
+"categorie": "cuves",
+"fichier": "cuves/cuve-a-chapeau.glb",
+"quoi": "cuve inox à toit conique et chapeau de ventilation : 5,6 m",
+"triangles": 48317,
+"dimensions": [
+2.4,
+2.731,
+5.562
+],
+"octets": 2530284,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "cuve-couchee",
+"categorie": "cuves",
+"fichier": "cuves/cuve-couchee.glb",
+"quoi": "cuve de garde couchée sur ses berceaux, porte ronde : 4,8 m de long",
+"triangles": 58872,
+"dimensions": [
+4.736,
+2.255,
+2.885
+],
+"octets": 2958552,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "cuve-fermentation",
+"categorie": "cuves",
+"fichier": "cuves/cuve-fermentation.glb",
+"quoi": "cuve de fermentation à fond conique sur quatre pieds, robinetterie de laiterie : 4,6 m",
+"triangles": 60813,
+"dimensions": [
+2.128,
+2.198,
+4.339
+],
+"octets": 2678432,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "cuve-garde-geante",
+"categorie": "cuves",
+"fichier": "cuves/cuve-garde-geante.glb",
+"quoi": "très haute cuve de garde en inox, dôme, trou d'homme, crinoline, niveau : 10,6 m",
+"triangles": 134120,
+"dimensions": [
+5.192,
+4.94,
+10.972
+],
+"octets": 7272964,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "cuve-moyenne",
+"categorie": "cuves",
+"fichier": "cuves/cuve-moyenne.glb",
+"quoi": "cuve inox moyenne à dôme et trappe, sur couronne basse : 6 m",
+"triangles": 63214,
+"dimensions": [
+2.789,
+2.761,
+5.925
+],
+"octets": 3285068,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "cuve-trapue",
+"categorie": "cuves",
+"fichier": "cuves/cuve-trapue.glb",
+"quoi": "énorme cuve basse en tôle peinte, coulures de rouille, garde-corps sur le toit : 7,4 m de large",
+"triangles": 144458,
+"dimensions": [
+7.96,
+8.417,
+5.821
+],
+"octets": 10620232,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "foudre-debout",
+"categorie": "cuves",
+"fichier": "cuves/foudre-debout.glb",
+"quoi": "grande cuve de bois cerclée, bière en pleine fermentation sous sa mousse : 2,6 m",
+"triangles": 153466,
+"dimensions": [
+2.607,
+2.869,
+2.684
+],
+"octets": 10826640,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "tremie-houblon",
+"categorie": "cuves",
+"fichier": "cuves/tremie-houblon.glb",
+"quoi": "trémie à houblon en tôle nervurée sur quatre pieds, trappe à glissière : 4,2 m",
+"triangles": 212888,
+"dimensions": [
+2.12,
+2.121,
+3.807
+],
+"octets": 18928872,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
 "nom": "aisselier",
 "categorie": "decor",
 "fichier": "decor/aisselier.glb",
@@ -256,7 +560,7 @@
 0.145,
 0.608
 ],
-"octets": 2252944,
+"octets": 2417480,
 "actions": [],
 "source": "atelier",
 "finition": "loupe"
@@ -272,7 +576,7 @@
 0.894,
 2.6
 ],
-"octets": 21994188,
+"octets": 22032084,
 "actions": [],
 "source": "atelier",
 "finition": "loupe"
@@ -314,13 +618,13 @@
 "categorie": "decor",
 "fichier": "decor/estrade.glb",
 "quoi": "estrade basse de planches clouées, une rustine de tôle (2,40 m x 1,20 m)",
-"triangles": 361470,
+"triangles": 391123,
 "dimensions": [
-2.445,
-1.257,
-0.199
+2.446,
+1.259,
+0.201
 ],
-"octets": 11882580,
+"octets": 13989296,
 "actions": [],
 "source": "atelier",
 "finition": "loupe"
@@ -368,7 +672,7 @@
 0.161,
 2.611
 ],
-"octets": 17015160,
+"octets": 17141736,
 "actions": [],
 "source": "atelier",
 "finition": "loupe"
@@ -394,13 +698,13 @@
 "categorie": "decor",
 "fichier": "decor/plafond-solives.glb",
 "quoi": "plafond bas : solives équarries sous planches enfumées (module de 2 m x 2 m, dessus à z = 0)",
-"triangles": 412144,
+"triangles": 414299,
 "dimensions": [
 2.006,
 2.006,
-0.182
+0.18
 ],
-"octets": 13634224,
+"octets": 14368964,
 "actions": [],
 "source": "atelier",
 "finition": "loupe"
@@ -432,7 +736,7 @@
 0.374,
 2.296
 ],
-"octets": 9647336,
+"octets": 9778856,
 "actions": [],
 "source": "atelier",
 "finition": "loupe"
@@ -442,13 +746,13 @@
 "categorie": "decor",
 "fichier": "decor/poteau.glb",
 "quoi": "poteau de vieux bois taillé à la hache sur son dé de pierre, collier de fer et crochet (2,50 m)",
-"triangles": 143197,
+"triangles": 143387,
 "dimensions": [
-0.384,
-0.373,
+0.394,
+0.376,
 2.503
 ],
-"octets": 5545804,
+"octets": 5090640,
 "actions": [],
 "source": "atelier",
 "finition": "loupe"
@@ -458,13 +762,13 @@
 "categorie": "decor",
 "fichier": "decor/poteau-mille-chopes.glb",
 "quoi": "le même poteau, avec les comptes à la craie de la Nuit des Mille Chopes",
-"triangles": 143469,
+"triangles": 143589,
 "dimensions": [
-0.378,
 0.377,
+0.366,
 2.503
 ],
-"octets": 4903416,
+"octets": 4944848,
 "actions": [],
 "source": "atelier",
 "finition": "loupe"
@@ -480,7 +784,7 @@
 0.251,
 0.261
 ],
-"octets": 5383344,
+"octets": 5546176,
 "actions": [],
 "source": "atelier",
 "finition": "loupe"
@@ -577,6 +881,438 @@
 1.342
 ],
 "octets": 16757292,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "auvent-tole",
+"categorie": "facades",
+"fichier": "facades/auvent-tole.glb",
+"quoi": "auvent de tôle ondulée sur consoles, 3 m",
+"triangles": 29060,
+"dimensions": [
+3.06,
+1.496,
+0.767
+],
+"octets": 3910144,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "bandeau-beton",
+"categorie": "facades",
+"fichier": "facades/bandeau-beton.glb",
+"quoi": "bandeau de plancher en saillie, coulures et lichens, 4 m",
+"triangles": 1860,
+"dimensions": [
+4.0,
+0.53,
+0.231
+],
+"octets": 463744,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "corniche-beton",
+"categorie": "facades",
+"fichier": "facades/corniche-beton.glb",
+"quoi": "couronnement de façade : acrotère de béton et couvertine de zinc, 4 m",
+"triangles": 7981,
+"dimensions": [
+4.0,
+0.406,
+0.638
+],
+"octets": 1182352,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "facade-deux-fenetres",
+"categorie": "facades",
+"fichier": "facades/facade-deux-fenetres.glb",
+"quoi": "façade de béton, deux petites fenêtres dont une allumée",
+"triangles": 12900,
+"dimensions": [
+4.0,
+0.392,
+3.5
+],
+"octets": 2002468,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "facade-fenetre",
+"categorie": "facades",
+"fichier": "facades/facade-fenetre.glb",
+"quoi": "façade de béton, fenêtre d'atelier à petits carreaux, éteinte",
+"triangles": 12287,
+"dimensions": [
+4.0,
+0.392,
+3.5
+],
+"octets": 1779372,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "facade-fenetre-allumee",
+"categorie": "facades",
+"fichier": "facades/facade-fenetre-allumee.glb",
+"quoi": "façade de béton, fenêtre d'atelier allumée",
+"triangles": 12292,
+"dimensions": [
+4.0,
+0.392,
+3.5
+],
+"octets": 1813744,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "facade-loggia",
+"categorie": "facades",
+"fichier": "facades/facade-loggia.glb",
+"quoi": "façade de béton ouverte sur un séchoir, garde-corps et dalle",
+"triangles": 13223,
+"dimensions": [
+4.0,
+2.014,
+3.5
+],
+"octets": 1710824,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "facade-pleine",
+"categorie": "facades",
+"fichier": "facades/facade-pleine.glb",
+"quoi": "façade de béton banché, module plein de 4 m sur 3,5 m",
+"triangles": 11828,
+"dimensions": [
+4.0,
+0.312,
+3.5
+],
+"octets": 1079936,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "facade-pleine-2",
+"categorie": "facades",
+"fichier": "facades/facade-pleine-2.glb",
+"quoi": "façade de béton banché, module plein aux ancrages rouillés et à la descente d'eau",
+"triangles": 24445,
+"dimensions": [
+4.0,
+0.447,
+3.5
+],
+"octets": 1773760,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "facade-porte",
+"categorie": "facades",
+"fichier": "facades/facade-porte.glb",
+"quoi": "façade de béton, porte coulissante d'usine sur son rail, éclairage étanche",
+"triangles": 39610,
+"dimensions": [
+4.0,
+0.487,
+3.5
+],
+"octets": 2233684,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "facade-verriere",
+"categorie": "facades",
+"fichier": "facades/facade-verriere.glb",
+"quoi": "façade de béton, longue verrière d'atelier allumée",
+"triangles": 9458,
+"dimensions": [
+4.0,
+0.393,
+3.5
+],
+"octets": 2196476,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "galerie-inclinee",
+"categorie": "facades",
+"fichier": "facades/galerie-inclinee.glb",
+"quoi": "convoyeur couvert en tôle ondulée, travée inclinée de 6 m",
+"triangles": 173108,
+"dimensions": [
+6.372,
+1.644,
+4.412
+],
+"octets": 8767852,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "galerie-vitree",
+"categorie": "facades",
+"fichier": "facades/galerie-vitree.glb",
+"quoi": "galerie vitrée d'usine, allumée, allège de tôle ondulée : 4 m",
+"triangles": 90642,
+"dimensions": [
+4.08,
+2.4,
+2.771
+],
+"octets": 4711888,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "parapet-lichens",
+"categorie": "facades",
+"fichier": "facades/parapet-lichens.glb",
+"quoi": "couronnement de parapet en vieux béton couvert de lichens blancs, gris et orangés : 4 m",
+"triangles": 400315,
+"dimensions": [
+4.0,
+0.645,
+0.297
+],
+"octets": 16296236,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "toit-de-tole",
+"categorie": "facades",
+"fichier": "facades/toit-de-tole.glb",
+"quoi": "pan de toit en tôle ondulée rouillée, 4 m sur 3 m",
+"triangles": 69448,
+"dimensions": [
+4.0,
+2.941,
+0.891
+],
+"octets": 5036088,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "toit-plat",
+"categorie": "facades",
+"fichier": "facades/toit-plat.glb",
+"quoi": "terrasse d'usine : étanchéité rapiécée, relevés, flaque, 4 m sur 4 m",
+"triangles": 50249,
+"dimensions": [
+4.0,
+4.0,
+0.171
+],
+"octets": 3069088,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "bac-de-ramassage",
+"categorie": "futs",
+"fichier": "futs/bac-de-ramassage.glb",
+"quoi": "grand bac rouge ajouré plein de morceaux de porc",
+"triangles": 49210,
+"dimensions": [
+1.248,
+1.048,
+0.746
+],
+"octets": 2863840,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "caisse-bleue",
+"categorie": "futs",
+"fichier": "futs/caisse-bleue.glb",
+"quoi": "casier bleu de vingt bouteilles",
+"triangles": 27729,
+"dimensions": [
+0.413,
+0.312,
+0.284
+],
+"octets": 1887456,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "caisse-jaune-vide",
+"categorie": "futs",
+"fichier": "futs/caisse-jaune-vide.glb",
+"quoi": "casier jaune, vide",
+"triangles": 15879,
+"dimensions": [
+0.413,
+0.312,
+0.284
+],
+"octets": 1455564,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "caisse-rouge",
+"categorie": "futs",
+"fichier": "futs/caisse-rouge.glb",
+"quoi": "casier rouge de vingt bouteilles",
+"triangles": 27729,
+"dimensions": [
+0.413,
+0.312,
+0.284
+],
+"octets": 1924056,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "diable-a-futs",
+"categorie": "futs",
+"fichier": "futs/diable-a-futs.glb",
+"quoi": "diable de brasseur chargé de deux fûts",
+"triangles": 119409,
+"dimensions": [
+0.56,
+1.112,
+1.257
+],
+"octets": 4723440,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "fut-inox",
+"categorie": "futs",
+"fichier": "futs/fut-inox.glb",
+"quoi": "fût de bière en inox de 50 litres, bandeau Douzi Ambrée",
+"triangles": 39812,
+"dimensions": [
+0.425,
+0.423,
+0.53
+],
+"octets": 1608548,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "fut-inox-petit",
+"categorie": "futs",
+"fichier": "futs/fut-inox-petit.glb",
+"quoi": "petit fût de bière en inox de 20 litres",
+"triangles": 39793,
+"dimensions": [
+0.312,
+0.311,
+0.46
+],
+"octets": 1581852,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "fut-perce",
+"categorie": "futs",
+"fichier": "futs/fut-perce.glb",
+"quoi": "fût en perce : tête de tirage, manomètre, tuyau de bière",
+"triangles": 79853,
+"dimensions": [
+0.674,
+0.87,
+0.813
+],
+"octets": 2782720,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "palette",
+"categorie": "futs",
+"fichier": "futs/palette.glb",
+"quoi": "palette de bois fatiguée",
+"triangles": 11312,
+"dimensions": [
+1.205,
+0.802,
+0.146
+],
+"octets": 2878856,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "palette-de-futs",
+"categorie": "futs",
+"fichier": "futs/palette-de-futs.glb",
+"quoi": "palette de dix fûts sur deux rangs, sangle bleue",
+"triangles": 381039,
+"dimensions": [
+1.226,
+0.847,
+1.206
+],
+"octets": 14159740,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "pile-de-caisses",
+"categorie": "futs",
+"fichier": "futs/pile-de-caisses.glb",
+"quoi": "palette de casiers mélangés, rouge, bleu et jaune, un peu de travers",
+"triangles": 434753,
+"dimensions": [
+1.236,
+0.802,
+1.589
+],
+"octets": 18603572,
 "actions": [],
 "source": "atelier",
 "finition": "loupe"
@@ -785,6 +1521,22 @@
 6.477
 ],
 "octets": 22167252,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "eglise-village",
+"categorie": "maisons",
+"fichier": "maisons/eglise-village.glb",
+"quoi": "petite église de village, clocher à flèche d'ardoise : 21 m",
+"triangles": 342444,
+"dimensions": [
+8.127,
+17.595,
+21.303
+],
+"octets": 16067396,
 "actions": [],
 "source": "atelier",
 "finition": "loupe"
@@ -4989,13 +5741,13 @@
 "categorie": "taverne",
 "fichier": "taverne/comptoir-de-douves.glb",
 "quoi": "comptoir de taverne monté dans de vieilles douves de tonneau cerclées de fer, plateau épais marqué par les chopes, rondin pour les pieds (2,40 m)",
-"triangles": 616908,
+"triangles": 651369,
 "dimensions": [
 2.423,
 0.805,
 0.814
 ],
-"octets": 21436620,
+"octets": 22461492,
 "actions": [],
 "source": "atelier",
 "finition": "loupe"
@@ -5037,13 +5789,13 @@
 "categorie": "taverne",
 "fichier": "taverne/fut-perpetuel.glb",
 "quoi": "le Fût Perpétuel couché sur ses chantiers : cochon couronné au fer, robinet, étiquette",
-"triangles": 395159,
+"triangles": 462506,
 "dimensions": [
-0.848,
+0.846,
 0.869,
-1.014
+0.996
 ],
-"octets": 14883624,
+"octets": 16762440,
 "actions": [],
 "source": "atelier",
 "finition": "loupe"
@@ -5123,7 +5875,7 @@
 1.078,
 0.728
 ],
-"octets": 19243928,
+"octets": 19321104,
 "actions": [],
 "source": "atelier",
 "finition": "loupe"
@@ -5379,7 +6131,535 @@
 0.461,
 2.128
 ],
-"octets": 20310232,
+"octets": 20457056,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "collecteur-robinets",
+"categorie": "tuyaux",
+"fichier": "tuyaux/collecteur-robinets.glb",
+"quoi": "rampe de six robinets sur collecteur, chacun son étiquette de cave",
+"triangles": 109370,
+"dimensions": [
+1.966,
+0.386,
+1.72
+],
+"octets": 4897988,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "manometre",
+"categorie": "tuyaux",
+"fichier": "tuyaux/manometre.glb",
+"quoi": "manomètre de brasserie sur son siphon, cadran 0 à 6 bars",
+"triangles": 19284,
+"dimensions": [
+0.16,
+0.057,
+0.38
+],
+"octets": 1203004,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "nappe-de-tuyaux",
+"categorie": "tuyaux",
+"fichier": "tuyaux/nappe-de-tuyaux.glb",
+"quoi": "pont de tuyaux : six conduites de tailles différentes sur deux portiques, 4 m",
+"triangles": 71280,
+"dimensions": [
+4.002,
+1.6,
+1.509
+],
+"octets": 5438720,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "pompe-a-biere",
+"categorie": "tuyaux",
+"fichier": "tuyaux/pompe-a-biere.glb",
+"quoi": "pompe centrifuge et son moteur vert sur châssis à roulettes",
+"triangles": 93713,
+"dimensions": [
+0.944,
+0.422,
+0.635
+],
+"octets": 3792696,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "robinet-laiton",
+"categorie": "tuyaux",
+"fichier": "tuyaux/robinet-laiton.glb",
+"quoi": "robinet de brassin en laiton à volant, bec vers le bas",
+"triangles": 32545,
+"dimensions": [
+0.417,
+0.165,
+0.436
+],
+"octets": 2337964,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "support-tuyaux",
+"categorie": "tuyaux",
+"fichier": "tuyaux/support-tuyaux.glb",
+"quoi": "console murale à deux étages pour porter les conduites",
+"triangles": 11404,
+"dimensions": [
+0.097,
+0.862,
+1.242
+],
+"octets": 1406188,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "tuyau-calorifuge-coude",
+"categorie": "tuyaux",
+"fichier": "tuyaux/tuyau-calorifuge-coude.glb",
+"quoi": "gros tuyau calorifugé d'aluminium, coude à 90 degrés",
+"triangles": 43444,
+"dimensions": [
+0.883,
+0.513,
+0.883
+],
+"octets": 2555324,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "tuyau-calorifuge-court",
+"categorie": "tuyaux",
+"fichier": "tuyaux/tuyau-calorifuge-court.glb",
+"quoi": "gros tuyau calorifugé d'aluminium, droit, 1 m",
+"triangles": 7696,
+"dimensions": [
+1.006,
+0.515,
+0.533
+],
+"octets": 796652,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "tuyau-calorifuge-long",
+"categorie": "tuyaux",
+"fichier": "tuyaux/tuyau-calorifuge-long.glb",
+"quoi": "gros tuyau calorifugé d'aluminium, droit, 3 m",
+"triangles": 23088,
+"dimensions": [
+3.006,
+0.515,
+0.533
+],
+"octets": 1539296,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "tuyau-calorifuge-te",
+"categorie": "tuyaux",
+"fichier": "tuyaux/tuyau-calorifuge-te.glb",
+"quoi": "gros tuyau calorifugé d'aluminium, té",
+"triangles": 47200,
+"dimensions": [
+1.252,
+0.527,
+0.882
+],
+"octets": 2372288,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "tuyau-inox-coude",
+"categorie": "tuyaux",
+"fichier": "tuyaux/tuyau-inox-coude.glb",
+"quoi": "tuyau à bière en inox, coude à 90 degrés",
+"triangles": 17723,
+"dimensions": [
+0.404,
+0.241,
+0.449
+],
+"octets": 852544,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "tuyau-inox-court",
+"categorie": "tuyaux",
+"fichier": "tuyaux/tuyau-inox-court.glb",
+"quoi": "tuyau à bière en inox, droit, 1 m",
+"triangles": 11400,
+"dimensions": [
+1.02,
+0.241,
+0.294
+],
+"octets": 653656,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "tuyau-inox-long",
+"categorie": "tuyaux",
+"fichier": "tuyaux/tuyau-inox-long.glb",
+"quoi": "tuyau à bière en inox, droit, 3 m",
+"triangles": 15628,
+"dimensions": [
+3.02,
+0.241,
+0.294
+],
+"octets": 609044,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "tuyau-inox-te",
+"categorie": "tuyaux",
+"fichier": "tuyaux/tuyau-inox-te.glb",
+"quoi": "tuyau à bière en inox, té",
+"triangles": 54250,
+"dimensions": [
+0.62,
+0.241,
+0.467
+],
+"octets": 1854660,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "tuyau-laiton-coude",
+"categorie": "tuyaux",
+"fichier": "tuyaux/tuyau-laiton-coude.glb",
+"quoi": "tuyau de laiton, coude à 90 degrés",
+"triangles": 9534,
+"dimensions": [
+0.281,
+0.154,
+0.278
+],
+"octets": 1117496,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "tuyau-laiton-court",
+"categorie": "tuyaux",
+"fichier": "tuyaux/tuyau-laiton-court.glb",
+"quoi": "tuyau de laiton, droit, 1 m",
+"triangles": 3328,
+"dimensions": [
+1.026,
+0.154,
+0.154
+],
+"octets": 951760,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "tuyau-laiton-long",
+"categorie": "tuyaux",
+"fichier": "tuyaux/tuyau-laiton-long.glb",
+"quoi": "tuyau de laiton, droit, 3 m",
+"triangles": 9274,
+"dimensions": [
+3.026,
+0.176,
+0.154
+],
+"octets": 711232,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "tuyau-laiton-te",
+"categorie": "tuyaux",
+"fichier": "tuyaux/tuyau-laiton-te.glb",
+"quoi": "tuyau de laiton, té",
+"triangles": 35422,
+"dimensions": [
+0.426,
+0.154,
+0.303
+],
+"octets": 1967084,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "tuyau-rouille-coude",
+"categorie": "tuyaux",
+"fichier": "tuyaux/tuyau-rouille-coude.glb",
+"quoi": "conduite d'acier rouillée à brides, coude à 90 degrés",
+"triangles": 18900,
+"dimensions": [
+0.634,
+0.421,
+0.634
+],
+"octets": 3214608,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "tuyau-rouille-court",
+"categorie": "tuyaux",
+"fichier": "tuyaux/tuyau-rouille-court.glb",
+"quoi": "conduite d'acier rouillée à brides, droit, 1 m",
+"triangles": 13204,
+"dimensions": [
+1.0,
+0.421,
+0.421
+],
+"octets": 2575256,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "tuyau-rouille-long",
+"categorie": "tuyaux",
+"fichier": "tuyaux/tuyau-rouille-long.glb",
+"quoi": "conduite d'acier rouillée à brides, droit, 3 m",
+"triangles": 14932,
+"dimensions": [
+3.0,
+0.421,
+0.421
+],
+"octets": 1681900,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "tuyau-rouille-te",
+"categorie": "tuyaux",
+"fichier": "tuyaux/tuyau-rouille-te.glb",
+"quoi": "conduite d'acier rouillée à brides, té",
+"triangles": 52538,
+"dimensions": [
+0.84,
+0.421,
+0.631
+],
+"octets": 4648276,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "tuyau-souple",
+"categorie": "tuyaux",
+"fichier": "tuyaux/tuyau-souple.glb",
+"quoi": "tuyau de caoutchouc armé enroulé au sol, raccords de laiton",
+"triangles": 99134,
+"dimensions": [
+1.319,
+1.363,
+0.254
+],
+"octets": 4546788,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "vanne-a-volant",
+"categorie": "tuyaux",
+"fichier": "tuyaux/vanne-a-volant.glb",
+"quoi": "grosse vanne à volant rouge, pour la conduite rouillée : 60 cm",
+"triangles": 93393,
+"dimensions": [
+0.56,
+0.462,
+1.209
+],
+"octets": 5068760,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "vanne-papillon",
+"categorie": "tuyaux",
+"fichier": "tuyaux/vanne-papillon.glb",
+"quoi": "vanne papillon à manette rouge, pour le tuyau inox",
+"triangles": 18040,
+"dimensions": [
+0.36,
+0.374,
+0.294
+],
+"octets": 954844,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "armoire-electrique",
+"categorie": "usine",
+"fichier": "usine/armoire-electrique.glb",
+"quoi": "armoire électrique de commande des pompes, boutons et voyants",
+"triangles": 58842,
+"dimensions": [
+0.804,
+0.379,
+2.702
+],
+"octets": 2642512,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "cheminee-usine",
+"categorie": "usine",
+"fichier": "usine/cheminee-usine.glb",
+"quoi": "cheminée de tôle rivetée, encrassée, plate-forme et haubans : 14 m",
+"triangles": 168071,
+"dimensions": [
+2.282,
+2.474,
+14.0
+],
+"octets": 9621508,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "extracteur-toit",
+"categorie": "usine",
+"fichier": "usine/extracteur-toit.glb",
+"quoi": "extracteur de toiture à chapeau, sur costière",
+"triangles": 19457,
+"dimensions": [
+1.142,
+1.145,
+1.086
+],
+"octets": 2129504,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "hublot-etanche",
+"categorie": "usine",
+"fichier": "usine/hublot-etanche.glb",
+"quoi": "hublot étanche grillagé, allumé",
+"triangles": 24420,
+"dimensions": [
+0.262,
+0.125,
+0.588
+],
+"octets": 1521832,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "lampe-sodium",
+"categorie": "usine",
+"fichier": "usine/lampe-sodium.glb",
+"quoi": "lampe d'usine au sodium sur bras, lumière orange",
+"triangles": 25620,
+"dimensions": [
+0.484,
+1.043,
+0.33
+],
+"octets": 1471148,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "porc-suspendu",
+"categorie": "usine",
+"fichier": "usine/porc-suspendu.glb",
+"quoi": "porc entier suspendu par les pattes arrière, prêt à sécher",
+"triangles": 41715,
+"dimensions": [
+0.439,
+0.371,
+1.943
+],
+"octets": 2078192,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "rail-de-porcs",
+"categorie": "usine",
+"fichier": "usine/rail-de-porcs.glb",
+"quoi": "rail de séchoir avec cinq porcs suspendus, module de 2,6 m",
+"triangles": 215225,
+"dimensions": [
+2.6,
+0.436,
+2.443
+],
+"octets": 8135664,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "tube-fluorescent",
+"categorie": "usine",
+"fichier": "usine/tube-fluorescent.glb",
+"quoi": "réglette fluorescente jaunie de 1,3 m, à deux tubes",
+"triangles": 2156,
+"dimensions": [
+1.28,
+0.173,
+0.442
+],
+"octets": 535436,
 "actions": [],
 "source": "atelier",
 "finition": "loupe"

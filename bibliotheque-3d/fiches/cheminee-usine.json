@@ -1,0 +1,16 @@
+{
+ "nom": "cheminee-usine",
+ "categorie": "usine",
+ "fichier": "usine/cheminee-usine.glb",
+ "quoi": "cheminée de tôle rivetée, encrassée, plate-forme et haubans : 14 m",
+ "triangles": 168071,
+ "dimensions": [
+  2.282,
+  2.474,
+  14.0
+ ],
+ "octets": 9621508,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

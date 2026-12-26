@@ -1,0 +1,16 @@
+{
+ "nom": "escalier-metal",
+ "categorie": "acier",
+ "fichier": "acier/escalier-metal.glb",
+ "quoi": "escalier d'usine à marches de caillebotis : 3,5 m de haut",
+ "triangles": 36582,
+ "dimensions": [
+  4.664,
+  1.042,
+  4.626
+ ],
+ "octets": 2701552,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

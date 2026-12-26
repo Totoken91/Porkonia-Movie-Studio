@@ -1,0 +1,16 @@
+{
+ "nom": "manometre",
+ "categorie": "tuyaux",
+ "fichier": "tuyaux/manometre.glb",
+ "quoi": "manomètre de brasserie sur son siphon, cadran 0 à 6 bars",
+ "triangles": 19284,
+ "dimensions": [
+  0.16,
+  0.057,
+  0.38
+ ],
+ "octets": 1203004,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

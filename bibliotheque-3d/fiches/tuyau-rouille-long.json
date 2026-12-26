@@ -1,0 +1,16 @@
+{
+ "nom": "tuyau-rouille-long",
+ "categorie": "tuyaux",
+ "fichier": "tuyaux/tuyau-rouille-long.glb",
+ "quoi": "conduite d'acier rouillée à brides, droit, 3 m",
+ "triangles": 14932,
+ "dimensions": [
+  3.0,
+  0.421,
+  0.421
+ ],
+ "octets": 1681900,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

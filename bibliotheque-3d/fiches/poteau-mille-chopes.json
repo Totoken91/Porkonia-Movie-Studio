@@ -3,13 +3,13 @@
  "categorie": "decor",
  "fichier": "decor/poteau-mille-chopes.glb",
  "quoi": "le même poteau, avec les comptes à la craie de la Nuit des Mille Chopes",
- "triangles": 143469,
+ "triangles": 143589,
  "dimensions": [
-  0.378,
   0.377,
+  0.366,
   2.503
  ],
- "octets": 4903416,
+ "octets": 4944848,
  "actions": [],
  "source": "atelier",
  "finition": "loupe"

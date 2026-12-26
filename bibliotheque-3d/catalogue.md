@@ -1,4 +1,4 @@
-# Catalogue : 255 modèles
+# Catalogue : 335 modèles
 
 Fait par `outils/catalogue.py`. Le nom est celui à donner à `charger.poser`.
 
@@ -79,6 +79,115 @@ Fait par `outils/catalogue.py`. Le nom est celui à donner à `charger.poser`.
 | `serveur-canotier` | serveur canotier | 1,5 de haut | 15 713 | attente, marche, salut, garde_a_vous, trinque, danse |
 | `sportif-bandeau` | sportif bandeau | 1,67 de haut | 15 698 | attente, marche, salut, garde_a_vous, trinque, danse |
 
+## Cuves de brasserie (10)
+
+| Nom | Quoi | Taille (m) | Triangles | Actions |
+|---|---|---|---|---|
+| `chaudiere-cuivre` | chaudière de brassage en cuivre à col de cygne, porte vitrée, socle de carreaux : 5,4 m | 3,17 × 3,14 × 5,21 | 126 878 |  |
+| `citerne-sur-pieds` | réservoir d'eau rouillé sur pylône de cornières, pour les toits : 6,2 m | 2,58 × 2,42 × 5,96 | 55 489 |  |
+| `cuve-a-chapeau` | cuve inox à toit conique et chapeau de ventilation : 5,6 m | 2,40 × 2,73 × 5,56 | 48 317 |  |
+| `cuve-couchee` | cuve de garde couchée sur ses berceaux, porte ronde : 4,8 m de long | 4,74 × 2,25 × 2,88 | 58 872 |  |
+| `cuve-fermentation` | cuve de fermentation à fond conique sur quatre pieds, robinetterie de laiterie : 4,6 m | 2,13 × 2,20 × 4,34 | 60 813 |  |
+| `cuve-garde-geante` | très haute cuve de garde en inox, dôme, trou d'homme, crinoline, niveau : 10,6 m | 5,19 × 4,94 × 10,97 | 134 120 |  |
+| `cuve-moyenne` | cuve inox moyenne à dôme et trappe, sur couronne basse : 6 m | 2,79 × 2,76 × 5,92 | 63 214 |  |
+| `cuve-trapue` | énorme cuve basse en tôle peinte, coulures de rouille, garde-corps sur le toit : 7,4 m de large | 7,96 × 8,42 × 5,82 | 144 458 |  |
+| `foudre-debout` | grande cuve de bois cerclée, bière en pleine fermentation sous sa mousse : 2,6 m | 2,61 × 2,87 × 2,68 | 153 466 |  |
+| `tremie-houblon` | trémie à houblon en tôle nervurée sur quatre pieds, trappe à glissière : 4,2 m | 2,12 × 2,12 × 3,81 | 212 888 |  |
+
+## Tuyaux et robinetterie (25)
+
+| Nom | Quoi | Taille (m) | Triangles | Actions |
+|---|---|---|---|---|
+| `collecteur-robinets` | rampe de six robinets sur collecteur, chacun son étiquette de cave | 1,97 × 0,39 × 1,72 | 109 370 |  |
+| `manometre` | manomètre de brasserie sur son siphon, cadran 0 à 6 bars | 0,16 × 0,06 × 0,38 | 19 284 |  |
+| `nappe-de-tuyaux` | pont de tuyaux : six conduites de tailles différentes sur deux portiques, 4 m | 4,00 × 1,60 × 1,51 | 71 280 |  |
+| `pompe-a-biere` | pompe centrifuge et son moteur vert sur châssis à roulettes | 0,94 × 0,42 × 0,64 | 93 713 |  |
+| `robinet-laiton` | robinet de brassin en laiton à volant, bec vers le bas | 0,42 × 0,17 × 0,44 | 32 545 |  |
+| `support-tuyaux` | console murale à deux étages pour porter les conduites | 0,10 × 0,86 × 1,24 | 11 404 |  |
+| `tuyau-calorifuge-coude` | gros tuyau calorifugé d'aluminium, coude à 90 degrés | 0,88 × 0,51 × 0,88 | 43 444 |  |
+| `tuyau-calorifuge-court` | gros tuyau calorifugé d'aluminium, droit, 1 m | 1,01 × 0,52 × 0,53 | 7 696 |  |
+| `tuyau-calorifuge-long` | gros tuyau calorifugé d'aluminium, droit, 3 m | 3,01 × 0,52 × 0,53 | 23 088 |  |
+| `tuyau-calorifuge-te` | gros tuyau calorifugé d'aluminium, té | 1,25 × 0,53 × 0,88 | 47 200 |  |
+| `tuyau-inox-coude` | tuyau à bière en inox, coude à 90 degrés | 0,40 × 0,24 × 0,45 | 17 723 |  |
+| `tuyau-inox-court` | tuyau à bière en inox, droit, 1 m | 1,02 × 0,24 × 0,29 | 11 400 |  |
+| `tuyau-inox-long` | tuyau à bière en inox, droit, 3 m | 3,02 × 0,24 × 0,29 | 15 628 |  |
+| `tuyau-inox-te` | tuyau à bière en inox, té | 0,62 × 0,24 × 0,47 | 54 250 |  |
+| `tuyau-laiton-coude` | tuyau de laiton, coude à 90 degrés | 0,28 × 0,15 × 0,28 | 9 534 |  |
+| `tuyau-laiton-court` | tuyau de laiton, droit, 1 m | 1,03 × 0,15 × 0,15 | 3 328 |  |
+| `tuyau-laiton-long` | tuyau de laiton, droit, 3 m | 3,03 × 0,18 × 0,15 | 9 274 |  |
+| `tuyau-laiton-te` | tuyau de laiton, té | 0,43 × 0,15 × 0,30 | 35 422 |  |
+| `tuyau-rouille-coude` | conduite d'acier rouillée à brides, coude à 90 degrés | 0,63 × 0,42 × 0,63 | 18 900 |  |
+| `tuyau-rouille-court` | conduite d'acier rouillée à brides, droit, 1 m | 1,00 × 0,42 × 0,42 | 13 204 |  |
+| `tuyau-rouille-long` | conduite d'acier rouillée à brides, droit, 3 m | 3,00 × 0,42 × 0,42 | 14 932 |  |
+| `tuyau-rouille-te` | conduite d'acier rouillée à brides, té | 0,84 × 0,42 × 0,63 | 52 538 |  |
+| `tuyau-souple` | tuyau de caoutchouc armé enroulé au sol, raccords de laiton | 1,32 × 1,36 × 0,25 | 99 134 |  |
+| `vanne-a-volant` | grosse vanne à volant rouge, pour la conduite rouillée : 60 cm | 0,56 × 0,46 × 1,21 | 93 393 |  |
+| `vanne-papillon` | vanne papillon à manette rouge, pour le tuyau inox | 0,36 × 0,37 × 0,29 | 18 040 |  |
+
+## Fûts, casiers et manutention (11)
+
+| Nom | Quoi | Taille (m) | Triangles | Actions |
+|---|---|---|---|---|
+| `bac-de-ramassage` | grand bac rouge ajouré plein de morceaux de porc | 1,25 × 1,05 × 0,75 | 49 210 |  |
+| `caisse-bleue` | casier bleu de vingt bouteilles | 0,41 × 0,31 × 0,28 | 27 729 |  |
+| `caisse-jaune-vide` | casier jaune, vide | 0,41 × 0,31 × 0,28 | 15 879 |  |
+| `caisse-rouge` | casier rouge de vingt bouteilles | 0,41 × 0,31 × 0,28 | 27 729 |  |
+| `diable-a-futs` | diable de brasseur chargé de deux fûts | 0,56 × 1,11 × 1,26 | 119 409 |  |
+| `fut-inox` | fût de bière en inox de 50 litres, bandeau Douzi Ambrée | 0,42 × 0,42 × 0,53 | 39 812 |  |
+| `fut-inox-petit` | petit fût de bière en inox de 20 litres | 0,31 × 0,31 × 0,46 | 39 793 |  |
+| `fut-perce` | fût en perce : tête de tirage, manomètre, tuyau de bière | 0,67 × 0,87 × 0,81 | 79 853 |  |
+| `palette` | palette de bois fatiguée | 1,21 × 0,80 × 0,15 | 11 312 |  |
+| `palette-de-futs` | palette de dix fûts sur deux rangs, sangle bleue | 1,23 × 0,85 × 1,21 | 381 039 |  |
+| `pile-de-caisses` | palette de casiers mélangés, rouge, bleu et jaune, un peu de travers | 1,24 × 0,80 × 1,59 | 434 753 |  |
+
+## Façades et toits d'usine (16)
+
+| Nom | Quoi | Taille (m) | Triangles | Actions |
+|---|---|---|---|---|
+| `auvent-tole` | auvent de tôle ondulée sur consoles, 3 m | 3,06 × 1,50 × 0,77 | 29 060 |  |
+| `bandeau-beton` | bandeau de plancher en saillie, coulures et lichens, 4 m | 4,00 × 0,53 × 0,23 | 1 860 |  |
+| `corniche-beton` | couronnement de façade : acrotère de béton et couvertine de zinc, 4 m | 4,00 × 0,41 × 0,64 | 7 981 |  |
+| `facade-deux-fenetres` | façade de béton, deux petites fenêtres dont une allumée | 4,00 × 0,39 × 3,50 | 12 900 |  |
+| `facade-fenetre` | façade de béton, fenêtre d'atelier à petits carreaux, éteinte | 4,00 × 0,39 × 3,50 | 12 287 |  |
+| `facade-fenetre-allumee` | façade de béton, fenêtre d'atelier allumée | 4,00 × 0,39 × 3,50 | 12 292 |  |
+| `facade-loggia` | façade de béton ouverte sur un séchoir, garde-corps et dalle | 4,00 × 2,01 × 3,50 | 13 223 |  |
+| `facade-pleine` | façade de béton banché, module plein de 4 m sur 3,5 m | 4,00 × 0,31 × 3,50 | 11 828 |  |
+| `facade-pleine-2` | façade de béton banché, module plein aux ancrages rouillés et à la descente d'eau | 4,00 × 0,45 × 3,50 | 24 445 |  |
+| `facade-porte` | façade de béton, porte coulissante d'usine sur son rail, éclairage étanche | 4,00 × 0,49 × 3,50 | 39 610 |  |
+| `facade-verriere` | façade de béton, longue verrière d'atelier allumée | 4,00 × 0,39 × 3,50 | 9 458 |  |
+| `galerie-inclinee` | convoyeur couvert en tôle ondulée, travée inclinée de 6 m | 6,37 × 1,64 × 4,41 | 173 108 |  |
+| `galerie-vitree` | galerie vitrée d'usine, allumée, allège de tôle ondulée : 4 m | 4,08 × 2,40 × 2,77 | 90 642 |  |
+| `parapet-lichens` | couronnement de parapet en vieux béton couvert de lichens blancs, gris et orangés : 4 m | 4,00 × 0,65 × 0,30 | 400 315 |  |
+| `toit-de-tole` | pan de toit en tôle ondulée rouillée, 4 m sur 3 m | 4,00 × 2,94 × 0,89 | 69 448 |  |
+| `toit-plat` | terrasse d'usine : étanchéité rapiécée, relevés, flaque, 4 m sur 4 m | 4,00 × 4,00 × 0,17 | 50 249 |  |
+
+## Passerelles et monte-charge (9)
+
+| Nom | Quoi | Taille (m) | Triangles | Actions |
+|---|---|---|---|---|
+| `charpente` | travée de charpente d'acier contreventée : 4 m sur 3,5 m | 4,40 × 0,36 × 3,50 | 7 360 |  |
+| `echelle-crinoline` | échelle murale à crinoline, module de 4 m | 0,73 × 0,90 × 4,00 | 9 608 |  |
+| `escalier-metal` | escalier d'usine à marches de caillebotis : 3,5 m de haut | 4,66 × 1,04 × 4,63 | 36 582 |  |
+| `monte-charge-cabine` | cabine de monte-charge grillagée, avec ses galets et sa barrière | 1,26 × 1,23 × 2,36 | 19 577 |  |
+| `monte-charge-rails` | rails de monte-charge contre un mur, module de 3,5 m | 1,40 × 0,38 × 3,50 | 12 822 |  |
+| `monte-charge-treuil` | treuil de monte-charge : poulie, réducteur, moteur, sur sa poutre | 2,02 × 0,74 × 1,11 | 44 730 |  |
+| `passerelle` | passerelle de caillebotis à deux garde-corps, module de 2 m | 2,10 × 1,10 × 1,24 | 11 484 |  |
+| `passerelle-angle` | passerelle de caillebotis, angle droit | 1,10 × 1,10 × 1,24 | 9 464 |  |
+| `passerelle-ronde` | passerelle circulaire qui ceinture une cuve de 2,3 m, plancher de caillebotis | 4,04 × 4,04 × 1,83 | 67 418 |  |
+
+## Équipement d'usine (8)
+
+| Nom | Quoi | Taille (m) | Triangles | Actions |
+|---|---|---|---|---|
+| `armoire-electrique` | armoire électrique de commande des pompes, boutons et voyants | 0,80 × 0,38 × 2,70 | 58 842 |  |
+| `cheminee-usine` | cheminée de tôle rivetée, encrassée, plate-forme et haubans : 14 m | 2,28 × 2,47 × 14,00 | 168 071 |  |
+| `extracteur-toit` | extracteur de toiture à chapeau, sur costière | 1,14 × 1,15 × 1,09 | 19 457 |  |
+| `hublot-etanche` | hublot étanche grillagé, allumé | 0,26 × 0,12 × 0,59 | 24 420 |  |
+| `lampe-sodium` | lampe d'usine au sodium sur bras, lumière orange | 0,48 × 1,04 × 0,33 | 25 620 |  |
+| `porc-suspendu` | porc entier suspendu par les pattes arrière, prêt à sécher | 0,44 × 0,37 × 1,94 | 41 715 |  |
+| `rail-de-porcs` | rail de séchoir avec cinq porcs suspendus, module de 2,6 m | 2,60 × 0,44 × 2,44 | 215 225 |  |
+| `tube-fluorescent` | réglette fluorescente jaunie de 1,3 m, à deux tubes | 1,28 × 0,17 × 0,44 | 2 156 |  |
+
 ## Animaux (3)
 
 | Nom | Quoi | Taille (m) | Triangles | Actions |
@@ -115,10 +224,10 @@ Fait par `outils/catalogue.py`. Le nom est celui à donner à `charger.poser`.
 | `chope-gres-brune` | chope de grès brun, frise tracée au noir (vide) | 0,21 × 0,18 × 0,23 | 288 407 |  |
 | `chope-gres-pleine` | chope de grès à décor bleu, pleine, la mousse qui déborde | 0,21 × 0,18 × 0,26 | 189 455 |  |
 | `comptoir` | comptoir à panneaux, plateau épais et barre de pied en laiton (modules de 2,40 m) | 2,42 × 0,65 × 0,80 | 330 055 |  |
-| `comptoir-de-douves` | comptoir de taverne monté dans de vieilles douves de tonneau cerclées de fer, plateau épais marqué par les chopes, rondin pour les pieds (2,40 m) | 2,42 × 0,81 × 0,81 | 616 908 |  |
+| `comptoir-de-douves` | comptoir de taverne monté dans de vieilles douves de tonneau cerclées de fer, plateau épais marqué par les chopes, rondin pour les pieds (2,40 m) | 2,42 × 0,81 × 0,81 | 651 369 |  |
 | `enseigne-taverne` | enseigne pendue à sa potence de fer forgé, le porc de marche en or | 0,05 × 0,84 × 0,71 | 293 218 |  |
 | `etagere` | étagère murale à deux planches, consoles de fer forgé | 1,20 × 0,18 × 0,54 | 208 625 |  |
-| `fut-perpetuel` | le Fût Perpétuel couché sur ses chantiers : cochon couronné au fer, robinet, étiquette | 0,85 × 0,87 × 1,01 | 395 159 |  |
+| `fut-perpetuel` | le Fût Perpétuel couché sur ses chantiers : cochon couronné au fer, robinet, étiquette | 0,85 × 0,87 × 1,00 | 462 506 |  |
 | `grill-a-saucisses` | le grill du Bal : cuve de tôle, braises sous la grille, cinq saucisses marquées au feu | 1,76 × 0,86 × 0,89 | 405 228 |  |
 | `guirlande-houblon` | guirlande de houblon sec, 1,20 m, à courir le long d’une poutre (accroche en haut) | 1,23 × 0,14 × 0,16 | 253 802 |  |
 | `horloge-coucou` | horloge à coucou : c'est un porc doré qui sort | 0,38 × 0,23 × 0,92 | 299 079 |  |
@@ -161,16 +270,16 @@ Fait par `outils/catalogue.py`. Le nom est celui à donner à `charger.poser`.
 | `cheminee` | grande cheminée de taverne : jambages de pierre, manteau tordu, hotte de brique enfumée jusqu’au plafond (2,60 m), le feu dedans | 1,99 × 0,89 × 2,60 | 670 369 |  |
 | `dalles-biere` | les mêmes dalles, avec la bière renversée (se raccorde aux dalles-taverne) | 2,00 × 2,00 × 0,07 | 401 376 |  |
 | `dalles-taverne` | sol de grandes dalles usées, joints de terre (module de 2 m x 2 m, se raccorde sur les quatre côtés) | 2,00 × 2,00 × 0,07 | 401 376 |  |
-| `estrade` | estrade basse de planches clouées, une rustine de tôle (2,40 m x 1,20 m) | 2,44 × 1,26 × 0,20 | 361 470 |  |
+| `estrade` | estrade basse de planches clouées, une rustine de tôle (2,40 m x 1,20 m) | 2,45 × 1,26 × 0,20 | 391 123 |  |
 | `fenetre` | petite fenêtre de taverne : bois taillé à la main, douze carreaux de verre soufflé, deux culs-de-bouteille (1,00 x 1,20 m) | 1,10 × 0,20 × 1,24 | 416 730 |  |
 | `mur-alcove` | le même mur de moellons, percé d’une alcôve voûtée à claveaux (module de 2 m x 2,60 m, 0,90 m de profondeur derrière le mur) ; le Fût Perpétuel y loge | 2,00 × 1,04 × 2,61 | 567 943 |  |
 | `mur-colombage` | pan de mur : vieux colombage tordu, torchis crevé jusqu’au clayonnage, soubassement de pierre (module de 2 m x 2,60 m) | 2,01 × 0,16 × 2,61 | 491 516 |  |
 | `mur-moellons` | pan de mur en moellons, l'enduit de chaux qui tombe par plaques (module de 2 m x 2,60 m) | 2,00 × 0,11 × 2,60 | 520 544 |  |
-| `plafond-solives` | plafond bas : solives équarries sous planches enfumées (module de 2 m x 2 m, dessus à z = 0) | 2,01 × 2,01 × 0,18 | 412 144 |  |
+| `plafond-solives` | plafond bas : solives équarries sous planches enfumées (module de 2 m x 2 m, dessus à z = 0) | 2,01 × 2,01 × 0,18 | 414 299 |  |
 | `plancher` | vieux plancher de larges lames clouées, usé au passage (module de 2 m x 2 m) ; retourné, il sert de plafond | 2,00 × 2,00 × 0,05 | 405 900 |  |
 | `porte-taverne` | lourde porte de taverne : planches cloutées, pentures de fer forgé, judas grillé, anneau, seuil de pierre creusé (1,20 x 2,20 m, dos au mur) | 1,37 × 0,37 × 2,30 | 272 932 |  |
-| `poteau` | poteau de vieux bois taillé à la hache sur son dé de pierre, collier de fer et crochet (2,50 m) | 0,38 × 0,37 × 2,50 | 143 197 |  |
-| `poteau-mille-chopes` | le même poteau, avec les comptes à la craie de la Nuit des Mille Chopes | 0,38 × 0,38 × 2,50 | 143 469 |  |
+| `poteau` | poteau de vieux bois taillé à la hache sur son dé de pierre, collier de fer et crochet (2,50 m) | 0,39 × 0,38 × 2,50 | 143 387 |  |
+| `poteau-mille-chopes` | le même poteau, avec les comptes à la craie de la Nuit des Mille Chopes | 0,38 × 0,37 × 2,50 | 143 589 |  |
 | `poutre` | vieille poutre de plafond tordue, équarrie à la hache, fendue (4 m) | 4,01 × 0,25 × 0,26 | 158 100 |  |
 
 ## Bâtiments (5)
@@ -234,11 +343,12 @@ Fait par `outils/catalogue.py`. Le nom est celui à donner à `charger.poser`.
 | `comptoir-grec` | la baraque à grec : comptoir, store rayé, enseigne, ardoise au mur du fond (vide : on y pose la broche et la caisse) | 3,56 × 3,22 × 3,00 | 83 565 |  |
 | `grec-au-porc` | le grec au porc dans son papier : pain grillé, porc à la broche, oignons rouges, salade, sauce blanche | 0,29 × 0,20 × 0,18 | 437 664 |  |
 
-## Maisons (16)
+## Maisons (17)
 
 | Nom | Quoi | Taille (m) | Triangles | Actions |
 |---|---|---|---|---|
 | `depot-douzibuild` | le garage Douzibuild, ancien dépôt communal : deux rideaux bordeaux, une gouttière qui n’a jamais tenu droit | 12,03 × 9,17 × 6,48 | 521 107 |  |
+| `eglise-village` | petite église de village, clocher à flèche d'ardoise : 21 m | 8,13 × 17,59 × 21,30 | 342 444 |  |
 | `maison-boucherie` | maison de la place : boucherie au rez-de-chaussée, volets bleus, lucarne | 7,03 × 9,07 × 10,94 | 624 692 |  |
 | `maison-boulangerie` | maison de la place : boulangerie, store jaune, enduit clair | 6,23 × 9,07 × 10,94 | 499 133 |  |
 | `maison-cafe` | maison mitoyenne de 9 m : le Café de la Halle, store rouge rayé | 9,03 × 9,07 × 12,07 | 436 278 |  |

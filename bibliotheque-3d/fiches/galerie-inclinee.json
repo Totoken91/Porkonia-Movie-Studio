@@ -1,0 +1,16 @@
+{
+ "nom": "galerie-inclinee",
+ "categorie": "facades",
+ "fichier": "facades/galerie-inclinee.glb",
+ "quoi": "convoyeur couvert en tôle ondulée, travée inclinée de 6 m",
+ "triangles": 173108,
+ "dimensions": [
+  6.372,
+  1.644,
+  4.412
+ ],
+ "octets": 8767852,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

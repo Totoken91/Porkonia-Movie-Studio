@@ -1,0 +1,16 @@
+{
+ "nom": "palette",
+ "categorie": "futs",
+ "fichier": "futs/palette.glb",
+ "quoi": "palette de bois fatiguée",
+ "triangles": 11312,
+ "dimensions": [
+  1.205,
+  0.802,
+  0.146
+ ],
+ "octets": 2878856,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

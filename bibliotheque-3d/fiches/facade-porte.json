@@ -1,0 +1,16 @@
+{
+ "nom": "facade-porte",
+ "categorie": "facades",
+ "fichier": "facades/facade-porte.glb",
+ "quoi": "façade de béton, porte coulissante d'usine sur son rail, éclairage étanche",
+ "triangles": 39610,
+ "dimensions": [
+  4.0,
+  0.487,
+  3.5
+ ],
+ "octets": 2233684,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

@@ -1,0 +1,16 @@
+{
+ "nom": "toit-de-tole",
+ "categorie": "facades",
+ "fichier": "facades/toit-de-tole.glb",
+ "quoi": "pan de toit en tôle ondulée rouillée, 4 m sur 3 m",
+ "triangles": 69448,
+ "dimensions": [
+  4.0,
+  2.941,
+  0.891
+ ],
+ "octets": 5036088,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

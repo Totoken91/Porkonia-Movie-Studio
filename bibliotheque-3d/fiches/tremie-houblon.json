@@ -1,0 +1,16 @@
+{
+ "nom": "tremie-houblon",
+ "categorie": "cuves",
+ "fichier": "cuves/tremie-houblon.glb",
+ "quoi": "trémie à houblon en tôle nervurée sur quatre pieds, trappe à glissière : 4,2 m",
+ "triangles": 212888,
+ "dimensions": [
+  2.12,
+  2.121,
+  3.807
+ ],
+ "octets": 18928872,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

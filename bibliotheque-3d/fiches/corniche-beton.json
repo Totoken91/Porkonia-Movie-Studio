@@ -1,0 +1,16 @@
+{
+ "nom": "corniche-beton",
+ "categorie": "facades",
+ "fichier": "facades/corniche-beton.glb",
+ "quoi": "couronnement de façade : acrotère de béton et couvertine de zinc, 4 m",
+ "triangles": 7981,
+ "dimensions": [
+  4.0,
+  0.406,
+  0.638
+ ],
+ "octets": 1182352,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

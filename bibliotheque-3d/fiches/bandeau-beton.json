@@ -1,0 +1,16 @@
+{
+ "nom": "bandeau-beton",
+ "categorie": "facades",
+ "fichier": "facades/bandeau-beton.glb",
+ "quoi": "bandeau de plancher en saillie, coulures et lichens, 4 m",
+ "triangles": 1860,
+ "dimensions": [
+  4.0,
+  0.53,
+  0.231
+ ],
+ "octets": 463744,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

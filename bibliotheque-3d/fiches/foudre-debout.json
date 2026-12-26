@@ -1,0 +1,16 @@
+{
+ "nom": "foudre-debout",
+ "categorie": "cuves",
+ "fichier": "cuves/foudre-debout.glb",
+ "quoi": "grande cuve de bois cerclée, bière en pleine fermentation sous sa mousse : 2,6 m",
+ "triangles": 153466,
+ "dimensions": [
+  2.607,
+  2.869,
+  2.684
+ ],
+ "octets": 10826640,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

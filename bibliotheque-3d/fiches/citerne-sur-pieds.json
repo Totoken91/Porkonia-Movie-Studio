@@ -1,0 +1,16 @@
+{
+ "nom": "citerne-sur-pieds",
+ "categorie": "cuves",
+ "fichier": "cuves/citerne-sur-pieds.glb",
+ "quoi": "réservoir d'eau rouillé sur pylône de cornières, pour les toits : 6,2 m",
+ "triangles": 55489,
+ "dimensions": [
+  2.585,
+  2.423,
+  5.96
+ ],
+ "octets": 5536732,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

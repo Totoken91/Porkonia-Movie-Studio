@@ -1,0 +1,16 @@
+{
+ "nom": "facade-fenetre-allumee",
+ "categorie": "facades",
+ "fichier": "facades/facade-fenetre-allumee.glb",
+ "quoi": "façade de béton, fenêtre d'atelier allumée",
+ "triangles": 12292,
+ "dimensions": [
+  4.0,
+  0.392,
+  3.5
+ ],
+ "octets": 1813744,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

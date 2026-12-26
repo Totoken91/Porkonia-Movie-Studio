@@ -1,0 +1,16 @@
+{
+ "nom": "auvent-tole",
+ "categorie": "facades",
+ "fichier": "facades/auvent-tole.glb",
+ "quoi": "auvent de tôle ondulée sur consoles, 3 m",
+ "triangles": 29060,
+ "dimensions": [
+  3.06,
+  1.496,
+  0.767
+ ],
+ "octets": 3910144,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

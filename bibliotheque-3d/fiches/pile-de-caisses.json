@@ -1,0 +1,16 @@
+{
+ "nom": "pile-de-caisses",
+ "categorie": "futs",
+ "fichier": "futs/pile-de-caisses.glb",
+ "quoi": "palette de casiers mélangés, rouge, bleu et jaune, un peu de travers",
+ "triangles": 434753,
+ "dimensions": [
+  1.236,
+  0.802,
+  1.589
+ ],
+ "octets": 18603572,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

@@ -1,0 +1,16 @@
+{
+ "nom": "facade-pleine-2",
+ "categorie": "facades",
+ "fichier": "facades/facade-pleine-2.glb",
+ "quoi": "façade de béton banché, module plein aux ancrages rouillés et à la descente d'eau",
+ "triangles": 24445,
+ "dimensions": [
+  4.0,
+  0.447,
+  3.5
+ ],
+ "octets": 1773760,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

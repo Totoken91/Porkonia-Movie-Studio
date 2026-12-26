@@ -1,0 +1,16 @@
+{
+ "nom": "hublot-etanche",
+ "categorie": "usine",
+ "fichier": "usine/hublot-etanche.glb",
+ "quoi": "hublot étanche grillagé, allumé",
+ "triangles": 24420,
+ "dimensions": [
+  0.262,
+  0.125,
+  0.588
+ ],
+ "octets": 1521832,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

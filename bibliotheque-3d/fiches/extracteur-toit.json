@@ -1,0 +1,16 @@
+{
+ "nom": "extracteur-toit",
+ "categorie": "usine",
+ "fichier": "usine/extracteur-toit.glb",
+ "quoi": "extracteur de toiture à chapeau, sur costière",
+ "triangles": 19457,
+ "dimensions": [
+  1.142,
+  1.145,
+  1.086
+ ],
+ "octets": 2129504,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

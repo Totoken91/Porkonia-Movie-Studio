@@ -1,0 +1,16 @@
+{
+ "nom": "caisse-bleue",
+ "categorie": "futs",
+ "fichier": "futs/caisse-bleue.glb",
+ "quoi": "casier bleu de vingt bouteilles",
+ "triangles": 27729,
+ "dimensions": [
+  0.413,
+  0.312,
+  0.284
+ ],
+ "octets": 1887456,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

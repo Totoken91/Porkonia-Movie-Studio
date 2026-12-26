@@ -1,0 +1,16 @@
+{
+ "nom": "bac-de-ramassage",
+ "categorie": "futs",
+ "fichier": "futs/bac-de-ramassage.glb",
+ "quoi": "grand bac rouge ajouré plein de morceaux de porc",
+ "triangles": 49210,
+ "dimensions": [
+  1.248,
+  1.048,
+  0.746
+ ],
+ "octets": 2863840,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

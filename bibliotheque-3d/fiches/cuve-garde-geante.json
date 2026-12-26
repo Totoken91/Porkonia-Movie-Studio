@@ -1,0 +1,16 @@
+{
+ "nom": "cuve-garde-geante",
+ "categorie": "cuves",
+ "fichier": "cuves/cuve-garde-geante.glb",
+ "quoi": "très haute cuve de garde en inox, dôme, trou d'homme, crinoline, niveau : 10,6 m",
+ "triangles": 134120,
+ "dimensions": [
+  5.192,
+  4.94,
+  10.972
+ ],
+ "octets": 7272964,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

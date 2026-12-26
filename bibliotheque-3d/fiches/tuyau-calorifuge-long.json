@@ -1,0 +1,16 @@
+{
+ "nom": "tuyau-calorifuge-long",
+ "categorie": "tuyaux",
+ "fichier": "tuyaux/tuyau-calorifuge-long.glb",
+ "quoi": "gros tuyau calorifugé d'aluminium, droit, 3 m",
+ "triangles": 23088,
+ "dimensions": [
+  3.006,
+  0.515,
+  0.533
+ ],
+ "octets": 1539296,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

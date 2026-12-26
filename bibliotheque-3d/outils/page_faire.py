@@ -158,9 +158,89 @@ arc-toujours-plus|Arc Toujours Plus|Arc
 bal-des-neiges|Bal des Neiges|Bal
 ministere-du-porc|Ministère du Porc|Ministère
 senat-des-taverniers|Sénat des Taverniers|Sénat
-halles|Les Halles|Halles'''.split('\n'): a, b, c = l.split('|'); T[a] = (b, c)
+halles|Les Halles|Halles
+cuve-garde-geante|Cuve de garde géante|Cuve géante
+cuve-moyenne|Cuve inox à dôme|Cuve à dôme
+cuve-trapue|Énorme cuve rouillée|Cuve trapue
+cuve-fermentation|Cuve de fermentation|Fermentation
+cuve-a-chapeau|Cuve à chapeau|Cuve à chapeau
+chaudiere-cuivre|Chaudière de brassage en cuivre|Chaudière
+cuve-couchee|Cuve de garde couchée|Cuve couchée
+foudre-debout|Cuve de bois en fermentation|Cuve de bois
+citerne-sur-pieds|Citerne rouillée sur pylône|Citerne
+tremie-houblon|Trémie à houblon|Trémie
+tuyau-calorifuge-court|Tuyau calorifugé, 1 m|Calorifugé 1 m
+tuyau-calorifuge-long|Tuyau calorifugé, 3 m|Calorifugé 3 m
+tuyau-calorifuge-coude|Tuyau calorifugé, coude|Calorifugé coude
+tuyau-calorifuge-te|Tuyau calorifugé, té|Calorifugé té
+tuyau-inox-court|Tuyau inox, 1 m|Inox 1 m
+tuyau-inox-long|Tuyau inox, 3 m|Inox 3 m
+tuyau-inox-coude|Tuyau inox, coude|Inox coude
+tuyau-inox-te|Tuyau inox, té|Inox té
+tuyau-laiton-court|Tuyau de laiton, 1 m|Laiton 1 m
+tuyau-laiton-long|Tuyau de laiton, 3 m|Laiton 3 m
+tuyau-laiton-coude|Tuyau de laiton, coude|Laiton coude
+tuyau-laiton-te|Tuyau de laiton, té|Laiton té
+tuyau-rouille-court|Conduite rouillée, 1 m|Rouillée 1 m
+tuyau-rouille-long|Conduite rouillée, 3 m|Rouillée 3 m
+tuyau-rouille-coude|Conduite rouillée, coude|Rouillée coude
+tuyau-rouille-te|Conduite rouillée, té|Rouillée té
+vanne-a-volant|Grosse vanne à volant|Vanne à volant
+vanne-papillon|Vanne papillon|Papillon
+robinet-laiton|Robinet de brassin|Robinet
+manometre|Manomètre de brasserie|Manomètre
+tuyau-souple|Tuyau de caoutchouc enroulé|Tuyau souple
+support-tuyaux|Console à tuyaux|Console
+nappe-de-tuyaux|Pont de tuyaux|Pont de tuyaux
+pompe-a-biere|Pompe à bière|Pompe
+collecteur-robinets|Rampe de six robinets|Rampe
+fut-inox|Fût Douzi Ambrée, 50 litres|Fût 50 l
+fut-inox-petit|Petit fût, 20 litres|Fût 20 l
+fut-perce|Fût en perce|Fût en perce
+caisse-rouge|Casier rouge|Casier rouge
+caisse-bleue|Casier bleu|Casier bleu
+caisse-jaune-vide|Casier jaune, vide|Casier jaune
+palette|Palette fatiguée|Palette
+palette-de-futs|Palette de dix fûts|Palette de fûts
+pile-de-caisses|Pile de casiers|Pile de casiers
+diable-a-futs|Diable de brasseur|Diable
+bac-de-ramassage|Grand bac de porc|Grand bac
+passerelle|Passerelle, 2 m|Passerelle
+passerelle-angle|Passerelle, angle|Angle
+passerelle-ronde|Passerelle circulaire|Passerelle ronde
+escalier-metal|Escalier d'usine|Escalier
+echelle-crinoline|Échelle à crinoline|Échelle
+charpente|Travée de charpente d'acier|Charpente
+monte-charge-rails|Monte-charge, rails|Rails
+monte-charge-cabine|Monte-charge, cabine|Cabine
+monte-charge-treuil|Monte-charge, treuil|Treuil
+cheminee-usine|Cheminée d'usine, 14 m|Cheminée
+lampe-sodium|Lampe au sodium|Lampe
+hublot-etanche|Hublot étanche|Hublot
+tube-fluorescent|Réglette fluorescente|Néon
+extracteur-toit|Extracteur de toiture|Extracteur
+armoire-electrique|Armoire électrique|Armoire
+porc-suspendu|Porc suspendu|Porc
+rail-de-porcs|Rail de cinq porcs|Rail de porcs
+facade-pleine|Façade de béton, pleine|Pleine
+facade-pleine-2|Façade de béton, descente d'eau|Descente d'eau
+facade-fenetre|Façade, fenêtre éteinte|Fenêtre
+facade-fenetre-allumee|Façade, fenêtre allumée|Fenêtre allumée
+facade-deux-fenetres|Façade, deux fenêtres|Deux fenêtres
+facade-verriere|Façade, longue verrière|Verrière
+facade-loggia|Façade ouverte sur un séchoir|Séchoir
+facade-porte|Façade, porte du quai|Porte du quai
+corniche-beton|Couronnement de façade|Couronnement
+bandeau-beton|Bandeau de plancher|Bandeau
+toit-plat|Terrasse d'usine|Terrasse
+galerie-vitree|Galerie vitrée allumée|Galerie vitrée
+auvent-tole|Auvent de tôle|Auvent
+galerie-inclinee|Convoyeur couvert|Convoyeur
+toit-de-tole|Pan de toit en tôle|Toit de tôle
+parapet-lichens|Parapet couvert de lichens|Parapet
+eglise-village|Église de village|Église'''.split('\n'): a, b, c = l.split('|'); T[a] = (b, c)
 PLACE = {n for n in T if n.startswith(('halle-', 'paves-', 'bordure'))} | {'maison-des-commerces', 'maison-cremerie', 'maison-cafe', 'maison-mercerie', 'maison-tabac', 'maison-volets-bruns', 'maison-volets-sauge', 'maison-volets-bleus', 'maison-longue'}      # la place, deuxième dessin
-GROUPES = (('Taverne', ('taverne',)), ('Murs et sols', ('decor',)), ('Charcuterie', ('charcuterie',)), ('Marché', ('marche', 'grec', 'halle')), ('Village', ('maisons', 'eau', 'sol', 'vegetation')), ('Rue', ('rue', 'scene')), ('Véhicules', ('vehicules',)), ('Monuments', ('monuments', 'batiments')))
+GROUPES = (('Taverne', ('taverne',)), ('Murs et sols', ('decor',)), ('Charcuterie', ('charcuterie',)), ('Marché', ('marche', 'grec', 'halle')), ('Village', ('maisons', 'eau', 'sol', 'vegetation')), ('Rue', ('rue', 'scene')), ('Véhicules', ('vehicules',)), ('Monuments', ('monuments', 'batiments')), ('Cuves', ('cuves',)), ('Tuyaux', ('tuyaux',)), ('Fûts et casiers', ('futs',)), ('Façades', ('facades',)), ('Acier', ('acier',)), ('Usine', ('usine',)))
 NOMMES = {'tonneau-en-perce': [('Marque au pochoir', 0, -.42, .42, .42, 0, 4), ('Robinet', 0, -.47, .17, .26, 30, 12), ('Cercle rouillé', -.02, -.26, .64, .26, 15, 42)], 'lanterne': [('Bougie', 0, 0, .15, .17, 0, 12), ('Fer martelé', .03, -.05, .25, .11, 25, 28)],
     'grec-au-porc': [('Garniture', .01, .005, .155, .24, 14, 46), ('Pain grillé', 0, -.035, .115, .15, 6, 16), ('Papier', .03, -.05, .04, .13, -25, 14)], 'cagette-tomates': [('Une tomate', .05, -.03, .19, .17, 20, 34), ('Agrafes', .21, -.17, .07, .15, 20, 8)], 'tabouret': [('Assise', .03, -.04, .345, .17, 20, 38), ('Pied tourné', -.025, -.10, .14, .24, 15, 6)]}
 def points(glb):
@@ -205,12 +285,12 @@ for j in glob.glob(D + '/fiches/*.json'):
     if os.path.exists(P + f'avant/{n}.glb'): e['poidsAvant'] = os.path.getsize(P + f'avant/{n}.glb')
     L.append(e)
 L.sort(key=lambda e: ordre.index(e['nom']))
-# six pages, qui se renvoient l'une à l'autre
-PAGES = {'objets': ('Murs et sols', 'Charcuterie', 'Rue'), 'taverne': ('Taverne',), 'place': ('Place',), 'arpagnon': ('Marché',), 'village': ('Village',), 'monuments': ('Véhicules', 'Monuments')}; adr = json.load(open(P + 'adresses.json')) if os.path.exists(P + 'adresses.json') else {}
+# huit pages, qui se renvoient l'une à l'autre
+PAGES = {'objets': ('Murs et sols', 'Charcuterie', 'Rue'), 'taverne': ('Taverne',), 'place': ('Place',), 'arpagnon': ('Marché',), 'village': ('Village',), 'brasserie': ('Cuves', 'Tuyaux', 'Fûts et casiers'), 'usine': ('Façades', 'Acier', 'Usine'), 'monuments': ('Véhicules', 'Monuments')}; adr = json.load(open(P + 'adresses.json')) if os.path.exists(P + 'adresses.json') else {}
 for k, G in PAGES.items():
     l = [e for e in L if e['groupe'] in G]; q = f'{P}../page-{k}/'; os.makedirs(q, exist_ok=True); json.dump(l, open(q + 'liste.json', 'w'), ensure_ascii=False)
     json.dump([dict(groupe=g, url=adr.get(x, '')) for x in PAGES if x != k for g in PAGES[x]], open(q + 'ailleurs.json', 'w'), ensure_ascii=False)
-    h = open(P + 'index.html').read(); open(q + 'index.html', 'w').write(h if k == 'objets' else h.replace('<title>La loupe Porkonia</title>', '<title>La loupe Porkonia, ' + {'place': 'place d’Arpagnon', 'arpagnon': 'marché d’Arpagnon', 'village': 'village d’Arpagnon'}.get(k, k) + '</title>'))
+    h = open(P + 'index.html').read(); open(q + 'index.html', 'w').write(h if k == 'objets' else h.replace('<title>La loupe Porkonia</title>', '<title>La loupe Porkonia, ' + {'place': 'place d’Arpagnon', 'arpagnon': 'marché d’Arpagnon', 'village': 'village d’Arpagnon', 'usine': 'Couennefort', 'brasserie': 'brasserie'}.get(k, k) + '</title>'))
     for d, c in (('modeles', 'compact'), ('vues', 'vues'), ('details', 'details'), ('avant', 'avant')):
         if not os.path.lexists(q + d): os.symlink(P + c, q + d)
     print(k, len(l), 'pièces', sum(e['poids'] for e in l) // 10 ** 6, 'Mo')
