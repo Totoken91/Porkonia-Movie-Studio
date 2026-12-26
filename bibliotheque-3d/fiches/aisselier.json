@@ -1,0 +1,16 @@
+{
+ "nom": "aisselier",
+ "categorie": "decor",
+ "fichier": "decor/aisselier.glb",
+ "quoi": "l'équerre de vieux bois courbe entre un mur et une poutre",
+ "triangles": 42872,
+ "dimensions": [
+  0.528,
+  0.145,
+  0.608
+ ],
+ "octets": 2252944,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

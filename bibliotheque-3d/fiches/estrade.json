@@ -1,0 +1,16 @@
+{
+ "nom": "estrade",
+ "categorie": "decor",
+ "fichier": "decor/estrade.glb",
+ "quoi": "estrade basse de planches clouées, une rustine de tôle (2,40 m x 1,20 m)",
+ "triangles": 361470,
+ "dimensions": [
+  2.445,
+  1.257,
+  0.199
+ ],
+ "octets": 11882580,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

@@ -1,0 +1,16 @@
+{
+ "nom": "maison-volets-sauge",
+ "categorie": "maisons",
+ "fichier": "maisons/maison-volets-sauge.glb",
+ "quoi": "maison mitoyenne de 9 m, enduit crème, volets vert sauge, deux lucarnes",
+ "triangles": 375016,
+ "dimensions": [
+  9.028,
+  8.247,
+  12.287
+ ],
+ "octets": 18728892,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

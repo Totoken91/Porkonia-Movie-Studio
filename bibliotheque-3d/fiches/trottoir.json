@@ -1,0 +1,16 @@
+{
+ "nom": "trottoir",
+ "categorie": "sol",
+ "fichier": "sol/trottoir.glb",
+ "quoi": "trottoir : bordure de granit, caniveau, petits pavés (module de 2 m, 1,20 m de profondeur)",
+ "triangles": 294416,
+ "dimensions": [
+  2.008,
+  1.406,
+  0.232
+ ],
+ "octets": 10788620,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

@@ -1,0 +1,16 @@
+{
+ "nom": "maison-des-commerces",
+ "categorie": "maisons",
+ "fichier": "maisons/maison-des-commerces.glb",
+ "quoi": "grande maison mitoyenne de 9,80 m : boulangerie et charcuterie au rez-de-chaussée, volets gris-bleu",
+ "triangles": 488823,
+ "dimensions": [
+  9.828,
+  10.268,
+  13.328
+ ],
+ "octets": 23064304,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

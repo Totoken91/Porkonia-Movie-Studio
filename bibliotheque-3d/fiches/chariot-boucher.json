@@ -1,0 +1,16 @@
+{
+ "nom": "chariot-boucher",
+ "categorie": "marche",
+ "fichier": "marche/chariot-boucher.glb",
+ "quoi": "diable du boucher : deux bacs rouges ajourés, pièces de porc",
+ "triangles": 74880,
+ "dimensions": [
+  0.72,
+  0.606,
+  1.054
+ ],
+ "octets": 3579552,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

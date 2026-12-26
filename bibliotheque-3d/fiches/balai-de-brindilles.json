@@ -1,0 +1,16 @@
+{
+ "nom": "balai-de-brindilles",
+ "categorie": "taverne",
+ "fichier": "taverne/balai-de-brindilles.glb",
+ "quoi": "balai de brindilles liées à la corde, manche de travers",
+ "triangles": 83176,
+ "dimensions": [
+  0.308,
+  0.202,
+  1.321
+ ],
+ "octets": 6207320,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

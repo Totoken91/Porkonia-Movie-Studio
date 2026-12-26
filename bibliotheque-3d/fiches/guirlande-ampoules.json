@@ -1,0 +1,16 @@
+{
+ "nom": "guirlande-ampoules",
+ "categorie": "halle",
+ "fichier": "halle/guirlande-ampoules.glb",
+ "quoi": "fil d'ampoules pendu entre deux poteaux (4,60 m), déjà allumé",
+ "triangles": 341566,
+ "dimensions": [
+  4.632,
+  0.063,
+  0.427
+ ],
+ "octets": 7789388,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

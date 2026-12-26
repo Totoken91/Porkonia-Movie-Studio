@@ -1,0 +1,16 @@
+{
+ "nom": "maison-cremerie",
+ "categorie": "maisons",
+ "fichier": "maisons/maison-cremerie.glb",
+ "quoi": "maison mitoyenne de 10,80 m : crèmerie au store jaune, porte et fenêtre",
+ "triangles": 531081,
+ "dimensions": [
+  10.828,
+  10.269,
+  13.113
+ ],
+ "octets": 24657036,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

@@ -1,0 +1,16 @@
+{
+ "nom": "tisonnier-et-pelle",
+ "categorie": "taverne",
+ "fichier": "taverne/tisonnier-et-pelle.glb",
+ "quoi": "tisonnier et pelle à cendres en fer forgé, contre un mur (dos au mur)",
+ "triangles": 34780,
+ "dimensions": [
+  0.284,
+  0.219,
+  1.036
+ ],
+ "octets": 1226948,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

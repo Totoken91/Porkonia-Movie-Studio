@@ -1,0 +1,16 @@
+{
+ "nom": "comptoir-de-douves",
+ "categorie": "taverne",
+ "fichier": "taverne/comptoir-de-douves.glb",
+ "quoi": "comptoir de taverne monté dans de vieilles douves de tonneau cerclées de fer, plateau épais marqué par les chopes, rondin pour les pieds (2,40 m)",
+ "triangles": 616908,
+ "dimensions": [
+  2.423,
+  0.805,
+  0.814
+ ],
+ "octets": 21436620,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

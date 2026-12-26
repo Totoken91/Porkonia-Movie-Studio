@@ -1,0 +1,16 @@
+{
+ "nom": "bougie",
+ "categorie": "taverne",
+ "fichier": "taverne/bougie.glb",
+ "quoi": "bougie de suif allumée, coulures épaisses, sa flaque de cire",
+ "triangles": 56625,
+ "dimensions": [
+  0.103,
+  0.091,
+  0.198
+ ],
+ "octets": 1708884,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

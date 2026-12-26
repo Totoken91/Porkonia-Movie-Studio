@@ -1,0 +1,16 @@
+{
+ "nom": "tabouret",
+ "categorie": "taverne",
+ "fichier": "taverne/tabouret.glb",
+ "quoi": "tabouret à trois pieds tournés, assise creusée par des années de service",
+ "triangles": 171056,
+ "dimensions": [
+  0.347,
+  0.352,
+  0.347
+ ],
+ "octets": 7810028,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

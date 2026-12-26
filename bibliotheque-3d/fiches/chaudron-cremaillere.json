@@ -1,0 +1,16 @@
+{
+ "nom": "chaudron-cremaillere",
+ "categorie": "taverne",
+ "fichier": "taverne/chaudron-cremaillere.glb",
+ "quoi": "chaudron de fonte plein de potée, pendu à sa chaîne (accroche en haut)",
+ "triangles": 234807,
+ "dimensions": [
+  0.391,
+  0.364,
+  1.053
+ ],
+ "octets": 11581832,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

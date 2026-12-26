@@ -1,0 +1,16 @@
+{
+ "nom": "vaisselier",
+ "categorie": "taverne",
+ "fichier": "taverne/vaisselier.glb",
+ "quoi": "vaisselier de taverne tout de travers : buffet à deux portes, trois étages pour les chopes (1,90 x 2,10 m, dos au mur)",
+ "triangles": 609994,
+ "dimensions": [
+  2.006,
+  0.461,
+  2.128
+ ],
+ "octets": 20310232,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

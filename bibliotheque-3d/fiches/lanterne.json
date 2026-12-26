@@ -1,0 +1,16 @@
+{
+ "nom": "lanterne",
+ "categorie": "taverne",
+ "fichier": "taverne/lanterne.glb",
+ "quoi": "lanterne de fer forgé martelé, vitres soufflées, bougie qui coule",
+ "triangles": 206829,
+ "dimensions": [
+  0.143,
+  0.144,
+  0.367
+ ],
+ "octets": 8322636,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

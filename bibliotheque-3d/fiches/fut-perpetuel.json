@@ -1,0 +1,16 @@
+{
+ "nom": "fut-perpetuel",
+ "categorie": "taverne",
+ "fichier": "taverne/fut-perpetuel.glb",
+ "quoi": "le Fût Perpétuel couché sur ses chantiers : cochon couronné au fer, robinet, étiquette",
+ "triangles": 395159,
+ "dimensions": [
+  0.848,
+  0.869,
+  1.014
+ ],
+ "octets": 14883624,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

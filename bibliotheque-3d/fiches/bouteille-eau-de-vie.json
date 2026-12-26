@@ -1,0 +1,16 @@
+{
+ "nom": "bouteille-eau-de-vie",
+ "categorie": "taverne",
+ "fichier": "taverne/bouteille-eau-de-vie.glb",
+ "quoi": "bouteille d'eau-de-vie de mirabelle",
+ "triangles": 33238,
+ "dimensions": [
+  0.072,
+  0.073,
+  0.254
+ ],
+ "octets": 1029460,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

@@ -1,0 +1,16 @@
+{
+ "nom": "jambon",
+ "categorie": "charcuterie",
+ "fichier": "charcuterie/jambon.glb",
+ "quoi": "jambon entier pendu à sa corde",
+ "triangles": 82232,
+ "dimensions": [
+  0.254,
+  0.168,
+  0.753
+ ],
+ "octets": 4080168,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

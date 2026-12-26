@@ -1,0 +1,16 @@
+{
+ "nom": "dalles-biere",
+ "categorie": "decor",
+ "fichier": "decor/dalles-biere.glb",
+ "quoi": "les mêmes dalles, avec la bière renversée (se raccorde aux dalles-taverne)",
+ "triangles": 401376,
+ "dimensions": [
+  2.0,
+  2.0,
+  0.068
+ ],
+ "octets": 14951024,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

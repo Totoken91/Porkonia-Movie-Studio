@@ -1,0 +1,16 @@
+{
+ "nom": "mur-colombage",
+ "categorie": "decor",
+ "fichier": "decor/mur-colombage.glb",
+ "quoi": "pan de mur : vieux colombage tordu, torchis crevé jusqu’au clayonnage, soubassement de pierre (module de 2 m x 2,60 m)",
+ "triangles": 491516,
+ "dimensions": [
+  2.007,
+  0.161,
+  2.611
+ ],
+ "octets": 17015160,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

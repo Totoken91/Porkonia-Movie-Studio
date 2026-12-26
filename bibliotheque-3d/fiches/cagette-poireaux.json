@@ -1,0 +1,16 @@
+{
+ "nom": "cagette-poireaux",
+ "categorie": "marche",
+ "fichier": "marche/cagette-poireaux.glb",
+ "quoi": "cagette de poireaux, ceux qui ne sentent rien à cinquante mètres",
+ "triangles": 537153,
+ "dimensions": [
+  0.543,
+  0.616,
+  0.265
+ ],
+ "octets": 18951256,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

@@ -1,0 +1,16 @@
+{
+ "nom": "panier-osier",
+ "categorie": "rue",
+ "fichier": "rue/panier-osier.glb",
+ "quoi": "panier de marché en osier tressé",
+ "triangles": 154368,
+ "dimensions": [
+  0.452,
+  0.312,
+  0.387
+ ],
+ "octets": 7299664,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

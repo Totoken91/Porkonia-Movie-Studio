@@ -1,0 +1,16 @@
+{
+ "nom": "halle-poteau-angle",
+ "categorie": "halle",
+ "fichier": "halle/halle-poteau-angle.glb",
+ "quoi": "poteau d'angle de la halle, deux jambes de force (vers +x et +y)",
+ "triangles": 4612,
+ "dimensions": [
+  1.597,
+  1.634,
+  3.301
+ ],
+ "octets": 2150008,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

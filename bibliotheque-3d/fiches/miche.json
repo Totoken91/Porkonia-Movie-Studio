@@ -1,0 +1,16 @@
+{
+ "nom": "miche",
+ "categorie": "charcuterie",
+ "fichier": "charcuterie/miche.glb",
+ "quoi": "miche de campagne farinée, grignée en croix",
+ "triangles": 26000,
+ "dimensions": [
+  0.26,
+  0.245,
+  0.101
+ ],
+ "octets": 3162188,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

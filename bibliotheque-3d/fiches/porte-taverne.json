@@ -1,0 +1,16 @@
+{
+ "nom": "porte-taverne",
+ "categorie": "decor",
+ "fichier": "decor/porte-taverne.glb",
+ "quoi": "lourde porte de taverne : planches cloutées, pentures de fer forgé, judas grillé, anneau, seuil de pierre creusé (1,20 x 2,20 m, dos au mur)",
+ "triangles": 272932,
+ "dimensions": [
+  1.366,
+  0.374,
+  2.296
+ ],
+ "octets": 9647336,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

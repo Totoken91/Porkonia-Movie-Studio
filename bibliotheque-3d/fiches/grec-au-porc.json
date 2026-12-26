@@ -1,0 +1,16 @@
+{
+ "nom": "grec-au-porc",
+ "categorie": "grec",
+ "fichier": "grec/grec-au-porc.glb",
+ "quoi": "le grec au porc dans son papier : pain grillé, porc à la broche, oignons rouges, salade, sauce blanche",
+ "triangles": 437664,
+ "dimensions": [
+  0.286,
+  0.196,
+  0.18
+ ],
+ "octets": 16187224,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

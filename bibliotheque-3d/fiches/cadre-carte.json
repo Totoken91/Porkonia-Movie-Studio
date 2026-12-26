@@ -1,0 +1,16 @@
+{
+ "nom": "cadre-carte",
+ "categorie": "taverne",
+ "fichier": "taverne/cadre-carte.glb",
+ "quoi": "vieille carte de Porkonia sous cadre de bois (dos au mur)",
+ "triangles": 50412,
+ "dimensions": [
+  0.631,
+  0.033,
+  0.428
+ ],
+ "octets": 2697760,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

@@ -1,0 +1,16 @@
+{
+ "nom": "plafond-solives",
+ "categorie": "decor",
+ "fichier": "decor/plafond-solives.glb",
+ "quoi": "plafond bas : solives équarries sous planches enfumées (module de 2 m x 2 m, dessus à z = 0)",
+ "triangles": 412144,
+ "dimensions": [
+  2.006,
+  2.006,
+  0.182
+ ],
+ "octets": 13634224,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

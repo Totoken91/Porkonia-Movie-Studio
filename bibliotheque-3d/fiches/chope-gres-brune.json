@@ -1,0 +1,16 @@
+{
+ "nom": "chope-gres-brune",
+ "categorie": "taverne",
+ "fichier": "taverne/chope-gres-brune.glb",
+ "quoi": "chope de grès brun, frise tracée au noir (vide)",
+ "triangles": 288407,
+ "dimensions": [
+  0.21,
+  0.177,
+  0.227
+ ],
+ "octets": 9985632,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

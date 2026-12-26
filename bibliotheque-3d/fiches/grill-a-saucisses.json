@@ -1,0 +1,16 @@
+{
+ "nom": "grill-a-saucisses",
+ "categorie": "taverne",
+ "fichier": "taverne/grill-a-saucisses.glb",
+ "quoi": "le grill du Bal : cuve de tôle, braises sous la grille, cinq saucisses marquées au feu",
+ "triangles": 405228,
+ "dimensions": [
+  1.762,
+  0.86,
+  0.893
+ ],
+ "octets": 17355916,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

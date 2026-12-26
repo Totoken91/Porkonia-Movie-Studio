@@ -1,0 +1,16 @@
+{
+ "nom": "halle-croupe",
+ "categorie": "halle",
+ "fichier": "halle/halle-croupe.glb",
+ "quoi": "le bout du toit de la halle, en croupe, côté x négatif ; à tourner de 180° pour l'autre bout",
+ "triangles": 453494,
+ "dimensions": [
+  4.732,
+  14.19,
+  7.095
+ ],
+ "octets": 23314552,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

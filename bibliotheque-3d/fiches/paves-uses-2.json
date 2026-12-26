@@ -1,0 +1,16 @@
+{
+ "nom": "paves-uses-2",
+ "categorie": "sol",
+ "fichier": "sol/paves-uses-2.glb",
+ "quoi": "la même dalle de 4 m, autres pierres : à alterner pour varier",
+ "triangles": 159664,
+ "dimensions": [
+  4.249,
+  4.057,
+  0.174
+ ],
+ "octets": 8507360,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

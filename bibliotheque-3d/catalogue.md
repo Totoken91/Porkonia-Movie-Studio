@@ -1,0 +1,353 @@
+# Catalogue : 255 modèles
+
+Fait par `outils/catalogue.py`. Le nom est celui à donner à `charger.poser`.
+
+## Personnages (72)
+
+| Nom | Quoi | Taille (m) | Triangles | Actions |
+|---|---|---|---|---|
+| `bassiste-basse-anime` | le bassiste qui joue |  | 235 968 | bassiste-basse |
+| `batteur-batterie-anime` | le batteur qui joue |  | 136 780 | batteur-batterie |
+| `biscuit` | Biscuit, le guitariste de La Répèt' |  | 109 648 |  |
+| `biscuit-bassiste` | le bassiste de La Répèt' |  | 101 116 |  |
+| `biscuit-batteur` | le batteur de La Répèt' |  | 113 160 |  |
+| `biscuit-chanteur` | le chanteur de La Répèt' |  | 144 736 |  |
+| `biscuit-clavier-anime` | Biscuit au clavier |  | 203 894 | biscuit-clavier |
+| `biscuit-danse-anime` | Biscuit danse |  | 109 648 | biscuit-danse |
+| `biscuit-filme-anime` | Biscuit se filme |  | 125 576 | biscuit-filme |
+| `biscuit-guitare-electrique-anime` | Biscuit à la guitare électrique |  | 262 288 | biscuit-guitare-electrique |
+| `biscuit-guitare-folk-anime` | Biscuit à la guitare folk |  | 215 864 | biscuit-guitare-folk |
+| `biscuit-guitariste-2` | Biscuit, seconde tenue |  | 109 648 |  |
+| `biscuit-parle-anime` | Biscuit parle |  | 109 648 | biscuit-parle |
+| `biscuit-repos-anime` | Biscuit au repos |  | 109 648 | biscuit-repos |
+| `biscuit-salue-anime` | Biscuit salue |  | 109 648 | biscuit-salue |
+| `chanteur-micro-anime` | le chanteur au micro |  | 195 608 | chanteur-micro |
+| `chanteuse` | la chanteuse du Bal | 1,5 de haut | 15 628 | attente, marche, salut, garde_a_vous, trinque, danse |
+| `citoyen-beret` | citoyen : beret | 1,53 de haut | 15 800 | attente, marche, salut, garde_a_vous, trinque, danse |
+| `citoyen-court` | citoyen : court | 1,53 de haut | 15 792 | attente, marche, salut, garde_a_vous, trinque, danse |
+| `citoyen-salopette` | citoyen : salopette | 1,56 de haut | 15 802 | attente, marche, salut, garde_a_vous, trinque, danse |
+| `citoyen-tablier` | citoyen : tablier | 1,57 de haut | 15 792 | attente, marche, salut, garde_a_vous, trinque, danse |
+| `citoyenne-longs-cheveux` | citoyenne : longs cheveux | 1,5 de haut | 15 802 | attente, marche, salut, garde_a_vous, trinque, danse |
+| `citoyenne-pois` | citoyenne : pois | 1,5 de haut | 15 628 | attente, marche, salut, garde_a_vous, trinque, danse |
+| `corps-armoire` | le corps « armoire », celui de John Pork (tenue à choisir) | 1,78 de haut | 17 997 | attente, danse |
+| `corps-bedaine` | corps du Danseur : bedaine | 1,84 de haut | 17 996 | attente, danse |
+| `corps-boule-a-tuyaux` | corps du Danseur : boule a tuyaux | 1,86 de haut | 18 000 | attente, danse |
+| `corps-compact` | corps du Danseur : compact | 1,84 de haut | 17 998 | attente, danse |
+| `corps-grosse-tete` | corps du Danseur : grosse tete | 1,94 de haut | 18 000 | attente, danse |
+| `corps-mini` | corps du Danseur : mini | 1,81 de haut | 18 000 | attente, danse |
+| `corps-poire` | corps du Danseur : poire | 1,83 de haut | 18 000 | attente, danse |
+| `corps-teckel` | corps du Danseur : teckel | 1,85 de haut | 17 910 | attente, danse |
+| `crete-rose` | crête rose | 1,58 de haut | 15 802 | attente, marche, salut, garde_a_vous, trinque, danse |
+| `cuisinier-toque` | cuisinier toque | 1,53 de haut | 15 802 | attente, marche, salut, garde_a_vous, trinque, danse |
+| `danseur-canotier` | un danseur en canotier | 1,59 de haut | 15 676 | attente, marche, salut, garde_a_vous, trinque, danse |
+| `dj-viteau` | le DJ Viteau | 1,68 de haut | 15 698 | attente, marche, salut, garde_a_vous, trinque, danse |
+| `enfant-1` | enfant 1 | 1,08 de haut | 15 732 | attente, marche, salut, garde_a_vous, trinque, danse |
+| `enfant-2` | enfant 2 | 1,26 de haut | 15 677 | attente, marche, salut, garde_a_vous, trinque, danse |
+| `fetard-bombers-noir` | jeune fêtard : bombers noir | 1,61 de haut | 18 000 | attente, marche, salut, garde_a_vous, trinque, danse |
+| `fetard-lunettes-rouge` | jeune fêtard : lunettes rouge | 1,54 de haut | 17 993 | attente, marche, salut, garde_a_vous, trinque, danse |
+| `fetard-robe-electrique` | jeune fêtard : robe electrique | 1,54 de haut | 17 965 | attente, marche, salut, garde_a_vous, trinque, danse |
+| `fetard-robe-fluo` | jeune fêtard : robe fluo | 1,54 de haut | 17 965 | attente, marche, salut, garde_a_vous, trinque, danse |
+| `fetard-robe-soleil` | jeune fêtard : robe soleil | 1,22 de haut | 17 998 | attente, marche, salut, garde_a_vous, trinque, danse |
+| `fetard-robe-violette` | jeune fêtard : robe violette | 1,64 de haut | 17 961 | attente, marche, salut, garde_a_vous, trinque, danse |
+| `fetard-satin-argent` | jeune fêtard : satin argent | 1,6 de haut | 17 994 | attente, marche, salut, garde_a_vous, trinque, danse |
+| `fetard-satin-violet` | jeune fêtard : satin violet | 1,53 de haut | 17 998 | attente, marche, salut, garde_a_vous, trinque, danse |
+| `fetard-treillis-afro` | jeune fêtard : treillis afro | 1,69 de haut | 18 000 | attente, marche, salut, garde_a_vous, trinque, danse |
+| `fetard-tshirt-jaune` | jeune fêtard : tshirt jaune | 1,71 de haut | 17 996 | attente, marche, salut, garde_a_vous, trinque, danse |
+| `fetard-tshirt-turquoise` | jeune fêtard : tshirt turquoise | 1,07 de haut | 18 000 | attente, marche, salut, garde_a_vous, trinque, danse |
+| `fetard-veste-jean` | jeune fêtard : veste jean | 1,56 de haut | 18 000 | attente, marche, salut, garde_a_vous, trinque, danse |
+| `garde-kepi` | garde kepi | 1,55 de haut | 15 800 | attente, marche, salut, garde_a_vous, trinque, danse |
+| `gobelin-bleu` | gobelin bleu | 1,07 de haut | 15 704 | attente, marche, salut, garde_a_vous, trinque, danse |
+| `gobelin-ocre` | gobelin ocre | 1,01 de haut | 15 798 | attente, marche, salut, garde_a_vous, trinque, danse |
+| `gobelin-rouge` | gobelin rouge | 0,94 de haut | 15 686 | attente, marche, salut, garde_a_vous, trinque, danse |
+| `hiver-beret-gris` | en tenue d'hiver : beret gris | 1,44 de haut | 15 736 | attente, marche, salut, garde_a_vous, trinque, danse |
+| `hiver-bonnet-vert` | en tenue d'hiver : bonnet vert | 1,4 de haut | 15 710 | attente, marche, salut, garde_a_vous, trinque, danse |
+| `hiver-chapka` | en tenue d'hiver : chapka | 1,58 de haut | 15 668 | attente, marche, salut, garde_a_vous, trinque, danse |
+| `hiver-enfant` | en tenue d'hiver : enfant | 1,07 de haut | 15 718 | attente, marche, salut, garde_a_vous, trinque, danse |
+| `hiver-grande-chapka` | en tenue d'hiver : grande chapka | 1,68 de haut | 15 690 | attente, marche, salut, garde_a_vous, trinque, danse |
+| `hiver-moustache` | en tenue d'hiver : moustache | 1,87 de haut | 15 714 | attente, marche, salut, garde_a_vous, trinque, danse |
+| `hiver-robe-bleue` | en tenue d'hiver : robe bleue | 1,5 de haut | 15 623 | attente, marche, salut, garde_a_vous, trinque, danse |
+| `kevin-ranga` | Kevin Ranga, le chef des Ranga Boyz, en or | 1,56 de haut | 15 826 | attente, marche, salut, garde_a_vous, trinque, danse, ranga_style |
+| `martin-plaisir` | Martin Plaisir, le danseur légendaire, 1,90 m | 2,14 de haut | 17 997 | attente, danse |
+| `notable-haut-de-forme` | notable haut de forme | 1,66 de haut | 15 802 | attente, marche, salut, garde_a_vous, trinque, danse |
+| `ranga-bleu-ciel` | Ranga Boyz, costume bleu ciel | 1,67 de haut | 15 802 | attente, marche, salut, garde_a_vous, trinque, danse, ranga_style |
+| `ranga-canard` | Ranga Boyz, costume canard | 1,58 de haut | 15 802 | attente, marche, salut, garde_a_vous, trinque, danse, ranga_style |
+| `ranga-nacre` | Ranga Boyz, costume nacre | 1,61 de haut | 15 802 | attente, marche, salut, garde_a_vous, trinque, danse, ranga_style |
+| `ranga-rose` | Ranga Boyz, costume rose | 1,64 de haut | 15 800 | attente, marche, salut, garde_a_vous, trinque, danse, ranga_style |
+| `ranga-rouge` | Ranga Boyz, costume rouge | 1,72 de haut | 15 819 | attente, marche, salut, garde_a_vous, trinque, danse, ranga_style |
+| `ranga-violet` | Ranga Boyz, costume violet | 1,47 de haut | 15 762 | attente, marche, salut, garde_a_vous, trinque, danse, ranga_style |
+| `robe-rayee-violette` | robe rayée violette | 1,53 de haut | 15 640 | attente, marche, salut, garde_a_vous, trinque, danse |
+| `serveur-canotier` | serveur canotier | 1,5 de haut | 15 713 | attente, marche, salut, garde_a_vous, trinque, danse |
+| `sportif-bandeau` | sportif bandeau | 1,67 de haut | 15 698 | attente, marche, salut, garde_a_vous, trinque, danse |
+
+## Animaux (3)
+
+| Nom | Quoi | Taille (m) | Triangles | Actions |
+|---|---|---|---|---|
+| `porc-de-marche` | le porc de marche de la Grande Parade, modèle figé | 1,24 × 2,71 × 1,75 | 13 994 | marche |
+| `porc-de-marche-chrome` | le porc de marche de la Grande Parade, modèle figé | 1,24 × 2,71 × 1,75 | 13 994 | marche |
+| `porc-de-marche-or` | le porc de marche de la Grande Parade, modèle figé | 1,24 × 2,71 × 1,75 | 13 994 | marche |
+
+## Taverne (49)
+
+| Nom | Quoi | Taille (m) | Triangles | Actions |
+|---|---|---|---|---|
+| `affiche-mille-chopes` | affiche « Nuit des Mille Chopes », papier piqué, un coin qui rebique (dos au mur) | 0,40 × 0,06 × 0,57 | 49 800 |  |
+| `ardoise` | ardoise du jour, cadre de bois | 0,49 × 0,06 × 0,69 | 188 494 |  |
+| `assiette-etain` | assiette d'étain cabossée, bord mouluré | 0,24 × 0,24 × 0,03 | 84 480 |  |
+| `balai-de-brindilles` | balai de brindilles liées à la corde, manche de travers | 0,31 × 0,20 × 1,32 | 83 176 |  |
+| `banc` | banc de taverne, assise creusée par l'usage, pieds écartés | 1,25 × 0,28 × 0,38 | 94 192 |  |
+| `bol-de-soupe` | bol de terre vernissée, soupe épaisse, cuillère d'étain | 0,26 × 0,20 × 0,11 | 174 364 |  |
+| `bougeoir` | bougeoir d'étain, bougie qui coule | 0,14 × 0,11 × 0,26 | 33 526 |  |
+| `bougie` | bougie de suif allumée, coulures épaisses, sa flaque de cire | 0,10 × 0,09 × 0,20 | 56 625 |  |
+| `bougies-fondues` | trois bougies qui se sont fondues ensemble, allumées | 0,17 × 0,16 × 0,22 | 176 466 |  |
+| `bouteille-ambree` | bouteille de Douzi Ambrée, verre brun | 0,07 × 0,07 × 0,25 | 35 158 |  |
+| `bouteille-eau-de-vie` | bouteille d'eau-de-vie de mirabelle | 0,07 × 0,07 × 0,25 | 33 238 |  |
+| `cadre-brassefort` | gravure de la forteresse de Brassefort sous cadre de bois (dos au mur) | 0,43 × 0,03 × 0,31 | 36 419 |  |
+| `cadre-carte` | vieille carte de Porkonia sous cadre de bois (dos au mur) | 0,63 × 0,03 × 0,43 | 50 412 |  |
+| `capsule-de-biere` | la capsule géante de Douzi Ambrée, vingt et une dents, imprimée et un peu cabossée | 7,13 × 7,15 × 1,82 | 87 600 |  |
+| `cartes-et-mise` | partie de cartes abandonnée : neuf cartes, sept pièces de mise | 0,30 × 0,21 × 0,02 | 54 445 |  |
+| `chaise-paillee` | chaise de campagne à assise de paille tressée | 0,38 × 0,42 × 0,85 | 111 583 |  |
+| `chaudron-cremaillere` | chaudron de fonte plein de potée, pendu à sa chaîne (accroche en haut) | 0,39 × 0,36 × 1,05 | 234 807 |  |
+| `chope-douzi-entamee` | la Douzi Ambrée, entamée | 0,16 × 0,12 × 0,17 | 26 000 |  |
+| `chope-douzi-pleine` | la Douzi Ambrée, pleine, la mousse qui déborde | 0,16 × 0,12 × 0,20 | 26 000 |  |
+| `chope-douzi-vide` | la chope vide | 0,15 × 0,10 × 0,17 | 16 000 |  |
+| `chope-gres` | chope de grès gris au sel, décor bleu de cobalt, bord ébréché (vide) | 0,21 × 0,18 × 0,23 | 288 380 |  |
+| `chope-gres-brune` | chope de grès brun, frise tracée au noir (vide) | 0,21 × 0,18 × 0,23 | 288 407 |  |
+| `chope-gres-pleine` | chope de grès à décor bleu, pleine, la mousse qui déborde | 0,21 × 0,18 × 0,26 | 189 455 |  |
+| `comptoir` | comptoir à panneaux, plateau épais et barre de pied en laiton (modules de 2,40 m) | 2,42 × 0,65 × 0,80 | 330 055 |  |
+| `comptoir-de-douves` | comptoir de taverne monté dans de vieilles douves de tonneau cerclées de fer, plateau épais marqué par les chopes, rondin pour les pieds (2,40 m) | 2,42 × 0,81 × 0,81 | 616 908 |  |
+| `enseigne-taverne` | enseigne pendue à sa potence de fer forgé, le porc de marche en or | 0,05 × 0,84 × 0,71 | 293 218 |  |
+| `etagere` | étagère murale à deux planches, consoles de fer forgé | 1,20 × 0,18 × 0,54 | 208 625 |  |
+| `fut-perpetuel` | le Fût Perpétuel couché sur ses chantiers : cochon couronné au fer, robinet, étiquette | 0,85 × 0,87 × 1,01 | 395 159 |  |
+| `grill-a-saucisses` | le grill du Bal : cuve de tôle, braises sous la grille, cinq saucisses marquées au feu | 1,76 × 0,86 × 0,89 | 405 228 |  |
+| `guirlande-houblon` | guirlande de houblon sec, 1,20 m, à courir le long d’une poutre (accroche en haut) | 1,23 × 0,14 × 0,16 | 253 802 |  |
+| `horloge-coucou` | horloge à coucou : c'est un porc doré qui sort | 0,38 × 0,23 × 0,92 | 299 079 |  |
+| `lanterne` | lanterne de fer forgé martelé, vitres soufflées, bougie qui coule | 0,14 × 0,14 × 0,37 | 206 829 |  |
+| `lustre-roue` | lustre fait d’une roue de charrette, huit bougies qui coulent, trois chaînes (1,10 m de large, accroche en haut) | 1,08 × 1,08 × 0,73 | 529 099 |  |
+| `petite-table` | petite table pour une seule personne, celle du Cochon Pensif | 0,63 × 0,56 × 0,61 | 155 213 |  |
+| `poele-cuivre` | poêle de cuivre patinée à queue de fer, pendue à son clou (dos au mur) | 0,22 × 0,06 × 0,46 | 82 333 |  |
+| `rideau-dentelle` | paire de rideaux de dentelle jaunie sur leur tringle de laiton (dos au mur) | 1,01 × 0,06 × 0,49 | 79 260 |  |
+| `seau-de-zinc` | seau de zinc cabossé, un fond de bière | 0,27 × 0,24 × 0,29 | 97 103 |  |
+| `table-taverne` | table de taverne en vieilles planches grasses, tréteaux chevillés, ronds de chope et coups de couteau | 1,42 × 0,70 × 0,64 | 241 159 |  |
+| `tabouret` | tabouret à trois pieds tournés, assise creusée par des années de service | 0,35 × 0,35 × 0,35 | 171 056 |  |
+| `tabouret-rondin` | tabouret taillé dans une tranche de rondin, écorce comprise, trois pieds de branche | 0,37 × 0,38 × 0,41 | 89 287 |  |
+| `tas-de-bois` | tas de bûches, moitié rondins sous écorce, moitié quartiers fendus | 0,78 × 0,54 × 0,54 | 420 021 |  |
+| `tireuse` | tireuse à bière en laiton, trois becs, poignées de porcelaine et porc doré | 0,49 × 0,31 × 0,59 | 140 785 |  |
+| `tisonnier-et-pelle` | tisonnier et pelle à cendres en fer forgé, contre un mur (dos au mur) | 0,28 × 0,22 × 1,04 | 34 780 |  |
+| `toile-araignee` | toile d'araignée d'angle, à glisser dans un coin de poutre (accroche en haut à gauche) | 0,44 × 0,07 × 0,42 | 32 916 |  |
+| `tonneau` | tonneau debout : vingt douves sculptées, cercles de fer rivetés, fond au pochoir « DOUZI AMBRÉE » | 0,57 × 0,58 × 0,74 | 244 424 |  |
+| `tonneau-en-perce` | tonneau de Douzi Ambrée couché sur son chantier, douves de chêne, cercles rivetés, robinet de laiton | 0,61 × 0,89 × 0,69 | 319 910 |  |
+| `tresse-ail` | tresse d'ail violet, treize têtes (accroche en haut) | 0,14 × 0,13 × 0,59 | 206 695 |  |
+| `tresse-oignons` | tresse d'oignons dorés, dix têtes (accroche en haut) | 0,16 × 0,16 × 0,48 | 161 202 |  |
+| `vaisselier` | vaisselier de taverne tout de travers : buffet à deux portes, trois étages pour les chopes (1,90 x 2,10 m, dos au mur) | 2,01 × 0,46 × 2,13 | 609 994 |  |
+
+## Charcuterie et table (7)
+
+| Nom | Quoi | Taille (m) | Triangles | Actions |
+|---|---|---|---|---|
+| `chapelet-saucisses` | chapelet de neuf saucisses, à pendre (1,20 m) | 1,25 × 0,04 × 0,37 | 50 524 |  |
+| `choucroute-royale` | grand plat de choucroute, saucisses, jambonneau, lard et pommes de terre | 0,44 × 0,32 × 0,16 | 74 940 |  |
+| `fromage` | meule de fromage entamée, un quartier à côté | 0,41 × 0,37 × 0,09 | 49 367 |  |
+| `jambon` | jambon entier pendu à sa corde | 0,25 × 0,17 × 0,75 | 82 232 |  |
+| `miche` | miche de campagne farinée, grignée en croix | 0,26 × 0,24 × 0,10 | 26 000 |  |
+| `planche-charcuterie` | planche d'olivier garnie : saucisson, jambon, cornichons, moutarde, couteau | 0,58 × 0,24 × 0,08 | 179 086 |  |
+| `saucisson` | saucisson sec, fleur blanche et filet de ficelle | 0,30 × 0,06 × 0,06 | 22 772 |  |
+
+## Éléments de décor (15)
+
+| Nom | Quoi | Taille (m) | Triangles | Actions |
+|---|---|---|---|---|
+| `aisselier` | l'équerre de vieux bois courbe entre un mur et une poutre | 0,53 × 0,14 × 0,61 | 42 872 |  |
+| `cheminee` | grande cheminée de taverne : jambages de pierre, manteau tordu, hotte de brique enfumée jusqu’au plafond (2,60 m), le feu dedans | 1,99 × 0,89 × 2,60 | 670 369 |  |
+| `dalles-biere` | les mêmes dalles, avec la bière renversée (se raccorde aux dalles-taverne) | 2,00 × 2,00 × 0,07 | 401 376 |  |
+| `dalles-taverne` | sol de grandes dalles usées, joints de terre (module de 2 m x 2 m, se raccorde sur les quatre côtés) | 2,00 × 2,00 × 0,07 | 401 376 |  |
+| `estrade` | estrade basse de planches clouées, une rustine de tôle (2,40 m x 1,20 m) | 2,44 × 1,26 × 0,20 | 361 470 |  |
+| `fenetre` | petite fenêtre de taverne : bois taillé à la main, douze carreaux de verre soufflé, deux culs-de-bouteille (1,00 x 1,20 m) | 1,10 × 0,20 × 1,24 | 416 730 |  |
+| `mur-alcove` | le même mur de moellons, percé d’une alcôve voûtée à claveaux (module de 2 m x 2,60 m, 0,90 m de profondeur derrière le mur) ; le Fût Perpétuel y loge | 2,00 × 1,04 × 2,61 | 567 943 |  |
+| `mur-colombage` | pan de mur : vieux colombage tordu, torchis crevé jusqu’au clayonnage, soubassement de pierre (module de 2 m x 2,60 m) | 2,01 × 0,16 × 2,61 | 491 516 |  |
+| `mur-moellons` | pan de mur en moellons, l'enduit de chaux qui tombe par plaques (module de 2 m x 2,60 m) | 2,00 × 0,11 × 2,60 | 520 544 |  |
+| `plafond-solives` | plafond bas : solives équarries sous planches enfumées (module de 2 m x 2 m, dessus à z = 0) | 2,01 × 2,01 × 0,18 | 412 144 |  |
+| `plancher` | vieux plancher de larges lames clouées, usé au passage (module de 2 m x 2 m) ; retourné, il sert de plafond | 2,00 × 2,00 × 0,05 | 405 900 |  |
+| `porte-taverne` | lourde porte de taverne : planches cloutées, pentures de fer forgé, judas grillé, anneau, seuil de pierre creusé (1,20 x 2,20 m, dos au mur) | 1,37 × 0,37 × 2,30 | 272 932 |  |
+| `poteau` | poteau de vieux bois taillé à la hache sur son dé de pierre, collier de fer et crochet (2,50 m) | 0,38 × 0,37 × 2,50 | 143 197 |  |
+| `poteau-mille-chopes` | le même poteau, avec les comptes à la craie de la Nuit des Mille Chopes | 0,38 × 0,38 × 2,50 | 143 469 |  |
+| `poutre` | vieille poutre de plafond tordue, équarrie à la hache, fendue (4 m) | 4,01 × 0,25 × 0,26 | 158 100 |  |
+
+## Bâtiments (5)
+
+| Nom | Quoi | Taille (m) | Triangles | Actions |
+|---|---|---|---|---|
+| `bal-des-neiges` | le Bal des Neiges : brique et pierre, enseigne de néon rose, tour à rosace, coupole de cuivre et porc d’or, affiche de Fatbass | 32,92 × 27,14 × 18,37 | 715 502 |  |
+| `garage` | le garage de La Répèt', décor complet |  | 80 660 |  |
+| `halles` | les Halles : fonte verte, brique, grande voûte de verre, étals et lampes à l’intérieur | 41,40 × 20,69 × 20,52 | 563 679 |  |
+| `ministere-du-porc` | le Ministère du Porc : huit colonnes, fronton à horloge, enseigne de néon bleu, coupole de cuivre | 61,68 × 33,04 × 31,34 | 510 093 |  |
+| `senat-des-taverniers` | le Sénat des Taverniers : rez-de-chaussée de pierre, pans de bois, toit rapiécé d’ardoise et de tuile, néon rose | 43,25 × 20,46 × 23,13 | 619 672 |  |
+
+## Monuments et lettres (7)
+
+| Nom | Quoi | Taille (m) | Triangles | Actions |
+|---|---|---|---|---|
+| `arc-toujours-plus` | l'arc de triomphe de la Grande Parade : pierre de taille, « TOUJOURS PLUS » en or, guirlandes de fanions sous la voûte | 37,00 × 11,40 × 27,30 | 546 204 |  |
+| `cube-de-porc` | le Cube de Porc, 120 mètres d’arête : couenne dorée, gras et maigre en strates, persillé | 122,37 × 122,17 × 120,28 | 222 010 |  |
+| `lettres-douzi-city` | les lettres géantes « DOUZI CITY », 80 mètres d’or en feuilles rivetées | 79,88 × 2,39 × 10,52 | 202 791 |  |
+| `lettres-porkonia` | les lettres géantes « PORKONIA », 82 mètres d’or en feuilles rivetées | 82,58 × 2,49 × 10,92 | 210 407 |  |
+| `porc-couronne` | le Porc couronné : le porc d’or sur son tambour de marbre cannelé, frise rouge et or, plaque de bronze | 11,54 × 11,54 × 11,29 | 584 581 |  |
+| `porte-des-pelerins` | la porte des pèlerins du Cube, « COMPTEZ VOS PROCHES » : piles appareillées, linteau, corniche et deux globes | 18,68 × 3,78 × 12,51 | 195 856 |  |
+| `statue-du-porc` | la statue de la Place du Porc : porc de chrome couronné d’or sur socle de pierre à degrés | 7,01 × 9,81 × 7,41 | 383 421 |  |
+
+## La halle d'Arpagnon (7)
+
+| Nom | Quoi | Taille (m) | Triangles | Actions |
+|---|---|---|---|---|
+| `guirlande-ampoules` | fil d'ampoules pendu entre deux poteaux (4,60 m), déjà allumé | 4,63 × 0,06 × 0,43 | 341 566 |  |
+| `halle-croupe` | le bout du toit de la halle, en croupe, côté x négatif ; à tourner de 180° pour l'autre bout | 4,73 × 14,19 × 7,09 | 453 494 |  |
+| `halle-ferme` | la ferme de la halle, à poser au droit des poteaux : entraits, poinçon, arbalétriers | 0,33 × 12,66 × 6,09 | 10 730 |  |
+| `halle-poteau` | poteau du milieu de la halle : chêne à peine équarri sur sa pile de calcaire, quatre jambes de force | 2,51 × 2,50 × 3,30 | 6 144 |  |
+| `halle-poteau-angle` | poteau d'angle de la halle, deux jambes de force (vers +x et +y) | 1,60 × 1,63 × 3,30 | 4 612 |  |
+| `halle-poteau-rive` | poteau de rive de la halle, trois jambes de force (rien vers -y) | 2,51 × 1,63 × 3,30 | 5 398 |  |
+| `halle-travee` | une travée du toit de la halle (pas de 3,63 m) : vieilles tuiles, voliges, chevrons, sablières ; se répète à volonté | 3,80 × 14,16 × 7,10 | 298 620 |  |
+
+## Marché (12)
+
+| Nom | Quoi | Taille (m) | Triangles | Actions |
+|---|---|---|---|---|
+| `cagette` | cagette de peuplier vide | 0,50 × 0,36 × 0,20 | 422 714 |  |
+| `cagette-carottes` | cagette de carottes et leurs fanes | 0,55 × 0,47 × 0,23 | 570 688 |  |
+| `cagette-choux` | cagette de choux verts frisés | 0,57 × 0,40 × 0,29 | 539 244 |  |
+| `cagette-oignons` | cagette d'oignons jaunes | 0,50 × 0,36 × 0,22 | 421 344 |  |
+| `cagette-poireaux` | cagette de poireaux, ceux qui ne sentent rien à cinquante mètres | 0,54 × 0,62 × 0,27 | 537 153 |  |
+| `cagette-pommes` | cagette de pommes | 0,50 × 0,36 × 0,20 | 678 289 |  |
+| `cagette-pommes-de-terre` | cagette de pommes de terre | 0,50 × 0,36 × 0,20 | 640 933 |  |
+| `cagette-tomates` | cagette de tomates : peuplier agrafé, tampon du marché, tomates encore sur leur pédoncule | 0,50 × 0,36 × 0,20 | 619 281 |  |
+| `chariot-boucher` | diable du boucher : deux bacs rouges ajourés, pièces de porc | 0,72 × 0,61 × 1,05 | 74 880 |  |
+| `etal-rouge` | étal de marché, toile rayée rouge et crème (plateau à 82 cm, vide : on le garnit de cagettes) | 2,70 × 1,52 × 2,67 | 371 545 |  |
+| `etal-vert` | étal de marché, toile rayée verte et crème | 2,70 × 1,52 × 2,67 | 371 545 |  |
+| `table-marche` | table à tréteaux du marché, plateau bleu | 2,10 × 0,76 × 0,76 | 314 553 |  |
+
+## Le grec au porc (5)
+
+| Nom | Quoi | Taille (m) | Triangles | Actions |
+|---|---|---|---|---|
+| `bac-porc-tranche` | bac inox plein de porc fraîchement coupé | 0,45 × 0,33 × 0,10 | 221 158 |  |
+| `broche-grec` | broche de porc devant son gril vertical, bac à jus (à poser sur le comptoir) | 0,50 × 0,55 × 0,99 | 358 837 |  |
+| `caisse-enregistreuse` | vieille caisse enregistreuse beige, touches rondes, manivelle | 0,47 × 0,44 × 0,49 | 123 739 |  |
+| `comptoir-grec` | la baraque à grec : comptoir, store rayé, enseigne, ardoise au mur du fond (vide : on y pose la broche et la caisse) | 3,56 × 3,22 × 3,00 | 83 565 |  |
+| `grec-au-porc` | le grec au porc dans son papier : pain grillé, porc à la broche, oignons rouges, salade, sauce blanche | 0,29 × 0,20 × 0,18 | 437 664 |  |
+
+## Maisons (16)
+
+| Nom | Quoi | Taille (m) | Triangles | Actions |
+|---|---|---|---|---|
+| `depot-douzibuild` | le garage Douzibuild, ancien dépôt communal : deux rideaux bordeaux, une gouttière qui n’a jamais tenu droit | 12,03 × 9,17 × 6,48 | 521 107 |  |
+| `maison-boucherie` | maison de la place : boucherie au rez-de-chaussée, volets bleus, lucarne | 7,03 × 9,07 × 10,94 | 624 692 |  |
+| `maison-boulangerie` | maison de la place : boulangerie, store jaune, enduit clair | 6,23 × 9,07 × 10,94 | 499 133 |  |
+| `maison-cafe` | maison mitoyenne de 9 m : le Café de la Halle, store rouge rayé | 9,03 × 9,07 × 12,07 | 436 278 |  |
+| `maison-colombage` | maison à pans de bois, étroite, la plus vieille de la place | 5,03 × 8,25 × 10,62 | 378 589 |  |
+| `maison-cremerie` | maison mitoyenne de 10,80 m : crèmerie au store jaune, porte et fenêtre | 10,83 × 10,27 × 13,11 | 531 081 |  |
+| `maison-des-commerces` | grande maison mitoyenne de 9,80 m : boulangerie et charcuterie au rez-de-chaussée, volets gris-bleu | 9,83 × 10,27 × 13,33 | 488 823 |  |
+| `maison-geraniums` | maison du passage : volets vert d’eau, géraniums, porte sur perron | 6,63 × 8,24 × 10,94 | 378 542 |  |
+| `maison-grise` | maison étroite, toit d'ardoise, volets gris-bleu | 4,83 × 8,24 × 11,26 | 419 993 |  |
+| `maison-longue` | longue maison basse de 12 m, volets gris-bleu | 12,03 × 8,25 × 11,54 | 431 979 |  |
+| `maison-mercerie` | maison mitoyenne de 9 m : mercerie, store vert rayé | 9,03 × 9,07 × 12,07 | 574 433 |  |
+| `maison-rose` | maison rose passé, volets bruns, deux lucarnes | 7,43 × 8,24 × 10,94 | 639 113 |  |
+| `maison-tabac` | maison mitoyenne de 9 m : tabac, store rouge rayé | 9,03 × 9,07 × 12,07 | 385 043 |  |
+| `maison-volets-bleus` | maison mitoyenne de 9 m, enduit clair, volets gris-bleu, une lucarne | 9,03 × 9,45 × 13,22 | 394 843 |  |
+| `maison-volets-bruns` | maison mitoyenne de 8,40 m, enduit terre, volets bruns | 8,43 × 9,45 × 12,69 | 354 508 |  |
+| `maison-volets-sauge` | maison mitoyenne de 9 m, enduit crème, volets vert sauge, deux lucarnes | 9,03 × 8,25 × 12,29 | 375 016 |  |
+
+## Sols (8)
+
+| Nom | Quoi | Taille (m) | Triangles | Actions |
+|---|---|---|---|---|
+| `bordure-usee` | bordure de trottoir en grès usé, 4 m selon y ; le trottoir est du côté x négatif, 8,5 cm plus haut | 0,20 × 3,98 × 0,21 | 3 928 |  |
+| `grille-egout` | grille d'égout de fonte, un peu d'eau dessous | 0,57 × 0,42 × 0,09 | 40 044 |  |
+| `paves` | sol de pavés de granit (module de 2 m x 2 m), à tourner pour varier | 2,01 × 2,01 × 0,09 | 119 998 |  |
+| `paves-caniveau` | dalle de vieux pavés de 4 m, creusée en caniveau le long de son bord x négatif, au pied de la bordure | 4,25 × 4,06 × 0,21 | 159 674 |  |
+| `paves-uses` | dalle de vieux pavés de 4 m x 4 m, rangs ondulés selon x ; se raccorde à elle-même et aux deux autres | 4,24 × 4,05 × 0,17 | 159 782 |  |
+| `paves-uses-2` | la même dalle de 4 m, autres pierres : à alterner pour varier | 4,25 × 4,06 × 0,17 | 159 664 |  |
+| `plaque-egout` | plaque d'égout ronde de la ville d'Arpagnon | 0,64 × 0,64 × 0,04 | 86 115 |  |
+| `trottoir` | trottoir : bordure de granit, caniveau, petits pavés (module de 2 m, 1,20 m de profondeur) | 2,01 × 1,41 × 0,23 | 294 416 |  |
+
+## Canal et lavoir (6)
+
+| Nom | Quoi | Taille (m) | Triangles | Actions |
+|---|---|---|---|---|
+| `borne-boule` | poteau de fer vert à boule, au bout d'un garde-corps | 0,16 × 0,16 × 1,16 | 19 597 |  |
+| `canal` | un bout du canal de la Mousse : deux quais de pierre et l'eau (module de 2 m de long, 2,60 m de large, l'eau à 82 cm sous la rue) | 2,03 × 3,28 × 1,40 | 330 437 |  |
+| `garde-corps` | garde-corps de fer vert à croisillons (module de 2 m) | 2,00 × 0,06 × 1,04 | 7 580 |  |
+| `garde-corps-pont` | le même garde-corps, cintré pour suivre le dos d’âne du pont (4 m) | 4,00 × 0,06 × 1,30 | 15 116 |  |
+| `lavoir` | le vieux lavoir : piliers de pierre, toit moussu, dalles à savonner ; ouvert côté canal (-y) | 6,81 × 3,74 × 4,57 | 439 324 |  |
+| `pont-pierre` | le petit pont de pierre en dos d’âne du passage du lavoir (franchit le canal selon y, 2 m de large) | 2,07 × 4,23 × 1,34 | 292 177 |  |
+
+## Végétation (2)
+
+| Nom | Quoi | Taille (m) | Triangles | Actions |
+|---|---|---|---|---|
+| `arbre` | tilleul de la place, 7 m | 4,03 × 5,09 × 6,32 | 475 111 |  |
+| `lierre` | pan de lierre à plaquer sur un mur (dos à y = 0, 2 m de haut) | 1,68 × 0,24 × 2,21 | 294 685 |  |
+
+## Rue (13)
+
+| Nom | Quoi | Taille (m) | Triangles | Actions |
+|---|---|---|---|---|
+| `applique-lanterne` | lanterne de façade sur sa potence de fer (dos au mur, à y = 0) | 0,37 × 0,78 × 0,69 | 44 896 |  |
+| `banc-public` | le banc que la mairie a remis un peu plus loin : lames de bois, piétements de fonte | 1,80 × 0,64 × 0,90 | 388 250 |  |
+| `bonhomme-de-neige` | le bonhomme de neige, un porc : neige tassée à la main, écharpe tricotée, boutons de charbon, couronne de laiton | 1,45 × 1,52 × 2,35 | 264 932 |  |
+| `caddie-ecossais` | caddie de marché en tissu écossais | 0,40 × 0,40 × 1,02 | 26 108 |  |
+| `candelabre` | un candélabre de la Place du Porc, remodelé | 1,40 × 1,34 × 7,47 | 309 012 |  |
+| `enseigne-geante` | l'enseigne « TOUJOURS PLUS » du boulevard : deux pylônes en treillis, ampoules une à une, cadre de néon rose | 23,00 × 3,59 × 27,53 | 253 363 |  |
+| `guerite` | la guérite des gardes, remodelée | 2,00 × 2,10 × 3,45 | 494 838 |  |
+| `lampadaire-douzi` | un lampadaire de l'avenue, remodelé | 1,23 × 0,52 × 5,39 | 128 102 |  |
+| `mat-drapeau` | un mât de l'esplanade : socle de pierre, fût laqué, drisse nouée et drapeau bordeaux à bande d'or | 2,62 × 0,72 × 7,43 | 248 481 |  |
+| `panier-osier` | panier de marché en osier tressé | 0,45 × 0,31 × 0,39 | 154 368 |  |
+| `panneau-arpagnon` | le panneau d'entrée de la ville | 1,50 × 0,09 × 1,98 | 2 150 |  |
+| `reverbere-neige` | un réverbère de la rue enneigée, remodelé | 0,69 × 0,45 × 4,78 | 124 856 |  |
+| `tribune-officielle` | la tribune officielle de la Grande Parade : tentures bordeaux, dais rayé, potelets dorés, « PORKONIA » en lettres | 16,30 × 8,64 × 5,52 | 588 403 |  |
+
+## Véhicules (5)
+
+| Nom | Quoi | Taille (m) | Triangles | Actions |
+|---|---|---|---|---|
+| `fourgonnette` | fourgonnette grise des années 2000, un peu crottée | 2,17 × 4,26 × 2,38 | 407 469 |  |
+| `fourgonnette-boucherie` | la fourgonnette blanche du boucher d'Arpagnon | 2,17 × 4,26 × 2,38 | 407 469 |  |
+| `gras-fond-2` | le sous-marin de croisière « LE GRAS-FOND II » : coque rivetée bordeaux, liseré d’or, hublots allumés, hélice de bronze | 9,60 × 37,00 × 11,87 | 461 778 |  |
+| `tram` | le tram de Douzi City, ligne de la Place du Porc : caisse à rivets, vitres allumées, voyageurs, perche et câble | 2,69 × 14,62 × 5,46 | 421 363 |  |
+| `vaisseau-cochon-3000` | le vaisseau-cochon de l'habillage 3000 | 4,88 × 5,13 × 5,12 | 174 113 |  |
+
+## Scène et sono (3)
+
+| Nom | Quoi | Taille (m) | Triangles | Actions |
+|---|---|---|---|---|
+| `boule-a-facettes` | boule à facettes : plus de deux mille miroirs collés un à un, chaîne et platine de laiton | 1,10 × 1,10 × 1,71 | 167 179 |  |
+| `enceinte-bal` | une enceinte du Bal des Neiges, remodelée | 1,39 × 1,05 × 2,61 | 200 894 |  |
+| `platines-dj` | la console et les deux platines du Bal des Neiges, remodelées | 2,96 × 0,92 × 0,96 | 350 366 |  |
+
+## Musique (12)
+
+| Nom | Quoi | Taille (m) | Triangles | Actions |
+|---|---|---|---|---|
+| `ampli` | l'ampli du garage |  | 17 106 |  |
+| `baguettes` | les baguettes |  | 960 |  |
+| `basse` | la basse |  | 65 706 |  |
+| `batterie` | la batterie |  | 22 660 |  |
+| `clavier` | le clavier |  | 25 816 |  |
+| `guitare-electrique` | la guitare électrique |  | 83 494 |  |
+| `guitare-folk` | la guitare folk |  | 37 070 |  |
+| `mediator` | le médiator |  | 716 |  |
+| `micro` | le micro |  | 5 396 |  |
+| `pedale-orange` | pédale orange |  | 1 862 |  |
+| `pedale-verte` | pédale verte |  | 1 862 |  |
+| `pedale-violette` | pédale violette |  | 1 862 |  |
+
+## Objets (8)
+
+| Nom | Quoi | Taille (m) | Triangles | Actions |
+|---|---|---|---|---|
+| `cassette-bleu` | cassette bleu |  | 22 810 |  |
+| `cassette-noir` | cassette noir |  | 22 810 |  |
+| `cassette-orange` | cassette orange |  | 22 810 |  |
+| `cassette-vert` | cassette vert |  | 22 810 |  |
+| `cassette-violet` | cassette violet |  | 22 810 |  |
+| `compteur-des-annees` | le compteur officiel de l'année, 1999 à 3000 | 2,08 × 1,10 × 1,45 | 16 354 |  |
+| `digicam` | l'appareil photo compact |  | 15 928 |  |
+| `medaille-rien-du-tout` | la médaille « Rien du tout », niveau 12, au nom de Maman Boule | 0,22 × 0,05 × 0,84 | 167 016 |  |
