@@ -50,6 +50,11 @@ def poids_jambes(zh, zg, l=.05):
     def w(v): c = lisse(zh + .02, zh - .09, v[:, 2]); g = lisse(zg + l, zg - l, v[:, 2]); r = lisse(.012, -.012, v[:, 0]); return {'bassin': 1 - c, 'cuisse.R': c * (1 - g) * r, 'tibia.R': c * g * r, 'cuisse.L': c * (1 - g) * (1 - r), 'tibia.L': c * g * (1 - r)}
     return w
 
+def paillettes(nom, coul):
+    """Satin pailleté : chaque écaille penche à sa façon, quelques-unes attrapent la lumière."""
+    m = M(nom); c = lin(coul); v = m.n('TexVoronoi', 0, Vector=m.objet(), Scale=165.); x = v.node; h, g, _ = m.sep(x.outputs['Color']); fonce = m.mel(m.math('MULTIPLY', h, .55), c, tuple(q * .45 for q in c)); eclat = m.math('MULTIPLY', m.math('GREATER_THAN', g, .84), m.math('LESS_THAN', v, .29)); clair = tuple(q * .25 + .75 for q in c)
+    m.bosse(h, .0012, .55); m.met(m.b, Base_Color=m.mel(eclat, fonce, clair), Metallic=.35, Roughness=.34, Coat_Weight=.35, Coat_Roughness=.15, Emission_Color=clair, Emission_Strength=m.math('MULTIPLY', eclat, .55)); return m.m
+
 def kenny(objets=False):
     """Un coton-tige : un corps tout simple en noir, et par-dessus une énorme boule de boucles."""
     TE = '#B97A58'; t = V(0, -.03, .90); A3 = ((.140, .0, .82), (.255, .03, .65), (.33, -.06, .50)); J3 = ((.078, .0, .47), (.094, -.015, .29), (.100, .015, .11)); corps(*A3, *J3, .50, .62, (0, -.01, .87)); TR = fondu('bassin', 'buste', .52, .70); lier(TR)

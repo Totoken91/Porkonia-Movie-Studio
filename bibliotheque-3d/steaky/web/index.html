@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>Steaky vivant</title>
+<meta name="claude:search" content="Steaky, le steak vivant de Porkonia, en 3D interactive : posé sur son assiette, il respire, cligne, suit du regard et se lèche tout seul. On le fait tourner, on zoome, on le touche pour le faire réagir. Boutons : se lécher, clin d'œil, dormir. Cuisine sombre et cuivrée, plein écran, pensé pour le téléphone.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bitter:wght@500;800&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#1d1310;--ink:#f6ebdd;--sang:#a5202c}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:500 17px/1.4 Bitter,Georgia,serif;overflow:hidden}
+#scene{position:fixed;inset:0}canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+header{position:absolute;left:18px;top:14px;right:18px;pointer-events:none;text-shadow:0 1px 8px #1d1310}
+h1{font-weight:800;font-size:clamp(30px,8vw,46px);line-height:1;margin:0 0 6px}header p{margin:0;max-width:34ch}
+#actions{position:absolute;left:12px;right:12px;bottom:max(16px,env(safe-area-inset-bottom));display:flex;justify-content:center;gap:8px}#actions[hidden]{display:none}
+button{font:inherit;font-weight:800;min-height:50px;padding:0 18px;border:0;border-radius:6px;background:var(--ink);color:var(--bg);cursor:pointer;flex:0 1 160px;white-space:nowrap}
+button:active{background:var(--sang);color:var(--ink)}button:focus-visible{outline:3px solid #7cc4ff;outline-offset:2px}
+#attente{position:absolute;left:18px;right:18px;bottom:40px;max-width:420px;margin:auto}#attente[hidden]{display:none}#attente i{display:block;height:8px;margin-top:10px;background:#46302a;border-radius:4px;overflow:hidden}#barre{display:block;height:100%;width:0;background:#e5646a}
+</style>
+<script type="importmap">{"imports":{"three":"./three.module.min.js"}}</script>
+</head><body>
+<div id="scene"><header><h1>Steaky</h1><p>Fais-le tourner, zoome, et touche-lui l'œil, la langue ou la viande.</p></header>
+<div id="attente"><span id="mot">Steaky arrive, la page pèse 20 Mo.</span><i><b id="barre"></b></i></div>
+<div id="actions" hidden><button id="leche">Se lécher</button><button id="clin">Clin d'œil</button><button id="dodo">Dormir</button></div></div>
+<script type="module" src="./steaky.js"></script>
+</body></html>
