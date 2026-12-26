@@ -27,19 +27,19 @@ Kenny Desaintfuscien, Fatbass (Edwin Valentin), Martin Plaisir et Kevin Ranga (�
 
 ## Les Ranga Boyz
 
-Les six danseurs de Kevin Ranga et Kevin en costume de scène doré (à valider par Kenny). Couleurs et coupes reprises de `moteur-3d/personnages/ranga-boyz.jpg` et `ranga-boyz-affiche.jpg` ; les silhouettes sont nouvelles.
+Kevin en costume de scène doré et ses six danseurs (à valider par Kenny). **Un seul moule pour les sept**, comme dans l'original (`moteur-3d/personnages/ranga-boyz.jpg`, `ranga-boyz-affiche.jpg`) : même corps, même visage, même costume croisé. C'est ce qui fait le groupe ; une première version avec une silhouette par danseur a été refusée. Et ils sont beaux, façon K-pop : lentilles de couleur, eye-liner, créoles, vraies coupes.
 
-| personnage | silhouette | coupe et costume |
+| personnage | costume | coupe |
 |---|---|---|
-| `ranga_rose` | une banane | banane platine, costume magenta |
-| `ranga_bleu` | une boule disco | afro orange, costume bleu ciel |
-| `ranga_canard` | une sauterelle | crête verte, anneau à l'oreille, costume émeraude |
-| `ranga_violet` | un champignon | coupe au bol violette, lunettes rondes dorées |
-| `ranga_rouge` | un frigo | piques bleues, costume rouge |
-| `ranga_nacre` | une goutte d'eau | chignon bordeaux, costume nacré |
-| `kevin_scene` | le blazer de Kevin | costume doré à paillettes, chemise blanche, cravate noire |
+| `kevin_scene` | doré | rideau noir, gros sourcils |
+| `ranga_rose` | magenta | banane platine vers l'arrière |
+| `ranga_bleu` | bleu ciel | boucles orange, frange |
+| `ranga_canard` | émeraude | crête souple turquoise, nuque longue |
+| `ranga_violet` | violet | frange légère, lunettes rondes dorées |
+| `ranga_rouge` | rouge | mèches effilées bleues |
+| `ranga_nacre` | nacré | chignon bordeaux, deux mèches |
 
-- `ranga_mesures.py` tient les mesures et les couleurs, `ranga_boyz.py` sculpte, `joue_ranga.py` joue : `<nom>` au repos, `<nom>_danse` pour la pose finale.
+- `ranga_mesures.py` tient le moule commun (`MOULE`) puis, pour chacun, ses couleurs et sa coupe, `ranga_boyz.py` sculpte, `joue_ranga.py` joue : `<nom>` au repos, `<nom>_danse` pour la pose finale.
 - La vue `boyz` les réunit à sept ; la place de chacun est dans `FORMATION` (photos_historiques.py).
 
       for n in ranga_rose ranga_bleu ranga_canard ranga_violet ranga_rouge ranga_nacre kevin_scene; do FIN=.85 python ranga_boyz.py $n /tmp/b/$n.blend; done
