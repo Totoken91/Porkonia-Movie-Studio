@@ -78,6 +78,11 @@ Les neutres dont la `taille` n'est pas 1 ont un squelette mis à l'échelle : le
 
 ![Le deuxième lot](apercus/lot2-ensemble.jpg)
 ![Le troisième lot](apercus/lot3-ensemble.jpg)
+
+Le notable a une nouvelle tête depuis cette photo (26 décembre 2026, à valider par Kenny) : yeux plus grands, front dégagé, moustache à pointes relevées, favoris peignés. `meches` dans `lot3.py` creuse des sillons dans le sens du poil ; des sillons en travers font coquillage.
+
+![Le notable](apercus/notable-v3.jpg)
+
 ![Le quatrième lot](apercus/lot4-ensemble.jpg)
 ![Les neutres](apercus/lot5-neutres.jpg)
 ![Les quinze neutres](apercus/neutres-les-quinze.jpg)
