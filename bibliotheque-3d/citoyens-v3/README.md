@@ -53,12 +53,14 @@ Une main qui tient quelque chose se referme autour (`poing=True` pour un manche 
 
 ## Une scène avec les neutres en fond : « Le discours »
 
-Le notable déclame, les neutres discutent, somnolent ou regardent ailleurs ; seul l'écolier écoute. Quand les bières passent, toutes les têtes les suivent, puis celle du notable aussi. 14 secondes, quatre plans. **Brouillon** (640 x 480) dans l'ancienne taverne : le rendu final attend le nouveau décor.
+Le notable déclame, les neutres discutent, somnolent ou regardent ailleurs ; seul l'écolier écoute. Quand les bières passent, toutes les têtes les suivent, puis celle du notable aussi. 14 secondes, quatre plans, dans la nouvelle taverne (800 x 600, sans filtre).
 
-`joue_soiree.py` contient le jeu et les caméras (`GENS` : place, direction et occupations de chaque neutre), `soiree.py` filme, `montage_soiree.py` fait le son.
+`joue_soiree.py` contient le jeu et les caméras (`GENS` : place, direction et occupations de chaque neutre), `decor_soiree.py` monte la nouvelle taverne en 8 m sur 8, milieu dégagé, `soiree.py` filme, `montage_soiree.py` fait le son.
 
+    python bib_taverne.py /mnt/project-files/taverne-v2/pieces /tmp/bib      # la bibliothèque, avec les 41 pièces de la nouvelle taverne
     CONTROLE=1 python soiree.py /tmp/b /tmp/x                # quels personnages se traversent, et quand
-    python soiree.py /tmp/b /tmp/film 0 1 640 8              # 178 images, environ une demi-heure en deux calculs ; compter 6 Go de mémoire par calcul
+    CONTROLE=decor BIB=/tmp/bib python soiree.py /tmp/b /tmp/x     # lesquels traversent un mur ou un meuble (le serveur traverse les murs de côté, hors champ)
+    BIB=/tmp/bib python soiree.py /tmp/b /tmp/film 0 1 800 10      # 178 images, environ 1 h 15 ; 10 Go de mémoire, un seul calcul à la fois
     python montage_soiree.py /tmp/film taverne-vhs.mp4 sortie.mp4
 
 Les neutres dont la `taille` n'est pas 1 ont un squelette mis à l'échelle : leur place `ou` doit être divisée par cette échelle (`place` dans `soiree.py`), sinon ils se rapprochent du centre.

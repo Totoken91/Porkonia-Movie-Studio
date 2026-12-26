@@ -71,5 +71,5 @@ def e(a, b, k): return tuple(x + (y - x) * k for x, y in zip(a, b))
 PLANS = [      # heure de début, durée, acteurs absents, caméra (position, visée, focale) selon le temps écoulé dans le plan
  (0, 4.6, ('serveur_objets',), lambda t: (e((.05, -4.35, 1.42), (.08, -4.10, 1.40), t / 4.6), (.08, 0, .98), 29.5)),
  (4.6, 1.68, ('passant', 'ecolier', 'retraite', 'etudiante'), lambda t: (e((.16, -2.62, 1.34), (.18, -2.50, 1.34), t / 1.7), (.40, -.60, 1.18), 35)),
- (6.16, 2.24, ('passant', 'ecolier', 'notable', 'retraite', 'etudiante'), lambda t: ((-1.18, -1.95, 1.12), (-1.24, .9, .90), 32)),
+ (6.16, 2.24, ('passant', 'ecolier', 'notable', 'retraite', 'etudiante'), lambda t: ((-1.18, -2.15, 1.16), (-1.24, .9, 1.02), 29)),
  (8.4, 5.8, ('passant',), lambda t: (e((.0, -4.10, 1.38), (-.05, -3.85, 1.32), lis(0, 5.8, t)), (.0, 0, .98), 30.5))]
