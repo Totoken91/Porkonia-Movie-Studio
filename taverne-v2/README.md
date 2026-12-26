@@ -56,3 +56,12 @@ de la fenêtre, tables, porte, lustre. Comptoir, cheminée et poteau sont aux m�
 
 Plans : entree, comptoir, feu, alcove, estrade, porte, discours. Garder `texture_limit_render` à 2048 et ne rien
 lancer d'autre de lourd pendant un rendu : sur 15 Go de mémoire, un rendu et une cuisson ensemble sont tués.
+
+## Le bistrot (essai de style, pas encore validé)
+
+Kenny a trouvé la vieille taverne trop médiévale. `bistrot/bistrot.py` monte une autre salle : bistrot de campagne français des années 2000 et machines absurdes. `bistrot/dessins.py` fabrique d'abord les motifs (papier peint, vichy, écrans) dans `bistrot/img/`. Aperçus : `bistrot/apercus/`.
+
+    cd taverne-v2/bistrot && python dessins.py
+    BIB=<bibliotheque-3d> EXPO=0 python ../rendre.py bistrot.py sortie.png salle,robot,cuve,comptoir,babyfoot 1200 32 4
+
+Matières et formes rapides, sans cuisson : les pièces à la finition loupe se feront une fois le style validé.
