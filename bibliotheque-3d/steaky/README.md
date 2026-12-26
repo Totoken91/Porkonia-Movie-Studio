@@ -9,7 +9,7 @@ Tout est fabriqué par le code, sans image extérieure. Seul le contour de la pi
 | Fichier | Rôle |
 | --- | --- |
 | `forme.py` | les mesures : contour, yeux, bouche, épaisseur |
-| `peindre.py` | les peintures 4096 : chair, dos, gras, langue, iris, émail, bois |
+| `peindre.py` | les peintures 4096 : chair, dos, gras, langue, iris, émail, bois ; et deux petits motifs répétés (papilles, fibres) pour la vue de très près |
 | `steaky.py` | la sculpture, les matières et le squelette ; `regard()` règle les yeux |
 | `scene.py` | son décor (comptoir, balance, chope, cuisine) ou un studio gris |
 | `images.py` | les photos |
@@ -39,7 +39,9 @@ Le dossier `web/` fabrique une page où Steaky vit tout seul : il respire, clign
 python3 web/leger.py steaky.blend peintures leger        # steaky.glb : 246 000 triangles affichés, textures et squelette compris
 python3 web/panorama.py steaky.blend peintures cuisine.jpg
 npm pack three@0.180.0 && tar xzf three-0.180.0.tgz
-bash web/page.sh leger/steaky.glb cuisine.jpg package page
+bash web/page.sh leger/steaky.glb cuisine.jpg package page peintures
 ```
+
+La chair de la page a son propre éclairage (fonction `chair` de `web/steaky.js`) : le rouge s'étale plus loin que le vert et le bleu, comme dans de la vraie viande, et la salive brille par plaques. Une petite lumière suit la caméra, comme le flash de ses photos.
 
 `steaky.glb` s'ouvre aussi dans un autre moteur 3D (Unity, Godot, Unreal) ; l'animation d'attente, elle, est calculée par `web/steaky.js` (fonction `vivre`).

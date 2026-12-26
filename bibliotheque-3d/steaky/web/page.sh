@@ -1,6 +1,6 @@
 #!/bin/bash
-# usage : page.sh <steaky.glb> <cuisine.jpg> <dossier three (npm)> <page> ; le modèle est rangé en texte, un .glb n'étant pas servi à côté d'une page
-set -e; I="$(cd "$(dirname "$0")" && pwd)"; mkdir -p "$4"; rm -f "$4"/modele-*.js; cp "$I/index.html" "$I/steaky.js" "$4/"; cp "$2" "$4/cuisine.jpg"; cp "$3/build/three.module.min.js" "$3/build/three.core.min.js" "$3/examples/jsm/controls/OrbitControls.js" "$4/"
+# usage : page.sh <steaky.glb> <cuisine.jpg> <dossier three (npm)> <page> <peintures> ; le modèle est rangé en texte, un .glb n'étant pas servi à côté d'une page
+set -e; I="$(cd "$(dirname "$0")" && pwd)"; mkdir -p "$4"; rm -f "$4"/modele-*.js; cp "$I/index.html" "$I/steaky.js" "$4/"; cp "$2" "$4/cuisine.jpg"; for g in papilles fibres; do cp "$5/grain_$g.png" "$4/grain-$g.png"; done; cp "$3/build/three.module.min.js" "$3/build/three.core.min.js" "$3/examples/jsm/controls/OrbitControls.js" "$4/"
 sed "s#'../utils/BufferGeometryUtils.js'#'./BufferGeometryUtils.js'#" "$3/examples/jsm/loaders/GLTFLoader.js" > "$4/GLTFLoader.js"; cp "$3/examples/jsm/utils/BufferGeometryUtils.js" "$4/"
 python3 - "$1" "$4" <<'P'
 import base64, sys

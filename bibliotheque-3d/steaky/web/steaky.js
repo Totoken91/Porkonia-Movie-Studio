@@ -8,33 +8,56 @@ const doux = (t, ...c) => { if (t <= c[0][0]) return c[0][1]; for (let i = 1; i 
 
 // --- la scène ---
 const zone = $('scene'), R = new T.WebGLRenderer({antialias: true, powerPreference: 'high-performance'}); zone.prepend(R.domElement);
-R.toneMapping = T.ACESFilmicToneMapping; R.toneMappingExposure = 1.05; R.shadowMap.enabled = true; R.shadowMap.type = T.PCFSoftShadowMap;
+// le même rendu des couleurs que les images fixes (AgX), avec un peu plus de contraste et de couleur
+T.ShaderChunk.tonemapping_pars_fragment = T.ShaderChunk.tonemapping_pars_fragment.replace('vec3 CustomToneMapping( vec3 color ) { return color; }', 'vec3 CustomToneMapping( vec3 color ) { vec3 c = pow(AgXToneMapping(color), vec3(1.42)); return clamp(mix(vec3(dot(c, vec3(.2126, .7152, .0722))), c, 1.22), 0., 1.); }');
+R.toneMapping = T.CustomToneMapping; R.toneMappingExposure = 1.3; R.shadowMap.enabled = true; R.shadowMap.type = T.PCFSoftShadowMap;
 const S = new T.Scene(), cam = new T.PerspectiveCamera(32, 1, .02, 20); cam.position.set(-.20, .33, .86);
 const C = new OrbitControls(cam, R.domElement); C.target.set(.012, .135, .03); C.enableDamping = true; C.dampingFactor = .07; C.enablePan = false; C.minDistance = .26; C.maxDistance = 1.5; C.minPolarAngle = .25; C.maxPolarAngle = 1.53;
-const cle = new T.SpotLight(0xfff0dd, 6.2, 4, .34, .7, 2); cle.position.set(-.45, .85, .95); cle.target.position.set(0, .1, 0); cle.castShadow = true; cle.shadow.mapSize.set(2048, 2048); cle.shadow.bias = -.0004; cle.shadow.normalBias = .006; cle.shadow.radius = 5; cle.shadow.camera.near = .4; cle.shadow.camera.far = 2.4;
+const cle = new T.SpotLight(0xfff0dd, 4.6, 4, .34, .7, 2); cle.position.set(-.45, .85, .95); cle.target.position.set(0, .1, 0); cle.castShadow = true; cle.shadow.mapSize.set(2048, 2048); cle.shadow.bias = -.0004; cle.shadow.normalBias = .006; cle.shadow.radius = 5; cle.shadow.camera.near = .4; cle.shadow.camera.far = 2.4;
 const dos = new T.DirectionalLight(0xffb679, 1.1), froid = new T.DirectionalLight(0xbcd4ff, .5); dos.position.set(-1.2, 1, -.6); froid.position.set(1, .9, -.7); S.add(cle, cle.target, dos, froid);
+// le flash de l'appareil photo, collé à l'œil de celui qui regarde : il allume les petits éclats mouillés
+const flash = new T.PointLight(0xfff6ea, .95, 4, 2); flash.position.set(.05, .09, 0); cam.add(flash); S.add(cam);
 function ambiance(pano) {
   pano.mapping = T.EquirectangularReflectionMapping; pano.colorSpace = T.SRGBColorSpace; S.background = pano; S.backgroundIntensity = 1.5; S.backgroundRotation.y = Math.PI / 2;
   const E = new T.Scene(), boule = new T.Mesh(new T.SphereGeometry(10, 48, 24), new T.MeshBasicMaterial({map: pano, side: T.BackSide})); boule.material.color.setScalar(1.5); boule.scale.x = -1; E.add(boule);
   // de grandes sources douces : ce sont elles qui coulent sur la langue
   const lampe = (x, y, z, l, h, f, c = 0xffffff) => { const m = new T.Mesh(new T.PlaneGeometry(l, h), new T.MeshBasicMaterial({color: c, side: T.DoubleSide})); m.material.color.multiplyScalar(f); m.position.set(x, y, z); m.lookAt(0, 0, 0); E.add(m); };
-  lampe(.5, 6, .6, .9, 6, 17); lampe(-4.2, 3.6, 4, 1.6, 2.6, 13, 0xfff0dc); lampe(4.6, 2.6, 1.5, .8, 3.4, 6, 0xcfe0ff); lampe(-3, 3, -5, 3, 1.6, 6, 0xffb070); lampe(3, 3, -5, 2.4, 1.4, 5, 0xffc490);
-  const P = new T.PMREMGenerator(R); S.environment = P.fromScene(E, .008, .1, 100).texture; S.environmentIntensity = .62; P.dispose();
+  lampe(.5, 6, .6, .7, 3.5, 11); lampe(-4.2, 3.6, 4, 1.1, 1.8, 13, 0xfff0dc); lampe(4.6, 2.6, 1.5, .8, 3.4, 6, 0xcfe0ff); lampe(-3, 3, -5, 3, 1.6, 6, 0xffb070); lampe(3, 3, -5, 2.4, 1.4, 5, 0xffc490);
+  const P = new T.PMREMGenerator(R); S.environment = P.fromScene(E, .008, .1, 100).texture; S.environmentIntensity = .52; P.dispose();
 }
 const ajuster = () => { const l = zone.clientWidth, h = zone.clientHeight; R.setPixelRatio(Math.min(devicePixelRatio, 2)); R.setSize(l, h, false); cam.aspect = l / h; cam.fov = l < h ? clamp(32 / Math.min(1, cam.aspect * 1.25), 32, 52) : 32; cam.updateProjectionMatrix(); };
 new ResizeObserver(ajuster).observe(zone); ajuster(); if (cam.aspect < 1) cam.position.sub(C.target).multiplyScalar(.86).add(C.target);
 
 // --- les matières ---
 const chaud = (m, f) => { m.emissive = new T.Color(.42 * f, .10 * f, .08 * f); m.emissiveMap = m.map; };      // la lumière qui traverse la chair
+// la chair : la lumière y entre, le rouge s'y étale plus loin que le vert et le bleu ; un motif fin (papilles ou fibres) prend le relais de très près
+const MOTIFS = {}, chair = (m, {motif, pas, pente, film, etale}) => {
+  m.onBeforeCompile = s => {
+    Object.assign(s.uniforms, {uMotif: {value: MOTIFS[motif]}, uPas: {value: new T.Vector2(...pas)}, uPente: {value: new T.Vector2(pente, film)}, uEtale: {value: new T.Vector3(...etale)}});
+    const f = s.fragmentShader; s.fragmentShader = f
+      .replace('#include <clipping_planes_pars_fragment>', '#include <clipping_planes_pars_fragment>\nuniform sampler2D uMotif; uniform vec2 uPas, uPente; vec3 motif; float maigre;')
+      .replace('#include <lights_physical_pars_fragment>', 'uniform vec3 uEtale;\n' + T.ShaderChunk.lights_physical_pars_fragment.replace('reflectedLight.directDiffuse += irradiance * BRDF_Lambert( material.diffuseColor );', `
+        vec3 lisse = normalize(vNormal); float a = dot(geometryNormal, directLight.direction), b = dot(lisse, directLight.direction);
+        vec3 w = uEtale, nl = mix(vec3(a), vec3(b), vec3(.75, .32, .22)); nl = saturate((nl + w) / (1. + w)); nl = pow(nl, 1. + w);
+        reflectedLight.directDiffuse += nl * directLight.color * BRDF_Lambert(material.diffuseColor);
+        reflectedLight.directDiffuse += vec3(.30, .045, .03) * uEtale.x * pow(saturate(dot(geometryViewDir, -directLight.direction + lisse * .35)), 3.) * directLight.color * RECIPROCAL_PI;`))
+      .replace('#include <map_fragment>', `#include <map_fragment>
+        motif = texture2D(uMotif, vMapUv * uPas).rgb * 2. - 1.; maigre = 1. - smoothstep(.10, .26, diffuseColor.g - diffuseColor.r * .18); ${motif === 'papilles' ? 'maigre = 1. - smoothstep(.80, .89, vMapUv.x);' : ''}
+        diffuseColor.rgb *= 1. + motif.b * .55 * maigre;`)
+      .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\nnormal = normalize(tbn * vec3(mapN.xy - motif.xy * uPente.x * maigre, mapN.z));')
+      .replace('#include <clearcoat_normal_fragment_maps>', '#include <clearcoat_normal_fragment_maps>\nclearcoatNormal = normalize(tbn2 * vec3(clearcoatMapN.xy - motif.xy * uPente.y * maigre, clearcoatMapN.z));')
+      .replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\nfloat sec = texture2D(uMotif, vMapUv * uPas * .043).b + .6 * texture2D(uMotif, vMapUv * uPas * .11 + .37).b; material.clearcoatRoughness = clamp(material.clearcoatRoughness * mix(.7, 2.4, smoothstep(.55, 1.05, sec)), .02, 1.); material.clearcoat *= mix(1., .55, smoothstep(.62, 1.05, sec));');
+  }; m.customProgramCacheKey = () => motif; return m;
+};
 const MAT = {
-  viande: m => Object.assign(physique(m), {clearcoat: .75, clearcoatRoughness: .16, clearcoatNormalMap: m.normalMap, clearcoatNormalScale: new T.Vector2(.55, .55), specularIntensity: .5, chaud: .22}),
-  langue: m => Object.assign(physique(m), {clearcoat: 1, clearcoatRoughness: .035, clearcoatNormalMap: m.normalMap, clearcoatNormalScale: new T.Vector2(.30, .30), chaud: .30}),
+  viande: m => Object.assign(physique(m), {clearcoat: .8, clearcoatRoughness: .13, clearcoatNormalMap: m.normalMap, clearcoatNormalScale: new T.Vector2(.6, .6), specularIntensity: .5, chaud: .06, chair: {motif: 'fibres', pas: [21.4, 21.4], pente: .55, film: .22, etale: [.34, .10, .08]}}),
+  langue: m => Object.assign(physique(m), {clearcoat: 1, clearcoatRoughness: .055, clearcoatNormalMap: m.normalMap, clearcoatNormalScale: new T.Vector2(.32, .32), specularIntensity: .7, chaud: .09, chair: {motif: 'papilles', pas: [18, 13], pente: .45, film: .13, etale: [.55, .20, .16]}}),
   paupieres: m => Object.assign(physique(m), {clearcoat: .8, clearcoatRoughness: .15, clearcoatNormalMap: m.normalMap, clearcoatNormalScale: new T.Vector2(.5, .5), chaud: .2}),
   assiette: m => Object.assign(physique(m), {clearcoat: .45, clearcoatRoughness: .08}),
   bois: m => Object.assign(physique(m), {clearcoat: .15, clearcoatRoughness: .25}),
   cornee: () => reflet(.02, 1.0), verre: () => Object.assign(reflet(.03, .55), {side: T.DoubleSide}),
-  jus: () => new T.MeshPhysicalMaterial({color: 0x4a0503, envMapIntensity: .45, roughness: .04, transparent: true, opacity: .86, clearcoat: 1, clearcoatRoughness: .02, polygonOffset: true, polygonOffsetFactor: -1}),
-  biere: () => new T.MeshPhysicalMaterial({color: 0x9c4a08, roughness: .05, transparent: true, opacity: .93, emissive: 0x7a3300, emissiveIntensity: .2}),
+  jus: () => new T.MeshPhysicalMaterial({color: 0x4a0503, envMapIntensity: .04, roughness: .10, transparent: true, opacity: .86, clearcoat: .5, clearcoatRoughness: .05, polygonOffset: true, polygonOffsetFactor: -1}),
+  biere: () => new T.MeshPhysicalMaterial({color: 0x9c4a08, envMapIntensity: .3, roughness: .05, transparent: true, opacity: .93, emissive: 0x7a3300, emissiveIntensity: .2}),
   blanc: m => Object.assign(m, {roughness: .32}), iris: m => { m = physique(m); m.specularIntensity = 0; m.color.setScalar(.8); m.envMapIntensity = .7; return m; }
 };
 const physique = m => { const p = new T.MeshPhysicalMaterial(); T.MeshStandardMaterial.prototype.copy.call(p, m); p.defines = {STANDARD: '', PHYSICAL: ''}; return p; };
@@ -52,11 +75,12 @@ async function charger() {
   const F = await Promise.all(Array.from({length: N}, (_, k) => import(`./modele-${k + 1}.js`).then(m => { $('barre').style.width = ++fait / (N + 1) * 100 + '%'; return m.default; })));
   let p = 0; for (const b of F) { const s = atob(b); for (let i = 0; i < s.length; i++) out[p++] = s.charCodeAt(i); }
   const img = new Image(); img.src = 'cuisine.jpg'; await img.decode(); const pano = new T.Texture(img); pano.needsUpdate = true; ambiance(pano);
+  await Promise.all(['papilles', 'fibres'].map(async n => { const i = new Image(); i.src = `grain-${n}.png`; await i.decode(); const x = MOTIFS[n] = new T.Texture(i); x.wrapS = x.wrapT = T.RepeatWrapping; x.anisotropy = 8; x.needsUpdate = true; }));
   const g = new GLTFLoader(); g.register(q => new Images(q)); const G = await g.parseAsync(out.buffer, './'), vues = {};
   G.scene.traverse(o => {
     if (o.isBone) { OS[o.name] = o; REPOS[o.name] = o.quaternion.clone(); return; } if (!o.isMesh) return;
-    const n = o.material.name.replace(/\.\d+$/, ''); if (!vues[n]) { const m = MAT[n] ? MAT[n](o.material) : o.material; m.name = n; if (m.chaud) chaud(m, m.chaud); vues[n] = m; }
-    o.material = vues[n]; const clair = ['cornee', 'verre', 'jus', 'biere'].includes(n); o.castShadow = !clair && n !== 'bois'; o.receiveShadow = !['cornee', 'verre', 'iris'].includes(n); o.frustumCulled = false; if (o.isSkinnedMesh) o.boundingSphere = new T.Sphere(new T.Vector3(0, .15, 0), .7); o.renderOrder = {jus: 1, biere: 1, cornee: 3, verre: 4}[n] || 0; o.userData.partie = PARTIE[n]; if (o.userData.partie && n !== 'cornee') OBJ.push(o);
+    const n = o.material.name.replace(/\.\d+$/, ''); if (!vues[n]) { const m = MAT[n] ? MAT[n](o.material) : o.material; m.name = n; if (m.chaud) chaud(m, m.chaud); if (m.chair) chair(m, m.chair); vues[n] = m; }
+    o.material = vues[n]; const clair = ['cornee', 'verre', 'jus', 'biere'].includes(n); o.castShadow = !clair && n !== 'bois'; o.receiveShadow = !['cornee', 'verre', 'iris'].includes(n); o.frustumCulled = false; if (o.isSkinnedMesh) o.boundingSphere = new T.Sphere(new T.Vector3(0, .15, 0), .7); o.renderOrder = {jus: 1, biere: 1, cornee: 3, verre: 4}[n] || 0; if (n === 'jus' || n === 'biere') o.material.envMap = S.environment; o.userData.partie = PARTIE[n]; if (o.userData.partie && n !== 'cornee') OBJ.push(o);
   });
   S.add(G.scene); await R.compileAsync(S, cam).catch(() => {}); pret = true; $('attente').hidden = true; $('actions').hidden = false;
 }
@@ -102,7 +126,7 @@ R.domElement.addEventListener('pointerup', e => {
 const dormir = v => { A.veutDormir = v; $('dodo').textContent = v ? 'Réveiller' : 'Dormir'; if (!v) A.prochaineLeche = H + 4; };
 $('leche').onclick = () => { dormir(false); leche(H); }; $('clin').onclick = () => { dormir(false); clin(H); }; $('dodo').onclick = () => dormir(!A.veutDormir);
 // --- la boucle ---
-let H = 0, avant = 0; const image = d => { H += d; vivre(H, d); C.update(); R.render(S, cam); };
+let H = 0, avant = 0; const image = d => { H += d; vivre(H, d); C.update(); flash.intensity = 1.15 * cam.position.distanceToSquared(C.target); R.render(S, cam); };
 R.setAnimationLoop(ms => { const d = Math.min(.05, (ms - avant) / 1000); avant = ms; if (pret && !window.PAUSE) image(d); });
 window.STEAKY = {image, pas: d => { H += d; vivre(H, d); }, A, cam, C, S, R, OS, leche, clin, dormir, temps: () => H, pret: () => pret};
 charger().catch(e => { console.error(e); $('mot').textContent = "Steaky n'a pas pu se charger. Recharge la page pour réessayer."; });

@@ -39,6 +39,8 @@ def cuire(haut, bas, nom, n, extr=.0016, rayon=.005):
         im = image(nom + '_' + quoi, taille, quoi != 'couleur'); t = T.nodes.new('ShaderNodeTexImage'); t.image = im; T.nodes.active = t; A = emettre(mats, quoi) if quoi != 'relief' else []; seul(*haut, bas, actif=bas)
         bpy.ops.object.bake(type='NORMAL' if quoi == 'relief' else 'EMIT', use_selected_to_active=True, cage_extrusion=extr, max_ray_distance=rayon, margin=12, use_clear=True)
         for Q, av, so in A: Q.links.new(av, so.inputs[0])
+        if quoi == 'relief' and nom == 'langue':      # à l'extrême pointe, les facettes trop fines donnent des creux qui n'existent pas
+            p = np.empty(len(im.pixels), 'f'); im.pixels.foreach_get(p); p = p.reshape(-1, 4); f = p[:, 2] < .88; p[f, :3] = .5, .5, 1; im.pixels.foreach_set(p.ravel()); print('creux effacés', f.mean().round(5))
         im.filepath_raw = f'{OU}/{im.name}.png'; im.file_format = 'PNG'; im.save(); sorties[quoi] = t; print('cuit', im.name, flush=True)
     relier(T, b, sorties); return m
 def relier(T, b, t):

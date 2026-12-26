@@ -6,7 +6,7 @@ from scipy.ndimage import gaussian_filter as flou, distance_transform_edt as edt
 from scipy.spatial import cKDTree
 from scipy.fft import rfft2, irfft2, fftfreq, rfftfreq
 from forme import *
-OUT = sys.argv[1]; N = int(sys.argv[2]) if len(sys.argv) > 2 else 4096; QUOI = sys.argv[3].split(',') if len(sys.argv) > 3 else ['chair', 'langue', 'yeux', 'assiette', 'bois']; F = np.float32
+OUT = sys.argv[1]; N = int(sys.argv[2]) if len(sys.argv) > 2 else 4096; QUOI = sys.argv[3].split(',') if len(sys.argv) > 3 else ['chair', 'langue', 'grain', 'yeux', 'assiette', 'bois']; F = np.float32
 lisse = lambda a, b, x: (lambda t: t * t * (3 - 2 * t))(np.clip((x - a) / (b - a), 0, 1))
 def bruit(graine, t0, t1, L, pente=1., etire=1., angle=0., n=None, m=None):
     """Bruit continu dont les détails vont de t0 à t1 (mètres) sur un carré de côté L ; étiré le long de angle. Moyenne 0, écart 1."""
@@ -16,6 +16,14 @@ def cellules(graine, pas, X, Y, etire=1., angle=0., marge=.02):
     """Voronoï : distance au bord des cellules (en mètres), un hasard par cellule."""
     c, s = np.cos(angle), np.sin(angle); U, V = (X * c + Y * s) / etire, -X * s + Y * c; a, b, d, e = U.min() - marge, U.max() + marge, V.min() - marge, V.max() + marge; r = np.random.default_rng(graine); g = np.stack(np.meshgrid(np.arange(a, b, pas), np.arange(d, e, pas)), -1).reshape(-1, 2); g = g + r.uniform(-.46, .46, g.shape) * pas
     t = cKDTree(g.astype(F)); D, i = t.query(np.stack([U.ravel(), V.ravel()], 1), k=2, workers=4); return ((D[:, 1] - D[:, 0]) * .5).reshape(X.shape).astype(F), r.random(len(g)).astype(F)[i[:, 0]].reshape(X.shape)
+def boutons(graine, pas, X, Y, etire=1., ray=.62, L=None):
+    """De petits dômes ronds de tailles inégales ; avec L, le motif se répète."""
+    U = X / etire; r = np.random.default_rng(graine); b = 0 if L else pas * 3; a, c, d, e = U.min() - b, U.max() + b, Y.min() - b, Y.max() + b
+    if L: a = d = 0; c, e = L / etire, L; m, k = round(c / pas), round(e / pas); g = np.stack(np.meshgrid(np.arange(m) * c / m, np.arange(k) * e / k), -1).reshape(-1, 2)
+    else: g = np.stack(np.meshgrid(np.arange(a, c, pas), np.arange(d, e, pas)), -1).reshape(-1, 2)
+    g = g + r.uniform(-.40, .40, g.shape) * pas; h = r.random(len(g)); n = len(g)
+    if L: g = np.concatenate([g + [i * c, j * e] for i in (-1, 0, 1) for j in (-1, 0, 1)])
+    D, i = cKDTree(g.astype(F)).query(np.stack([U.ravel(), Y.ravel()], 1), workers=4); q = h[i % n]; return np.sqrt(np.clip(1 - (D / (pas * ray * (.72 + .4 * q))) ** 2, 0, 1)).reshape(X.shape).astype(F), q.reshape(X.shape).astype(F)
 def mel(a, b, t): return a + (np.asarray(b, F) - a) * t[..., None]
 def fond(c): return np.broadcast_to(np.asarray(c, F), (N, N, 3)).copy()
 def sauver(nom, c=None, h=None, r=None):
@@ -65,15 +73,15 @@ def chair(nom='chair', g=0):
     trame = lisse(.00020, .00002, fb) * lisse(-1.4, .6, n2 + .5 * n1)      # le fin réseau clair entre les faisceaux
     gr = np.maximum.reduce([gras, cloison * .95, bord]); fin = fin * (1 - gr)
     # couleur de la chair
-    s = bruit(g + 8, .004, .045, COTE, 1.4); t = bruit(g + 9, .0012, .010, COTE, 1.2); C = fond((150, 27, 38)); C = mel(C, (96, 11, 22), lisse(.1, 2.0, s) * .45); C = mel(C, (178, 46, 52), lisse(.2, 1.9, -s) * .75); C = mel(C, (120, 14, 24), lisse(.3, 2.2, t) * .22); C = mel(C, (182, 58, 62), lisse(.4, 2.2, -t) * .3)
-    C *= (1 + .16 * (al - .5) + .085 * fil + .03 * n3)[..., None]; C = mel(C, (204, 92, 86), trame * .38); C = mel(C, (92, 8, 16), lisse(.00028, .00050, fb2) * .22)
+    s = bruit(g + 8, .004, .045, COTE, 1.4); t = bruit(g + 9, .0012, .010, COTE, 1.2); C = fond((132, 28, 35)); C = mel(C, (78, 14, 24), lisse(-.2, 1.9, s) * .62); C = mel(C, (160, 48, 50), lisse(.2, 1.9, -s) * .65); C = mel(C, (92, 12, 22), lisse(.1, 2.0, t) * .40); C = mel(C, (168, 66, 64), lisse(.4, 2.2, -t) * .35); C = mel(C, (72, 16, 30), lisse(.6, 2.0, bruit(g + 12, .010, .08, COTE, 1.3) + .4 * t) * .45)
+    C *= (1 + .30 * (al - .5) + .12 * fil + .05 * n3)[..., None]; C = mel(C, (190, 98, 88), trame * .34); C = mel(C, (92, 8, 16), lisse(.00028, .00050, fb2) * .22)
     yeux = np.max([np.exp(-((np.hypot(X - a, (Z - b) * .95) - .023) / .010) ** 2) for a, b in YEUX], 0) if g == 0 else 0 * X; bx, bz, ba, bb = BOUCHE; bouche = np.exp(-(np.maximum(np.hypot((X - bx) / ba, (Z - bz) / bb) - 1, 0) * bb / .012) ** 2) if g == 0 else 0 * X
     C = mel(C, (84, 10, 20), np.clip(yeux * .50 * (1 + .3 * t) + bouche * .38, 0, .8)); C = mel(C, (70, 6, 14), creux * (1 - cloison) * .45); C = mel(C, (120, 16, 26), np.exp(-((dist - large) / .0022) ** 2) * (1 - gras) * .45)
-    C = mel(C, (216, 120, 108), fin * .62); G = fond((236, 205, 188)); u = bruit(g + 10, .003, .03, COTE, 1.2); G = mel(G, (240, 186, 168), lisse(.0, 1.8, u) * .7); G = mel(G, (242, 220, 196), lisse(.2, 1.8, -u) * .8); G = mel(G, (214, 130, 118), np.exp(-(np.maximum(dist, 0) - large) ** 2 / .0011 ** 2) * .5); G = G * np.array((.96, .92, .89), F); G *= (1 + .022 * n3 + .018 * n2)[..., None]; G = mel(G, (214, 128, 116), (np.maximum(cloison, bord) * (1 - gras)) * (.40 + .22 * n2 + .14 * t).clip(0, .9))
+    eclats = lisse(1.1, 2.6, bruit(g + 13, .00022, .0016, COTE, 1.0) + .6 * n1) * (1 - gr); C = mel(C, (205, 140, 124), np.maximum(fin * .60, eclats * .42)); G = fond((236, 205, 188)); u = bruit(g + 10, .003, .03, COTE, 1.2); G = mel(G, (240, 186, 168), lisse(.0, 1.8, u) * .7); G = mel(G, (242, 220, 196), lisse(.2, 1.8, -u) * .8); G = mel(G, (214, 130, 118), np.exp(-(np.maximum(dist, 0) - large) ** 2 / .0011 ** 2) * .5); G = G * np.array((.96, .92, .89), F); G *= (1 + .022 * n3 + .018 * n2)[..., None]; G = mel(G, (214, 128, 116), (np.maximum(cloison, bord) * (1 - gras)) * (.46 + .24 * n2 + .16 * t).clip(0, .92)); G = mel(G, (196, 96, 92), lisse(.8, .1, flou(gr, .0011 * S)) * .55)
     C = mel(C, 0, gr * 0) * (1 - gr[..., None]) + G * gr[..., None]
     # relief (mm) : faisceaux bombés, fil de la chair, gras un peu en saillie, cloisons en creux
     H = .12 * np.sqrt(np.clip(fb / .0008, 0, 1)) + .05 * np.sqrt(np.clip(fb2 / .00026, 0, 1)) + .055 * fil + .020 * t + .012 * n2 + .02 * n3 - .18 * creux * (1 - cloison); HG = .34 + .10 * n2 + .035 * n3 + .12 * u; H = H * (1 - gr) + HG * gr; H += .10 * flou(fin, .0002 * S); rug = .30 + .07 * t + .05 * n2 - .06 * yeux; rug = rug * (1 - gr) + (.40 + .05 * n2) * gr
-    sauver(nom, C, H, (gr + fin * .5, rug, np.clip(yeux + bouche, 0, 1)))
+    sauver(nom, C, H, (gr + fin * .5, rug + .10, np.clip(yeux + bouche, 0, 1)))
     # la forme générale de la face, pour la sculpture (mm) : muscles bombés, cloisons creusées
     q = 512; pt = lambda a: zoom(flou(a, N / q * .6), q / N, order=1); np.savez_compressed(f'{OUT}/{nom}_forme.npz', dist=pt(dist), bombe=pt(2.6 * (1 - np.exp(-cl / .009)) + .22 * s), gras=pt(gras), large=pt(large))
 def bordure():
@@ -89,11 +97,34 @@ def bordure():
     va = flou(np.asarray(im, F) / 255, 1.6); C = mel(C, (176, 70, 72), va * .42); pli = np.exp(-(b(408, .003, .04, 1.2, 3., 1.2) / .07) ** 2) * lisse(-.4, 1., n1); C = mel(C, (206, 140, 122), pli * .5); C = C * np.array((.96, .92, .89), F); C *= (1 + .02 * n2 + .02 * n3 + .025 * st)[..., None]; sauver('bordure', C, .30 * n2 + .05 * n3 + .11 * st - .55 * pli + .12 * va, (np.ones_like(n1), .42 + .06 * n2 + .05 * n1, pli))
 def langue():
     """u : de la gorge à la pointe (36 cm), v : le tour (26 cm), le milieu du dessus au centre."""
-    L = .36; S = N / L; X = (np.arange(N, dtype=F) + .5) / S; X, Y = np.meshgrid(X, X); v = np.abs(Y / L - .5) * 2; u = X / L; haut = lisse(.47, .36, v); n1 = bruit(101, .006, .06, L, 1.3); n2 = bruit(102, .0012, .010, L, 1.2); n3 = bruit(103, .0002, .002, L, .8)
-    a, b = cellules(104, .00105, X + .0003 * n2, Y + .0003 * np.roll(n2, 500, 0), 1.35, 0.); a2, b2 = cellules(105, .00048, X + .0001 * n3, Y, 1.2, .4); r = np.random.default_rng(106); n = 1500; P = np.stack([r.beta(2.2, 1.5, n) * L, L / 2 + r.normal(0, .19, n).clip(-.46, .46) * L * .55], 1); t = cKDTree(P.astype(F)); D, i = t.query(np.stack([X.ravel(), Y.ravel()], 1), workers=4); D = D.reshape(N, N).astype(F); R = r.uniform(.00035, .00080, n).astype(F)[i].reshape(N, N); fong = np.clip(1 - (D / R) ** 2, 0, 1) * lisse(.62, .50, v)
-    sillon = np.exp(-((Y - L / 2 + .0016 * n1) / .0032) ** 2) * lisse(.06, .2, u) * lisse(.93, .72, u); rides = bruit(107, .0009, .006, L, .9, 5., 1.45)
-    C = fond((184, 60, 74)); C = mel(C, (200, 88, 98), haut * lisse(-1.6, 2.4, n1) * .7); C = mel(C, (196, 66, 80), lisse(.1, 2.2, -n1) * .28); C = mel(C, (186, 58, 74), lisse(.28, .52, v) * .55); C = mel(C, (178, 52, 66), sillon * .22); C = mel(C, (170, 44, 58), lisse(.22, .0, u) * .75); C = mel(C, (216, 128, 130), haut * lisse(.00012, .00045, a) * .30); C = mel(C, (188, 62, 76), haut * lisse(.00012, .0, a) * .28); C = mel(C, (206, 52, 66), fong ** .5 * .62); C *= (1 + .03 * n2 + .03 * n3 + .06 * (b - .5))[..., None]
-    H = haut * (.105 * np.sqrt(np.clip(a / .0005, 0, 1)) + .05 * np.sqrt(np.clip(a2 / .00023, 0, 1))) + .20 * np.sqrt(fong) + .05 * n2 + .01 * n3 + .07 * rides * (1 - .8 * haut) - .20 * sillon; sauver('langue', C, H, (fong, .27 + .05 * n2 + .04 * n1 - .05 * lisse(.7, 1., u), sillon))
+    L = .36; S = N / L; X = (np.arange(N, dtype=F) + .5) / S; X, Y = np.meshgrid(X, X); v = np.abs(Y / L - .5) * 2; u = X / L; n1 = bruit(101, .006, .06, L, 1.3); n2 = bruit(102, .0012, .010, L, 1.2); n3 = bruit(103, .0002, .002, L, .8); n4 = bruit(108, .010, .08, L, 1.2); haut = lisse(.50, .36, v + .025 * n1 + .010 * n2); r = np.random.default_rng(106)
+    # papilles : un velours serré, plus haut au milieu, et des boutons rouges vers la pointe et les bords
+    a, b = boutons(104, .00078, X + .00030 * n2 + .00006 * n3, Y + .00030 * np.roll(n2, 500, 0), 1.25); pap2, b2 = boutons(105, .00040, X + .00005 * n3, Y, 1.1); bout = lisse(.90, .80, u); a = 1 - (1 - a) * bout; pap = a * (.45 + .55 * b * bout)
+    n = 1900; P = np.stack([r.beta(2.4, 1.25, n) * L * .8, L / 2 + np.sign(r.normal(size=n)) * np.abs(r.normal(.15, .10, n)).clip(0, .34) * L * .8], 1); t = cKDTree(P.astype(F)); D, i = t.query(np.stack([X.ravel(), Y.ravel()], 1), workers=4); D = D.reshape(N, N).astype(F); R = r.uniform(.00036, .00078, n).astype(F)[i].reshape(N, N); fong = np.sqrt(np.clip(1 - (D / R) ** 2, 0, 1)) * lisse(.62, .50, v); cerne = np.exp(-((D - R * 1.15) / .00016) ** 2) * lisse(.62, .50, v)
+    sillon = np.exp(-((Y - L / 2 + .0022 * n1 + .0004 * n2) / .0018) ** 2) * lisse(.06, .2, u) * lisse(.72, .5, u) * lisse(-1.8, .6, n4); rides = bruit(107, .0009, .006, L, .9, 5., 1.45); fente_ = bruit(109, .0020, .014, L, 1., 2.6, .9); fiss = np.exp(-(fente_ / .06) ** 2) * lisse(.2, 1.4, n1) * haut
+    # couleur : rose mat, enduit blanchâtre au milieu, bords et pointe plus rouges, dessous violacé et veiné
+    pte = lisse(.52, .80, u); C = fond((190, 94, 102)); C = mel(C, (166, 66, 78), lisse(.1, 2., n1) * .45); C = mel(C, (202, 118, 118), lisse(.0, 2., -n1) * .5); C = mel(C, (184, 72, 82), np.clip(lisse(.20, .46, v) * .7 + pte * .45, 0, .8)); C = mel(C, (126, 42, 56), lisse(.24, .0, u) * .7)
+    end = haut * lisse(.36, .06, v + .05 * n2) * lisse(.80, .42, u) * lisse(-1.1, 1.3, n4 + .5 * n2) ; C = mel(C, (216, 172, 162), end * (.10 + .44 * pap * lisse(-1.5, 1., n2)))
+    C = mel(C, (134, 46, 58), haut * (1 - a) * .40); C = mel(C, (204, 128, 122), haut * pap * pap2 * .16); C = mel(C, (186, 44, 52), fong * .72); C = mel(C, (134, 40, 50), cerne * .3); C = mel(C, (128, 40, 52), np.clip(sillon + fiss * .7, 0, 1) * .5)
+    des = lisse(.52, .62, v); im = Image.new('L', (N, N)); Dr = ImageDraw.Draw(im); C = mel(C, (166, 74, 88), des * .7)
+    def veine(p, a, w, l, k=0):
+        for j in range(int(l / .0012)):
+            q = p + .0012 * np.array([np.cos(a), np.sin(a)]); Dr.line([*(p * S), *(q * S)], fill=230, width=max(1, int(w * S))); p = q; a += r.normal(0, .16); w *= .99
+            if k < 3 and r.random() < .09: veine(p, a + r.choice([-1, 1]) * r.uniform(.3, .9), w * .6, l * .45, k + 1)
+    for y0 in (.115, .165, .835, .885): veine(np.array([.02, y0 * L]), r.normal(0, .06), .0030, .24)
+    for _ in range(90): y0 = r.uniform(.06, .30); veine(np.array([r.uniform(.0, .28), (y0 if r.random() < .5 else 1 - y0) * L]), r.normal(0, .8), .0007, .035, 1)
+    ve = flou(np.asarray(im, F) / 255, .0005 * S); C = mel(C, (92, 44, 82), ve * lisse(.38, .60, v) * .62); C *= (1 + .035 * n2 + .04 * n3 + .10 * (b - .5) * haut)[..., None]
+    C *= np.array((.93, .76, .84), F)
+    # salive : un film qui s'amasse par plaques et dans le sillon, quelques gouttes et des bulles
+    fl = bruit(110, .004, .030, L, 1.2); film = np.clip(.66 + .34 * lisse(-.8, 1., fl + .25 * n2) + .45 * sillon + .25 * lisse(.25, .55, v) + .15 * pte, 0, 1); n = 420; Q = np.stack([r.uniform(.06, .78, n) * L, L / 2 + r.normal(0, .13, n) * L], 1); Q[:200, 1] = L / 2 + r.normal(0, .010, 200) * L; D, i = cKDTree(Q.astype(F)).query(np.stack([X.ravel(), Y.ravel()], 1), workers=4); D = D.reshape(N, N).astype(F); R = np.r_[r.uniform(.00022, .0006, 200), r.uniform(.0003, .0012, n - 200)].astype(F)[i].reshape(N, N); gout = np.sqrt(np.clip(1 - (D / R) ** 2, 0, 1)); film = np.maximum(film, lisse(0, .2, gout))
+    H = haut * (.17 * pap + .05 * pap2) * bout + .17 * fong + .06 * n2 + .012 * n3 + .10 * n1 + .05 * rides * (1 - .8 * haut) - .30 * sillon - .16 * fiss + .20 * ve * des; H = H * (1 - .8 * lisse(0, .3, gout)) + R * 1000 * .42 * gout; rug = .52 + .06 * n2 - .10 * lisse(.0, 1.4, fl) - .12 * des; sauver('langue', C, H, (film, rug, np.clip(sillon + fiss, 0, 1)))
+def grain():
+    """Deux petits motifs qui se répètent, pour la vue de très près : les papilles et la coupe des fibres (2 cm de côté). Rouge et vert : pente, bleu : couleur."""
+    n = 1024; L = .02
+    for nom, pas, et, fin in (('papilles', .00062, 1.2, .00027), ('fibres', .00095, 1.6, .00024)):
+        X = (np.arange(n, dtype=F) + .5) / n * L; X, Y = np.meshgrid(X, X); w, w2 = (.00012 * bruit(k, .0006, .004, L, 1., n=n) for k in (1, 2)); H = 0; col = 0
+        for p, k in ((pas, 1.), (fin, .45)): f, h = boutons(int(p * 1e6), p, X + w, Y + w2, et, .66, L); H = H + k * f * (.4 + .6 * h) * p; col = col + k * f * (.7 + .3 * h)
+        H = H * .5 + .000008 * bruit(3, .00006, .0006, L, .8, n=n) ; g = L / n; dx = (np.roll(H, -1, 1) - np.roll(H, 1, 1)) / (2 * g); dy = (np.roll(H, 1, 0) - np.roll(H, -1, 0)) / (2 * g); col = (col - col.mean()) / col.std() * .16 + .5; Image.fromarray((np.clip(np.stack([-dx * .5 + .5, -dy * .5 + .5, col], -1), 0, 1) * 255).astype(np.uint8)).save(f'{OUT}/grain_{nom}.png'); print('grain', nom, 'pente', np.abs(dx).mean().round(2))
 def yeux():
     n = 2048; global N; N0, N = N, n; y, x = np.mgrid[0:n, 0:n].astype(F); x, y = (x + .5) / n * 2 - 1, (y + .5) / n * 2 - 1; r = np.hypot(x, y); th = np.arctan2(y, x)
     def polaire(g, nb, long, e=1.):      # bruit en fibres : fin autour, long vers le centre
@@ -131,4 +162,4 @@ def bois():
     for _ in range(900): p = R.uniform(0, L, 2); a = R.normal(0, .9); l = R.exponential(.05); q = p + l * np.array([np.cos(a), np.sin(a)]); D.line([*(p * S), *(q * S)], fill=int(R.uniform(50, 230)), width=int(R.integers(1, 3)))
     ray = flou(np.asarray(im, F) / 255, .7); C = mel(C, (182, 142, 98), ray * .22); H += .06 * n2 - .16 * pores - 1.4 * joint + .05 * f - .10 * ray; sauver('bois', C, H, (joint, .42 + .10 * us - .12 * lisse(.2, 1.6, -n1) + .06 * n2 + .1 * pores, us))
 if __name__ == '__main__':
-    for q in QUOI: {'chair': chair, 'bordure': bordure, 'dos': lambda: chair('dos', 500), 'langue': langue, 'yeux': yeux, 'assiette': assiette, 'bois': bois}[q]()
+    for q in QUOI: {'chair': chair, 'bordure': bordure, 'dos': lambda: chair('dos', 500), 'langue': langue, 'grain': grain, 'yeux': yeux, 'assiette': assiette, 'bois': bois}[q]()
