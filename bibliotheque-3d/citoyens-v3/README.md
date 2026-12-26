@@ -61,7 +61,8 @@ Le notable déclame, les neutres discutent, somnolent ou regardent ailleurs ; se
     CONTROLE=1 python soiree.py /tmp/b /tmp/x                # quels personnages se traversent, et quand
     CONTROLE=decor BIB=/tmp/bib python soiree.py /tmp/b /tmp/x     # lesquels traversent un mur ou un meuble (le serveur traverse les murs de côté, hors champ)
     BIB=/tmp/bib python soiree.py /tmp/b /tmp/film 0 1 800 10      # 178 images, environ 1 h 15 ; 10 Go de mémoire, un seul calcul à la fois
-    python montage_soiree.py /tmp/film taverne-vhs.mp4 sortie.mp4
+    COUPES=57,78,106 python stabilise.py /tmp/film /tmp/final      # enlève le grain flou qui clignote (moyenne avec les images voisines recalées)
+    python montage_soiree.py /tmp/final taverne-vhs.mp4 sortie.mp4
 
 Les neutres dont la `taille` n'est pas 1 ont un squelette mis à l'échelle : leur place `ou` doit être divisée par cette échelle (`place` dans `soiree.py`), sinon ils se rapprochent du centre.
 
