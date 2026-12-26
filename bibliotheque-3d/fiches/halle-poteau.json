@@ -2,14 +2,14 @@
  "nom": "halle-poteau",
  "categorie": "halle",
  "fichier": "halle/halle-poteau.glb",
- "quoi": "poteau de la halle : chêne équarri à la hache, liens, dé de pierre",
- "triangles": 235806,
+ "quoi": "poteau du milieu de la halle : chêne à peine équarri sur sa pile de calcaire, quatre jambes de force",
+ "triangles": 6144,
  "dimensions": [
-  2.31,
-  1.532,
-  3.374
+  2.506,
+  2.497,
+  3.301
  ],
- "octets": 9236800,
+ "octets": 2382908,
  "actions": [],
  "source": "atelier",
  "finition": "loupe"

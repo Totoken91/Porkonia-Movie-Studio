@@ -1,0 +1,16 @@
+{
+ "nom": "maison-volets-bruns",
+ "categorie": "maisons",
+ "fichier": "maisons/maison-volets-bruns.glb",
+ "quoi": "maison mitoyenne de 8,40 m, enduit terre, volets bruns",
+ "triangles": 354508,
+ "dimensions": [
+  8.428,
+  9.45,
+  12.685
+ ],
+ "octets": 17645548,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

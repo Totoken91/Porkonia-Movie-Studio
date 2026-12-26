@@ -105,6 +105,7 @@ def liste():
     try: import neufs; mods.append(neufs); installer(*mods); o.update({k: v[:3] for k, v in neufs.LISTE.items()})      # ce qui est redessiné pour de bon
     except ImportError: installer(*mods)
     import bourg; mods.append(bourg); installer(*mods); o.update({k: v[:3] for k, v in bourg.LISTE.items()})      # Arpagnon à la loupe
+    import arpagnon4; o.update({k: v[:3] for k, v in arpagnon4.LISTE.items()})      # le deuxième dessin d'Arpagnon
     return o
 GRAINES = {}
 def en_fer(nom):
@@ -117,7 +118,7 @@ def faire(dos, nom, f, cat, quoi, reglages={}):
     global FIN
     r = dict(reglages); FIN = r.pop('fin', 1.0); b = r.pop('budget', 360000); us = r.pop('usure', 1.0); A.neuf(r.pop('graine', 7)); f(); en_fer(nom); polir(b, us); bpy.context.view_layer.update(); __import__('envers').redresser(); print('   décollés :', __import__('decoller').pieces([o for o in A.PIECES if o.type == 'MESH']), 'pans', flush=True); res = r.pop('res', None); Q.ranger(dos, nom, cat, quoi, 2048 if BR else res, ech=1 if BR else r.pop('ech', 0), **r)
 def _gros(*n, **k): return {x: dict(budget=0, **k) for x in n}
-REGLAGES = {**_gros('maison-boucherie', 'maison-boulangerie', 'maison-geraniums', 'maison-colombage', 'maison-rose', 'maison-grise', 'depot-douzibuild', 'halle-travee', 'halle-croupe', 'comptoir-grec', 'fourgonnette', 'fourgonnette-boucherie', fin=.5), 'lavoir': dict(budget=200000, fin=.6), **_gros('halles', 'ministere-du-porc', 'senat-des-taverniers', 'bal-des-neiges', 'tribune-officielle', 'arc-toujours-plus', fin=.5), **_gros('tram', 'gras-fond-2', 'enseigne-geante', fin=.6), **_gros('porc-couronne', 'statue-du-porc', 'porte-des-pelerins', 'lettres-porkonia', 'lettres-douzi-city', 'cube-de-porc', 'mat-drapeau', fin=1.0)}
+REGLAGES = {**_gros('maison-boucherie', 'maison-boulangerie', 'maison-geraniums', 'maison-colombage', 'maison-rose', 'maison-grise', 'depot-douzibuild', 'halle-travee', 'halle-croupe', 'maison-des-commerces', 'maison-cremerie', 'maison-cafe', 'maison-mercerie', 'maison-tabac', 'maison-volets-bruns', 'maison-volets-sauge', 'maison-volets-bleus', 'maison-longue', 'comptoir-grec', 'fourgonnette', 'fourgonnette-boucherie', fin=.5), 'lavoir': dict(budget=200000, fin=.6), **_gros('halles', 'ministere-du-porc', 'senat-des-taverniers', 'bal-des-neiges', 'tribune-officielle', 'arc-toujours-plus', fin=.5), **_gros('tram', 'gras-fond-2', 'enseigne-geante', fin=.6), **_gros('halle-ferme', 'halle-poteau', 'halle-poteau-rive', 'halle-poteau-angle', 'paves-uses', 'paves-uses-2', 'paves-caniveau', 'bordure-usee', 'porc-couronne', 'statue-du-porc', 'porte-des-pelerins', 'lettres-porkonia', 'lettres-douzi-city', 'cube-de-porc', 'mat-drapeau', fin=1.0)}
 if __name__ == '__main__':
     import time; LI = liste(); dos = sys.argv[1]
     for nom in sys.argv[2:]:

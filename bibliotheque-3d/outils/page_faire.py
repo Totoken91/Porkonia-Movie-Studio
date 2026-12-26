@@ -55,9 +55,25 @@ paves|Pavés|Pavés
 trottoir|Trottoir|Trottoir
 grille-egout|Grille d'égout|Grille
 plaque-egout|Plaque d'égout|Plaque
-halle-poteau|Poteau de la halle|Poteau
+halle-poteau|Poteau du milieu|Poteau
+halle-poteau-rive|Poteau de rive|Rive
+halle-poteau-angle|Poteau d'angle|Angle
+halle-ferme|Ferme de la halle|Ferme
 halle-travee|Travée de la halle|Travée
 halle-croupe|Croupe de la halle|Croupe
+paves-uses|Vieux pavés|Pavés usés
+paves-uses-2|Vieux pavés, autre dalle|Pavés usés 2
+paves-caniveau|Vieux pavés, caniveau|Caniveau
+bordure-usee|Bordure de trottoir|Bordure
+maison-des-commerces|Boulangerie et charcuterie|Commerces
+maison-cremerie|Crèmerie|Crèmerie
+maison-cafe|Café de la Halle|Café
+maison-mercerie|Mercerie|Mercerie
+maison-tabac|Tabac|Tabac
+maison-volets-bruns|Maison aux volets bruns|Volets bruns
+maison-volets-sauge|Maison aux volets sauge|Volets sauge
+maison-volets-bleus|Maison aux volets bleus|Volets bleus
+maison-longue|Maison longue|Longue
 guirlande-ampoules|Guirlande d'ampoules|Guirlande
 table-marche|Table du marché|Table
 etal-rouge|Étal rouge|Étal rouge
@@ -106,6 +122,7 @@ bal-des-neiges|Bal des Neiges|Bal
 ministere-du-porc|Ministère du Porc|Ministère
 senat-des-taverniers|Sénat des Taverniers|Sénat
 halles|Les Halles|Halles'''.split('\n'): a, b, c = l.split('|'); T[a] = (b, c)
+PLACE = {n for n in T if n.startswith(('halle-', 'paves-', 'bordure'))} | {'maison-des-commerces', 'maison-cremerie', 'maison-cafe', 'maison-mercerie', 'maison-tabac', 'maison-volets-bruns', 'maison-volets-sauge', 'maison-volets-bleus', 'maison-longue'}      # la place, deuxième dessin
 GROUPES = (('Taverne', ('taverne', 'charcuterie', 'decor')), ('Marché', ('marche', 'grec', 'halle')), ('Village', ('maisons', 'eau', 'sol', 'vegetation')), ('Rue', ('rue', 'scene')), ('Véhicules', ('vehicules',)), ('Monuments', ('monuments', 'batiments')))
 NOMMES = {'tonneau-en-perce': [('Marque au pochoir', 0, -.42, .42, .42, 0, 4), ('Robinet', 0, -.47, .17, .26, 30, 12), ('Cercle rouillé', -.02, -.26, .64, .26, 15, 42)], 'lanterne': [('Bougie', 0, 0, .15, .17, 0, 12), ('Fer martelé', .03, -.05, .25, .11, 25, 28)],
     'grec-au-porc': [('Garniture', .01, .005, .155, .24, 14, 46), ('Pain grillé', 0, -.035, .115, .15, 6, 16), ('Papier', .03, -.05, .04, .13, -25, 14)], 'cagette-tomates': [('Une tomate', .05, -.03, .19, .17, 20, 34), ('Agrafes', .21, -.17, .07, .15, 20, 8)], 'tabouret': [('Assise', .03, -.04, .345, .17, 20, 38), ('Pied tourné', -.025, -.10, .14, .24, 15, 6)]}
@@ -142,7 +159,7 @@ os.makedirs(P + 'compact', exist_ok=True); os.makedirs(P + 'points', exist_ok=Tr
 for j in glob.glob(D + '/fiches/*.json'):
     f = json.load(open(j)); n = f['nom']; s = f'{D}/{f["fichier"]}'
     if n not in T or not os.path.exists(s) or (seuls and n not in seuls and not os.path.exists(P + f'modeles/{n}.glb')): continue
-    o = P + f'modeles/{n}.glb'; leger(s, o, '4096', '2048'); e = dict(nom=n, titre=T[n][0], court=T[n][1], groupe=GR[f['categorie']], quoi=f['quoi'], tri=f['triangles'], taille=f['dimensions'], poids=compact(o, n))
+    o = P + f'modeles/{n}.glb'; leger(s, o, '4096', '2048'); e = dict(nom=n, titre=T[n][0], court=T[n][1], groupe='Place' if n in PLACE else GR[f['categorie']], quoi=f['quoi'], tri=f['triangles'], taille=f['dimensions'], poids=compact(o, n))
     if n in NOMMES: e['points'] = [dict(t=t, p=[x, y, z], d=d, l=l, h=h) for t, x, y, z, d, l, h in NOMMES[n]]
     else:
         q = P + f'points/{n}.json'
@@ -151,12 +168,12 @@ for j in glob.glob(D + '/fiches/*.json'):
     if os.path.exists(P + f'avant/{n}.glb'): e['poidsAvant'] = os.path.getsize(P + f'avant/{n}.glb')
     L.append(e)
 L.sort(key=lambda e: ordre.index(e['nom']))
-# trois pages, qui se renvoient l'une à l'autre
-PAGES = {'objets': ('Taverne', 'Rue'), 'arpagnon': ('Marché',), 'village': ('Village',), 'monuments': ('Véhicules', 'Monuments')}; adr = json.load(open(P + 'adresses.json')) if os.path.exists(P + 'adresses.json') else {}
+# cinq pages, qui se renvoient l'une à l'autre
+PAGES = {'objets': ('Taverne', 'Rue'), 'place': ('Place',), 'arpagnon': ('Marché',), 'village': ('Village',), 'monuments': ('Véhicules', 'Monuments')}; adr = json.load(open(P + 'adresses.json')) if os.path.exists(P + 'adresses.json') else {}
 for k, G in PAGES.items():
     l = [e for e in L if e['groupe'] in G]; q = f'{P}../page-{k}/'; os.makedirs(q, exist_ok=True); json.dump(l, open(q + 'liste.json', 'w'), ensure_ascii=False)
     json.dump([dict(groupe=g, url=adr.get(x, '')) for x in PAGES if x != k for g in PAGES[x]], open(q + 'ailleurs.json', 'w'), ensure_ascii=False)
-    h = open(P + 'index.html').read(); open(q + 'index.html', 'w').write(h if k == 'objets' else h.replace('<title>La loupe Porkonia</title>', '<title>La loupe Porkonia, ' + {'arpagnon': 'marché d’Arpagnon', 'village': 'village d’Arpagnon'}.get(k, k) + '</title>'))
+    h = open(P + 'index.html').read(); open(q + 'index.html', 'w').write(h if k == 'objets' else h.replace('<title>La loupe Porkonia</title>', '<title>La loupe Porkonia, ' + {'place': 'place d’Arpagnon', 'arpagnon': 'marché d’Arpagnon', 'village': 'village d’Arpagnon'}.get(k, k) + '</title>'))
     for d, c in (('modeles', 'compact'), ('vues', 'vues'), ('details', 'details'), ('avant', 'avant')):
         if not os.path.lexists(q + d): os.symlink(P + c, q + d)
     print(k, len(l), 'pièces', sum(e['poids'] for e in l) // 10 ** 6, 'Mo')

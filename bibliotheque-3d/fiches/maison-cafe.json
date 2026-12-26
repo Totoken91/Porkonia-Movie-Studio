@@ -1,0 +1,16 @@
+{
+ "nom": "maison-cafe",
+ "categorie": "maisons",
+ "fichier": "maisons/maison-cafe.glb",
+ "quoi": "maison mitoyenne de 9 m : le Café de la Halle, store rouge rayé",
+ "triangles": 436278,
+ "dimensions": [
+  9.028,
+  9.072,
+  12.073
+ ],
+ "octets": 19693548,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

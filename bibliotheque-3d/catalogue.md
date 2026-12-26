@@ -1,4 +1,4 @@
-# Catalogue : 202 modèles
+# Catalogue : 218 modèles
 
 Fait par `outils/catalogue.py`. Le nom est celui à donner à `charger.poser`.
 
@@ -158,14 +158,17 @@ Fait par `outils/catalogue.py`. Le nom est celui à donner à `charger.poser`.
 | `porte-des-pelerins` | la porte des pèlerins du Cube, « COMPTEZ VOS PROCHES » : piles appareillées, linteau, corniche et deux globes | 18,68 × 3,78 × 12,51 | 195 856 |  |
 | `statue-du-porc` | la statue de la Place du Porc : porc de chrome couronné d’or sur socle de pierre à degrés | 7,01 × 9,81 × 7,41 | 383 421 |  |
 
-## La halle d'Arpagnon (4)
+## La halle d'Arpagnon (7)
 
 | Nom | Quoi | Taille (m) | Triangles | Actions |
 |---|---|---|---|---|
 | `guirlande-ampoules` | fil d'ampoules pendu entre deux poteaux (4,60 m), déjà allumé | 4,63 × 0,06 × 0,43 | 341 566 |  |
-| `halle-croupe` | le bout du toit de la halle, en croupe ; côté x négatif, à tourner de 180° pour l'autre bout | 5,95 × 11,61 × 5,97 | 573 739 |  |
-| `halle-poteau` | poteau de la halle : chêne équarri à la hache, liens, dé de pierre | 2,31 × 1,53 × 3,37 | 235 806 |  |
-| `halle-travee` | une travée du toit de la halle : ferme, pannes, chevrons, petites tuiles (4,60 m) | 4,83 × 11,57 × 5,87 | 464 820 |  |
+| `halle-croupe` | le bout du toit de la halle, en croupe, côté x négatif ; à tourner de 180° pour l'autre bout | 4,73 × 14,19 × 7,09 | 453 494 |  |
+| `halle-ferme` | la ferme de la halle, à poser au droit des poteaux : entraits, poinçon, arbalétriers | 0,33 × 12,66 × 6,09 | 10 730 |  |
+| `halle-poteau` | poteau du milieu de la halle : chêne à peine équarri sur sa pile de calcaire, quatre jambes de force | 2,51 × 2,50 × 3,30 | 6 144 |  |
+| `halle-poteau-angle` | poteau d'angle de la halle, deux jambes de force (vers +x et +y) | 1,60 × 1,63 × 3,30 | 4 612 |  |
+| `halle-poteau-rive` | poteau de rive de la halle, trois jambes de force (rien vers -y) | 2,51 × 1,63 × 3,30 | 5 398 |  |
+| `halle-travee` | une travée du toit de la halle (pas de 3,63 m) : vieilles tuiles, voliges, chevrons, sablières ; se répète à volonté | 3,80 × 14,16 × 7,10 | 298 620 |  |
 
 ## Marché (12)
 
@@ -194,24 +197,37 @@ Fait par `outils/catalogue.py`. Le nom est celui à donner à `charger.poser`.
 | `comptoir-grec` | la baraque à grec : comptoir, store rayé, enseigne, ardoise au mur du fond (vide : on y pose la broche et la caisse) | 3,56 × 3,22 × 3,00 | 83 565 |  |
 | `grec-au-porc` | le grec au porc dans son papier : pain grillé, porc à la broche, oignons rouges, salade, sauce blanche | 0,29 × 0,20 × 0,18 | 437 664 |  |
 
-## Maisons (7)
+## Maisons (16)
 
 | Nom | Quoi | Taille (m) | Triangles | Actions |
 |---|---|---|---|---|
 | `depot-douzibuild` | le garage Douzibuild, ancien dépôt communal : deux rideaux bordeaux, une gouttière qui n’a jamais tenu droit | 12,03 × 9,17 × 6,48 | 521 107 |  |
 | `maison-boucherie` | maison de la place : boucherie au rez-de-chaussée, volets bleus, lucarne | 7,03 × 9,07 × 10,94 | 624 692 |  |
 | `maison-boulangerie` | maison de la place : boulangerie, store jaune, enduit clair | 6,23 × 9,07 × 10,94 | 499 133 |  |
+| `maison-cafe` | maison mitoyenne de 9 m : le Café de la Halle, store rouge rayé | 9,03 × 9,07 × 12,07 | 436 278 |  |
 | `maison-colombage` | maison à pans de bois, étroite, la plus vieille de la place | 5,03 × 8,25 × 10,62 | 378 589 |  |
+| `maison-cremerie` | maison mitoyenne de 10,80 m : crèmerie au store jaune, porte et fenêtre | 10,83 × 10,27 × 13,11 | 531 081 |  |
+| `maison-des-commerces` | grande maison mitoyenne de 9,80 m : boulangerie et charcuterie au rez-de-chaussée, volets gris-bleu | 9,83 × 10,27 × 13,33 | 488 823 |  |
 | `maison-geraniums` | maison du passage : volets vert d’eau, géraniums, porte sur perron | 6,63 × 8,24 × 10,94 | 378 542 |  |
 | `maison-grise` | maison étroite, toit d'ardoise, volets gris-bleu | 4,83 × 8,24 × 11,26 | 419 993 |  |
+| `maison-longue` | longue maison basse de 12 m, volets gris-bleu | 12,03 × 8,25 × 11,54 | 431 979 |  |
+| `maison-mercerie` | maison mitoyenne de 9 m : mercerie, store vert rayé | 9,03 × 9,07 × 12,07 | 574 433 |  |
 | `maison-rose` | maison rose passé, volets bruns, deux lucarnes | 7,43 × 8,24 × 10,94 | 639 113 |  |
+| `maison-tabac` | maison mitoyenne de 9 m : tabac, store rouge rayé | 9,03 × 9,07 × 12,07 | 385 043 |  |
+| `maison-volets-bleus` | maison mitoyenne de 9 m, enduit clair, volets gris-bleu, une lucarne | 9,03 × 9,45 × 13,22 | 394 843 |  |
+| `maison-volets-bruns` | maison mitoyenne de 8,40 m, enduit terre, volets bruns | 8,43 × 9,45 × 12,69 | 354 508 |  |
+| `maison-volets-sauge` | maison mitoyenne de 9 m, enduit crème, volets vert sauge, deux lucarnes | 9,03 × 8,25 × 12,29 | 375 016 |  |
 
-## Sols (4)
+## Sols (8)
 
 | Nom | Quoi | Taille (m) | Triangles | Actions |
 |---|---|---|---|---|
+| `bordure-usee` | bordure de trottoir en grès usé, 4 m selon y ; le trottoir est du côté x négatif, 8,5 cm plus haut | 0,20 × 3,98 × 0,21 | 3 928 |  |
 | `grille-egout` | grille d'égout de fonte, un peu d'eau dessous | 0,57 × 0,42 × 0,09 | 40 044 |  |
 | `paves` | sol de pavés de granit (module de 2 m x 2 m), à tourner pour varier | 2,01 × 2,01 × 0,09 | 119 998 |  |
+| `paves-caniveau` | dalle de vieux pavés de 4 m, creusée en caniveau le long de son bord x négatif, au pied de la bordure | 4,25 × 4,06 × 0,21 | 159 674 |  |
+| `paves-uses` | dalle de vieux pavés de 4 m x 4 m, rangs ondulés selon x ; se raccorde à elle-même et aux deux autres | 4,24 × 4,05 × 0,17 | 159 782 |  |
+| `paves-uses-2` | la même dalle de 4 m, autres pierres : à alterner pour varier | 4,25 × 4,06 × 0,17 | 159 664 |  |
 | `plaque-egout` | plaque d'égout ronde de la ville d'Arpagnon | 0,64 × 0,64 × 0,04 | 86 115 |  |
 | `trottoir` | trottoir : bordure de granit, caniveau, petits pavés (module de 2 m, 1,20 m de profondeur) | 2,01 × 1,41 × 0,23 | 294 416 |  |
 

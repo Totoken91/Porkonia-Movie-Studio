@@ -17,19 +17,36 @@ B.chercher('lampadaire')            # les noms qui correspondent
 
 ![La place d'Arpagnon](apercus/arpagnon-place.jpg)
 
-`outils/taverne.py` est une scène complète à prendre pour modèle : `python outils/taverne.py image.png large 960 24`. `outils/place_arpagnon.py` monte la place d'Arpagnon de la même façon (plans `place`, `grec`, `marche`, `halle`, `lavoir`, `douzibuild`). Il faut Python 3.11 ou plus récent et `pip install bpy`.
+`outils/taverne.py` est une scène complète à prendre pour modèle : `python outils/taverne.py image.png large 960 24`. `outils/place_arpagnon.py` monte la place d'Arpagnon de la même façon (plans `place`, `halle`, `fond`, ou une caméra libre), `outils/lavoir_arpagnon.py` le passage du lavoir. Il faut Python 3.11 ou plus récent et `pip install bpy`.
+
+## Monter une place
+
+`monter.py` assemble les modules : une halle de la longueur voulue, un sol pavé, un rang de maisons collées.
+
+```python
+import monter as M
+M.halle((12, 16), lacet=90, travees=3)                 # travées de 3,63 m, deux croupes, tous les poteaux, faîte qui s'affaisse
+M.sol(0, 32, -24, 56, caniveau=True)                   # dalles de 4 m, la première colonne porte le caniveau
+M.bordure(-24, 48)                                     # bordure de grès et trottoir
+M.rang(['maison-cafe', 'maison-mercerie', 'maison-tabac'], 0, 30)
+M.alleger([camera.location])                           # avant un grand rendu : moins de triangles au loin
+```
+
+La place entière fait 16 millions de triangles (22 avec les originaux) et peut dépasser 14 Go de mémoire en 1600 × 1200 ; `alleger` en retire plus de la moitié sans différence visible.
+
+![Sous la halle](apercus/arpagnon-sous-la-halle.jpg)
 
 ## La finition « loupe »
 
-Cent deux pièces (taverne, table, décor, rue, scène, monuments, bâtiments, véhicules, Arpagnon) sont faites pour être filmées de tout près : formes sculptées, texture de couleur de 4096 points, relief de 2048, et par-dessus une texture de matière qui se répète (grain du bois, fibres, porosité de la pierre). `charger.poser` branche cette dernière tout seul, depuis `details/`. Un simple import du `.glb` marche aussi, sans ce dernier niveau de détail.
+Cent dix-huit pièces (taverne, table, décor, rue, scène, monuments, bâtiments, véhicules, Arpagnon) sont faites pour être filmées de tout près : formes sculptées, texture de couleur de 4096 points, relief de 2048, et par-dessus une texture de matière qui se répète (grain du bois, fibres, porosité de la pierre). `charger.poser` branche cette dernière tout seul, depuis `details/`. Un simple import du `.glb` marche aussi, sans ce dernier niveau de détail.
 
 - Dans `catalogue.json`, ces pièces portent `"finition": "loupe"`.
 - Les textures sont en WebP pour que le dépôt reste raisonnable. Les originaux en 4096 PNG (trois fois plus lourds) sont dans les fichiers du projet, `bibliotheque-3d/originaux/`.
 - Elles pèsent 200 000 à 600 000 triangles. Pour une foule d'objets au loin, préférer des copies (`poser` partage la géométrie) à des modèles différents.
-- Pour les regarder de près sans Blender, quatre pages privées reliées entre elles : [taverne et rue](https://claude.ai/artifact/W8d4FSHeAWgK2zm6CNNG4z), [marché](https://claude.ai/artifact/YC2ruDYVjLee1zLNk9YPFk), [village](https://claude.ai/artifact/CKjTW3YK969nxCJ3R1yH3y), [véhicules et monuments](https://claude.ai/artifact/22dWsq4yQuQXYX5C3cyCTA).
+- Pour les regarder de près sans Blender, cinq pages privées reliées entre elles : [place d'Arpagnon](https://claude.ai/artifact/ENwB4rcohEisWxeEgTKPAK), [taverne et rue](https://claude.ai/artifact/W8d4FSHeAWgK2zm6CNNG4z), [marché](https://claude.ai/artifact/YC2ruDYVjLee1zLNk9YPFk), [village](https://claude.ai/artifact/CKjTW3YK969nxCJ3R1yH3y), [véhicules et monuments](https://claude.ai/artifact/22dWsq4yQuQXYX5C3cyCTA).
 - Les porko-citoyens, les chopes et le porc de marche n'ont pas été touchés.
 
-![Les cent deux pièces](apercus/planche-loupe.jpg)
+![Les premières pièces](apercus/planche-loupe.jpg)
 
 ## Conventions
 
@@ -64,8 +81,9 @@ bash file.sh 3 /tmp/final liste.txt            # une série, trois à la fois
 | `page_faire.py`, `lots_page.py`, `alleger.mjs`, `simplifier.mjs`, `ranger.mjs`, `meshopt.mjs` | copies légères du dépôt et les quatre pages « La loupe Porkonia » (`meshopt.mjs` : copies deux fois et demie plus légères, pour le navigateur seulement, Blender ne les lit pas) |
 | `pilote.py`, `refaits.py` | le lot taverne ; les objets du moteur remodelés (`serie.py` les reprend à la loupe) |
 | `arpagnon.py`, `arpagnon2.py` | les pièces d'Arpagnon : halle, sol, étals, légumes ; grec, maisons, canal, rue, fourgonnettes |
-| `place_arpagnon.py` | la place d'Arpagnon montée, six plans |
-| `arpagnon3.py`, `vue_arpagnon.py` | second dessin de la place, calé sur une photo de halle ; matières calculées, pas encore des `.glb`, à valider |
+| `arpagnon4.py` | la place validée par Kenny le 26 décembre 2026 : halle, sol et neuf maisons en modules |
+| `place_arpagnon.py`, `lavoir_arpagnon.py` | la place montée avec la bibliothèque ; le passage du lavoir |
+| `arpagnon3.py`, `vue_arpagnon.py`, `apercu4.py` | le dessin d'origine de cette place et ses aperçus rapides, en matières calculées |
 | `decoller.py`, `superposees.py` | écarter et mesurer les faces dans le même plan |
 | `voir.py` | photo rapide de quelques modèles posés où l'on veut |
 | `pont.c`, `maille.py`, `blend.py` | sortent un modèle du moteur maison : maillage, textures, squelette |

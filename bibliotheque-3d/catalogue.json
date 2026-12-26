@@ -553,14 +553,30 @@
 "nom": "halle-croupe",
 "categorie": "halle",
 "fichier": "halle/halle-croupe.glb",
-"quoi": "le bout du toit de la halle, en croupe ; côté x négatif, à tourner de 180° pour l'autre bout",
-"triangles": 573739,
+"quoi": "le bout du toit de la halle, en croupe, côté x négatif ; à tourner de 180° pour l'autre bout",
+"triangles": 453494,
 "dimensions": [
-5.945,
-11.614,
-5.967
+4.732,
+14.19,
+7.095
 ],
-"octets": 24771728,
+"octets": 23314552,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "halle-ferme",
+"categorie": "halle",
+"fichier": "halle/halle-ferme.glb",
+"quoi": "la ferme de la halle, à poser au droit des poteaux : entraits, poinçon, arbalétriers",
+"triangles": 10730,
+"dimensions": [
+0.329,
+12.661,
+6.088
+],
+"octets": 1834128,
 "actions": [],
 "source": "atelier",
 "finition": "loupe"
@@ -569,14 +585,46 @@
 "nom": "halle-poteau",
 "categorie": "halle",
 "fichier": "halle/halle-poteau.glb",
-"quoi": "poteau de la halle : chêne équarri à la hache, liens, dé de pierre",
-"triangles": 235806,
+"quoi": "poteau du milieu de la halle : chêne à peine équarri sur sa pile de calcaire, quatre jambes de force",
+"triangles": 6144,
 "dimensions": [
-2.31,
-1.532,
-3.374
+2.506,
+2.497,
+3.301
 ],
-"octets": 9236800,
+"octets": 2382908,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "halle-poteau-angle",
+"categorie": "halle",
+"fichier": "halle/halle-poteau-angle.glb",
+"quoi": "poteau d'angle de la halle, deux jambes de force (vers +x et +y)",
+"triangles": 4612,
+"dimensions": [
+1.597,
+1.634,
+3.301
+],
+"octets": 2150008,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "halle-poteau-rive",
+"categorie": "halle",
+"fichier": "halle/halle-poteau-rive.glb",
+"quoi": "poteau de rive de la halle, trois jambes de force (rien vers -y)",
+"triangles": 5398,
+"dimensions": [
+2.506,
+1.632,
+3.301
+],
+"octets": 2345436,
 "actions": [],
 "source": "atelier",
 "finition": "loupe"
@@ -585,14 +633,14 @@
 "nom": "halle-travee",
 "categorie": "halle",
 "fichier": "halle/halle-travee.glb",
-"quoi": "une travée du toit de la halle : ferme, pannes, chevrons, petites tuiles (4,60 m)",
-"triangles": 464820,
+"quoi": "une travée du toit de la halle (pas de 3,63 m) : vieilles tuiles, voliges, chevrons, sablières ; se répète à volonté",
+"triangles": 298620,
 "dimensions": [
-4.835,
-11.571,
-5.872
+3.802,
+14.16,
+7.102
 ],
-"octets": 20661160,
+"octets": 16518240,
 "actions": [],
 "source": "atelier",
 "finition": "loupe"
@@ -646,6 +694,22 @@
 "finition": "loupe"
 },
 {
+"nom": "maison-cafe",
+"categorie": "maisons",
+"fichier": "maisons/maison-cafe.glb",
+"quoi": "maison mitoyenne de 9 m : le Café de la Halle, store rouge rayé",
+"triangles": 436278,
+"dimensions": [
+9.028,
+9.072,
+12.073
+],
+"octets": 19693548,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
 "nom": "maison-colombage",
 "categorie": "maisons",
 "fichier": "maisons/maison-colombage.glb",
@@ -657,6 +721,38 @@
 10.615
 ],
 "octets": 17074004,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "maison-cremerie",
+"categorie": "maisons",
+"fichier": "maisons/maison-cremerie.glb",
+"quoi": "maison mitoyenne de 10,80 m : crèmerie au store jaune, porte et fenêtre",
+"triangles": 531081,
+"dimensions": [
+10.828,
+10.269,
+13.113
+],
+"octets": 24657036,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "maison-des-commerces",
+"categorie": "maisons",
+"fichier": "maisons/maison-des-commerces.glb",
+"quoi": "grande maison mitoyenne de 9,80 m : boulangerie et charcuterie au rez-de-chaussée, volets gris-bleu",
+"triangles": 488823,
+"dimensions": [
+9.828,
+10.268,
+13.328
+],
+"octets": 23064304,
 "actions": [],
 "source": "atelier",
 "finition": "loupe"
@@ -694,6 +790,38 @@
 "finition": "loupe"
 },
 {
+"nom": "maison-longue",
+"categorie": "maisons",
+"fichier": "maisons/maison-longue.glb",
+"quoi": "longue maison basse de 12 m, volets gris-bleu",
+"triangles": 431979,
+"dimensions": [
+12.027,
+8.246,
+11.537
+],
+"octets": 20956292,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "maison-mercerie",
+"categorie": "maisons",
+"fichier": "maisons/maison-mercerie.glb",
+"quoi": "maison mitoyenne de 9 m : mercerie, store vert rayé",
+"triangles": 574433,
+"dimensions": [
+9.028,
+9.071,
+12.073
+],
+"octets": 26688636,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
 "nom": "maison-rose",
 "categorie": "maisons",
 "fichier": "maisons/maison-rose.glb",
@@ -705,6 +833,70 @@
 10.937
 ],
 "octets": 26828248,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "maison-tabac",
+"categorie": "maisons",
+"fichier": "maisons/maison-tabac.glb",
+"quoi": "maison mitoyenne de 9 m : tabac, store rouge rayé",
+"triangles": 385043,
+"dimensions": [
+9.028,
+9.071,
+12.073
+],
+"octets": 18499000,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "maison-volets-bleus",
+"categorie": "maisons",
+"fichier": "maisons/maison-volets-bleus.glb",
+"quoi": "maison mitoyenne de 9 m, enduit clair, volets gris-bleu, une lucarne",
+"triangles": 394843,
+"dimensions": [
+9.028,
+9.452,
+13.22
+],
+"octets": 19619416,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "maison-volets-bruns",
+"categorie": "maisons",
+"fichier": "maisons/maison-volets-bruns.glb",
+"quoi": "maison mitoyenne de 8,40 m, enduit terre, volets bruns",
+"triangles": 354508,
+"dimensions": [
+8.428,
+9.45,
+12.685
+],
+"octets": 17645548,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "maison-volets-sauge",
+"categorie": "maisons",
+"fichier": "maisons/maison-volets-sauge.glb",
+"quoi": "maison mitoyenne de 9 m, enduit crème, volets vert sauge, deux lucarnes",
+"triangles": 375016,
+"dimensions": [
+9.028,
+8.247,
+12.287
+],
+"octets": 18728892,
 "actions": [],
 "source": "atelier",
 "finition": "loupe"
@@ -4153,6 +4345,22 @@
 "finition": "loupe"
 },
 {
+"nom": "bordure-usee",
+"categorie": "sol",
+"fichier": "sol/bordure-usee.glb",
+"quoi": "bordure de trottoir en grès usé, 4 m selon y ; le trottoir est du côté x négatif, 8,5 cm plus haut",
+"triangles": 3928,
+"dimensions": [
+0.199,
+3.978,
+0.208
+],
+"octets": 2485180,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
 "nom": "grille-egout",
 "categorie": "sol",
 "fichier": "sol/grille-egout.glb",
@@ -4180,6 +4388,54 @@
 0.09
 ],
 "octets": 5678652,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "paves-caniveau",
+"categorie": "sol",
+"fichier": "sol/paves-caniveau.glb",
+"quoi": "dalle de vieux pavés de 4 m, creusée en caniveau le long de son bord x négatif, au pied de la bordure",
+"triangles": 159674,
+"dimensions": [
+4.254,
+4.059,
+0.206
+],
+"octets": 8542288,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "paves-uses",
+"categorie": "sol",
+"fichier": "sol/paves-uses.glb",
+"quoi": "dalle de vieux pavés de 4 m x 4 m, rangs ondulés selon x ; se raccorde à elle-même et aux deux autres",
+"triangles": 159782,
+"dimensions": [
+4.241,
+4.054,
+0.167
+],
+"octets": 8546096,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "paves-uses-2",
+"categorie": "sol",
+"fichier": "sol/paves-uses-2.glb",
+"quoi": "la même dalle de 4 m, autres pierres : à alterner pour varier",
+"triangles": 159664,
+"dimensions": [
+4.249,
+4.057,
+0.174
+],
+"octets": 8507360,
 "actions": [],
 "source": "atelier",
 "finition": "loupe"
