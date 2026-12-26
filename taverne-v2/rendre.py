@@ -12,7 +12,7 @@ def cadrer(plan):
     p, v, l, d = PLANS[plan]; c = bpy.data.cameras.new('c'); c.lens = l; o = bpy.data.objects.new('c', c); s.collection.objects.link(o); o.location = p; o.rotation_euler = (Vector(v) - Vector(p)).to_track_quat('-Z', 'Y').to_euler(); s.camera = o
     if d: c.dof.use_dof = True; c.dof.focus_distance = (Vector(v) - Vector(p)).length; c.dof.aperture_fstop = d
 s.render.engine = 'CYCLES'; s.cycles.samples = int(spp); s.cycles.use_denoising = True; s.cycles.use_adaptive_sampling = True; s.cycles.adaptive_threshold = .03; s.cycles.max_bounces = 7; s.cycles.transmission_bounces = 7; s.cycles.transparent_max_bounces = 10; s.cycles.sample_clamp_indirect = 4; s.cycles.volume_step_rate = 1; s.cycles.use_light_tree = True
-s.render.use_simplify = True; s.cycles.texture_limit_render = '2048'; s.render.resolution_x = int(larg); s.render.resolution_y = int(larg) * 3 // 4; s.render.threads_mode = 'FIXED'; s.render.threads = int(fils)
+s.render.use_simplify = True; s.cycles.texture_limit_render = os.environ.get('TEX', '2048'); s.render.resolution_x = int(larg); s.render.resolution_y = int(larg) * 3 // 4; s.render.threads_mode = 'FIXED'; s.render.threads = int(fils)
 s.view_settings.view_transform = 'AgX'; s.view_settings.look = 'AgX - Medium High Contrast'; s.view_settings.exposure = float(os.environ.get('EXPO', '.5'))
 plans = plan.split(','); s.render.use_persistent_data = False      # garder la scène en mémoire d'un plan à l'autre dépasse 15 Go
 for x in plans: cadrer(x); s.render.filepath = os.path.abspath(out if len(plans) == 1 else out.replace('.', f'-{x}.')); bpy.ops.render.render(write_still=True)

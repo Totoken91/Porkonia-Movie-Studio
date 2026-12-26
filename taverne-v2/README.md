@@ -57,11 +57,26 @@ de la fenêtre, tables, porte, lustre. Comptoir, cheminée et poteau sont aux m�
 Plans : entree, comptoir, feu, alcove, estrade, porte, discours. Garder `texture_limit_render` à 2048 et ne rien
 lancer d'autre de lourd pendant un rendu : sur 15 Go de mémoire, un rendu et une cuisson ensemble sont tués.
 
-## Le bistrot (essai de style, pas encore validé)
+## La taverne moderne (version en cours)
+
+Kenny garde la vieille taverne et veut y voir des éléments modernes, surtout la tuyauterie à bière. `taverne_moderne.py` monte
+`taverne_entiere.py` sans la changer, puis ajoute : cuve inox et conduite jusqu'à la tireuse, chaudière de cuivre et sa pompe,
+réseau de laiton avec un robinet par table, conduite rouillée à vanne bleue, libre-service de six robinets, armoire électrique,
+fûts, casiers, néons. Ces pièces viennent de la bibliothèque (`cuves/`, `tuyaux/`, `usine/`, `futs/`, branche
+`claude/project-thread-s3z7ej`). `appareils.py` modèle la télé, l'afficheur et l'écran, encore sans finition loupe ; leurs
+motifs sortent de `bistrot/dessins.py`.
+
+    (cd bistrot && python dessins.py)
+    EXPO=.7 python rendre.py taverne_moderne.py salle.png salle 1200 28 4
+
+Plans : salle, zinc, chaudiere, cuve, service, fond. Un seul plan par lancement en 2048 (`TEX=1024` pour les essais) : la mémoire
+n'est pas rendue entre deux plans et le rendu est tué au troisième. Aperçus : `apercus/moderne-*.jpg`.
+
+## Le bistrot (essai de style, écarté)
 
 Kenny a trouvé la vieille taverne trop médiévale. `bistrot/bistrot.py` monte une autre salle : bistrot de campagne français des années 2000 et machines absurdes. `bistrot/dessins.py` fabrique d'abord les motifs (papier peint, vichy, écrans) dans `bistrot/img/`. Aperçus : `bistrot/apercus/`.
 
     cd taverne-v2/bistrot && python dessins.py
     BIB=<bibliotheque-3d> EXPO=0 python ../rendre.py bistrot.py sortie.png salle,robot,cuve,comptoir,babyfoot 1200 32 4
 
-Matières et formes rapides, sans cuisson : les pièces à la finition loupe se feront une fois le style validé.
+Matières et formes rapides, sans cuisson.
