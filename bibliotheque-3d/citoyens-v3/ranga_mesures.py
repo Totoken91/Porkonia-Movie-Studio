@@ -1,0 +1,13 @@
+"""Les Ranga Boyz : un seul moule pour les sept, comme dans l'original (moteur-3d, RBZ). Seules changent les couleurs, les yeux et la coupe.
+Mètres, côté gauche. S, C, P : épaule, coude, poignet ; J : hanche, genou, cheville ; vol : les volumes du tronc (centre, rayons) ; z : ourlet de la veste, bas du V, tête."""
+MOULE = dict(S=(.174, .01, 1.045), C=(.262, .035, .855), P=(.298, -.05, .675), rs=.058, bras=(.056, .048, .043), J=((.066, .01, .66), (.080, -.02, .385), (.086, .015, .105)), jr=(.078, .057, .047, .051), hanche=((0, .012, .690), (.124, .108, .080)),
+    vol=[((0, .0, .980), (.162, .112, .115)), ((0, .004, .835), (.106, .090, .15)), ((0, .008, .725), (.120, .104, .085))], z=(.640, .835, 1.200), main=.92, sab=(.215, .054, .064), pied=.108,
+    crane=(.168, .160, .168), jj=(.054, .044, .076), g=(.047, .035, .078), oeil=(.073, .146, .060), oreilles=((.84, -.12, .50), (-.84, -.12, .50), .175), oz=.205, ouvre=(.90, .90), bouche=((-.036, .020), (-.018, .008), (.0, .0095), (.018, .008), (.036, .020)))
+BOYZ = {n: dict(MOULE, **b) for n, b in dict(
+    kevin=dict(peau='#9A6445', joue='#B4513A', groin='#A65F50', levre='#A8453C', fard='#7A4322', costume='#E8A90C', revers='#A8700A', cheveux=('#120D10', '#3E2C2C'), sourcil='#1A1213', epais=1.45, iris=('#4A2208', '#D98A2B'), coupe='raie'),
+    rose=dict(peau='#F3A0A0', joue='#EE5F72', groin='#E57C82', levre='#D93A5A', fard='#C24E8C', costume='#E0189A', revers='#A50A6E', cheveux=('#D9BE7A', '#FFF6DC'), sourcil='#A8803C', iris=('#4A1466', '#C07BE8'), coupe='houppe'),
+    bleu=dict(peau='#3F3438', joue='#8A3F48', groin='#5F494E', levre='#8E3344', fard='#27517E', costume='#7FB4E8', revers='#4C82BC', cheveux=('#B5560F', '#FFC44A'), sourcil='#C06A14', iris=('#7A3A06', '#FFC23D'), coupe='boucles'),
+    canard=dict(peau='#F5C6BE', joue='#F0868E', groin='#E8999A', levre='#DB4F62', fard='#2E9C8C', costume='#0FA37A', revers='#077055', cheveux=('#0A7F88', '#A5F7E8'), sourcil='#0B6A70', iris=('#07564C', '#5FE3C0'), coupe='crete'),
+    violet=dict(peau='#F4AEAE', joue='#EC6C7E', groin='#E48388', levre='#D8405E', fard='#8455C4', costume='#7A35D8', revers='#4E1B9C', cheveux=('#43127A', '#B27BEA'), sourcil='#3A1066', iris=('#2E1A78', '#8F8BF2'), coupe='frange'),
+    rouge=dict(peau='#F7DACE', joue='#F0948C', groin='#EBA8A0', levre='#D6404C', fard='#C23A40', costume='#DB1420', revers='#94060F', cheveux=('#0B2F9C', '#7FC8FF'), sourcil='#14307C', iris=('#0E3F86', '#7CC6FF'), coupe='piques'),
+    nacre=dict(peau='#E5A29C', joue='#D8606A', groin='#D07C7E', levre='#B52F44', fard='#A03850', costume='#EDE6F2', revers='#B9AFCB', cheveux=('#5E0818', '#D0485A'), sourcil='#5A0A18', iris=('#5A1020', '#E0707A'), coupe='chignon')).items()}
