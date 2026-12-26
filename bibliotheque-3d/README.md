@@ -51,12 +51,13 @@ Cent cinquante-cinq pièces (taverne, table, décor, rue, scène, monuments, bâ
 
 ## Conventions
 
-- Fichiers `.glb`, en mètres, façade vers -y dans Blender, posés au sol. Ce qui s'accroche au mur a son dos à y = 0 ; ce qui pend a son point d'accroche en haut.
+- Fichiers `.glb` (`.blend` pour les citoyens, dont les poils ne passent pas en `.glb`), en mètres, façade vers -y dans Blender, posés au sol. Ce qui s'accroche au mur a son dos à y = 0 ; ce qui pend a son point d'accroche en haut.
 - **Le moteur maison (`moteur-3d/`) ne lit pas ces fichiers** : une scène faite avec la bibliothèque se filme dans Blender. Le moteur maison continue de marcher de son côté.
 - Citoyens : 1,30 m environ, 25 images/s. Actions : `attente`, `marche`, `salut`, `garde_a_vous`, `trinque`, `danse` ; les Ranga Boyz ont aussi `ranga_style`.
 - **Deux échelles.** La taverne est à la taille des citoyens (1,30 m). Arpagnon est à la taille réelle des humains (portes de 2 m), pour les accueillir plus tard ; les cochons s'y posent à `ech=1.3`.
 - La halle se monte par morceaux : une `halle-croupe` à chaque bout, des `halle-travee` tous les 4,60 m entre les deux, autant qu'on veut. Les pavés, le canal et les garde-corps se répètent aussi.
 - Visage : `regard_gauche/droite/haut/bas`, `mi_clos`, `fermes`, `contents`, `parle`, `ouverte`, `rond`.
+- Les 47 citoyens refaits (look Cinéma, et Vrai cochon pour cinq moches) sont faits par `citoyens-v2/`. `charger.py` fait pousser leurs cheveux et leur duvet au chargement ; pour une foule vue de loin, mettre `B.POILS = .3` avant de les poser. Les anciens `.glb` restent dans le dossier : `citoyens-v2/fabriquer.py` y prend le squelette et les mouvements.
 - La chope est le modèle standard, sans changement. Près d'un citoyen, l'agrandir de 1,5 à 2,4.
 - Le porc de marche est celui de la Grande Parade, figé : ne pas toucher à sa forme ni à ses couleurs. Le corps élancé de Martin Plaisir est à lui seul.
 - La Répèt' reste dans `assets-3d/la-repet/` ; le catalogue y renvoie et `charger.py` la trouve. Ses sons ont leurs crédits dans `assets-3d/la-repet/sons/CREDITS.txt`.

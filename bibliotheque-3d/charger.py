@@ -7,9 +7,10 @@
 
 Mètres, z en haut, façade vers -y, 25 images par seconde. Un objet déjà posé n'est lu qu'une fois : ses copies partagent maillages et textures.
 Seul, il sort une scène d'essai : blender -b -P charger.py -- image.png nom [action] [image]"""
-import bpy, json, os, math, random
+import bpy, json, os, math, random, sys
 from mathutils import Vector
-ICI = os.path.dirname(os.path.abspath(__file__)); _lus = {}
+ICI = os.path.dirname(os.path.abspath(__file__)); _lus = {}; sys.path.append(ICI); import poils
+POILS = 1.      # densité des cheveux et du duvet des citoyens ; .3 suffit de loin, dans une foule
 CATALOGUE = os.path.join(ICI, 'catalogue.json')
 def catalogue():
     if not _lus.get('*'): _lus['*'] = {f['nom']: f for f in json.load(open(CATALOGUE, encoding='utf-8'))}
@@ -46,11 +47,17 @@ def detailler(objs):
             if m.get('peau'): b.inputs['Subsurface Weight'].default_value = .35 * m['peau']; b.inputs['Subsurface Radius'].default_value = (1, .35, .25); b.inputs['Subsurface Scale'].default_value = .012
 def _lire(nom):
     if nom in _lus: return _lus[nom]
-    f = catalogue()[nom]; bpy.context.scene.render.fps = 25; avant, actes = set(bpy.data.objects), set(bpy.data.actions); bpy.ops.import_scene.gltf(filepath=os.path.join(ICI, f['fichier'])); ob = [o for o in bpy.data.objects if o not in avant]
+    f = catalogue()[nom]; bpy.context.scene.render.fps = 25; avant, actes = set(bpy.data.objects), set(bpy.data.actions); p = os.path.join(ICI, f['fichier']); v2 = p.endswith('.blend')
+    if v2:      # les citoyens refaits : leurs poils et leurs cheveux poussent au chargement
+        with bpy.data.libraries.load(p) as (a, b): b.objects = list(a.objects); b.actions = list(a.actions)
+        for o in b.objects: bpy.context.scene.collection.objects.link(o)
+        bpy.context.scene.cycles_curves.shape = 'RIBBONS'; poils.habiller(list(b.objects), bpy.context.scene.collection, POILS)
+    else: bpy.ops.import_scene.gltf(filepath=p)
+    ob = [o for o in bpy.data.objects if o not in avant]
     for o in [o for o in ob if o.name.startswith('Icosphere')]: ob.remove(o); bpy.data.objects.remove(o, do_unlink=True)      # la forme que l'importateur ajoute aux os
     detailler(ob); A = {a.name.split('.')[0]: a for a in bpy.data.actions if a not in actes}
     for a in A.values(): a.use_fake_user = True
-    if f['categorie'] == 'personnages' and f.get('source') != 'la-repet' and f.get('finition') != 'loupe': _peau({s.material for o in ob if o.type == 'MESH' for s in o.material_slots})
+    if f['categorie'] == 'personnages' and f.get('source') != 'la-repet' and f.get('finition') != 'loupe' and not v2: _peau({s.material for o in ob if o.type == 'MESH' for s in o.material_slots})
     c = bpy.data.collections.get('modèles') or bpy.data.collections.new('modèles')      # hors de la scène : seules les copies se voient
     for o in ob: [q.objects.unlink(o) for q in list(o.users_collection)]; c.objects.link(o)
     _lus[nom] = ob, A; return _lus[nom]
@@ -59,7 +66,9 @@ def poser(nom, ou=(0, 0, 0), lacet=0, ech=1, action=None, depart=0, vitesse=1.0,
     ob, A = _lire(nom); col = collection or bpy.context.scene.collection; r = bpy.data.objects.new(nom, None); col.objects.link(r); r.empty_display_size = .1; r['asset'] = nom; r.location = (*ou, 0)[:3]; r.rotation_euler = [math.radians(a) for a in (rot or (0, 0, lacet))]; r.scale = (ech,) * 3; cp = {}
     for o in ob: q = o.copy(); q.animation_data_clear(); col.objects.link(q); cp[o] = q
     for o, q in cp.items():
-        if o.parent in cp: q.parent = cp[o.parent]
+        if o.parent in cp:
+            i = o.matrix_parent_inverse.copy(); q.parent = cp[o.parent]
+            if o.parent_type == 'BONE': q.parent_type = 'BONE'; q.parent_bone = o.parent_bone; q.matrix_parent_inverse = i      # les cheveux tiennent à l'os de la tête
         else: q.parent = r
         for m in q.modifiers:
             if m.type == 'ARMATURE' and m.object in cp: m.object = cp[m.object]

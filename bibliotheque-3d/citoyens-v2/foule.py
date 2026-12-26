@@ -1,0 +1,11 @@
+"""Plusieurs citoyens côte à côte : python foule.py sortie.png nom,nom,... [largeur par citoyen] [échantillons] [densité] [corps|tete]"""
+import sys; from voir import *
+a = sys.argv[1:] + [''] * 6; bpy.ops.wm.read_factory_settings(use_empty=True); s = bpy.context.scene; s.render.fps = 25; N = a[1].split(','); d = .98 if a[5] != 'tete' else .80
+for i, n in enumerate(N):
+    O, A = charger(n, float(a[4] or .4)); arm = next(o for o in O if o.type == 'ARMATURE'); k = arm.data.bones['tete'].head_local.z / .903; arm.location = ((i - (len(N) - 1) / 2) * d, 0, 0 if a[5] != 'tete' else 1.05 * (1 - k)); arm.animation_data_create(); arm.animation_data.action = A['attente']; arm.animation_data.action_slot = A['attente'].slots[0]
+s.frame_set(12); studio(); [setattr(o.data, 'energy', o.data.energy * 1.0) for o in s.objects if o.type == 'LIGHT']
+for o in [o for o in s.objects if o.type == 'LIGHT']: bpy.data.objects.remove(o)
+W = len(N) * d
+for p, r, e, c, t in (((-W * .35 - 1, -3., 3.), None, 95, (1, .93, .84), 1.2), ((W * .5 + 1.5, -2., 1.6), None, 30, (.84, .92, 1), 1.8), ((0, 2.2, 2.8), None, 110, (1, .9, .78), 1.)): l = bpy.data.lights.new('l', 'AREA'); l.shape = 'RECTANGLE'; l.size = W * .8 + .8; l.size_y = t; l.energy = e * (1 + len(N) * .45); l.color = c; o = bpy.data.objects.new('l', l); s.collection.objects.link(o); o.location = p; o.rotation_euler = (Vector((0, 0, .9)) - Vector(p)).to_track_quat('-Z', 'Y').to_euler()
+c = bpy.data.objects.new('cam', bpy.data.cameras.new('cam')); s.collection.objects.link(c); s.camera = c; c.data.type = 'ORTHO'; c.data.ortho_scale = W; z, r = (.86, 1.80 / d) if a[5] != 'tete' else (1.27, 1.); c.location = (-1.6, -8, z + 1.0); c.rotation_euler = (Vector((0, 0, z)) - c.location).to_track_quat('-Z', 'Y').to_euler(); w = int(a[2] or 230)
+s.render.engine = 'CYCLES'; s.cycles.samples = int(a[3] or 12); s.cycles.use_denoising = True; s.cycles.max_bounces = 5; s.cycles.transparent_max_bounces = 10; s.render.resolution_x = w * len(N); s.render.resolution_y = int(w * r); s.view_settings.view_transform = 'AgX'; s.view_settings.look = 'AgX - Medium High Contrast'; s.view_settings.exposure = .4; s.cycles_curves.shape = 'RIBBONS'; s.render.filepath = os.path.abspath(a[0]); bpy.ops.render.render(write_still=True)
