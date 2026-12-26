@@ -3,7 +3,7 @@ import sys, os, math
 LOT, D, OUT, VUES, W, N = (sys.argv[1:] + ['960', '48'][len(sys.argv) - 5:])[:6]; ICI = os.path.dirname(os.path.abspath(__file__)); O = ICI + '/../outils/taverne.py'; src = open(O, encoding='utf-8').read(); i, j = src.index('# --- les tables'), src.index('# --- la lumière')
 t = src[i:j].split('# --- le monde')[0].replace('table(1.55, -.35, 6', 'table(2.75, 1.9, 14'); t = '\n'.join(l for l in t.split('\n') if not l.startswith('table(-1.75')); src = src[:i] + t + '\n' + src[j:].rsplit('s.frame_set', 1)[0]
 sys.argv = [O, 'x', 'large', W, N, '18']; g = {'__file__': O, '__name__': 'taverne'}; exec(compile(src, O, 'exec'), g)
-import bpy; from mathutils import Vector; sys.path.insert(0, ICI); import bouge, importlib; JEU = importlib.import_module('joue' + LOT)
+import bpy; from mathutils import Vector; sys.path.insert(0, ICI); import bouge, importlib; JEU = importlib.import_module('joue' + {'6': '5', '9': '5'}.get(LOT, LOT))      # 6 : six neutres de plus ; 9 : tous les neutres
 s, cam = g['s'], g['o']
 PLACES, C = {      # par lot : (place, direction, instant) de chacun ; caméras (position, visée, focale)
  '2': (dict(cuisinier_objets=((-.98, -.22, 0), 8, .95), pepe_objets=((.03, -.50, 0), -24, .5), punk=((1.08, -.15, 0), -14, .7)),
@@ -13,8 +13,12 @@ PLACES, C = {      # par lot : (place, direction, instant) de chacun ; caméras 
  '4': (dict(salopette=((-1.02, -.20, 0), 10, .7), sportif=((.16, .0, 0), -4, .7), chapka=((1.08, -.35, 0), -14, .7)),
        dict(ensemble=((.05, -4.45, 1.35), (.05, 0, 1.02), 38), salopette=((-.98, -3.05, 1.20), (-1.0, -.25, .84), 47), sportif=((.10, -3.35, 1.30), (.14, 0, 1.02), 42), chapka=((.95, -2.95, 1.05), (1.06, -.4, .70), 52))),
  '5': (dict(voisin=((-1.70, .10, 0), 14, .7), voisine=((-.12, .45, 0), -3, .7), passant=((.98, .40, 0), -10, .7), chevelue=((-1.10, -.40, 0), 8, .7), cuisinier=((.42, -.45, 0), -4, .95), sportif=((1.62, -.10, 0), -16, .7)),
-       dict(ensemble=((.0, -4.75, 1.40), (.0, 0, .92), 34), neutres=((-.0, -3.55, 1.10), (-.0, 0, .70), 42)))}[LOT]
-SEULS = dict(neutres=('voisin', 'voisine', 'passant'))      # vues à plusieurs, sans les autres
+       dict(ensemble=((.0, -4.75, 1.40), (.0, 0, .92), 34), neutres=((-.0, -3.55, 1.10), (-.0, 0, .70), 42))),
+ '6': (dict(retraite=((-1.72, -.15, 0), 12, .7), mamie=((-1.10, -.42, 0), 8, .7), employe=((-.42, .0, 0), 3, .7), cliente=((.27, -.25, 0), -4, .7), etudiante=((.96, -.10, 0), -9, .7), lyceen=((1.62, -.22, 0), -14, .7)),
+       dict(ensemble=((.0, -4.55, 1.15), (.0, 0, .76), 36), anciens=((-1.15, -2.75, 1.02), (-1.40, -.25, .68), 50), milieu=((-.05, -3.0, 1.05), (-.08, -.1, .72), 50), jeunes=((1.05, -3.0, 1.05), (1.28, -.15, .72), 50))),
+ '9': (dict(voisin=((-1.62, .30, 0), 12, .7), employe=((-.80, .42, 0), 6, .9), voisine=((.0, .38, 0), -2, .7), passant=((.82, .40, 0), -8, .7), lyceen=((1.62, .28, 0), -14, .7), retraite=((-1.22, -.55, 0), 10, .7), mamie=((-.42, -.72, 0), 4, .7), cliente=((.40, -.66, 0), -5, .7), etudiante=((1.22, -.52, 0), -12, .7)),
+       dict(ensemble=((.0, -4.75, 1.62), (.0, 0, .76), 36)))}[LOT]
+SEULS = dict(neutres=('voisin', 'voisine', 'passant'), anciens=('retraite', 'mamie'), milieu=('employe', 'cliente'), jeunes=('etudiante', 'lyceen'))      # vues à plusieurs, sans les autres
 ACT = {}
 for n, (ou, lac, t0) in PLACES.items(): A = bouge.charger(f'{D}/{n}.blend'); A.poser(A.jouer([getattr(JEU, n)(t0 - .8 + k * .08, ou=ou, lacet=lac) for k in range(11)], .08)[-1]); ACT[n] = A
 g['lampe']((-1.2, -2.6, 2.3), 70, (1, .86, .72), typ='AREA', vers=(0, 0, 1.0), taille=1.4); g['lampe']((.2, 2.6, 2.4), 60, (1, .75, .5), typ='AREA', vers=(0, .5, 1.4), taille=.7)

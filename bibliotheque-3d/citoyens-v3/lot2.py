@@ -25,7 +25,7 @@ def basket(nom, p, avant, tige, blanc, lacet, L=.25, W=.066, h=1.):
     haut = lambda q: smax(smin(ell(q, (0, .035, L * .55), (W * 1.02, .062, L * .46)), boudin(q, [(0, .04, .02), (0, .11, .015), (0, .17, .005)], [W * .92, W * .82, W * .80]), .035), .02 - q[:, 1], .006)
     piece(nom + 'tige', lambda P: haut(q_(P)), lo, hi, .0045, tige, None, 11000); piece(nom + 'semelle', lambda P: (lambda q: smax(pied(q, .006), np.abs(q[:, 1] - .019) - .019, .008))(q_(P)), lo, hi, .0045, blanc, None, 9000)
     piece(nom + 'bout', lambda P: (lambda q: smax(haut(q) - .005, L * .70 - q[:, 2], .006))(q_(P)), lo, hi, .0045, blanc, None, 6000)
-    for i in range(4): z = L * (.50 - .085 * i); y = .10 + .020 * i; piece(f'{nom}lac{i}', lambda P: (lambda q: smax(np.abs(haut(q)) - .006, np.maximum(np.abs(q[:, 1] * .55 + (q[:, 2] - z) * -.3 - y * .55) - .006, np.abs(q[:, 0]) - .036), .003))(q_(P)), lo, hi, .0035, lacet, None, 2500)
+    for i in range(4): z = L * (.50 - .085 * i); y = .10 + .020 * i; piece(f'{nom}lac{i}', lambda P: (lambda q: smax(np.abs(haut(q)) - .006, np.maximum(np.abs(q[:, 1] * .55 + (q[:, 2] - z) * -.3 - y * .55) - .006, np.maximum(np.abs(q[:, 0]) - .036, L * .08 - q[:, 2])), .003))(q_(P)), lo, hi, .0035, lacet, None, 2500)
 
 def cuisinier():
     """Un champignon : petit, planté sur deux pattes courtes, sous une toque plus grosse que lui."""

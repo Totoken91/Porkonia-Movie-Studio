@@ -40,6 +40,8 @@ Yeux : garder une petite asymétrie entre les deux paupières, avec toujours un 
 Quatrième lot : le costaud en salopette (une armoire), le sportif au bandeau (une allumette), la chapka (une matriochka).
 Neutres (`lot5.py`) : voisin, voisine, passant. Kenny ne veut pas que tout le monde ait l'air du personnage principal : silhouette ordinaire, couleurs éteintes, jeu calme. Un nouveau voisin est une ligne de plus dans `GENS`.
 
+Neuf neutres validés ou à valider : voisin, voisine, passant (validés le 26 décembre 2026), retraite, mamie, employe, cliente, etudiante, lyceen. Options d'une ligne de `GENS` : `coiffe` (raie, carre, casquette, couronne, chignon, queue, brosse, frange, boucles), `jupe` (True ou 'longue'), `gilet`, `veste`, `cravate`, `capuche`, `roule`, `basket`, `lunettes`, `moustache`, `cils`, `taille` (l'échelle du personnage). Le jeu est dans `joue5.py`. `groupe.py` 6 photographie les six derniers, 9 les neuf ensemble.
+
 ## Mains libres ou objet
 
 L'objet tenu ne fait pas partie du modèle de base. `cuisinier.blend` a les mains libres, `cuisinier_objets.blend` tient sa louche : c'est le nom du fichier de sortie, terminé par `_objets.blend`, qui choisit. Chaque version a sa pose (`cuisinier` et `cuisinier_objets` dans `joue2.py`). Concernés : garde, serveur, chanteuse, cuisinier, pepe, enfant. `film.py` et `groupe.py` 2 et 3 utilisent les versions avec objet.
@@ -64,3 +66,4 @@ Une main qui tient quelque chose se referme autour (`poing=True` pour un manche 
 ![Le troisième lot](apercus/lot3-ensemble.jpg)
 ![Le quatrième lot](apercus/lot4-ensemble.jpg)
 ![Les neutres](apercus/lot5-neutres.jpg)
+![Les neuf neutres](apercus/neutres-les-neuf.jpg)
