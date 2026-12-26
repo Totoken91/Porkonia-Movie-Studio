@@ -13,6 +13,7 @@ Tout est fabriqué par le code, sans image extérieure. Seul le contour de la pi
 | `steaky.py` | la sculpture, les matières et le squelette ; `regard()` règle les yeux |
 | `scene.py` | son décor (comptoir, balance, chope, cuisine) ou un studio gris |
 | `images.py` | les photos |
+| `lisser.py` | enlève le grain flou qui clignote dans une suite d'images |
 | `film.py` | la séquence animée : `pose(r, t)` donne la pose à l'instant t |
 
 ```
@@ -20,7 +21,8 @@ python3 peindre.py peintures 4096
 python3 steaky.py peintures steaky.blend
 python3 images.py steaky.blend peintures images 1600 96 portrait yeux viande langue
 python3 film.py steaky.blend peintures film 800 16 0 190
-bash montage.sh film steaky.mp4
+python3 lisser.py film film-lisse
+bash montage.sh film-lisse steaky.mp4
 ```
 
 ## L'animer
