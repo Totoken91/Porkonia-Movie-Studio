@@ -245,10 +245,18 @@ def _(e):
         def cintre(v): v = v.copy(); v[:, 1] += .020 * (1 - (v[:, 0] / .16) ** 2); v[:, 2] *= 1 + .25 * np.cos(v[:, 0] / .16 * 1.4) * (i == 2); return v
         bois('barrette', .315, .015, .060, (0, .157 + (z - .34) * .125, z), (-7, 0, 0), T, .006, .0045, .006, .002, 1, 0, 0, .002, eclats=.8, forme=cintre, teinte=.95)
     # la paille : des torons tournés en carré, plongeant vers la croix du milieu
-    N = 460; x, y = np.meshgrid(np.linspace(-.187, .187, N), np.linspace(-.178, .178, N)); ax, ay = np.abs(x) / .187, np.abs(y) / .178; k = np.maximum(ax, ay); no = 17; ph = k * no; cr = np.sqrt(np.clip(1 - (2 * (ph % 1) - 1) ** 2, 0, 1)); long_ = np.where(ax > ay, y, x); num = np.floor(ph); tors = np.sin((long_ * 260 + (ph % 1) * 5 + num * 2.1))
-    z = .366 - .028 * (1 - k ** 2.4) + .0052 * cr + .0011 * tors * cr + .0008 * fbm(p3(x, y, num), [60, 60, 3], 3, 2); z = z - .004 * np.exp(-(np.abs(ax - ay) / .02) ** 2); w_ = lisse(k, .955, 1.0); z = z - .034 * w_ ** 2
-    cc = lin('#cfa45e') * (.30 + .75 * cr)[..., None] * (1 + .22 * bruit(p3(num, long_ * 14, ax > ay), 1, 5) + .16 * tors + .18 * fbm(p3(x, y), 55, 6, 2))[..., None]; cc *= (1 - .45 * np.exp(-((x / .11) ** 2 + ((y + .02) / .10) ** 2)) * lisse(fbm(p3(x, y), 11, 8), -.4, .5))[..., None]
-    m = e['PIERRE'].copy(); m.name = 'paille'; v, q, at = ourlet(p3(x, y, z).reshape(-1, 3), quads(N, N), N, N, dict(coul=np.clip(cc, 0, 1).reshape(-1, 3), rug=np.full(x.size, .72)), np.array([0, 0, .318])); maillage('paille', v, q, m, at)
+    # chaque toron est un vrai cordon : un relief sculpté d'un seul tenant se dépliait en milliers de miettes
+    m = e['PIERRE'].copy(); m.name = 'paille'; no = 17; R = np.random.default_rng(6)
+    for i in range(no + 3):
+        bord = max(0, i - no + 1); k = min((i + .5) / no, 1 - .5 / no + .012); zz = .364 - .028 * (1 - k ** 2.4) - .0085 * bord
+        for c in range(4):
+            u = np.linspace(-1, 1, max(9, int(60 * k))); g = R.uniform(0, 9); px, py = (u * k * .187, np.full(len(u), (1 if c < 2 else -1) * k * .178)); px, py = (px, py) if c % 2 else (np.full(len(u), (1 if c < 2 else -1) * k * .187), u * k * .178)
+            C = p3(px, py, zz + .0007 * np.sin(u * 5 + g) - .0025 * np.abs(u) ** 12); lo = u * k * .18; ton = 1 + .22 * R.normal()
+            o = cordon('toron', C, .0061 * (1 + .05 * np.sin(u * 9 + g)), m, 14)
+            v = np.empty(len(o.data.vertices) * 3); o.data.vertices.foreach_get('co', v); v = v.reshape(-1, 3); l = v[:, 0] if c % 2 else v[:, 1]; t = v[:, 1] if c % 2 else v[:, 0]; t0 = (1 if c < 2 else -1) * k * (.178 if c % 2 else .187); w = np.arctan2(v[:, 2] - zz, t - t0); tors = np.sin(l * 330 + w * 2 + g)
+            points(o, lambda v, tors=tors: v + .00055 * tors[:, None] * np.stack([0 * w if c % 2 else np.cos(w), np.cos(w) if c % 2 else 0 * w, np.sin(w)], -1))
+            cc = lin('#cfa45e') * np.clip(ton, .6, 1.3) * (.78 + .22 * tors + .18 * fbm(v, 55, 6, 2))[:, None] * (1 - .45 * np.exp(-((v[:, 0] / .11) ** 2 + ((v[:, 1] + .02) / .10) ** 2)) * lisse(fbm(v * [1, 1, 0], 11, 8), -.4, .5))[:, None]
+            a = o.data.attributes.new('coul', 'FLOAT_VECTOR', 'POINT') if 'coul' not in o.data.attributes else o.data.attributes['coul']; a.data.foreach_set('vector', np.clip(cc, 0, 1).astype(np.float32).ravel()); (o.data.attributes.new('rug', 'FLOAT', 'POINT') if 'rug' not in o.data.attributes else o.data.attributes['rug']).data.foreach_set('value', np.full(len(v), .72, np.float32))
 
 
 # ================================================================== la vaisselle
@@ -323,7 +331,7 @@ def bougie(e, p, h, r, g):
     def f(v, a):
         k = np.zeros(len(v)); z = v[:, 2] / h
         for x, y, s in zip(c, l, w): d = np.abs((a - x + .12 * np.sin(z * 7 + x) + math.pi) % TAU - math.pi); s = s * (1 + .9 * np.exp(-((z - 1 + y) / .05) ** 2)); k = np.maximum(k, np.exp(-(d / s) ** 2) * lisse(z, 1 - y - .05, 1 - y + .02) * (.7 + .7 * np.exp(-((z - 1 + y) / .06) ** 2)))
-        s = np.hypot(v[:, 0], v[:, 1]) > r * .72; v = v.copy(); v[:, :2] *= (1 + s * (.32 * k + .06 * fbm(v + g, 40, g) + .02 * fbm(v + g, 170, g + 1)))[:, None]; v[:, 2] += (z > .86) * (.010 * fbm(np.c_[np.cos(a), np.sin(a), 0 * a], 1.5, g) + .002 * fbm(v, 90, g)); return v
+        s = np.hypot(v[:, 0], v[:, 1]) > r * .72; v = v.copy(); v[:, :2] *= (1 + s * (.32 * k + .06 * fbm(v + g, 40, g) + .02 * fbm(v + g, 170, g + 1)))[:, None]; v[:, 2] += lisse(z, .70, .97) * (.010 * fbm(np.c_[np.cos(a), np.sin(a), 0 * a], 1.5, g) + .002 * fbm(v, 90, g)); return v
     tourne('bougie', [(0, 0), (r, 0), (r, h * .97), (r * .88, h), (r * .62, h - .006), (r * .35, h - .011), (0, h - .012)], 130, e['CIRE'], f=f, pos=p, lisser=22); cordon('mèche', courbe([(p[0], p[1], p[2] + h - .014), (p[0] + .001, p[1], p[2] + h), (p[0] + .003, p[1], p[2] + h + .009)], 8), .0015, e['NOIR'], 10); flamme((p[0] + .0015, p[1], p[2] + h + .003))
 @piece('cartes-et-mise', 'taverne', 'partie de cartes abandonnée : neuf cartes, sept pièces de mise')
 def _(e):
@@ -365,6 +373,7 @@ def _(e):
 @piece('poele-cuivre', 'taverne', 'poêle de cuivre patinée à queue de fer, pendue à son clou (dos au mur)')
 def _(e):
     r = .11; C = e['CUIVRE']; z0 = -.33; o = tourne('poêle', [(0, .0025), (r * .78, .0015), (r * .85, .003), (r * .97, .036), (r * 1.0, .0395), (r * .985, .0405), (r * .945, .037), (r * .82, .0065), (0, .0055)], 260, C, lisser=16, pos=(0, -.012, z0), rot=(90, 0, 0)); points(o, lambda v: v + [0, 1, 0] * (.0005 * bruit(v, 70, 3) + .0012 * fbm(v, 13, 4))[:, None])
+    import bmesh; b = bmesh.new(); b.from_mesh(o.data); bmesh.ops.remove_doubles(b, verts=b.verts, dist=2e-6); b.to_mesh(o.data); b.free() # le centre : 260 points confondus y laissaient un rond d'usure
     q = bois('queue', .235, .020, .006, (0, -.026, -.125), (0, 90, 0), e['FER'], .004, .003, .0025, .0008, 0, 0, 0, .0008, eclats=.2, forme=lambda v: v * np.c_[np.ones(len(v)), 1 - .28 * np.cos(v[:, 0] * 13), np.ones(len(v))]); points(q, lambda v: v + [0, 1, 0] * (.012 * lisse(v[:, 2], -.13, -.02) - .006 * lisse(v[:, 2], -.17, -.24))[:, None]); cordon('anneau', [(.0125 * math.cos(a), -.014, .0 + .0145 * math.sin(a)) for a in np.linspace(0, TAU, 33)], .0032, e['FER'], 14, bouts=False)
     for z in (-.205, -.222): tourne('rivet', [(0, .0030), (.004, .0025), (.006, 0)], 18, C, pos=(0, -.030, z), rot=(90, 0, 0))
     clou((0, -.022, .010), (90, 0, 0), e['FER'], .008); cordon('tige du clou', [(0, -.022, .010), (0, .004, .010)], .003, e['FER'], 12)
@@ -396,6 +405,7 @@ def _(e):
         def fo(v, w): z = (v[:, 2] / .043 + .5) * 7.5; et = np.floor(z); fr = z - et; pe = np.abs(np.sin(w * 2.5 + et * .63)); v = v.copy(); v[:, :2] *= (1 + .55 * (1 - fr) ** 1.0 * pe ** .7 - .18)[:, None]; v[:, 2] -= .0022 * pe * (1 - fr); return v
         def at(v, w): z = (v[:, 2] / .043 + .5) * 7.5; et = np.floor(z); fr = z - et; pe = np.abs(np.sin(w * 2.5 + et * .63)); return dict(coul=np.clip(to * (.45 + .75 * pe * (1 - .4 * fr) + .2 * fbm(v + g, 150, g, 2))[:, None], 0, 1))
         o = tourne('cône', [(0, -.0215), (.006, -.0195), (.012, -.012), (.0145, -.003), (.0125, .008), (.007, .017), (.002, .0212), (0, .0215)], 20, H, at, f=fo, pos=p, rot=tuple(R.uniform(-55, 55, 2)) + (R.uniform(0, 360),), lisser=5); o.scale = (k,) * 3
+        q = tige(np.array(p[0] + R.uniform(-.006, .006))); cordon('pédoncule', courbe([q, (q + p) / 2 + [0, 0, .004], p + [0, 0, .004]], 5), .0011, H, 6, lambda v: dict(coul=np.clip(lin('#6a5a34') * (1 + .4 * fbm(v, 90, 3))[:, None], 0, 1)))
     for i in range(46):      # des feuilles sèches, recroquevillées
         n = 13; u, w = np.meshgrid(np.linspace(-1, 1, n), np.linspace(0, 1, n)); l = R.uniform(.025, .045); la = np.sin(w * math.pi) ** .7 * (1 + .35 * np.cos(w * 18)) * .42; g = 400 + i; V = p3(u * la * l, w * l, l * (.30 * u ** 2 * R.uniform(-1, 1) + .35 * w ** 2 * R.uniform(-1, 1) + .06 * fbm(p3(u, w, i), 3, g))); o = maillage('feuille', V.reshape(-1, 3), quads(n, n), H, dict(coul=np.clip(lin(('#7f7a3c', '#8d6f38', '#5f6a33')[i % 3]) * (1 + .35 * fbm(p3(u, w, i), 6, g) - .3 * np.exp(-(u / .08) ** 2))[..., None], 0, 1).reshape(-1, 3))); o.location = tige(np.array(R.uniform(-.58, .58))) + [0, R.normal(0, .012), 0]; o.rotation_euler = R.uniform(0, 6.3, 3)
     for s in (-1, 1): cordon('lien', [(s * .6 + .012 * math.cos(a), .012 * math.sin(a), -.004 + .001 * a) for a in np.linspace(0, TAU * 3, 60)], .0016, e['CORDE'], 8)
