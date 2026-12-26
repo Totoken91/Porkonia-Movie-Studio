@@ -49,7 +49,7 @@ def finish(y,f,W,H,vg=.22,gr=.008):
     return (np.clip(y,0,1)*255+.5).astype(np.uint8)
 def space(p,cam,f,t,W,H,raw=False):
     """cam = (loc, quat, focale)"""
-    a=rd(p); 
+    a=p if isinstance(p,np.ndarray) else rd(p); 
     if a.shape[1]!=W: a=np.maximum(cv2.resize(a,(W,H),interpolation=cv2.INTER_LANCZOS4 if a.shape[1]<W else cv2.INTER_AREA),0)
     al=np.clip(a[...,3:4],0,1); M=q2m(cam[1]); bg=cv2.resize(planet(W*3//2,H*3//2,cam[2],M,t*.0006),(W,H),interpolation=cv2.INTER_AREA)*np.array([.80,.95,1.12],F)*.85
     x=a[...,:3]+bg*(1-al)

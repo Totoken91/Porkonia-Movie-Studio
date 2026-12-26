@@ -79,7 +79,9 @@ def poudre(n,boite,taille,col,force,graine=1,evite=None,etir=None):
     e=r.uniform(taille*.4,taille,(len(p),1,1)); D=np.array([[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]],float)[None]*e
     if etir is not None: t=np.array(etir,float); D=D*.5; D[:,4]=t*r.uniform(.5,1,(len(p),1)); D[:,5]=0
     v=(p[:,None]+D).reshape(-1,3); T=np.array([(0,2,4),(2,1,4),(1,3,4),(3,0,4),(2,0,5),(1,2,5),(3,1,5),(0,3,5)]); f=(np.arange(len(p))[:,None,None]*6+T[None]).reshape(-1,3); m=emit('poudre%d'%graine,col,force); m.cycles.emission_sampling='NONE'; return meshvf('poudre',v,f,m,smooth=False)
+CAM={}
 def cam(loc,tgt,f,net=None,fs=0,roll=0,scale=1.0):
+    CAM.update(loc=np.array(loc,float),tgt=np.array(tgt,float),f=f,net=np.array(net if net is not None else tgt,float),fs=fs,roll=roll)
     c=camera(f); look(c,loc,tgt,roll)
     if net is not None: c.data.dof.use_dof=True; c.data.dof.focus_distance=(Vector(net)-Vector(loc)).length; c.data.dof.aperture_fstop=fs; c.data.dof.aperture_blades=0
     return c

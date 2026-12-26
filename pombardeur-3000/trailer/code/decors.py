@@ -37,7 +37,7 @@ def colonnade(M,z,long=9,ecart=5.6):
             y=i*7+2.5; inst(fut,(s*ecart,y,z)); inst(b0,(s*ecart,y,z)); inst(b1,(s*ecart,y,z+10.4)); inst(nn,(s*ecart,y,z+1.06))
         c('arch%d'%s,(s*ecart,18,11.7),(1.9,120,1.0),M['pierre']); c('archo%d'%s,(s*(ecart-.98),18,11.35),(.06,120,.12),M['or'])
     for o in (fut,b0,b1,nn): o.hide_render=True
-    for i in range(-3,long): c('ver%d'%i,(0,i*7-1,13.6),(ecart*.93,4.6,.05),bl)
+    for i in range(-3,long): c('ver%d'%i,(0,i*7-1,13.6),(ecart*.93,4.6,.05),emit('ver%d'%i,(1.0,.74,.50),2.6))
     c('plaf',(0,18,14),(ecart*2+13,120,.3),mu.m); L=long*7+3
     cyl('disque',(0,L,5.4+z),4.3,.1,emit('soleilfin',(1,.50,.26),2.6),(math.pi/2,0,0),96); cyl('disqueb',(0,L+.2,5.4+z),4.7,.1,M['or'],(math.pi/2,0,0),96); c('fondm',(0,L+1,7),(ecart*2+13,.5,16),mu.m); c('fondd',(0,-38,7),(ecart*2+13,.5,16),mu.m)
 def eau(nom,base,ro,bump,ech,z,R=900,etir=1):
@@ -106,7 +106,7 @@ OEIL=(-1.17,-.50,1.45)
 def p_route(s,P,M):
     su=(-.10,1,.15); ciel(su,[(0,(1.25,.66,.36)),(.25,(.80,.50,.42)),(.5,(.34,.36,.52)),(1,(.06,.12,.30))],(1,.60,.30),(.9,5,1.2,70),dict(ech=.9,seuil=.53,doux=.16,clair=(1.5,.85,.55),ombre=(.34,.24,.32),graine=11,etir=1.3),1.0); soleil(su,6.5,(1,.70,.44),.8)
     R=lambda x:30*(1-np.cos(np.clip(x-4,-190,190)/60.))  # axe de la route, droite autour de l'appareil
-    x=np.r_[np.arange(-420,-60,1.3),np.arange(-60,30,.16),np.arange(30,120,1.)]; y=np.r_[np.arange(-60,-14,.8),np.arange(-14,14,.14),np.arange(14,150,.8),np.arange(150,420,3)]; X,Y=np.meshgrid(x,y); D=Y-R(X); lar=3.9
+    x=np.r_[np.arange(-420,-84,1.3),np.arange(-84,30,.16),np.arange(30,120,1.)]; y=np.r_[np.arange(-60,-14,.8),np.arange(-14,14,.14),np.arange(14,150,.8),np.arange(150,420,3)]; X,Y=np.meshgrid(x,y); D=Y-R(X); lar=3.9
     mont=np.maximum(D-lar,0); bas=np.maximum(-D-lar,0); D=-D; mont=np.maximum(D-lar,0); bas=np.maximum(-D-lar,0); n=relief(X/38,Y/38,10,.55,.8,2); n2=relief(X/6,Y/6,7,.6,.7,9)
     Z=np.where(D>0,np.minimum(mont*1.25,9+mont*.42)*(1+.38*n)+n2*np.clip(mont/3,0,1)*1.0+n*np.clip(mont/20,0,1)*14,-bas*1.35*(1+.35*n)+n2*np.clip(bas/3,0,1)*.9); Z=np.maximum(Z,-40)+G-np.where((mont==0)&(bas==0),.05,0)
     m=N('falaise'); ge=m.n('ShaderNodeNewGeometry'); po=ge.outputs['Position']; no=m.n('ShaderNodeSeparateXYZ',{0:ge.outputs['Normal']}).outputs[2]; a=m.n('ShaderNodeTexNoise',{'Scale':1.6,'Detail':10.0,'Vector':po}).outputs[0]; c=m.n('ShaderNodeTexNoise',{'Scale':9.0,'Detail':8.0,'Vector':po}).outputs[0]
@@ -123,8 +123,8 @@ def p_route(s,P,M):
     e,me=eau('mer',(.012,.035,.055),.10,.30,.16,G-34,3500); brume([m.m,me.m,bi.m,li],su,(.42,.34,.40),(1.35,.72,.40),.0007)
     # touffes d'herbe sur le talus
     he=simple('herbe',base=(.34,.25,.07),rough=.8,trans=.0); V=[];F=[]
-    for i in range(16000):
-        xx=r.uniform(-60,14); d=r.uniform(3.95,13)*r.choice([1,1,1,-1]); 
+    for i in range(24000):
+        xx=r.uniform(-96,14); d=r.uniform(3.95,13)*r.choice([1,1,1,-1]); 
         if d<0: d=-r.uniform(4.1,7)
         yy=float(R(xx))-d; ix=np.searchsorted(x,xx); iy=np.searchsorted(y,yy); zz=Z[min(iy,len(y)-1),min(ix,len(x)-1)]; 
         for b_ in range(5):
@@ -134,7 +134,7 @@ def p_route(s,P,M):
     s.render.use_motion_blur=True; K=cam((-6.5,-3.6,.05),(-.35,.25,.42),1.62,(-2.0,-.6,.8),3.0,-.035)
     for o in (P,K,bpy.data.objects['fill']):
         b=o.location.copy()
-        for f_,dx in ((1,0),(2,-1.1)): o.location=(b.x+dx,b.y,b.z); o.keyframe_insert('location',frame=f_)
+        pass
     s.frame_set(1); s.render.motion_blur_position='START'
 def p_tunnel(s,P,M):
     monde((.01,.006,.01)); Rt=5.2; a=np.linspace(-.62,math.pi+.62,64); z0=.9
@@ -151,7 +151,7 @@ def p_tunnel(s,P,M):
     s.render.use_motion_blur=True; K=cam((-6.3,-1.35,-.72),(-.6,.12,.62),1.35,(-2.2,-.3,1.0),2.2,.09)
     for o in (P,K,bpy.data.objects['fill']):
         b=o.location.copy()
-        for f_,dx in ((1,0),(2,-2.4)): o.location=(b.x+dx,b.y,b.z); o.keyframe_insert('location',frame=f_)
+        pass
     s.frame_set(1); s.render.motion_blur_position='START'
 def p_sommet(s,P,M):
     su=(-.75,.8,.20); ciel(su,[(0,(1.05,.66,.52)),(.2,(.66,.54,.62)),(.45,(.26,.36,.62)),(1,(.035,.10,.32))],(1,.62,.38),(.7,6,1.2,80),dict(ech=.7,seuil=.56,doux=.16,clair=(1.3,.86,.70),ombre=(.42,.36,.50),graine=21,etir=1.2),1.0); soleil(su,6.5,(1,.76,.56),.6)
@@ -167,6 +167,7 @@ def p_sommet(s,P,M):
     n=N('mernuages'); n.bsdf(base=(.86,.84,.86),rough=1.0,sss=.0); X,Y=np.meshgrid(np.linspace(-1700,1700,900),np.linspace(-300,2700,900)); Z=(np.abs(relief(X/120,Y/120,8,-.55,.12,7)))*16+relief(X/400,Y/400,4,0,0,2)*14-62; nappe('nuages',X,Y,Z,n.m); brume([n.m],su,(.55,.55,.74),(1.4,.92,.70),.0007)
     poudre(1600,((-16,-22,-4),(16,14,12)),.020,(1,.92,.88),1.6,3); area('fill',(-5,-9,5),(0,0,.4),4,900,(.72,.82,1.0))
     cam((5.6,-11.4,3.5),(-1.0,1.4,.15),1.62,(0,0,.5),4.0,.05)
+POSE={}
 def p_tempete(s,P,M):
     su=(.7,1,.30); q=ciel(su,[(0,(.115,.13,.14)),(.3,(.06,.075,.09)),(1,(.018,.024,.034))],(.30,.34,.36),(.35,3,.0,60),dict(ech=1.1,seuil=.42,doux=.30,clair=(.22,.25,.27),ombre=(.016,.020,.027),graine=5,etir=1.4,hz=.7),1.0)
     bpy.ops.mesh.primitive_plane_add(); o=bpy.context.object; o.name='mer'; w=o.modifiers.new('o','OCEAN'); w.geometry_mode='GENERATE'; w.repeat_x=w.repeat_y=3; w.resolution=w.viewport_resolution=17; w.spatial_size=90; w.wave_scale=5.4; w.choppiness=1.25; w.wind_velocity=17; w.wave_scale_min=.02; w.wave_alignment=.35; w.wave_direction=.9; w.random_seed=4; w.time=3.0; w.use_foam=True; w.foam_layer_name='ecume'; w.foam_coverage=.18
@@ -179,7 +180,7 @@ def p_tempete(s,P,M):
         for cy in np.arange(-30,30,3.):
             k=(np.abs(V[:,0]-cx)<2.4)&(np.abs(V[:,1]-cy)<1.2); z=V[k]; A=np.c_[z[:,0]-cx,z[:,1]-cy,np.ones(len(z))]; p=np.linalg.lstsq(A,z[:,2],rcond=None)[0]; re=np.std(A@p-z[:,2]); av=V[(np.abs(V[:,0]-cx)<5)&(V[:,1]<cy-3)&(V[:,1]>cy-13)][:,2].max(); de=V[(np.abs(V[:,0]-cx)<16)&(V[:,1]>cy+6)&(V[:,1]<cy+26)][:,2].max(); sc=min(-p[0],.32)*5-abs(p[1])*3-re*3-max(av-p[2]+.3,0)*2+min(de-p[2],3)*.8+p[2]*.2
             if best is None or sc>best[0]: best=(sc,cx,cy,p)
-    _,cx,cy,p=best; print('pose',best); o.location=(-cx,-cy,0); P.location=(0,0,p[2]-G-.42); P.rotation_euler=(math.atan(p[1])*.8,-math.atan(p[0])*.9,0); z0=p[2]+1.2
+    _,cx,cy,p=best; POSE.update(cx=cx,cy=cy,p=p,mer=o); print('pose',best); o.location=(-cx,-cy,0); P.location=(0,0,p[2]-G-.42); P.rotation_euler=(math.atan(p[1])*.8,-math.atan(p[0])*.9,0); z0=p[2]+1.2
     brume([m.m],su,(.10,.115,.125),(.20,.23,.24),.010)
     r=np.random.default_rng(12)
     def eclair(a,b,n,k): 
@@ -271,6 +272,7 @@ def p_repas(s,P,M):
         for b,v in (('tete',(.16,0,0)),): 
             if b in ar.pose.bones: q=ar.pose.bones[b]; q.rotation_mode='XYZ'; q.rotation_euler=v
     cam((.0,-3.15,1.50),(0,.3,1.20),1.98,(0,-.1,1.15),1.9)
+DEP={}
 def eclate(P,e=1.0):
     from collections import defaultdict
     O=[o for o in bpy.data.objects if o.parent is P and 'gid' in o]; bpy.context.view_layer.update(); U={}
@@ -293,7 +295,7 @@ def eclate(P,e=1.0):
         w=u
         if u['e'].max()<.105: d=np.linalg.norm(np.maximum(0,np.maximum(lo-u['c'],u['c']-hi)),axis=1); w=G_[int(np.argmin(np.maximum(d,.012)+vol*.02))]
         d=dep(w)*e
-        for o in u['o']: o.location=Vector(d)+o.location
+        for o in u['o']: DEP[o.name]=(o.location.copy(),Vector(d),w['m'],float(u['e'].max())); o.location=Vector(d)+o.location
     print('pieces',len(G_))
 def p_eclate(s,P,M):
     monde((.60,.50,.42),.32); m=N('cyclo'); m.bsdf(base=(.62,.53,.44),rough=.6); a=np.linspace(0,math.pi/2,24); pr=np.r_[[(-30,0)],np.stack([9+9*np.sin(a),9-9*np.cos(a)],-1),[(18,40)]]; X=np.linspace(-60,60,2); V=np.array([(x,p[0],p[1]-3.9) for x in X for p in pr]); n=len(pr); meshvf('cyclo',V,[(i,n+i,n+i+1,i+1) for i in range(n-1)],m.m)
@@ -330,7 +332,7 @@ def p_pack(s,P,M):
     for i in range(48): t=i*TAU/48; b=ball('amp',emit('ampp',(1,.78,.50),9) if i==0 else bpy.data.materials['ampp'],14,10); b.scale=(.055,)*3; b.location=(4.12*math.cos(t),4.9,1.7+4.12*math.sin(t))
     area('cle',(-5,-7,6.5),(0,0,.7),1.8,1250,(1,.95,.88)); area('deb',(6,-4.5,1.5),(0,0,.7),.7,430,(1,.62,.48),sizey=4); area('con',(-2.5,3.8,6),(0,0,1.1),1.4,800,(1,.82,.62)); area('con2',(4,3.5,5),(0,0,1.1),1.0,500,(1,.80,.58)); area('rid',(0,1.5,9),(0,7.2,2),6,900,(1,.72,.56),sizey=1); area('face',(.5,-8,.0),(0,0,-.4),1.2,260,(1,.94,.86),sizey=.5)
     r=np.random.default_rng(5); mm=[simple('cf%d'%i,base=c,metal=k,rough=.22) for i,(c,k) in enumerate([((1,.62,.2),1.0),((.45,.01,.03),.3),((.8,.74,.64),.0)])]
-    for i in range(240): o=meshvf('cf',[(-.5,0,-.3),(.5,0,-.3),(.5,.12,.3),(-.5,.12,.3)],np.array([(0,1,2,3)]),mm[int(r.choice(3,p=[.7,.15,.15]))],smooth=False); k=r.uniform(.05,.10); o.scale=(k,)*3; o.location=(r.uniform(-5.5,5.5),r.uniform(-4,4.4),r.uniform(-.9,6.5)); o.rotation_euler=r.uniform(0,6,3)
+    for i in range(420): o=meshvf('cf',[(-.5,0,-.3),(.5,0,-.3),(.5,.12,.3),(-.5,.12,.3)],np.array([(0,1,2,3)]),mm[int(r.choice(3,p=[.7,.15,.15]))],smooth=False); k=r.uniform(.05,.10); o.scale=(k,)*3; o.location=(r.uniform(-5.5,5.5),r.uniform(-4,4.4),r.uniform(-.9,6.5)); o.rotation_euler=r.uniform(0,6,3)
     cam((-1.6,-9.6,.25),(.12,0,.92),2.0,(0,-.9,.5),2.6)
     for o in s.objects:
         if o.type=='LIGHT': o.visible_glossy=o.name in('cle','deb')
@@ -351,6 +353,7 @@ def p_dessus(s,P,M):
         if o.type=='LIGHT': o.visible_glossy=o.name=='deb'
 
     cam((0,-.35,13.2),(0,.02,0),2.75,(0,0,1.6),2.2,.0)
+CHEMIN=[]; COULOIR=[]
 def p_ble(s,P,M):
     su=(-1,.50,.14); ciel(su,[(0,(1.35,.74,.32)),(.2,(1.0,.56,.34)),(.45,(.46,.36,.44)),(1,(.08,.13,.30))],(1,.62,.28),(1.0,5,1.2,70),dict(ech=.8,seuil=.54,doux=.16,clair=(1.6,.92,.50),ombre=(.42,.26,.28),graine=31,etir=1.4),1.0); soleil(su,7,(1,.66,.36),.9)
     r=np.random.default_rng(2); f=lambda x,y:G+.0+1.6*np.clip(np.hypot(x,y)/60-.12,0,None)*np.sin(x/23+1)*np.cos(y/31)
@@ -370,13 +373,13 @@ def p_ble(s,P,M):
             e0=np.array(P_[-1]); dr=np.array([de[0]*2.2,de[1]*2,.10+0*H_]); dr=dr/np.linalg.norm(dr)*r.uniform(.09,.125); tube([e0+dr*u for u in (0,.12,.5,.85,1)],(.003,.0105,.0125,.008,.001),5)
             for u in np.linspace(.1,.95,8):
                 b=len(V); p=e0+dr*u; o_=r.normal(0,.022,3)+dr*.9; V+=[tuple(p+[.0015,0,0]),tuple(p-[.0015,0,0]),tuple(p+o_)]; F.append((b,b+1,b+2,b+2))
-        F=[q if q[2]!=q[3] else (q[0],q[1],q[2],q[2]) for q in F]; me=bpy.data.meshes.new('b%d'%k); me.from_pydata(V,[],[q if q[2]!=q[3] else q[:3] for q in F]); me.materials.append(bl.m); T.append(me)
+        F=[q if q[2]!=q[3] else (q[0],q[1],q[2],q[2]) for q in F]; me=bpy.data.meshes.new('b%d'%k); me.from_pydata(V,[],[q if q[2]!=q[3] else q[:3] for q in F]); me.materials.append(bl.m); T+=[me.copy() for _ in range(12)]
     C=np.array((5.7,-4.6)); n=0
     for d0,d1,p in ((0,14,.27),(14,34,.42),(34,75,.85),(75,170,1.9)):
         g=np.arange(-d1,d1,p); GX,GY=np.meshgrid(g,g); q=np.stack([GX.ravel(),GY.ravel()],-1)+r.uniform(-p/2,p/2,(GX.size,2)); d=np.hypot(*q.T); q=q[(d>=d0)&(d<d1)]+C; dv=np.array([-5.7,4.9])/np.hypot(5.7,4.9); e=q-C; q=q[(e@dv)>np.hypot(*e.T)*.70]
         for x_,y_ in q:
-            if abs(x_)<2.65 and abs(y_)<1.35 or np.hypot(x_-C[0],y_-C[1])<.95: continue
-            o=bpy.data.objects.new('b',T[r.integers(6)]); s.collection.objects.link(o); k=(1 if d0<30 else p/.5)*r.uniform(.85,1.12); o.location=(x_,y_,f(x_,y_)); o.scale=(k,k,r.uniform(.85,1.1)*(.86+.12*math.sin(x_/3.1+y_/4.7))); o.rotation_euler=(0,0,r.normal(0,.5)); n+=1
+            if abs(x_)<2.65 and abs(y_)<1.35 or np.hypot(x_-C[0]+.4,y_-C[1])<.95: continue
+            o=bpy.data.objects.new('b',T[int(r.integers(6))*12+int(((x_*.30+y_*.18)/TAU)%1*12)%12]); s.collection.objects.link(o); k=(1 if d0<30 else p/.5)*r.uniform(.85,1.12); o.location=(x_,y_,f(x_,y_)); o.scale=(k,k,r.uniform(.85,1.1)*(.86+.12*math.sin(x_/3.1+y_/4.7))); o.rotation_euler=(0,0,r.normal(0,.5)); n+=1; (CHEMIN.append(o) if abs(y_)<1.42 and -6.6<x_<0 else COULOIR.append(o) if abs(y_-C[1])<1.3 and C[0]-4.8<x_<C[0]+1.5 else None)
     print('touffes',n); brume([bl.m,te],su,(.50,.34,.26),(1.5,.85,.40),.0055); poudre(420,((-7,-6,-.8),(6,8,4)),.010,(1,.78,.42),6,4); P.location=(0,0,.10)
     area('fill',(5.5,-6,3.5),(0,0,.6),2.5,620,(1,.86,.72)); cam((5.2,-4.7,.02),(.35,.15,.86),1.42,(1.9,-.5,1.0),1.8,.03)
 PLANS=dict(dessus='ferme',ble='ferme',boule='ferme',salle='ferme',sel='ferme',oeil='ferme',route='ferme',tunnel='ferme',sommet='ferme',tempete='ferme',ecran='ferme',jambons='ferme',repas='ferme',eclate='coupe',coupe='coupe',gobelin='coupe',orbite='ferme',pack='ferme')
