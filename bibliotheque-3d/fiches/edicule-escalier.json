@@ -1,0 +1,16 @@
+{
+ "nom": "edicule-escalier",
+ "categorie": "toits",
+ "fichier": "toits/edicule-escalier.glb",
+ "quoi": "sortie d'escalier sur le toit : édicule de crépi, porte brune, applique : 2,9 m",
+ "triangles": 19572,
+ "dimensions": [
+  2.76,
+  3.197,
+  2.668
+ ],
+ "octets": 2172012,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

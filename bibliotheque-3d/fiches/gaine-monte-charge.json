@@ -1,0 +1,16 @@
+{
+ "nom": "gaine-monte-charge",
+ "categorie": "acier",
+ "fichier": "acier/gaine-monte-charge.glb",
+ "quoi": "gaine grillagée de monte-charge en façade, cornières et croisillons : un étage",
+ "triangles": 6372,
+ "dimensions": [
+  2.07,
+  1.85,
+  3.5
+ ],
+ "octets": 2194368,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

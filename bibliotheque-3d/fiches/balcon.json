@@ -1,0 +1,16 @@
+{
+ "nom": "balcon",
+ "categorie": "acier",
+ "fichier": "acier/balcon.glb",
+ "quoi": "petit balcon de fer devant une fenêtre, caillebotis et houblon grimpant : 1,8 m",
+ "triangles": 12946,
+ "dimensions": [
+  2.151,
+  1.167,
+  2.069
+ ],
+ "octets": 2198544,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

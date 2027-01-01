@@ -1,0 +1,16 @@
+{
+ "nom": "escalier-facade",
+ "categorie": "acier",
+ "fichier": "acier/escalier-facade.glb",
+ "quoi": "escalier de fer en zigzag contre une façade, un étage (3,5 m), deux volées et palier",
+ "triangles": 14166,
+ "dimensions": [
+  4.02,
+  1.916,
+  4.645
+ ],
+ "octets": 2729784,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

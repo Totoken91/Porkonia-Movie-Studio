@@ -1,0 +1,16 @@
+{
+ "nom": "coursive",
+ "categorie": "acier",
+ "fichier": "acier/coursive.glb",
+ "quoi": "coursive de logement : dalle sur consoles de fer, garde-corps à barreaux, module de 4 m",
+ "triangles": 8856,
+ "dimensions": [
+  4.032,
+  1.167,
+  1.89
+ ],
+ "octets": 1930716,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

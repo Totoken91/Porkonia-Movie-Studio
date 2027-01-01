@@ -29,4 +29,6 @@ bpy.context.view_layer.update(); n = len(sc.objects); print(n, 'objets', sum(len
 if n:
     bpy.ops.export_scene.gltf(filepath=D + 'reste.glb', export_format='GLB', export_apply=True, export_lights=False, export_cameras=False, export_animations=False)
     S = json.load(open(D + 'scene.json'))
-    if 'reste' not in S['pieces']: S['pieces'].append('reste'); S['inst'].append([len(S['pieces']) - 1, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0]); json.dump(S, open(D + 'scene.json', 'w'))
+    if 'reste' not in S['pieces']: S['pieces'].append('reste')
+    nr = S['pieces'].index('reste')
+    if not any(i[0] == nr for i in S['inst']): S['inst'].append([nr, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0]); json.dump(S, open(D + 'scene.json', 'w'))

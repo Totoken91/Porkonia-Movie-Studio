@@ -1,0 +1,16 @@
+{
+ "nom": "coursive-habitee",
+ "categorie": "acier",
+ "fichier": "acier/coursive-habitee.glb",
+ "quoi": "coursive de logement encombrée : linge, pots de houblon, fût vide, bassine et chaise",
+ "triangles": 66404,
+ "dimensions": [
+  4.14,
+  1.711,
+  1.977
+ ],
+ "octets": 3871260,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

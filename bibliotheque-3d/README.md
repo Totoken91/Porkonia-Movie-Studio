@@ -66,6 +66,15 @@ Dans l'ordre, depuis `outils/` (les chemins de travail sont écrits en tête de 
 4. `scene_sondes.py <nom> [échantillons]` : la lumière, les reflets, les murs qui arrêtent.
 5. `scene_ranger.py <nom>` : le fichier que lit `outils/page/scenes.js`.
 
+Couennefort entière (25 000 pièces posées, 190 modèles) passe par quatre scripts de plus, parce qu'aucune machine n'affiche autant de murs en détail :
+
+1. `ville.py scn/couennefort/scene.json scn/ville/scene.json` écrit le plan ; `scene_reste.py ville` refait la campagne autour.
+2. `imposteur.py .. /tmp/loin $(python ville_liste.py noms)` photographie de face chaque mur et chaque sol : au loin, un mur est une photo sur une boîte de dix triangles.
+3. `ville_liste.py 400` puis `scene_paquet.mjs` sur `paquet-1.json` et `paquet-2.json`.
+4. `scene_sondes.py ville 48`, `scene_ranger.py ville`. Dans `vue.json`, `"grand": 1` demande à `scenes.js` de choisir la version de chaque pièce une par une, selon sa distance.
+
+Une image fixe de la ville : `ville_vue.py plan.json paquet-1-brut.glb,paquet-2-brut.glb image.jpg x,y,z,tx,ty,tz,focale` (3 à 4 Go, quelques minutes).
+
 Pièges : simplifier les matières d'une pièce une à une la déchire ; supprimer les petits morceaux troue les toits et les pavés (`tout` dans `reglages.json`) ; une pièce posée en miroir a ses faces à l'envers.
 
 ## La finition « loupe »
@@ -113,6 +122,9 @@ bash file.sh 3 /tmp/final liste.txt            # une série, trois à la fois
 | `neufs.py`, `bourg.py`, `temoins.py`, `temoins2.py` | les pièces redessinées à la loupe : objets et monuments ; Arpagnon ; les pièces témoins |
 | `page_faire.py`, `lots_page.py`, `alleger.mjs`, `simplifier.mjs`, `ranger.mjs`, `meshopt.mjs` | copies légères du dépôt et préparation des objets pour la page « La loupe Porkonia » (`meshopt.mjs` : copies deux fois et demie plus légères, pour le navigateur seulement, Blender ne les lit pas) |
 | `page_unique.py`, `serrer.mjs`, `draco.mjs`, `page/index.html` | la page unique : copies Draco (un tiers plus légères que meshopt, sans différence visible), liste et vignettes. Les modèles sont déposés comme ressources de la page (1 Go au plus, 864 Mo pris) parce qu'une version est limitée à 256 Mo ; le décodeur `draco/` vient du paquet `three` |
+| `ruche.py`, `ruche_toits.py` | Couennefort entière : façades, coursives, toits, quais, terminal, intérieurs (88 pièces, modules de 4 m × 3,50 m) |
+| `ville_masse.py`, `ville.py`, `terrain.py` | le plan de Couennefort entière : blocs, puis façades, escaliers, tuyaux, quais, faubourgs et cinq intérieurs |
+| `recolter.py`, `ajout_couennefort.py` | des pièces cuites vers la bibliothèque, puis vers la page |
 | `pilote.py`, `refaits.py` | le lot taverne ; les objets du moteur remodelés (`serie.py` les reprend à la loupe) |
 | `arpagnon.py`, `arpagnon2.py` | les pièces d'Arpagnon : halle, sol, étals, légumes ; grec, maisons, canal, rue, fourgonnettes |
 | `arpagnon4.py` | la place validée par Kenny le 26 décembre 2026 : halle, sol et neuf maisons en modules |

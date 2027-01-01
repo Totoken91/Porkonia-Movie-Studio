@@ -1,0 +1,16 @@
+{
+ "nom": "souche-de-cheminees",
+ "categorie": "toits",
+ "fichier": "toits/souche-de-cheminees.glb",
+ "quoi": "souche de brique à cinq conduits, poteries et chapeaux de zinc : 2,6 m",
+ "triangles": 19237,
+ "dimensions": [
+  2.38,
+  0.883,
+  2.606
+ ],
+ "octets": 2193328,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

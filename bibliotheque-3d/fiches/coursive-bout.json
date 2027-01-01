@@ -1,0 +1,16 @@
+{
+ "nom": "coursive-bout",
+ "categorie": "acier",
+ "fichier": "acier/coursive-bout.glb",
+ "quoi": "retour de garde-corps pour fermer une coursive",
+ "triangles": 464,
+ "dimensions": [
+  0.038,
+  1.132,
+  1.039
+ ],
+ "octets": 810484,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

@@ -13,7 +13,7 @@ for p in P:
     if p == 'reste': L.append((R['reste'].get('tri', 3e5) / 20, dict(nom=p, fichier=W + 'reste.glb', tri=300000, px=4096, seul_=1))); continue
     if n not in C or not os.path.exists(B + C[n]['fichier']): manque.append(n); continue
     t = C[n]['triangles']; r = {x: v for x, v in R.get(n, {}).items() if x in ('feuilles', 'tout', 'errLoin', 'seul', 'err', 'bord')}; d = C[n].get('dimensions') or [9]; g = max(d); md = mode(n)
-    tri = min(t, 9000 if md else max(900, min(16000, f * t ** .5 / k[n] ** .35))); q = dict(nom=p, fichier=B + C[n]['fichier'], tri=R.get(n, {}).get('tri', round(tri)) if 'feuilles' in r or 'seul' in r else round(tri), px=1024 if g > 2.2 else 512, rel=.5, **r)
+    tri = min(t, 9000 if md else max(900, min(16000, f * t ** .5 / k[n] ** .35))); q = dict(nom=p, fichier=B + C[n]['fichier'], tri=R.get(n, {}).get('tri', round(tri)) if 'feuilles' in r or 'seul' in r else round(tri), px=(768 if md else 1024) if g > 2.2 else 512, rel=.5, **r)
     if md: q['photo'] = '/tmp/loin/loin.glb'; q.pop('seul', 0)
     elif 'seul' in r: q['loin'] = 3500
     else: q['loin'] = R.get(n, {}).get('loin') if 'feuilles' in r else max(60, min(round(tri * .25), round(9000 / k[n] ** .5)))

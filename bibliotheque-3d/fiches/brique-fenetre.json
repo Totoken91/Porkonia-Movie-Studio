@@ -1,0 +1,16 @@
+{
+ "nom": "brique-fenetre",
+ "categorie": "facades",
+ "fichier": "facades/brique-fenetre.glb",
+ "quoi": "mur de brique, deux petites fenêtres d'atelier, dont une allumée",
+ "triangles": 13586,
+ "dimensions": [
+  4.0,
+  0.393,
+  3.5
+ ],
+ "octets": 2564792,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

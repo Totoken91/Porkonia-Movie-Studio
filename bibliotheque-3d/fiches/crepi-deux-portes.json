@@ -1,0 +1,16 @@
+{
+ "nom": "crepi-deux-portes",
+ "categorie": "facades",
+ "fichier": "facades/crepi-deux-portes.glb",
+ "quoi": "mur de logement, deux portes de palier voisines et leurs compteurs",
+ "triangles": 30068,
+ "dimensions": [
+  4.0,
+  0.515,
+  3.502
+ ],
+ "octets": 2428124,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}
