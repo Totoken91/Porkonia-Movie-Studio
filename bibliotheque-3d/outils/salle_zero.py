@@ -15,11 +15,13 @@ for i, x in enumerate(X):
         if (i + j) % 2 == 1: pose('neon-eteint' if k == 4 else 'neon-allume', x, y - 2 + 2.5 * 2 / 3, 2.4985)
         for a in (-1, 1):
             for b in (-1, 1): pose(('moquette', 'moquette-humide', 'moquette-trempee', 'moquette-humide')[(i * 7 + j * 5 + a * 2 + b) % 4], x + a, y + b, 0, 90 * ((i + j + a) % 4))
-pose('guichet-zero', 0, 1.0); pose('cloison-groins-humide', 2.5, 1.0); pose('cloison-groins', -1.4, 2.1, 0, 90); pose('cloison-groins-bout', -1.4, 3.6, 0, 90); pose('cloison-groins', 0, 2.7); pose('cloison-groins', 2, 2.7)      # le guichet et sa réserve
+pose('guichet-zero', 0, 1.0); pose('cloison-groins-humide', 2.5, 1.0); pose('cloison-groins-bout', -1.6, 1.4, 0, -90); pose('cloison-groins', -1.6, 2.9, 0, 90); pose('cloison-groins', 0, 2.7); pose('cloison-groins', 2, 2.7)      # le guichet et sa réserve
 pose('machine-a-jetons', -.36, .96, .9605 + .042); pose('pile-de-jetons', .12, .93, 1.0025)
 for x, y, r in ((-4.5, 3.5, 0), (-6.5, 6, 90), (-3, 8, 0), (-8.5, 1.5, 90), (-8, 9.5, 0)): pose('cloison-groins', x, y, 0, r); d = Vector((1.5, 0, 0)); d.rotate(Matrix.Rotation(math.radians(r), 3, 'Z')); pose('cloison-groins-bout', x + d.x, y + d.y, 0, r)
 pose('pilier-groins', -3.4, 5.4); pose('pilier-groins', -5.6, -.6); pose('cloison-groins-passage', -7.5, 11.5)
 for k in range(5): pose('cloison-groins' if k % 2 else 'cloison-groins-humide', 4.9, -4 + 2 * k, 0, 90); pose('cloison-groins', -9 + 2 * k, 11.9)
+for k in range(3): pose('cloison-groins', 1 + 2 * k, 11.9)
+for k in range(3): pose('cloison-groins', 4.9, 6 + 2 * k, 0, 90)
 W = bpy.data.worlds.new('w'); sc.world = W; W.use_nodes = True; W.node_tree.nodes['Background'].inputs[0].default_value = (.55, .52, .22, 1); W.node_tree.nodes['Background'].inputs[1].default_value = .22
 for o in list(sc.objects):
     if o.type == 'MESH':
