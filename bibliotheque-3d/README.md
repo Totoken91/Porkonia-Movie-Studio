@@ -76,7 +76,7 @@ Pour ajouter un niveau de l'Arrière-Service : ses formes dans un script comme `
 
 ## La finition « loupe »
 
-Deux cent quatre-vingt-trois pièces (l'Arrière-Service, taverne, table, décor, rue, scène, monuments, bâtiments, véhicules, Arpagnon, Couennefort) sont faites pour être filmées de tout près : formes sculptées, texture de couleur de 4096 points, relief de 2048, et par-dessus une texture de matière qui se répète (grain du bois, fibres, porosité de la pierre). `charger.poser` branche cette dernière tout seul, depuis `details/`. Un simple import du `.glb` marche aussi, sans ce dernier niveau de détail.
+Trois cent huit pièces (l'Arrière-Service, taverne, table, décor, rue, scène, monuments, bâtiments, véhicules, Arpagnon, Couennefort) sont faites pour être filmées de tout près : formes sculptées, texture de couleur de 4096 points, relief de 2048, et par-dessus une texture de matière qui se répète (grain du bois, fibres, porosité de la pierre). `charger.poser` branche cette dernière tout seul, depuis `details/`. Un simple import du `.glb` marche aussi, sans ce dernier niveau de détail.
 
 - Dans `catalogue.json`, ces pièces portent `"finition": "loupe"`.
 - Les textures sont en WebP pour que le dépôt reste raisonnable. Les originaux en 4096 PNG (trois fois plus lourds) sont dans les fichiers du projet, `bibliotheque-3d/originaux/` ; ceux de la vieille taverne sont dans `taverne-v2/pieces/`.
