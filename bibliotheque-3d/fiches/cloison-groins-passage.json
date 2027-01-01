@@ -1,0 +1,16 @@
+{
+ "nom": "cloison-groins-passage",
+ "categorie": "arriere-service",
+ "fichier": "arriere-service/cloison-groins-passage.glb",
+ "quoi": "cloison à groins percée d’un passage sans porte de 1,20 m, module de 3 m",
+ "triangles": 4000,
+ "dimensions": [
+  3.0,
+  0.223,
+  2.5
+ ],
+ "octets": 1113464,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

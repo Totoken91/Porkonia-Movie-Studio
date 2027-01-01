@@ -1,0 +1,16 @@
+{
+ "nom": "cloison-groins-angle",
+ "categorie": "arriere-service",
+ "fichier": "arriere-service/cloison-groins-angle.glb",
+ "quoi": "angle de cloison à groins : deux bras de 1 m",
+ "triangles": 3063,
+ "dimensions": [
+  1.112,
+  1.111,
+  2.5
+ ],
+ "octets": 1263956,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

@@ -13,7 +13,7 @@ AUTRES = {  # les objets sans finition « loupe », absents des anciennes pages 
     'cassette-bleu': ('Objets', 'Cassette bleue', 'Cassette bleue'), 'cassette-noir': ('Objets', 'Cassette noire', 'Cassette noire'), 'cassette-orange': ('Objets', 'Cassette orange', 'Cassette orange'), 'cassette-vert': ('Objets', 'Cassette verte', 'Cassette verte'), 'cassette-violet': ('Objets', 'Cassette violette', 'Cassette violette'),
     'compteur-des-annees': ('Objets', 'Compteur des années', 'Compteur'), 'digicam': ('Objets', 'Appareil photo compact', 'Digicam'), 'medaille-rien-du-tout': ('Objets', 'Médaille « Rien du tout »', 'Médaille'),
     'porc-de-marche': ('Animaux', 'Porc de marche', 'Porc de marche'), 'porc-de-marche-chrome': ('Animaux', 'Porc de marche chromé', 'Porc chromé'), 'porc-de-marche-or': ('Animaux', 'Porc de marche en or', 'Porc en or')}
-ORDRE = ['Taverne', 'Charcuterie', 'Marché', 'Place', 'Village', 'Campagne', 'Rue', 'Murs et sols', 'Cuves', 'Tuyaux', 'Fûts et casiers', 'Façades', 'Acier', 'Usine', 'Monuments', 'Véhicules', 'Musique', 'Objets', 'Animaux']
+ORDRE = ['Arrière-Service', 'Taverne', 'Charcuterie', 'Marché', 'Place', 'Village', 'Campagne', 'Rue', 'Murs et sols', 'Cuves', 'Tuyaux', 'Fûts et casiers', 'Façades', 'Acier', 'Usine', 'Monuments', 'Véhicules', 'Musique', 'Objets', 'Animaux']
 os.makedirs(P + 'serre', exist_ok=True); C = {e['nom']: e for e in json.load(open(B + 'catalogue.json'))}; L = json.load(open(P + 'liste.json'))
 def serrer(a, n, *o):
     b = P + f'serre/{n}.glb'

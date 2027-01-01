@@ -1,0 +1,16 @@
+{
+ "nom": "moquette",
+ "categorie": "arriere-service",
+ "fichier": "arriere-service/moquette.glb",
+ "quoi": "moquette de bureau brune, module de 2 m sur 2",
+ "triangles": 12808,
+ "dimensions": [
+  2.0,
+  2.0,
+  0.014
+ ],
+ "octets": 2349572,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

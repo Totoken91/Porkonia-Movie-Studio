@@ -1,0 +1,16 @@
+{
+ "nom": "faux-plafond",
+ "categorie": "arriere-service",
+ "fichier": "arriere-service/faux-plafond.glb",
+ "quoi": "faux plafond de dalles minérales sur ossature, module de 4 m sur 4 : des blanches, des jaunies",
+ "triangles": 74505,
+ "dimensions": [
+  4.012,
+  4.008,
+  0.037
+ ],
+ "octets": 3254948,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

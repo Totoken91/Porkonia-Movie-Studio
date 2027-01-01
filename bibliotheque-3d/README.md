@@ -48,6 +48,12 @@ Couennefort (`outils/couennefort_vue.py`, plan dans `outils/couennefort_plan.py`
 - **Bourg et campagne** (`outils/couennefort_campagne.py`) : les maisons, les champs, les bois et les haies sont placés d'après leurs repères dans la photo. Ce qui est loin est allégé tout seul, et la brume est ajoutée à la fin selon la distance.
 - Les façades allumées et les galeries portent leur propre lumière ; il faut ajouter des lampes pour éclairer autour.
 
+## Monter le Guichet Zéro
+
+Le secteur d'entrée de l'Arrière-Service, 25 pièces (`arriere-service/`, fabriquées par `outils/arriere.py`). Tout se pose sur une trame de 20 cm, celle des groins du papier peint : le motif se raccorde d'un module à l'autre. Cloisons : 20 cm d'épaisseur, 2,50 m de haut, face vers -y. Faux plafonds et néons : le dessous est à z = 0, à poser à 2,50 m. Moquettes : le dessus est à z = 0. `faux-plafond-vide-neon` laisse une case de 1,33 m sur 0,67 m, centrée en (0, -0,33), pour un néon. `outils/salle_zero.py <dossier des .glb> image.jpg large|pres` monte une salle entière avec ces pièces.
+
+La photo de la Porkopédia a aussi sa reconstitution exacte, à part : `outils/guichet-zero/` (voir son README).
+
 ## La finition « loupe »
 
 Deux cent cinquante-huit pièces (taverne, table, décor, rue, scène, monuments, bâtiments, véhicules, Arpagnon, Couennefort) sont faites pour être filmées de tout près : formes sculptées, texture de couleur de 4096 points, relief de 2048, et par-dessus une texture de matière qui se répète (grain du bois, fibres, porosité de la pierre). `charger.poser` branche cette dernière tout seul, depuis `details/`. Un simple import du `.glb` marche aussi, sans ce dernier niveau de détail.
@@ -55,7 +61,7 @@ Deux cent cinquante-huit pièces (taverne, table, décor, rue, scène, monuments
 - Dans `catalogue.json`, ces pièces portent `"finition": "loupe"`.
 - Les textures sont en WebP pour que le dépôt reste raisonnable. Les originaux en 4096 PNG (trois fois plus lourds) sont dans les fichiers du projet, `bibliotheque-3d/originaux/` ; ceux de la vieille taverne sont dans `taverne-v2/pieces/`.
 - Elles pèsent 200 000 à 600 000 triangles. Pour une foule d'objets au loin, préférer des copies (`poser` partage la géométrie) à des modèles différents.
-- Pour les regarder de près sans Blender : [La loupe Porkonia](https://claude.ai/artifact/W8d4FSHeAWgK2zm6CNNG4z), une seule page privée avec les 286 objets de la bibliothèque (ces pièces, les chopes, les instruments, les cassettes, le porc de marche), une recherche et des catégories. Chaque modèle se charge quand on l'ouvre. Les personnages n'y sont pas. Elle remplace les neuf anciennes pages.
+- Pour les regarder de près sans Blender : [La loupe Porkonia](https://claude.ai/artifact/W8d4FSHeAWgK2zm6CNNG4z), une seule page privée avec les 311 objets de la bibliothèque (ces pièces, les chopes, les instruments, les cassettes, le porc de marche), une recherche et des catégories. Chaque modèle se charge quand on l'ouvre. Les personnages n'y sont pas. Elle remplace les neuf anciennes pages.
 - La vieille taverne (46 pièces) se monte par modules de 2 m : murs `mur-colombage`, `mur-moellons` et `mur-alcove`, sol `dalles-taverne`, plafond `plafond-solives` posé à 2,62 m. La cheminée monte maintenant à 2,60 m au lieu de 2,10 m.
 - Les porko-citoyens, les chopes de verre et le porc de marche n'ont pas été touchés.
 

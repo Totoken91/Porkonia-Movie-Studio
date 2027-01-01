@@ -1,4 +1,4 @@
-# Catalogue : 358 modèles
+# Catalogue : 383 modèles
 
 Fait par `outils/catalogue.py`. Le nom est celui à donner à `charger.poser`.
 
@@ -78,6 +78,36 @@ Fait par `outils/catalogue.py`. Le nom est celui à donner à `charger.poser`.
 | `robe-rayee-violette` | robe rayée violette | 1,53 de haut | 15 640 | attente, marche, salut, garde_a_vous, trinque, danse |
 | `serveur-canotier` | serveur canotier | 1,5 de haut | 15 713 | attente, marche, salut, garde_a_vous, trinque, danse |
 | `sportif-bandeau` | sportif bandeau | 1,67 de haut | 15 698 | attente, marche, salut, garde_a_vous, trinque, danse |
+
+## L'Arrière-Service (25)
+
+| Nom | Quoi | Taille (m) | Triangles | Actions |
+|---|---|---|---|---|
+| `cloison-groins` | cloison au papier peint à groins en relief, module droit de 2 m, 2,50 m de haut, deux faces | 2,00 × 0,22 × 2,50 | 2 614 |  |
+| `cloison-groins-angle` | angle de cloison à groins : deux bras de 1 m | 1,11 × 1,11 × 2,50 | 3 063 |  |
+| `cloison-groins-bout` | cloison à groins qui s’arrête net au milieu de la pièce : 1 m, le bout à droite | 1,01 × 0,22 × 2,50 | 2 240 |  |
+| `cloison-groins-courte` | cloison à groins, module droit de 1 m | 1,00 × 0,22 × 2,50 | 1 518 |  |
+| `cloison-groins-humide` | cloison à groins où l’eau a coulé du plafond, module droit de 2 m | 2,00 × 0,22 × 2,50 | 2 614 |  |
+| `cloison-groins-passage` | cloison à groins percée d’un passage sans porte de 1,20 m, module de 3 m | 3,00 × 0,22 × 2,50 | 4 000 |  |
+| `comptoir-de-guichet` | tablette de guichet vernie, chant usé : 1,30 m | 1,32 × 0,50 × 0,04 | 4 700 |  |
+| `dalle-blanche` | dalle de faux plafond, la blanche | 1,32 × 0,66 × 0,02 | 4 096 |  |
+| `dalle-coin-mouille` | dalle de faux plafond, la troisième : le coin a pris l’eau | 1,32 × 0,66 × 0,04 | 4 096 |  |
+| `dalle-jaunie` | dalle de faux plafond, la jaunie | 1,32 × 0,66 × 0,02 | 4 096 |  |
+| `faux-plafond` | faux plafond de dalles minérales sur ossature, module de 4 m sur 4 : des blanches, des jaunies | 4,01 × 4,01 × 0,04 | 74 505 |  |
+| `faux-plafond-taches` | faux plafond qui a pris l’eau : auréoles brunes et dalles gondolées, module de 4 m sur 4 | 4,01 × 4,01 × 0,06 | 74 504 |  |
+| `faux-plafond-vide-neon` | faux plafond, module de 4 m sur 4, une case laissée vide pour y poser un néon | 4,01 × 4,01 × 0,04 | 70 617 |  |
+| `guichet-zero` | le Guichet Zéro : cloison à groins percée à hauteur de comptoir, tablette vernie ; module de 3 m, sans la machine | 3,00 × 0,60 × 2,50 | 7 774 |  |
+| `jeton-de-consigne` | jeton de consigne en bois épais, groin gravé | 0,17 × 0,17 × 0,05 | 167 999 |  |
+| `machine-a-jetons` | machine en laiton du Guichet Zéro qui rend des jetons de consigne, levier à poignée noire, quatrième jeton à moitié sorti | 0,31 × 0,31 × 0,49 | 401 512 |  |
+| `machine-a-jetons-vide` | la même machine, goulotte vide et levier baissé vers le client | 0,31 × 0,30 × 0,41 | 286 535 |  |
+| `moquette` | moquette de bureau brune, module de 2 m sur 2 | 2,00 × 2,00 × 0,01 | 12 808 |  |
+| `moquette-humide` | moquette humide du Guichet Zéro : grandes traînées sombres, module de 2 m sur 2 | 2,00 × 2,00 × 0,01 | 12 808 |  |
+| `moquette-trempee` | moquette trempée, l’eau affleure et fait des auréoles, module de 2 m sur 2 | 2,00 × 2,00 × 0,01 | 12 808 |  |
+| `neon-allume` | pavé fluorescent encastré, allumé, lumière jaune-vert ; même taille qu’une dalle | 1,32 × 0,66 × 0,13 | 2 522 |  |
+| `neon-eteint` | pavé fluorescent éteint, diffuseur jauni, quelques mouches mortes dedans | 1,32 × 0,66 × 0,13 | 2 500 |  |
+| `neon-ouvert` | pavé fluorescent sans diffuseur : trois tubes sur quatre, un seul grillé | 1,32 × 0,66 × 0,13 | 34 537 |  |
+| `pile-de-jetons` | trois jetons de consigne empilés, comme sur la photo du Guichet Zéro | 0,17 × 0,17 × 0,14 | 353 930 |  |
+| `pilier-groins` | pilier carré tapissé de groins : 60 cm de côté | 0,62 × 0,62 × 2,50 | 2 738 |  |
 
 ## Cuves de brasserie (10)
 

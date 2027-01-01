@@ -1,0 +1,16 @@
+{
+ "nom": "cloison-groins-humide",
+ "categorie": "arriere-service",
+ "fichier": "arriere-service/cloison-groins-humide.glb",
+ "quoi": "cloison à groins où l’eau a coulé du plafond, module droit de 2 m",
+ "triangles": 2614,
+ "dimensions": [
+  2.0,
+  0.222,
+  2.5
+ ],
+ "octets": 996928,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

@@ -1,0 +1,16 @@
+{
+ "nom": "faux-plafond-vide-neon",
+ "categorie": "arriere-service",
+ "fichier": "arriere-service/faux-plafond-vide-neon.glb",
+ "quoi": "faux plafond, module de 4 m sur 4, une case laissée vide pour y poser un néon",
+ "triangles": 70617,
+ "dimensions": [
+  4.012,
+  4.008,
+  0.037
+ ],
+ "octets": 3057508,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

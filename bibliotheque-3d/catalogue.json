@@ -204,6 +204,406 @@
 "source": "moteur-3d"
 },
 {
+"nom": "cloison-groins",
+"categorie": "arriere-service",
+"fichier": "arriere-service/cloison-groins.glb",
+"quoi": "cloison au papier peint à groins en relief, module droit de 2 m, 2,50 m de haut, deux faces",
+"triangles": 2614,
+"dimensions": [
+2.0,
+0.222,
+2.5
+],
+"octets": 936952,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "cloison-groins-angle",
+"categorie": "arriere-service",
+"fichier": "arriere-service/cloison-groins-angle.glb",
+"quoi": "angle de cloison à groins : deux bras de 1 m",
+"triangles": 3063,
+"dimensions": [
+1.112,
+1.111,
+2.5
+],
+"octets": 1263956,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "cloison-groins-bout",
+"categorie": "arriere-service",
+"fichier": "arriere-service/cloison-groins-bout.glb",
+"quoi": "cloison à groins qui s’arrête net au milieu de la pièce : 1 m, le bout à droite",
+"triangles": 2240,
+"dimensions": [
+1.012,
+0.223,
+2.5
+],
+"octets": 719448,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "cloison-groins-courte",
+"categorie": "arriere-service",
+"fichier": "arriere-service/cloison-groins-courte.glb",
+"quoi": "cloison à groins, module droit de 1 m",
+"triangles": 1518,
+"dimensions": [
+1.0,
+0.222,
+2.5
+],
+"octets": 734936,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "cloison-groins-humide",
+"categorie": "arriere-service",
+"fichier": "arriere-service/cloison-groins-humide.glb",
+"quoi": "cloison à groins où l’eau a coulé du plafond, module droit de 2 m",
+"triangles": 2614,
+"dimensions": [
+2.0,
+0.222,
+2.5
+],
+"octets": 996928,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "cloison-groins-passage",
+"categorie": "arriere-service",
+"fichier": "arriere-service/cloison-groins-passage.glb",
+"quoi": "cloison à groins percée d’un passage sans porte de 1,20 m, module de 3 m",
+"triangles": 4000,
+"dimensions": [
+3.0,
+0.223,
+2.5
+],
+"octets": 1113464,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "comptoir-de-guichet",
+"categorie": "arriere-service",
+"fichier": "arriere-service/comptoir-de-guichet.glb",
+"quoi": "tablette de guichet vernie, chant usé : 1,30 m",
+"triangles": 4700,
+"dimensions": [
+1.318,
+0.498,
+0.042
+],
+"octets": 868848,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "dalle-blanche",
+"categorie": "arriere-service",
+"fichier": "arriere-service/dalle-blanche.glb",
+"quoi": "dalle de faux plafond, la blanche",
+"triangles": 4096,
+"dimensions": [
+1.325,
+0.659,
+0.016
+],
+"octets": 897536,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "dalle-coin-mouille",
+"categorie": "arriere-service",
+"fichier": "arriere-service/dalle-coin-mouille.glb",
+"quoi": "dalle de faux plafond, la troisième : le coin a pris l’eau",
+"triangles": 4096,
+"dimensions": [
+1.325,
+0.659,
+0.036
+],
+"octets": 1324276,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "dalle-jaunie",
+"categorie": "arriere-service",
+"fichier": "arriere-service/dalle-jaunie.glb",
+"quoi": "dalle de faux plafond, la jaunie",
+"triangles": 4096,
+"dimensions": [
+1.325,
+0.659,
+0.02
+],
+"octets": 884896,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "faux-plafond",
+"categorie": "arriere-service",
+"fichier": "arriere-service/faux-plafond.glb",
+"quoi": "faux plafond de dalles minérales sur ossature, module de 4 m sur 4 : des blanches, des jaunies",
+"triangles": 74505,
+"dimensions": [
+4.012,
+4.008,
+0.037
+],
+"octets": 3254948,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "faux-plafond-taches",
+"categorie": "arriere-service",
+"fichier": "arriere-service/faux-plafond-taches.glb",
+"quoi": "faux plafond qui a pris l’eau : auréoles brunes et dalles gondolées, module de 4 m sur 4",
+"triangles": 74504,
+"dimensions": [
+4.012,
+4.008,
+0.063
+],
+"octets": 3244132,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "faux-plafond-vide-neon",
+"categorie": "arriere-service",
+"fichier": "arriere-service/faux-plafond-vide-neon.glb",
+"quoi": "faux plafond, module de 4 m sur 4, une case laissée vide pour y poser un néon",
+"triangles": 70617,
+"dimensions": [
+4.012,
+4.008,
+0.037
+],
+"octets": 3057508,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "guichet-zero",
+"categorie": "arriere-service",
+"fichier": "arriere-service/guichet-zero.glb",
+"quoi": "le Guichet Zéro : cloison à groins percée à hauteur de comptoir, tablette vernie ; module de 3 m, sans la machine",
+"triangles": 7774,
+"dimensions": [
+3.0,
+0.596,
+2.5
+],
+"octets": 1259872,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "jeton-de-consigne",
+"categorie": "arriere-service",
+"fichier": "arriere-service/jeton-de-consigne.glb",
+"quoi": "jeton de consigne en bois épais, groin gravé",
+"triangles": 167999,
+"dimensions": [
+0.166,
+0.165,
+0.049
+],
+"octets": 6391496,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "machine-a-jetons",
+"categorie": "arriere-service",
+"fichier": "arriere-service/machine-a-jetons.glb",
+"quoi": "machine en laiton du Guichet Zéro qui rend des jetons de consigne, levier à poignée noire, quatrième jeton à moitié sorti",
+"triangles": 401512,
+"dimensions": [
+0.314,
+0.309,
+0.495
+],
+"octets": 13509472,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "machine-a-jetons-vide",
+"categorie": "arriere-service",
+"fichier": "arriere-service/machine-a-jetons-vide.glb",
+"quoi": "la même machine, goulotte vide et levier baissé vers le client",
+"triangles": 286535,
+"dimensions": [
+0.314,
+0.299,
+0.406
+],
+"octets": 10214732,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "moquette",
+"categorie": "arriere-service",
+"fichier": "arriere-service/moquette.glb",
+"quoi": "moquette de bureau brune, module de 2 m sur 2",
+"triangles": 12808,
+"dimensions": [
+2.0,
+2.0,
+0.014
+],
+"octets": 2349572,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "moquette-humide",
+"categorie": "arriere-service",
+"fichier": "arriere-service/moquette-humide.glb",
+"quoi": "moquette humide du Guichet Zéro : grandes traînées sombres, module de 2 m sur 2",
+"triangles": 12808,
+"dimensions": [
+2.0,
+2.0,
+0.014
+],
+"octets": 2272572,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "moquette-trempee",
+"categorie": "arriere-service",
+"fichier": "arriere-service/moquette-trempee.glb",
+"quoi": "moquette trempée, l’eau affleure et fait des auréoles, module de 2 m sur 2",
+"triangles": 12808,
+"dimensions": [
+2.0,
+2.0,
+0.014
+],
+"octets": 2214796,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "neon-allume",
+"categorie": "arriere-service",
+"fichier": "arriere-service/neon-allume.glb",
+"quoi": "pavé fluorescent encastré, allumé, lumière jaune-vert ; même taille qu’une dalle",
+"triangles": 2522,
+"dimensions": [
+1.321,
+0.655,
+0.132
+],
+"octets": 466476,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "neon-eteint",
+"categorie": "arriere-service",
+"fichier": "arriere-service/neon-eteint.glb",
+"quoi": "pavé fluorescent éteint, diffuseur jauni, quelques mouches mortes dedans",
+"triangles": 2500,
+"dimensions": [
+1.321,
+0.655,
+0.132
+],
+"octets": 709720,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "neon-ouvert",
+"categorie": "arriere-service",
+"fichier": "arriere-service/neon-ouvert.glb",
+"quoi": "pavé fluorescent sans diffuseur : trois tubes sur quatre, un seul grillé",
+"triangles": 34537,
+"dimensions": [
+1.321,
+0.655,
+0.132
+],
+"octets": 1392868,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "pile-de-jetons",
+"categorie": "arriere-service",
+"fichier": "arriere-service/pile-de-jetons.glb",
+"quoi": "trois jetons de consigne empilés, comme sur la photo du Guichet Zéro",
+"triangles": 353930,
+"dimensions": [
+0.172,
+0.169,
+0.142
+],
+"octets": 13771116,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "pilier-groins",
+"categorie": "arriere-service",
+"fichier": "arriere-service/pilier-groins.glb",
+"quoi": "pilier carré tapissé de groins : 60 cm de côté",
+"triangles": 2738,
+"dimensions": [
+0.623,
+0.624,
+2.5
+],
+"octets": 983696,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
 "nom": "bal-des-neiges",
 "categorie": "batiments",
 "fichier": "batiments/bal-des-neiges.glb",

@@ -1,0 +1,16 @@
+{
+ "nom": "neon-allume",
+ "categorie": "arriere-service",
+ "fichier": "arriere-service/neon-allume.glb",
+ "quoi": "pavé fluorescent encastré, allumé, lumière jaune-vert ; même taille qu’une dalle",
+ "triangles": 2522,
+ "dimensions": [
+  1.321,
+  0.655,
+  0.132
+ ],
+ "octets": 466476,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

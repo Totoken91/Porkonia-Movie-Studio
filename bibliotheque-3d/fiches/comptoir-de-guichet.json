@@ -1,0 +1,16 @@
+{
+ "nom": "comptoir-de-guichet",
+ "categorie": "arriere-service",
+ "fichier": "arriere-service/comptoir-de-guichet.glb",
+ "quoi": "tablette de guichet vernie, chant usé : 1,30 m",
+ "triangles": 4700,
+ "dimensions": [
+  1.318,
+  0.498,
+  0.042
+ ],
+ "octets": 868848,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

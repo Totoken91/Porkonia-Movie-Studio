@@ -1,0 +1,16 @@
+{
+ "nom": "machine-a-jetons",
+ "categorie": "arriere-service",
+ "fichier": "arriere-service/machine-a-jetons.glb",
+ "quoi": "machine en laiton du Guichet Zéro qui rend des jetons de consigne, levier à poignée noire, quatrième jeton à moitié sorti",
+ "triangles": 401512,
+ "dimensions": [
+  0.314,
+  0.309,
+  0.495
+ ],
+ "octets": 13509472,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

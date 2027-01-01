@@ -1,0 +1,16 @@
+{
+ "nom": "dalle-blanche",
+ "categorie": "arriere-service",
+ "fichier": "arriere-service/dalle-blanche.glb",
+ "quoi": "dalle de faux plafond, la blanche",
+ "triangles": 4096,
+ "dimensions": [
+  1.325,
+  0.659,
+  0.016
+ ],
+ "octets": 897536,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

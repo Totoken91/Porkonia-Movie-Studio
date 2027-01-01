@@ -1,0 +1,16 @@
+{
+ "nom": "neon-eteint",
+ "categorie": "arriere-service",
+ "fichier": "arriere-service/neon-eteint.glb",
+ "quoi": "pavé fluorescent éteint, diffuseur jauni, quelques mouches mortes dedans",
+ "triangles": 2500,
+ "dimensions": [
+  1.321,
+  0.655,
+  0.132
+ ],
+ "octets": 709720,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}
