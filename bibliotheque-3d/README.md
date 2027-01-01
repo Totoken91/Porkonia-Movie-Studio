@@ -54,6 +54,20 @@ Le secteur d'entrée de l'Arrière-Service, 25 pièces (`arriere-service/`, fabr
 
 La photo de la Porkopédia a aussi sa reconstitution exacte, à part : `outils/guichet-zero/` (voir son README).
 
+## Visiter une scène en temps réel
+
+La page « La loupe Porkonia » ouvre aussi quatre scènes entières (catégorie « Scènes ») : le Guichet Zéro, la vieille taverne, la place d'Arpagnon et Couennefort. Une scène, c'est un paquet `.glb` où chaque pièce ne figure qu'une fois, allégée, avec une version lointaine, plus un fichier `.json` qui dit où la poser. La lumière est calculée d'avance par Cycles dans une grille de sondes : elle ne bouge pas quand on déplace un objet. Les réglages sont dans `scenes/<nom>/`.
+
+Dans l'ordre, depuis `outils/` (les chemins de travail sont écrits en tête de chaque script) :
+
+1. `scene_tirer.py <nom> <script de la scène>` relève les pièces posées et les lampes.
+2. `scene_reste.py <nom>` range ce qui n'est pas une pièce ; pour Couennefort il ajoute la campagne tout autour (`scene_plaine.py`).
+3. `scene_liste.py <nom> <triangles visés>` puis `node scene_paquet.mjs` : le paquet, 32 Mo au plus par fichier (Arpagnon en a deux).
+4. `scene_sondes.py <nom> [échantillons]` : la lumière, les reflets, les murs qui arrêtent.
+5. `scene_ranger.py <nom>` : le fichier que lit `outils/page/scenes.js`.
+
+Pièges : simplifier les matières d'une pièce une à une la déchire ; supprimer les petits morceaux troue les toits et les pavés (`tout` dans `reglages.json`) ; une pièce posée en miroir a ses faces à l'envers.
+
 ## La finition « loupe »
 
 Deux cent cinquante-huit pièces (taverne, table, décor, rue, scène, monuments, bâtiments, véhicules, Arpagnon, Couennefort) sont faites pour être filmées de tout près : formes sculptées, texture de couleur de 4096 points, relief de 2048, et par-dessus une texture de matière qui se répète (grain du bois, fibres, porosité de la pierre). `charger.poser` branche cette dernière tout seul, depuis `details/`. Un simple import du `.glb` marche aussi, sans ce dernier niveau de détail.

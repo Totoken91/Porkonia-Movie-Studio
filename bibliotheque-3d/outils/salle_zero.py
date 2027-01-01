@@ -22,6 +22,9 @@ pose('pilier-groins', -3.4, 5.4); pose('pilier-groins', -5.6, -.6); pose('cloiso
 for k in range(5): pose('cloison-groins' if k % 2 else 'cloison-groins-humide', 4.9, -4 + 2 * k, 0, 90); pose('cloison-groins', -9 + 2 * k, 11.9)
 for k in range(3): pose('cloison-groins', 1 + 2 * k, 11.9)
 for k in range(3): pose('cloison-groins', 4.9, 6 + 2 * k, 0, 90)
+for k in range(8): pose('cloison-groins' if k % 3 else 'cloison-groins-humide', -10 + 2 * k, -7.9); k < 8 and pose('cloison-groins' if k % 4 else 'cloison-groins-humide', -10.9, -7 + 2 * k, 0, 90)      # et la pièce est fermée : on peut s'y promener
+for k in (8, 9): pose('cloison-groins', -10.9, -7 + 2 * k, 0, 90)
+pose('cloison-groins', 4.9, -6, 0, 90); pose('cloison-groins', 4.9, -7, 0, 90)
 W = bpy.data.worlds.new('w'); sc.world = W; W.use_nodes = True; W.node_tree.nodes['Background'].inputs[0].default_value = (.55, .52, .22, 1); W.node_tree.nodes['Background'].inputs[1].default_value = .22
 for o in list(sc.objects):
     if o.type == 'MESH':

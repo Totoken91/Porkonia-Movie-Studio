@@ -28,7 +28,7 @@ ids = json.load(open(sys.argv[1])) if len(sys.argv) > 1 else {}
 for e in L:
     e['poids'] = os.path.getsize(P + f'serre/{e["nom"]}.glb'); e.pop('poidsAvant', 0)
     if e['nom'] in ids: e['u'] = ids[e['nom']]
-L.sort(key=lambda e: ORDRE.index(e['groupe'])); os.makedirs(Q, exist_ok=True)
+L.sort(key=lambda e: ORDRE.index(e['groupe'])); L = (json.load(open(Q + 'scenes-liste.json')) if os.path.exists(Q + 'scenes-liste.json') else []) + L; os.makedirs(Q, exist_ok=True)
 open(Q + 'liste.json', 'w').write('[\n' + ',\n'.join(json.dumps(e, ensure_ascii=False) for e in L) + '\n]'); print(len(L), 'objets', sum(e['poids'] for e in L) // 10 ** 6, 'Mo ; sans adresse :', sum('u' not in e for e in L))
 
 
