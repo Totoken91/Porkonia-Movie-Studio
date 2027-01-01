@@ -3,7 +3,7 @@ import base64, json, sys, zlib, numpy as np
 W = '/tmp/loupe/scn/'; nom = sys.argv[1]; D = W + nom + '/'; S = json.load(open(D + 'scene.json')); V = json.load(open(D + 'vue.json')); Z = np.load(D + 'lumiere.npz'); b = lambda a: base64.b64encode(zlib.compress(a.tobytes(), 9)).decode()
 L = Z['L'].astype(np.float32); nz, ny, nx = L.shape[:3]; 
 for d in range(3):      # un léger flou entre voisines : le grain du calcul ne se voit plus
-    a = np.pad(L, [(1, 1) if i == d else (0, 0) for i in range(5)], 'edge'); k = [slice(None)] * 5; u = lambda i: a[tuple(slice(i, a.shape[d] - 2 + i) if j == d else slice(None) for j in range(5))]; L = .25 * u(0) + .5 * u(1) + .25 * u(2)
+    a = np.pad(L, [(1, 1) if i == d else (0, 0) for i in range(5)], 'edge'); r_ = 'boucle' in V and d > 0; w_ = [slice(None)] * 5; r_ and [a.__setitem__(tuple(slice(i, i + 1) if j == d else slice(None) for j in range(5)), L[tuple(slice(k_, k_ + 1) if j == d else slice(None) for j in range(5))]) for i, k_ in ((0, L.shape[d] - 2), (a.shape[d] - 1, 1))]; k = [slice(None)] * 5; u = lambda i: a[tuple(slice(i, a.shape[d] - 2 + i) if j == d else slice(None) for j in range(5))]; L = .25 * u(0) + .5 * u(1) + .25 * u(2)
 mx = float(np.percentile(L, V.pop('plafond', 99.9))); q = np.round(np.sqrt(np.clip(L / mx, 0, 1)) * 255).astype(np.uint8); q = np.moveaxis(q, 3, 0)      # [direction, z, y, x, rgb]
 
 def rgbe(p): m = np.maximum(p.max(-1), 1e-9); e = np.ceil(np.log2(m * 1.0001)); r = np.concatenate([np.clip(p / (2. ** e)[..., None] * 256, 0, 255), np.clip(e + 128, 0, 255)[..., None]], -1).astype(np.uint8)[::-1]; return np.roll(r, -r.shape[1] // 4, 1).copy()      # Blender regarde +y au centre de l'image, three.js +x

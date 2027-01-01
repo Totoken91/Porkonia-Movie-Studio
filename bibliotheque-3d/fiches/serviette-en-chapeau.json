@@ -1,0 +1,16 @@
+{
+ "nom": "serviette-en-chapeau",
+ "categorie": "arriere-service",
+ "fichier": "arriere-service/serviette-en-chapeau.glb",
+ "quoi": "serviette de coton pliée en cône, debout",
+ "triangles": 55456,
+ "dimensions": [
+  0.172,
+  0.192,
+  0.202
+ ],
+ "octets": 2046196,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

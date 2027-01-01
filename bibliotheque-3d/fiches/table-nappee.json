@@ -1,0 +1,16 @@
+{
+ "nom": "table-nappee",
+ "categorie": "arriere-service",
+ "fichier": "arriere-service/table-nappee.glb",
+ "quoi": "table de la Halle repliée : piètement de tube, nappe de coton blanc cassé dont les quatre coins pendent",
+ "triangles": 197201,
+ "dimensions": [
+  1.091,
+  0.904,
+  0.777
+ ],
+ "octets": 7053512,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

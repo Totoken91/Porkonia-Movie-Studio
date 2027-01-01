@@ -1,0 +1,16 @@
+{
+ "nom": "tomettes-cirees",
+ "categorie": "arriere-service",
+ "fichier": "arriere-service/tomettes-cirees.glb",
+ "quoi": "sol de terre cuite cirée, carreaux de 20 cm, module de 4 m sur 4 ; le dessus est à z = 0",
+ "triangles": 182400,
+ "dimensions": [
+  4.0,
+  4.0,
+  0.04
+ ],
+ "octets": 8755860,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

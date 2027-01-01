@@ -1,0 +1,16 @@
+{
+ "nom": "chaise-de-cantine",
+ "categorie": "arriere-service",
+ "fichier": "arriere-service/chaise-de-cantine.glb",
+ "quoi": "chaise de collectivité : assise et dossier de contreplaqué moulé verni, tube laqué usé ; le dossier est vers -y",
+ "triangles": 51988,
+ "dimensions": [
+  0.435,
+  0.513,
+  0.849
+ ],
+ "octets": 2016384,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}
