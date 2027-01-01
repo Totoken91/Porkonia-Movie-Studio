@@ -1,4 +1,4 @@
-# Catalogue : 383 modèles
+# Catalogue : 389 modèles
 
 Fait par `outils/catalogue.py`. Le nom est celui à donner à `charger.poser`.
 
@@ -79,10 +79,11 @@ Fait par `outils/catalogue.py`. Le nom est celui à donner à `charger.poser`.
 | `serveur-canotier` | serveur canotier | 1,5 de haut | 15 713 | attente, marche, salut, garde_a_vous, trinque, danse |
 | `sportif-bandeau` | sportif bandeau | 1,67 de haut | 15 698 | attente, marche, salut, garde_a_vous, trinque, danse |
 
-## L'Arrière-Service (25)
+## L'Arrière-Service (31)
 
 | Nom | Quoi | Taille (m) | Triangles | Actions |
 |---|---|---|---|---|
+| `bordereau` | double carbone du sandwich arrivé trop tôt : treize reçus, 6 h 04 ; coin plié, format A5, à plat | 0,15 × 0,21 × 0,03 | 2 378 |  |
 | `cloison-groins` | cloison au papier peint à groins en relief, module droit de 2 m, 2,50 m de haut, deux faces | 2,00 × 0,22 × 2,50 | 2 614 |  |
 | `cloison-groins-angle` | angle de cloison à groins : deux bras de 1 m | 1,11 × 1,11 × 2,50 | 3 063 |  |
 | `cloison-groins-bout` | cloison à groins qui s’arrête net au milieu de la pièce : 1 m, le bout à droite | 1,01 × 0,22 × 2,50 | 2 240 |  |
@@ -97,6 +98,7 @@ Fait par `outils/catalogue.py`. Le nom est celui à donner à `charger.poser`.
 | `faux-plafond-taches` | faux plafond qui a pris l’eau : auréoles brunes et dalles gondolées, module de 4 m sur 4 | 4,01 × 4,01 × 0,06 | 74 504 |  |
 | `faux-plafond-vide-neon` | faux plafond, module de 4 m sur 4, une case laissée vide pour y poser un néon | 4,01 × 4,01 × 0,04 | 70 617 |  |
 | `guichet-zero` | le Guichet Zéro : cloison à groins percée à hauteur de comptoir, tablette vernie ; module de 3 m, sans la machine | 3,00 × 0,60 × 2,50 | 7 774 |  |
+| `huisserie-de-bureau` | huisserie laquée crème et seuil d’aluminium : se glisse dans la cloison à passage de 1,20 m | 1,29 × 0,27 × 2,15 | 16 815 |  |
 | `jeton-de-consigne` | jeton de consigne en bois épais, groin gravé | 0,17 × 0,17 × 0,05 | 167 999 |  |
 | `machine-a-jetons` | machine en laiton du Guichet Zéro qui rend des jetons de consigne, levier à poignée noire, quatrième jeton à moitié sorti | 0,31 × 0,31 × 0,49 | 401 512 |  |
 | `machine-a-jetons-vide` | la même machine, goulotte vide et levier baissé vers le client | 0,31 × 0,30 × 0,41 | 286 535 |  |
@@ -108,6 +110,10 @@ Fait par `outils/catalogue.py`. Le nom est celui à donner à `charger.poser`.
 | `neon-ouvert` | pavé fluorescent sans diffuseur : trois tubes sur quatre, un seul grillé | 1,32 × 0,66 × 0,13 | 34 537 |  |
 | `pile-de-jetons` | trois jetons de consigne empilés, comme sur la photo du Guichet Zéro | 0,17 × 0,17 × 0,14 | 353 930 |  |
 | `pilier-groins` | pilier carré tapissé de groins : 60 cm de côté | 0,62 × 0,62 × 2,50 | 2 738 |  |
+| `porte-de-bureau` | porte crème du Guichet Zéro, béquille d’acier ; gonds à x = 0, à faire tourner autour de z | 1,09 × 0,17 × 2,02 | 52 831 |  |
+| `potelet-de-file` | potelet de file d’attente en laiton terni, tête à sangle ; on ne sait pas qui fait la queue | 0,36 × 0,36 × 0,97 | 46 774 |  |
+| `sangle-de-file` | sangle bordeaux tendue entre deux potelets espacés de 2 m, un peu molle | 1,92 × 0,02 × 0,12 | 2 616 |  |
+| `telephone-debranche` | téléphone mural crème à cordon torsadé, sa prise pend dessous | 0,19 × 0,15 × 0,84 | 173 495 |  |
 
 ## Cuves de brasserie (10)
 

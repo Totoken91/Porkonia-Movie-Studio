@@ -1,0 +1,16 @@
+{
+ "nom": "telephone-debranche",
+ "categorie": "arriere-service",
+ "fichier": "arriere-service/telephone-debranche.glb",
+ "quoi": "téléphone mural crème à cordon torsadé, sa prise pend dessous",
+ "triangles": 173495,
+ "dimensions": [
+  0.191,
+  0.149,
+  0.837
+ ],
+ "octets": 6708264,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

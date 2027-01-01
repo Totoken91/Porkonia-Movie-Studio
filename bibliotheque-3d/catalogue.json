@@ -204,6 +204,22 @@
 "source": "moteur-3d"
 },
 {
+"nom": "bordereau",
+"categorie": "arriere-service",
+"fichier": "arriere-service/bordereau.glb",
+"quoi": "double carbone du sandwich arrivé trop tôt : treize reçus, 6 h 04 ; coin plié, format A5, à plat",
+"triangles": 2378,
+"dimensions": [
+0.148,
+0.21,
+0.028
+],
+"octets": 199712,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
 "nom": "cloison-groins",
 "categorie": "arriere-service",
 "fichier": "arriere-service/cloison-groins.glb",
@@ -428,6 +444,22 @@
 "finition": "loupe"
 },
 {
+"nom": "huisserie-de-bureau",
+"categorie": "arriere-service",
+"fichier": "arriere-service/huisserie-de-bureau.glb",
+"quoi": "huisserie laquée crème et seuil d’aluminium : se glisse dans la cloison à passage de 1,20 m",
+"triangles": 16815,
+"dimensions": [
+1.293,
+0.266,
+2.148
+],
+"octets": 1285192,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
 "nom": "jeton-de-consigne",
 "categorie": "arriere-service",
 "fichier": "arriere-service/jeton-de-consigne.glb",
@@ -599,6 +631,70 @@
 2.5
 ],
 "octets": 983696,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "porte-de-bureau",
+"categorie": "arriere-service",
+"fichier": "arriere-service/porte-de-bureau.glb",
+"quoi": "porte crème du Guichet Zéro, béquille d’acier ; gonds à x = 0, à faire tourner autour de z",
+"triangles": 52831,
+"dimensions": [
+1.092,
+0.175,
+2.015
+],
+"octets": 1676512,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "potelet-de-file",
+"categorie": "arriere-service",
+"fichier": "arriere-service/potelet-de-file.glb",
+"quoi": "potelet de file d’attente en laiton terni, tête à sangle ; on ne sait pas qui fait la queue",
+"triangles": 46774,
+"dimensions": [
+0.363,
+0.363,
+0.966
+],
+"octets": 1952504,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "sangle-de-file",
+"categorie": "arriere-service",
+"fichier": "arriere-service/sangle-de-file.glb",
+"quoi": "sangle bordeaux tendue entre deux potelets espacés de 2 m, un peu molle",
+"triangles": 2616,
+"dimensions": [
+1.92,
+0.017,
+0.12
+],
+"octets": 247776,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "telephone-debranche",
+"categorie": "arriere-service",
+"fichier": "arriere-service/telephone-debranche.glb",
+"quoi": "téléphone mural crème à cordon torsadé, sa prise pend dessous",
+"triangles": 173495,
+"dimensions": [
+0.191,
+0.149,
+0.837
+],
+"octets": 6708264,
 "actions": [],
 "source": "atelier",
 "finition": "loupe"

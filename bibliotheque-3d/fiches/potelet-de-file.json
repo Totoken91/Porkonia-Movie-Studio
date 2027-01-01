@@ -1,0 +1,16 @@
+{
+ "nom": "potelet-de-file",
+ "categorie": "arriere-service",
+ "fichier": "arriere-service/potelet-de-file.glb",
+ "quoi": "potelet de file d’attente en laiton terni, tête à sangle ; on ne sait pas qui fait la queue",
+ "triangles": 46774,
+ "dimensions": [
+  0.363,
+  0.363,
+  0.966
+ ],
+ "octets": 1952504,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

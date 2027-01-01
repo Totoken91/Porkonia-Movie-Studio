@@ -1,0 +1,16 @@
+{
+ "nom": "porte-de-bureau",
+ "categorie": "arriere-service",
+ "fichier": "arriere-service/porte-de-bureau.glb",
+ "quoi": "porte crème du Guichet Zéro, béquille d’acier ; gonds à x = 0, à faire tourner autour de z",
+ "triangles": 52831,
+ "dimensions": [
+  1.092,
+  0.175,
+  2.015
+ ],
+ "octets": 1676512,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}
