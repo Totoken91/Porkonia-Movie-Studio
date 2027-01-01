@@ -348,6 +348,86 @@
 "source": "moteur-3d"
 },
 {
+"nom": "assiette-blanche-dessert",
+"categorie": "arriere-service",
+"fichier": "arriere-service/assiette-blanche-dessert.glb",
+"quoi": "petite assiette de faïence blanche, 21 cm",
+"triangles": 33408,
+"dimensions": [
+0.212,
+0.212,
+0.02
+],
+"octets": 993032,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "assiette-ebrechee",
+"categorie": "arriere-service",
+"fichier": "arriere-service/assiette-ebrechee.glb",
+"quoi": "assiette de la trouvaille de Steaky : émail crème piqué, éclats bruns sur le bord",
+"triangles": 35640,
+"dimensions": [
+0.284,
+0.284,
+0.026
+],
+"octets": 2173936,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "assiette-plate-blanche",
+"categorie": "arriere-service",
+"fichier": "arriere-service/assiette-plate-blanche.glb",
+"quoi": "assiette plate de faïence blanche, 27 cm",
+"triangles": 33408,
+"dimensions": [
+0.272,
+0.272,
+0.022
+],
+"octets": 1108048,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "bec-de-tirage",
+"categorie": "arriere-service",
+"fichier": "arriere-service/bec-de-tirage.glb",
+"quoi": "robinet de tirage en inox à longue poignée noire, celui qui dépasse de la poutre ; le dos est à y = 0",
+"triangles": 49126,
+"dimensions": [
+0.129,
+0.085,
+0.288
+],
+"octets": 1674988,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "chaise-de-cantine",
+"categorie": "arriere-service",
+"fichier": "arriere-service/chaise-de-cantine.glb",
+"quoi": "chaise de collectivité : assise et dossier de contreplaqué moulé verni, tube laqué usé ; le dossier est vers -y",
+"triangles": 51988,
+"dimensions": [
+0.435,
+0.513,
+0.849
+],
+"octets": 2016384,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
 "nom": "cloison-groins",
 "categorie": "arriere-service",
 "fichier": "arriere-service/cloison-groins.glb",
@@ -460,6 +540,54 @@
 "finition": "loupe"
 },
 {
+"nom": "conduite-de-biere",
+"categorie": "arriere-service",
+"fichier": "arriere-service/conduite-de-biere.glb",
+"quoi": "conduite de bière en inox brossé, 2,60 m, trois colliers, bout coudé qui plonge dans la poutre",
+"triangles": 14277,
+"dimensions": [
+2.592,
+0.034,
+0.087
+],
+"octets": 463764,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "couteau-de-table",
+"categorie": "arriere-service",
+"fichier": "arriere-service/couteau-de-table.glb",
+"quoi": "couteau de table en inox, bout rond",
+"triangles": 4308,
+"dimensions": [
+0.02,
+0.21,
+0.007
+],
+"octets": 175956,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "couvert-dresse",
+"categorie": "arriere-service",
+"fichier": "arriere-service/couvert-dresse.glb",
+"quoi": "le couvert complet d’une seule personne : deux assiettes, serviette en chapeau, fourchette, couteau, deux verres ; à poser sur une table",
+"triangles": 185311,
+"dimensions": [
+0.47,
+0.312,
+0.217
+],
+"octets": 4378004,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
 "nom": "dalle-blanche",
 "categorie": "arriere-service",
 "fichier": "arriere-service/dalle-blanche.glb",
@@ -556,6 +684,70 @@
 "finition": "loupe"
 },
 {
+"nom": "fluo-etanche-allume",
+"categorie": "arriere-service",
+"fichier": "arriere-service/fluo-etanche-allume.glb",
+"quoi": "réglette fluorescente étanche à deux tubes, 1,50 m, allumée ; se fixe sous une poutre, le dos à z = 10 cm",
+"triangles": 9300,
+"dimensions": [
+1.5,
+0.141,
+0.1
+],
+"octets": 357016,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "fluo-etanche-eteint",
+"categorie": "arriere-service",
+"fichier": "arriere-service/fluo-etanche-eteint.glb",
+"quoi": "la même réglette, éteinte : là où l’éclairage de la Halle s’arrête",
+"triangles": 9076,
+"dimensions": [
+1.5,
+0.141,
+0.1
+],
+"octets": 519348,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "fourchette-de-cantine",
+"categorie": "arriere-service",
+"fichier": "arriere-service/fourchette-de-cantine.glb",
+"quoi": "fourchette en inox, quatre dents",
+"triangles": 7236,
+"dimensions": [
+0.024,
+0.196,
+0.01
+],
+"octets": 364404,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "fut-de-poutre",
+"categorie": "arriere-service",
+"fichier": "arriere-service/fut-de-poutre.glb",
+"quoi": "fût de bière en inox de 30 litres, cerclé, sans marque : celui qui est posé sur une poutre de la Halle repliée",
+"triangles": 67824,
+"dimensions": [
+0.408,
+0.408,
+0.367
+],
+"octets": 2385888,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
 "nom": "guichet-zero",
 "categorie": "arriere-service",
 "fichier": "arriere-service/guichet-zero.glb",
@@ -567,6 +759,86 @@
 2.5
 ],
 "octets": 1259872,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "halle-repliee-entrait",
+"categorie": "arriere-service",
+"fichier": "arriere-service/halle-repliee-entrait.glb",
+"quoi": "entrait de châtaignier de la Halle repliée, 7,66 m : se loge entre deux poteaux ; dessous à z = 0",
+"triangles": 1780,
+"dimensions": [
+7.667,
+0.292,
+0.292
+],
+"octets": 504764,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "halle-repliee-panne",
+"categorie": "arriere-service",
+"fichier": "arriere-service/halle-repliee-panne.glb",
+"quoi": "panne basse du toit replié, 8 m, se raccorde bout à bout ; dessous à z = 0",
+"triangles": 1860,
+"dimensions": [
+8.006,
+0.253,
+0.318
+],
+"octets": 388424,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "halle-repliee-pilier",
+"categorie": "arriere-service",
+"fichier": "arriere-service/halle-repliee-pilier.glb",
+"quoi": "pilier carré de la Halle repliée, calcaire taillé à la pointe, base et chapiteau : 2,40 m",
+"triangles": 264222,
+"dimensions": [
+0.564,
+0.564,
+2.407
+],
+"octets": 11909020,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "halle-repliee-poteau",
+"categorie": "arriere-service",
+"fichier": "arriere-service/halle-repliee-poteau.glb",
+"quoi": "poteau de châtaignier sur son dé, deux jambes de force chevillées vers -x et +x ; à poser sur le pilier, le pied à 2,40 m",
+"triangles": 2594,
+"dimensions": [
+2.13,
+0.361,
+1.15
+],
+"octets": 2381364,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "halle-repliee-toit",
+"categorie": "arriere-service",
+"fichier": "arriere-service/halle-repliee-toit.glb",
+"quoi": "travée de toit replié, 8 m sur 6 : voliges, dix-huit chevrons, joue de planches au fond ; se pose sur la panne, pente vers -y",
+"triangles": 98464,
+"dimensions": [
+8.001,
+6.138,
+1.656
+],
+"octets": 6259624,
 "actions": [],
 "source": "atelier",
 "finition": "loupe"
@@ -743,6 +1015,134 @@
 2.5
 ],
 "octets": 983696,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "serviette-en-chapeau",
+"categorie": "arriere-service",
+"fichier": "arriere-service/serviette-en-chapeau.glb",
+"quoi": "serviette de coton pliée en cône, debout",
+"triangles": 55456,
+"dimensions": [
+0.172,
+0.192,
+0.202
+],
+"octets": 2046196,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "table-nappee",
+"categorie": "arriere-service",
+"fichier": "arriere-service/table-nappee.glb",
+"quoi": "table de la Halle repliée : piètement de tube, nappe de coton blanc cassé dont les quatre coins pendent",
+"triangles": 197201,
+"dimensions": [
+1.091,
+0.904,
+0.777
+],
+"octets": 7053512,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "tomettes-cirees",
+"categorie": "arriere-service",
+"fichier": "arriere-service/tomettes-cirees.glb",
+"quoi": "sol de terre cuite cirée, carreaux de 20 cm, module de 4 m sur 4 ; le dessus est à z = 0",
+"triangles": 182400,
+"dimensions": [
+4.0,
+4.0,
+0.04
+],
+"octets": 8755860,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "tomettes-cirees-2",
+"categorie": "arriere-service",
+"fichier": "arriere-service/tomettes-cirees-2.glb",
+"quoi": "le même sol, autres carreaux : à alterner",
+"triangles": 182400,
+"dimensions": [
+4.0,
+4.0,
+0.04
+],
+"octets": 8727620,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "vanne-de-fut",
+"categorie": "arriere-service",
+"fichier": "arriere-service/vanne-de-fut.glb",
+"quoi": "les deux vannes debout au pied du fût : tige, chapeau, papillon",
+"triangles": 17565,
+"dimensions": [
+0.104,
+0.033,
+0.116
+],
+"octets": 784044,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "verre-a-cotes",
+"categorie": "arriere-service",
+"fichier": "arriere-service/verre-a-cotes.glb",
+"quoi": "gobelet de cantine à côtes, 10 cm",
+"triangles": 28224,
+"dimensions": [
+0.072,
+0.072,
+0.104
+],
+"octets": 417388,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "verre-a-pied",
+"categorie": "arriere-service",
+"fichier": "arriere-service/verre-a-pied.glb",
+"quoi": "verre de bistrot à pied, ballon, 15 cm",
+"triangles": 64512,
+"dimensions": [
+0.075,
+0.075,
+0.155
+],
+"octets": 920808,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "verre-renverse",
+"categorie": "arriere-service",
+"fichier": "arriere-service/verre-renverse.glb",
+"quoi": "gobelet à côtes couché, comme celui qui roulait vers le bord de la table",
+"triangles": 28224,
+"dimensions": [
+0.119,
+0.095,
+0.072
+],
+"octets": 417428,
 "actions": [],
 "source": "atelier",
 "finition": "loupe"

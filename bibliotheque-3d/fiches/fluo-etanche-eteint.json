@@ -1,0 +1,16 @@
+{
+ "nom": "fluo-etanche-eteint",
+ "categorie": "arriere-service",
+ "fichier": "arriere-service/fluo-etanche-eteint.glb",
+ "quoi": "la même réglette, éteinte : là où l’éclairage de la Halle s’arrête",
+ "triangles": 9076,
+ "dimensions": [
+  1.5,
+  0.141,
+  0.1
+ ],
+ "octets": 519348,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

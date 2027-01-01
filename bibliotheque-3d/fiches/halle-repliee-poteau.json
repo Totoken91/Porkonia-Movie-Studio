@@ -1,0 +1,16 @@
+{
+ "nom": "halle-repliee-poteau",
+ "categorie": "arriere-service",
+ "fichier": "arriere-service/halle-repliee-poteau.glb",
+ "quoi": "poteau de châtaignier sur son dé, deux jambes de force chevillées vers -x et +x ; à poser sur le pilier, le pied à 2,40 m",
+ "triangles": 2594,
+ "dimensions": [
+  2.13,
+  0.361,
+  1.15
+ ],
+ "octets": 2381364,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

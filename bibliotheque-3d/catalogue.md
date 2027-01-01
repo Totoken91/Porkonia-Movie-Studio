@@ -1,4 +1,4 @@
-# Catalogue : 471 modèles
+# Catalogue : 496 modèles
 
 Fait par `outils/catalogue.py`. Le nom est celui à donner à `charger.poser`.
 
@@ -79,10 +79,15 @@ Fait par `outils/catalogue.py`. Le nom est celui à donner à `charger.poser`.
 | `serveur-canotier` | serveur canotier | 1,5 de haut | 15 713 | attente, marche, salut, garde_a_vous, trinque, danse |
 | `sportif-bandeau` | sportif bandeau | 1,67 de haut | 15 698 | attente, marche, salut, garde_a_vous, trinque, danse |
 
-## L'Arrière-Service (25)
+## L'Arrière-Service (50)
 
 | Nom | Quoi | Taille (m) | Triangles | Actions |
 |---|---|---|---|---|
+| `assiette-blanche-dessert` | petite assiette de faïence blanche, 21 cm | 0,21 × 0,21 × 0,02 | 33 408 |  |
+| `assiette-ebrechee` | assiette de la trouvaille de Steaky : émail crème piqué, éclats bruns sur le bord | 0,28 × 0,28 × 0,03 | 35 640 |  |
+| `assiette-plate-blanche` | assiette plate de faïence blanche, 27 cm | 0,27 × 0,27 × 0,02 | 33 408 |  |
+| `bec-de-tirage` | robinet de tirage en inox à longue poignée noire, celui qui dépasse de la poutre ; le dos est à y = 0 | 0,13 × 0,09 × 0,29 | 49 126 |  |
+| `chaise-de-cantine` | chaise de collectivité : assise et dossier de contreplaqué moulé verni, tube laqué usé ; le dossier est vers -y | 0,43 × 0,51 × 0,85 | 51 988 |  |
 | `cloison-groins` | cloison au papier peint à groins en relief, module droit de 2 m, 2,50 m de haut, deux faces | 2,00 × 0,22 × 2,50 | 2 614 |  |
 | `cloison-groins-angle` | angle de cloison à groins : deux bras de 1 m | 1,11 × 1,11 × 2,50 | 3 063 |  |
 | `cloison-groins-bout` | cloison à groins qui s’arrête net au milieu de la pièce : 1 m, le bout à droite | 1,01 × 0,22 × 2,50 | 2 240 |  |
@@ -90,13 +95,25 @@ Fait par `outils/catalogue.py`. Le nom est celui à donner à `charger.poser`.
 | `cloison-groins-humide` | cloison à groins où l’eau a coulé du plafond, module droit de 2 m | 2,00 × 0,22 × 2,50 | 2 614 |  |
 | `cloison-groins-passage` | cloison à groins percée d’un passage sans porte de 1,20 m, module de 3 m | 3,00 × 0,22 × 2,50 | 4 000 |  |
 | `comptoir-de-guichet` | tablette de guichet vernie, chant usé : 1,30 m | 1,32 × 0,50 × 0,04 | 4 700 |  |
+| `conduite-de-biere` | conduite de bière en inox brossé, 2,60 m, trois colliers, bout coudé qui plonge dans la poutre | 2,59 × 0,03 × 0,09 | 14 277 |  |
+| `couteau-de-table` | couteau de table en inox, bout rond | 0,02 × 0,21 × 0,01 | 4 308 |  |
+| `couvert-dresse` | le couvert complet d’une seule personne : deux assiettes, serviette en chapeau, fourchette, couteau, deux verres ; à poser sur une table | 0,47 × 0,31 × 0,22 | 185 311 |  |
 | `dalle-blanche` | dalle de faux plafond, la blanche | 1,32 × 0,66 × 0,02 | 4 096 |  |
 | `dalle-coin-mouille` | dalle de faux plafond, la troisième : le coin a pris l’eau | 1,32 × 0,66 × 0,04 | 4 096 |  |
 | `dalle-jaunie` | dalle de faux plafond, la jaunie | 1,32 × 0,66 × 0,02 | 4 096 |  |
 | `faux-plafond` | faux plafond de dalles minérales sur ossature, module de 4 m sur 4 : des blanches, des jaunies | 4,01 × 4,01 × 0,04 | 74 505 |  |
 | `faux-plafond-taches` | faux plafond qui a pris l’eau : auréoles brunes et dalles gondolées, module de 4 m sur 4 | 4,01 × 4,01 × 0,06 | 74 504 |  |
 | `faux-plafond-vide-neon` | faux plafond, module de 4 m sur 4, une case laissée vide pour y poser un néon | 4,01 × 4,01 × 0,04 | 70 617 |  |
+| `fluo-etanche-allume` | réglette fluorescente étanche à deux tubes, 1,50 m, allumée ; se fixe sous une poutre, le dos à z = 10 cm | 1,50 × 0,14 × 0,10 | 9 300 |  |
+| `fluo-etanche-eteint` | la même réglette, éteinte : là où l’éclairage de la Halle s’arrête | 1,50 × 0,14 × 0,10 | 9 076 |  |
+| `fourchette-de-cantine` | fourchette en inox, quatre dents | 0,02 × 0,20 × 0,01 | 7 236 |  |
+| `fut-de-poutre` | fût de bière en inox de 30 litres, cerclé, sans marque : celui qui est posé sur une poutre de la Halle repliée | 0,41 × 0,41 × 0,37 | 67 824 |  |
 | `guichet-zero` | le Guichet Zéro : cloison à groins percée à hauteur de comptoir, tablette vernie ; module de 3 m, sans la machine | 3,00 × 0,60 × 2,50 | 7 774 |  |
+| `halle-repliee-entrait` | entrait de châtaignier de la Halle repliée, 7,66 m : se loge entre deux poteaux ; dessous à z = 0 | 7,67 × 0,29 × 0,29 | 1 780 |  |
+| `halle-repliee-panne` | panne basse du toit replié, 8 m, se raccorde bout à bout ; dessous à z = 0 | 8,01 × 0,25 × 0,32 | 1 860 |  |
+| `halle-repliee-pilier` | pilier carré de la Halle repliée, calcaire taillé à la pointe, base et chapiteau : 2,40 m | 0,56 × 0,56 × 2,41 | 264 222 |  |
+| `halle-repliee-poteau` | poteau de châtaignier sur son dé, deux jambes de force chevillées vers -x et +x ; à poser sur le pilier, le pied à 2,40 m | 2,13 × 0,36 × 1,15 | 2 594 |  |
+| `halle-repliee-toit` | travée de toit replié, 8 m sur 6 : voliges, dix-huit chevrons, joue de planches au fond ; se pose sur la panne, pente vers -y | 8,00 × 6,14 × 1,66 | 98 464 |  |
 | `jeton-de-consigne` | jeton de consigne en bois épais, groin gravé | 0,17 × 0,17 × 0,05 | 167 999 |  |
 | `machine-a-jetons` | machine en laiton du Guichet Zéro qui rend des jetons de consigne, levier à poignée noire, quatrième jeton à moitié sorti | 0,31 × 0,31 × 0,49 | 401 512 |  |
 | `machine-a-jetons-vide` | la même machine, goulotte vide et levier baissé vers le client | 0,31 × 0,30 × 0,41 | 286 535 |  |
@@ -108,6 +125,14 @@ Fait par `outils/catalogue.py`. Le nom est celui à donner à `charger.poser`.
 | `neon-ouvert` | pavé fluorescent sans diffuseur : trois tubes sur quatre, un seul grillé | 1,32 × 0,66 × 0,13 | 34 537 |  |
 | `pile-de-jetons` | trois jetons de consigne empilés, comme sur la photo du Guichet Zéro | 0,17 × 0,17 × 0,14 | 353 930 |  |
 | `pilier-groins` | pilier carré tapissé de groins : 60 cm de côté | 0,62 × 0,62 × 2,50 | 2 738 |  |
+| `serviette-en-chapeau` | serviette de coton pliée en cône, debout | 0,17 × 0,19 × 0,20 | 55 456 |  |
+| `table-nappee` | table de la Halle repliée : piètement de tube, nappe de coton blanc cassé dont les quatre coins pendent | 1,09 × 0,90 × 0,78 | 197 201 |  |
+| `tomettes-cirees` | sol de terre cuite cirée, carreaux de 20 cm, module de 4 m sur 4 ; le dessus est à z = 0 | 4,00 × 4,00 × 0,04 | 182 400 |  |
+| `tomettes-cirees-2` | le même sol, autres carreaux : à alterner | 4,00 × 4,00 × 0,04 | 182 400 |  |
+| `vanne-de-fut` | les deux vannes debout au pied du fût : tige, chapeau, papillon | 0,10 × 0,03 × 0,12 | 17 565 |  |
+| `verre-a-cotes` | gobelet de cantine à côtes, 10 cm | 0,07 × 0,07 × 0,10 | 28 224 |  |
+| `verre-a-pied` | verre de bistrot à pied, ballon, 15 cm | 0,07 × 0,07 × 0,15 | 64 512 |  |
+| `verre-renverse` | gobelet à côtes couché, comme celui qui roulait vers le bord de la table | 0,12 × 0,10 × 0,07 | 28 224 |  |
 
 ## Cuves de brasserie (11)
 

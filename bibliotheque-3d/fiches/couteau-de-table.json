@@ -1,0 +1,16 @@
+{
+ "nom": "couteau-de-table",
+ "categorie": "arriere-service",
+ "fichier": "arriere-service/couteau-de-table.glb",
+ "quoi": "couteau de table en inox, bout rond",
+ "triangles": 4308,
+ "dimensions": [
+  0.02,
+  0.21,
+  0.007
+ ],
+ "octets": 175956,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

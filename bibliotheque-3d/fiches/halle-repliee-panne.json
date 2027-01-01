@@ -1,0 +1,16 @@
+{
+ "nom": "halle-repliee-panne",
+ "categorie": "arriere-service",
+ "fichier": "arriere-service/halle-repliee-panne.glb",
+ "quoi": "panne basse du toit replié, 8 m, se raccorde bout à bout ; dessous à z = 0",
+ "triangles": 1860,
+ "dimensions": [
+  8.006,
+  0.253,
+  0.318
+ ],
+ "octets": 388424,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

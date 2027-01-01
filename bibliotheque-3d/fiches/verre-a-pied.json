@@ -1,0 +1,16 @@
+{
+ "nom": "verre-a-pied",
+ "categorie": "arriere-service",
+ "fichier": "arriere-service/verre-a-pied.glb",
+ "quoi": "verre de bistrot à pied, ballon, 15 cm",
+ "triangles": 64512,
+ "dimensions": [
+  0.075,
+  0.075,
+  0.155
+ ],
+ "octets": 920808,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

@@ -1,0 +1,16 @@
+{
+ "nom": "conduite-de-biere",
+ "categorie": "arriere-service",
+ "fichier": "arriere-service/conduite-de-biere.glb",
+ "quoi": "conduite de bière en inox brossé, 2,60 m, trois colliers, bout coudé qui plonge dans la poutre",
+ "triangles": 14277,
+ "dimensions": [
+  2.592,
+  0.034,
+  0.087
+ ],
+ "octets": 463764,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

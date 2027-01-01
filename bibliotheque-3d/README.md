@@ -62,7 +62,7 @@ La photo de la Porkopédia a aussi sa reconstitution exacte, à part : `outils/g
 
 ## Visiter une scène en temps réel
 
-La page « La loupe Porkonia » ouvre aussi quatre scènes entières (catégorie « Scènes ») : le Guichet Zéro, la vieille taverne, la place d'Arpagnon et Couennefort. Une scène, c'est un paquet `.glb` où chaque pièce ne figure qu'une fois, allégée, avec une version lointaine, plus un fichier `.json` qui dit où la poser. La lumière est calculée d'avance par Cycles dans une grille de sondes : elle ne bouge pas quand on déplace un objet. Les réglages sont dans `scenes/<nom>/`.
+La page « La loupe Porkonia » ouvre aussi des scènes entières (catégorie « Scènes ») : le Guichet Zéro, la Halle repliée, la vieille taverne, la place d'Arpagnon et Couennefort. Une scène, c'est un paquet `.glb` où chaque pièce ne figure qu'une fois, allégée, avec une version lointaine, plus un fichier `.json` qui dit où la poser. La lumière est calculée d'avance par Cycles dans une grille de sondes : elle ne bouge pas quand on déplace un objet. Les réglages sont dans `scenes/<nom>/`.
 
 Dans l'ordre, depuis `outils/` (les chemins de travail sont écrits en tête de chaque script) :
 
@@ -83,14 +83,20 @@ Une image fixe de la ville : `ville_vue.py plan.json paquet-1-brut.glb,paquet-2-
 
 Pièges : simplifier les matières d'une pièce une à une la déchire ; supprimer les petits morceaux troue les toits et les pavés (`tout` dans `reglages.json`) ; une pièce posée en miroir a ses faces à l'envers.
 
+**Une scène sans fin.** La Halle repliée est une maille de 24 m sur 24 (66 tables). `"boucle": [x, y, largeur, profondeur, portée]` dans `vue.json` la répète tout autour du visiteur, qui repasse de l'autre côté sans le voir ; `scene_sondes.py` éclaire alors la maille avec ses voisines. Le décor doit se raccorder d'un bord à l'autre et la brume doit cacher la limite de portée.
+
+`"souple": true` dans `reglages.json` laisse meshoptimizer souder à travers les coutures de texture : c'est ce qui permet une version lointaine vraiment légère d'une pièce faite de nombreux morceaux. À garder pour le lointain, l'image de surface bave un peu.
+
+Pour ajouter un niveau de l'Arrière-Service : ses formes dans un script comme `repliee.py`, sa salle dans un script comme `salle_repliee.py` (image au cadrage de la photo avec `ref`), puis `ajout_niveau.py` pour la page.
+
 ## La finition « loupe »
 
-Trois cent quarante-six pièces (taverne, table, décor, rue, scène, monuments, bâtiments, véhicules, Arpagnon, Couennefort) sont faites pour être filmées de tout près : formes sculptées, texture de couleur de 4096 points, relief de 2048, et par-dessus une texture de matière qui se répète (grain du bois, fibres, porosité de la pierre). `charger.poser` branche cette dernière tout seul, depuis `details/`. Un simple import du `.glb` marche aussi, sans ce dernier niveau de détail.
+Trois cent quatre-vingt-seize pièces (l'Arrière-Service, taverne, table, décor, rue, scène, monuments, bâtiments, véhicules, Arpagnon, Couennefort) sont faites pour être filmées de tout près : formes sculptées, texture de couleur de 4096 points, relief de 2048, et par-dessus une texture de matière qui se répète (grain du bois, fibres, porosité de la pierre). `charger.poser` branche cette dernière tout seul, depuis `details/`. Un simple import du `.glb` marche aussi, sans ce dernier niveau de détail.
 
 - Dans `catalogue.json`, ces pièces portent `"finition": "loupe"`.
 - Les textures sont en WebP pour que le dépôt reste raisonnable. Les originaux en 4096 PNG (trois fois plus lourds) sont dans les fichiers du projet, `bibliotheque-3d/originaux/` ; ceux de la vieille taverne sont dans `taverne-v2/pieces/`.
 - Elles pèsent 200 000 à 600 000 triangles. Pour une foule d'objets au loin, préférer des copies (`poser` partage la géométrie) à des modèles différents.
-- Pour les regarder de près sans Blender : [La loupe Porkonia](https://claude.ai/artifact/W8d4FSHeAWgK2zm6CNNG4z), une seule page privée avec les 399 objets de la bibliothèque (ces pièces, les chopes, les instruments, les cassettes, le porc de marche), une recherche et des catégories. Chaque modèle se charge quand on l'ouvre. Les personnages n'y sont pas. Elle remplace les neuf anciennes pages.
+- Pour les regarder de près sans Blender : [La loupe Porkonia](https://claude.ai/artifact/W8d4FSHeAWgK2zm6CNNG4z), une seule page privée avec tous les objets de la bibliothèque (ces pièces, les chopes, les instruments, les cassettes, le porc de marche), une recherche et des catégories. Chaque modèle se charge quand on l'ouvre. Les personnages n'y sont pas. Elle remplace les neuf anciennes pages.
 - La vieille taverne (46 pièces) se monte par modules de 2 m : murs `mur-colombage`, `mur-moellons` et `mur-alcove`, sol `dalles-taverne`, plafond `plafond-solives` posé à 2,62 m. La cheminée monte maintenant à 2,60 m au lieu de 2,10 m.
 - Les porko-citoyens, les chopes de verre et le porc de marche n'ont pas été touchés.
 

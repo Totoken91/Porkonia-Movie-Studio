@@ -133,7 +133,9 @@ def cuire(nom, res=4096, ech=4, dao=None):
         bpy.ops.object.select_all(action='DESELECT'); [o.select_set(True) for o in l]; bpy.context.view_layer.objects.active = l[0]
         if len(l) > 1: bpy.ops.object.join()
         l[0].name = l[0].data.name = n; return l[0]
-    out = [joindre(l, f'{nom}_{k}') for k, l in vifs.items()]; o = joindre(mats, nom); me = o.data; bm = bmesh.new(); bm.from_mesh(me); bmesh.ops.triangulate(bm, faces=bm.faces); bm.to_mesh(me); bm.free(); ecorcher(o, out); aire = sum(p.area for p in me.polygons); res = res or (2048 if aire < .085 else 4096); dao = dao or min(.12, max(.02, .14 * max(o.dimensions))); n = len(me.polygons); v, _ = tableau(me); f = np.empty(n * 3, np.int32); me.loops.foreach_get('vertex_index', f)
+    out = [joindre(l, f'{nom}_{k}') for k, l in vifs.items()]
+    if not mats: return out      # une pièce toute en verre : rien à cuire
+    o = joindre(mats, nom); me = o.data; bm = bmesh.new(); bm.from_mesh(me); bmesh.ops.triangulate(bm, faces=bm.faces); bm.to_mesh(me); bm.free(); ecorcher(o, out); aire = sum(p.area for p in me.polygons); res = res or (2048 if aire < .085 else 4096); dao = dao or min(.12, max(.02, .14 * max(o.dimensions))); n = len(me.polygons); v, _ = tableau(me); f = np.empty(n * 3, np.int32); me.loops.foreach_get('vertex_index', f)
     at = xatlas.Atlas(); at.add_mesh((v * 1000).astype(np.float32), f.reshape(-1, 3).astype(np.uint32)); c = xatlas.ChartOptions(); c.max_iterations = 1; c.normal_deviation_weight = 1.0; c.max_cost = 4.0; po = xatlas.PackOptions(); po.resolution = res; po.padding = 6; po.bilinear = True; po.bruteForce = False; at.generate(c, po); _, fi, uv = at[0]; t = max(at.width, at.height)
     if len(fi) != n: raise ValueError('dépliage')
     w_ = uv[fi]; a_, b_ = w_[:, 1] - w_[:, 0], w_[:, 2] - w_[:, 0]; nul = (np.abs(a_[:, 0] * b_[:, 1] - a_[:, 1] * b_[:, 0]) < 1e-9).sum(); print('   faces sans dépliage :', nul, flush=True)      # xatlas jette les faces de moins de 1e-7 : on lui parle en millimètres
