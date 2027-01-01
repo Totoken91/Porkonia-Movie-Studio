@@ -11,11 +11,11 @@ def lire(f):
 # --- les pièces : une collection proche et une lointaine chacune
 P = {}
 if not MASSE:
-    N = lire(paquet); bpy.context.view_layer.update()
+    N = [o for f in paquet.split(',') for o in lire(f)]; bpy.context.view_layer.update()
     for o in N:
         if o.type != 'MESH': continue
         r = o
-        while r.parent and not r.name.startswith(('piece', 'loin')): r = r.parent
+        while r.parent and not r.name.startswith(('piece:', 'loin:')): r = r.parent
         g, n = r.name.split(':', 1); n = n.split('.')[0]; P.setdefault((g, n), []).append((o.data, o.matrix_world.copy()))
     for o in N: bpy.data.objects.remove(o)
     dit('paquet', len(P))

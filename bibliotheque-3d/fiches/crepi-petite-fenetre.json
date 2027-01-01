@@ -1,0 +1,16 @@
+{
+ "nom": "crepi-petite-fenetre",
+ "categorie": "facades",
+ "fichier": "facades/crepi-petite-fenetre.glb",
+ "quoi": "mur de logement, une lucarne de cabinet et une bouche de ventilation",
+ "triangles": 19590,
+ "dimensions": [
+  4.0,
+  0.392,
+  3.5
+ ],
+ "octets": 1884992,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

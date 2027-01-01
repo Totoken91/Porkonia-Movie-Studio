@@ -1,0 +1,16 @@
+{
+ "nom": "toit-tuiles-pan",
+ "categorie": "toits",
+ "fichier": "toits/toit-tuiles-pan.glb",
+ "quoi": "un pan de toit de vieilles tuiles, à adosser à un autre ou à un mur : 4 m sur 4 m",
+ "triangles": 255183,
+ "dimensions": [
+  4.096,
+  4.33,
+  2.204
+ ],
+ "octets": 13456852,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

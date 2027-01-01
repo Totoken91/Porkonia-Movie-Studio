@@ -9,24 +9,29 @@ def dit(*a): print('  ', round(time.time() - t0), 's', *a, flush=True)
 bpy.ops.wm.open_mainfile(filepath=D + 'reste.blend'); sc = bpy.context.scene
 if 'reste' in S['pieces']: [bpy.data.objects.remove(o) for o in list(sc.objects) if o.type in ('MESH', 'CURVE') or o.instance_type == 'COLLECTION']
 for o in [o for o in sc.objects if o.type == 'LIGHT' and G.get('lampes', 1) == 0]: bpy.data.objects.remove(o)
+if G.get('lampesDuPlan'):      # les lampes de scene.json remplacent celles du fichier Blender
+    for o in [o for o in sc.objects if o.type == 'LIGHT' and o.data.type != 'SUN']: bpy.data.objects.remove(o)
+    for l in S['lampes']:
+        d = bpy.data.lights.new('l', l['t']); d.energy = l['w']; d.color = l['c']; d.shadow_soft_size = max(.05, l['r']); o = bpy.data.objects.new('l', d); o.matrix_world = Matrix(l['m']); sc.collection.objects.link(o)
+        if l['t'] == 'AREA': d.shape = 'RECTANGLE'; d.size, d.size_y = l['s']
 for l in bpy.data.lights: l.energy *= G.get('lampes', 1)
 avant = set(bpy.data.objects); [bpy.ops.import_scene.gltf(filepath=D + f) for f in sorted(os.listdir(D)) if f.startswith('paquet') and f.endswith('-brut.glb')]; neufs = [o for o in bpy.data.objects if o not in avant]; bpy.context.view_layer.update(); modele = {}
 for r in [o for o in neufs if o.name.startswith('piece:')]: modele[r.name[6:]] = [(o.data, o.matrix_world.copy()) for o in r.children_recursive if o.type == 'MESH']
 if len(S['inst']) > 1000 or G.get('loin'):      # une grande scène : la lumière se contente des versions lointaines
     for r in [o for o in neufs if o.name.startswith('loin:')]: modele[r.name[5:]] = [(o.data, o.matrix_world.copy()) for o in r.children_recursive if o.type == 'MESH']
 for o in neufs: bpy.data.objects.remove(o)
-Vt, Ft, n0 = [], [], 0; C = {}
+Vt, Ft, n0 = [], [], 0; C = {}; vert = set(G.get('sansArret', [])); dur = []      # sansArret : arbres et campagne, qu'on ne compte pas comme de la matière pleine
 for i in S['inst']:
     p = S['pieces'][i[0]]; M = Matrix([i[1:5], i[5:9], i[9:13], (0, 0, 0, 1)])
-    for d, m in modele[p]:
+    for d, m in modele.get(p, ()):
         o = bpy.data.objects.new(p, d); sc.collection.objects.link(o); o.matrix_world = M @ m; verre = all(q and (q.name.split('|')[-1].startswith(('vitr', 'verre')) ) for q in d.materials)
         if verre: o.hide_render = True; continue
         if d.name not in C: v = np.empty(len(d.vertices) * 3, np.float32); d.vertices.foreach_get('co', v); d.calc_loop_triangles(); f = np.empty(len(d.loop_triangles) * 3, np.int32); d.loop_triangles.foreach_get('vertices', f); C[d.name] = v.reshape(-1, 3), f.reshape(-1, 3)
-        v, f = C[d.name]; A = np.array(o.matrix_world); Vt.append(v @ A[:3, :3].T + A[:3, 3]); f = f[:, ::-1] if np.linalg.det(A[:3, :3]) < 0 else f; Ft.append(f + n0); n0 += len(v)
+        v, f = C[d.name]; A = np.array(o.matrix_world); Vt.append(v @ A[:3, :3].T + A[:3, 3]); f = f[:, ::-1] if np.linalg.det(A[:3, :3]) < 0 else f; Ft.append(f + n0); n0 += len(v); dur.append(p.split('#')[0] not in vert)
 for o in list(sc.objects):
     if o.type == 'MESH' and o not in neufs and o.name not in modele and not any(o.data.name == d.name for l in modele.values() for d, _ in l) and not any(m and m.name.startswith('fumee') for m in o.data.materials): d = o.data; v = np.empty(len(d.vertices) * 3, np.float32); d.vertices.foreach_get('co', v); d.calc_loop_triangles(); f = np.empty(len(d.loop_triangles) * 3, np.int32); d.loop_triangles.foreach_get('vertices', f); A = np.array(o.matrix_world); Vt.append(v.reshape(-1, 3) @ A[:3, :3].T + A[:3, 3]); Ft.append(f.reshape(-1, 3) + n0); n0 += len(d.vertices)
     if o.type == 'MESH' and any(m and m.name.startswith('fumee') for m in o.data.materials): o.hide_render = True
-V, F = np.concatenate(Vt), np.concatenate(Ft); dit(len(F), 'triangles')
+durs = [f for f, k in zip(Ft, dur + [True] * len(Ft)) if k]; V, F = np.concatenate(Vt), np.concatenate(Ft); Fb = np.concatenate(durs) if durs else F; dit(len(F), 'triangles')
 for m in bpy.data.materials:
     b = m.node_tree and next((n for n in m.node_tree.nodes if n.type == 'BSDF_PRINCIPLED'), None)
     if b and b.inputs['Emission Strength'].default_value > 1 and 'neon' in m.name: b.inputs['Emission Strength'].default_value = G.get('neon', b.inputs['Emission Strength'].default_value)
@@ -36,7 +41,7 @@ if 'monde' in G: sc.world.node_tree.nodes['Background'].inputs[1].default_value 
 x0, y0, z0, x1, y1, z1 = G['boite']; px, py, pz = G['pas']; nx, ny, nz = [max(2, round((b - a) / p) + 1) for a, b, p in ((x0, x1, px), (y0, y1, py), (z0, z1, pz))]; X, Y, Z = np.linspace(x0, x1, nx), np.linspace(y0, y1, ny), np.linspace(z0, z1, nz); P = np.stack(np.meshgrid(Z, Y, X, indexing='ij')[::-1], -1).reshape(-1, 3); dit('grille', nx, ny, nz, len(P))
 ax = [(1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1), (0, 0, -1)]; e = 2e-3; T = []
 for n in ax: n = np.array(n, float); u = np.roll(np.abs(n), 1); v = np.cross(n, u); T.append(np.array([u, -.5 * u + .87 * v, -.5 * u - .87 * v]) * e + n * e)
-bvh = BVHTree.FromPolygons(V.tolist(), F.tolist()) if len(F) < 4e6 else None; ok = np.ones(len(P), bool)
+bvh = BVHTree.FromPolygons(V.tolist(), Fb.tolist()) if len(Fb) < 4e6 else None; ok = np.ones(len(P), bool)
 if bvh:
     for i, p in enumerate(P):
         q = Vector(p); dedans = 0

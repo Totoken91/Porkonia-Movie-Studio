@@ -1,0 +1,16 @@
+{
+ "nom": "crepi-brique",
+ "categorie": "facades",
+ "fichier": "facades/crepi-brique.glb",
+ "quoi": "mur de logement, le crépi est tombé, la brique se voit",
+ "triangles": 11828,
+ "dimensions": [
+  4.0,
+  0.311,
+  3.5
+ ],
+ "octets": 1618136,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

@@ -1,0 +1,16 @@
+{
+ "nom": "crepi-fenetre-allumee",
+ "categorie": "facades",
+ "fichier": "facades/crepi-fenetre-allumee.glb",
+ "quoi": "mur de logement, fenêtre allumée sur une cuisine",
+ "triangles": 23008,
+ "dimensions": [
+  4.0,
+  0.392,
+  3.5
+ ],
+ "octets": 1961476,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

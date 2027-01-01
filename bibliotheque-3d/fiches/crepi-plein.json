@@ -1,0 +1,16 @@
+{
+ "nom": "crepi-plein",
+ "categorie": "facades",
+ "fichier": "facades/crepi-plein.glb",
+ "quoi": "mur de logement, crépi crème taché, module plein",
+ "triangles": 15408,
+ "dimensions": [
+  4.005,
+  0.343,
+  3.5
+ ],
+ "octets": 1331768,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

@@ -1,0 +1,16 @@
+{
+ "nom": "barbecue-fut",
+ "categorie": "toits",
+ "fichier": "toits/barbecue-fut.glb",
+ "quoi": "demi-fût ouvert en barbecue, grille, braises et saucisses : 1 m",
+ "triangles": 41533,
+ "dimensions": [
+  0.886,
+  0.668,
+  0.902
+ ],
+ "octets": 2729624,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

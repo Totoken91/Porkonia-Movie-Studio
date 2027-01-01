@@ -1,0 +1,16 @@
+{
+ "nom": "crepi-fenetre",
+ "categorie": "facades",
+ "fichier": "facades/crepi-fenetre.glb",
+ "quoi": "mur de logement, fenêtre à deux vantaux, éteinte",
+ "triangles": 23020,
+ "dimensions": [
+  4.0,
+  0.392,
+  3.5
+ ],
+ "octets": 1878608,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}
