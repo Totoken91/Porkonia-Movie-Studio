@@ -54,7 +54,7 @@ void main() {
   // les reflets : les pavés du plafond vus dans ce qui brille, et la torche
   float f0 = .04, br_ = 1.0 - ro;
 #ifdef SOL
-  float mouille = smoothstep(.90, .62, R.g); C = mix(C, vec3(.150, .088, .026), .6); C = mix(vec3(dot(C, vec3(.33))), C, .86); br_ = mouille * .42;
+  float mouille = smoothstep(.90, .62, R.g); C = mix(C, vec3(.150, .088, .026), .6); C = mix(vec3(dot(C, vec3(.33))), C, .80) * vec3(.86, 1.0, 1.0); br_ = mouille * .42;
 #endif
   if (br_ > .05) { vec3 S = reflect(-V, normalize(mix(G, N, me > .5 ? 1.0 : .30))), F = mix(vec3(f0), C, me); F += (1.0 - F) * pow(1.0 - max(0.0, dot(N, V)), 5.0) * br_; vec3 amb = recue(vP, D, S) * .55; float n = 0.0;
     if (S.y > .05) { float t = (HAUT - vP.y) / S.y; if (t < 26.0) { vec2 h = vP.xz + S.xz * t, e = vec2(.06 + ro * .28) * t * .28, sa = normalize(S.xz + 1e-4); n = (pave(h) * 2.0 + pave(h + sa * e * 1.6) + pave(h - sa * e * 1.6) + pave(h + vec2(-sa.y, sa.x) * e) + pave(h - vec2(-sa.y, sa.x) * e)) / 6.0 * vagueA(h); } }
