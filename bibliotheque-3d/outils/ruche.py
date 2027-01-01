@@ -5,7 +5,7 @@ import math, os, numpy as np, bpy
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 import atelier as A, loupe as Q, blend as L, bourg as B, brasserie as C, couennefort as K, campagne as V
 from arpagnon import N, TAU, une
-from brasserie import au, attr, semer, boulons, rond, reunir, boite, cercle, bague, conduite, cintre, plaque, profile, caillebotis, garde, ondulee, inox, acier, galva, piece, noir, rouille_, noirci, gris, rouge, cuivre, _a, _ouvrir
+from brasserie import volant, laiton_, au, attr, semer, boulons, rond, reunir, boite, cercle, bague, conduite, cintre, plaque, profile, caillebotis, garde, ondulee, inox, acier, galva, piece, noir, rouille_, noirci, gris, rouge, cuivre, _a, _ouvrir
 from couennefort import mur, appui, fenetre, interieur, carreau_jauni, vitre_noire, lueur, beton, betonb
 PI = math.pi; LISTE = {}; F_ = Q.famille; LM, HM = 4.0, 3.5
 Q.BOIS2.setdefault('brut', ((.060, .046, .034), (.165, .130, .095), (.270, .225, .170)))      # planches grisées par la pluie
