@@ -1,0 +1,16 @@
+{
+ "nom": "bordereau",
+ "categorie": "arriere-service",
+ "fichier": "arriere-service/bordereau.glb",
+ "quoi": "double carbone du sandwich arrivé trop tôt : treize reçus, 6 h 04 ; coin plié, format A5, à plat",
+ "triangles": 2378,
+ "dimensions": [
+  0.148,
+  0.21,
+  0.028
+ ],
+ "octets": 199712,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

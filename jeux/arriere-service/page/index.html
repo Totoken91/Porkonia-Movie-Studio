@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>L'Arrière-Service, niveau zéro</title>
+<meta name="claude:search" content="Jeu d'exploration 3D à la première personne dans le Guichet Zéro de l'Arrière-Service, les backrooms de Porkonia : un niveau de bureaux jaunes généré sans fin, néons, moquette humide et papier peint à groins. On ramasse des bouteilles vides, on les échange contre des jetons de consigne et on cherche une porte crème. Se joue au clavier et à la souris ou au doigt sur téléphone.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=Courier+Prime:wght@400;700&display=swap"><link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"./lib/three.js"}}</script></head><body>
+<canvas id="vue" aria-label="Le Guichet Zéro en 3D"></canvas><div id="bord"></div><div id="noir"></div>
+<div id="jeu" hidden>
+  <div id="avoir"><span id="nv">0 vide</span><span id="nj">0 jeton sur 3</span></div><div id="viseur"></div><button id="agir" hidden></button><p id="dit" role="status"></p>
+  <div id="manche"><i></i></div><div id="touches"><button id="bl" aria-pressed="false">Lampe</button><button id="bc">Carnet</button><button id="bp">Pause</button></div>
+</div>
+<section id="titre" class="volet"><div><h1>L'Arrière-Service</h1><h2>Niveau zéro : le Guichet</h2><p>Ramassez les bouteilles vides. Posez-les aux guichets, la machine rend un jeton. Avec trois jetons, une porte crème vous laisse rentrer. En principe.</p>
+  <div class="rang"><button id="go" disabled>Chargement</button><button id="neuf" hidden>Nouveau relevé</button></div><div id="barre"><i></i></div><p class="petit" id="aide"></p></div></section>
+<section id="pause" class="volet" hidden><div><h2>En pause</h2><p id="ou"></p><label>Regard <input type="range" id="rs" min="0.3" max="2.5" step="0.1"></label><label>Son <input type="range" id="rv" min="0" max="1" step="0.05"></label><div class="rang"><button id="reprendre">Reprendre</button><button id="recom">Nouveau relevé</button></div></div></section>
+<section id="carnet" class="volet" hidden><div class="papier"><h2>Relevé de parcours n° <b id="num"></b></h2><canvas id="plan" width="720" height="460" aria-label="Plan dessiné à la main"></canvas><p class="petit" id="bilan"></p><ol id="journal"></ol><button id="fc">Fermer</button></div></section>
+<section id="papier" class="volet" hidden><div class="papier"><p class="petit" id="pd"></p><p id="pt"></p><p class="petit" id="pn"></p><button id="fp">Reposer</button></div></section>
+<section id="fin" class="volet" hidden><div class="papier"><h2>Bon de retour</h2><dl id="bon"></dl><p id="motfin"></p><div class="rang"><button id="redesc">Redescendre</button><button id="recom2">Nouveau relevé</button></div></div></section>
+<script type="module" src="jeu.js"></script></body></html>

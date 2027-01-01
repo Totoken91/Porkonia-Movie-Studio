@@ -1,4 +1,4 @@
-# Catalogue : 408 modèles
+# Catalogue : 414 modèles
 
 Fait par `outils/catalogue.py`. Le nom est celui à donner à `charger.poser`.
 
@@ -79,7 +79,7 @@ Fait par `outils/catalogue.py`. Le nom est celui à donner à `charger.poser`.
 | `serveur-canotier` | serveur canotier | 1,5 de haut | 15 713 | attente, marche, salut, garde_a_vous, trinque, danse |
 | `sportif-bandeau` | sportif bandeau | 1,67 de haut | 15 698 | attente, marche, salut, garde_a_vous, trinque, danse |
 
-## L'Arrière-Service (50)
+## L'Arrière-Service (56)
 
 | Nom | Quoi | Taille (m) | Triangles | Actions |
 |---|---|---|---|---|
@@ -87,6 +87,7 @@ Fait par `outils/catalogue.py`. Le nom est celui à donner à `charger.poser`.
 | `assiette-ebrechee` | assiette de la trouvaille de Steaky : émail crème piqué, éclats bruns sur le bord | 0,28 × 0,28 × 0,03 | 35 640 |  |
 | `assiette-plate-blanche` | assiette plate de faïence blanche, 27 cm | 0,27 × 0,27 × 0,02 | 33 408 |  |
 | `bec-de-tirage` | robinet de tirage en inox à longue poignée noire, celui qui dépasse de la poutre ; le dos est à y = 0 | 0,13 × 0,09 × 0,29 | 49 126 |  |
+| `bordereau` | double carbone du sandwich arrivé trop tôt : treize reçus, 6 h 04 ; coin plié, format A5, à plat | 0,15 × 0,21 × 0,03 | 2 378 |  |
 | `chaise-de-cantine` | chaise de collectivité : assise et dossier de contreplaqué moulé verni, tube laqué usé ; le dossier est vers -y | 0,43 × 0,51 × 0,85 | 51 988 |  |
 | `cloison-groins` | cloison au papier peint à groins en relief, module droit de 2 m, 2,50 m de haut, deux faces | 2,00 × 0,22 × 2,50 | 2 614 |  |
 | `cloison-groins-angle` | angle de cloison à groins : deux bras de 1 m | 1,11 × 1,11 × 2,50 | 3 063 |  |
@@ -114,6 +115,7 @@ Fait par `outils/catalogue.py`. Le nom est celui à donner à `charger.poser`.
 | `halle-repliee-pilier` | pilier carré de la Halle repliée, calcaire taillé à la pointe, base et chapiteau : 2,40 m | 0,56 × 0,56 × 2,41 | 264 222 |  |
 | `halle-repliee-poteau` | poteau de châtaignier sur son dé, deux jambes de force chevillées vers -x et +x ; à poser sur le pilier, le pied à 2,40 m | 2,13 × 0,36 × 1,15 | 2 594 |  |
 | `halle-repliee-toit` | travée de toit replié, 8 m sur 6 : voliges, dix-huit chevrons, joue de planches au fond ; se pose sur la panne, pente vers -y | 8,00 × 6,14 × 1,66 | 98 464 |  |
+| `huisserie-de-bureau` | huisserie laquée crème et seuil d’aluminium : se glisse dans la cloison à passage de 1,20 m | 1,29 × 0,27 × 2,15 | 16 815 |  |
 | `jeton-de-consigne` | jeton de consigne en bois épais, groin gravé | 0,17 × 0,17 × 0,05 | 167 999 |  |
 | `machine-a-jetons` | machine en laiton du Guichet Zéro qui rend des jetons de consigne, levier à poignée noire, quatrième jeton à moitié sorti | 0,31 × 0,31 × 0,49 | 401 512 |  |
 | `machine-a-jetons-vide` | la même machine, goulotte vide et levier baissé vers le client | 0,31 × 0,30 × 0,41 | 286 535 |  |
@@ -125,8 +127,12 @@ Fait par `outils/catalogue.py`. Le nom est celui à donner à `charger.poser`.
 | `neon-ouvert` | pavé fluorescent sans diffuseur : trois tubes sur quatre, un seul grillé | 1,32 × 0,66 × 0,13 | 34 537 |  |
 | `pile-de-jetons` | trois jetons de consigne empilés, comme sur la photo du Guichet Zéro | 0,17 × 0,17 × 0,14 | 353 930 |  |
 | `pilier-groins` | pilier carré tapissé de groins : 60 cm de côté | 0,62 × 0,62 × 2,50 | 2 738 |  |
+| `porte-de-bureau` | porte crème du Guichet Zéro, béquille d’acier ; gonds à x = 0, à faire tourner autour de z | 1,09 × 0,17 × 2,02 | 52 831 |  |
+| `potelet-de-file` | potelet de file d’attente en laiton terni, tête à sangle ; on ne sait pas qui fait la queue | 0,36 × 0,36 × 0,97 | 46 774 |  |
+| `sangle-de-file` | sangle bordeaux tendue entre deux potelets espacés de 2 m, un peu molle | 1,92 × 0,02 × 0,12 | 2 616 |  |
 | `serviette-en-chapeau` | serviette de coton pliée en cône, debout | 0,17 × 0,19 × 0,20 | 55 456 |  |
 | `table-nappee` | table de la Halle repliée : piètement de tube, nappe de coton blanc cassé dont les quatre coins pendent | 1,09 × 0,90 × 0,78 | 197 201 |  |
+| `telephone-debranche` | téléphone mural crème à cordon torsadé, sa prise pend dessous | 0,19 × 0,15 × 0,84 | 173 495 |  |
 | `tomettes-cirees` | sol de terre cuite cirée, carreaux de 20 cm, module de 4 m sur 4 ; le dessus est à z = 0 | 4,00 × 4,00 × 0,04 | 182 400 |  |
 | `tomettes-cirees-2` | le même sol, autres carreaux : à alterner | 4,00 × 4,00 × 0,04 | 182 400 |  |
 | `vanne-de-fut` | les deux vannes debout au pied du fût : tige, chapeau, papillon | 0,10 × 0,03 × 0,12 | 17 565 |  |

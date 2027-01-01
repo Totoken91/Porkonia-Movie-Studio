@@ -1,0 +1,16 @@
+{
+ "nom": "huisserie-de-bureau",
+ "categorie": "arriere-service",
+ "fichier": "arriere-service/huisserie-de-bureau.glb",
+ "quoi": "huisserie laquée crème et seuil d’aluminium : se glisse dans la cloison à passage de 1,20 m",
+ "triangles": 16815,
+ "dimensions": [
+  1.293,
+  0.266,
+  2.148
+ ],
+ "octets": 1285192,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

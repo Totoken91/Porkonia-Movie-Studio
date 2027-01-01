@@ -1,0 +1,16 @@
+{
+ "nom": "sangle-de-file",
+ "categorie": "arriere-service",
+ "fichier": "arriere-service/sangle-de-file.glb",
+ "quoi": "sangle bordeaux tendue entre deux potelets espacés de 2 m, un peu molle",
+ "triangles": 2616,
+ "dimensions": [
+  1.92,
+  0.017,
+  0.12
+ ],
+ "octets": 247776,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}
