@@ -1,0 +1,16 @@
+{
+ "nom": "plafond-de-logement",
+ "categorie": "interieurs",
+ "fichier": "interieurs/plafond-de-logement.glb",
+ "quoi": "plafond de plâtre taché par les fuites, solives apparentes par endroits : 4 m sur 4 m",
+ "triangles": 1453,
+ "dimensions": [
+  4.0,
+  4.003,
+  0.357
+ ],
+ "octets": 1390132,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

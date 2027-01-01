@@ -1,0 +1,16 @@
+{
+ "nom": "crepi-descente",
+ "categorie": "facades",
+ "fichier": "facades/crepi-descente.glb",
+ "quoi": "mur de logement, descentes de fonte, tuyau de bière en cuivre et câbles",
+ "triangles": 24663,
+ "dimensions": [
+  4.006,
+  0.478,
+  3.5
+ ],
+ "octets": 1815288,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

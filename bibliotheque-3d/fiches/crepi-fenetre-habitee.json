@@ -1,0 +1,16 @@
+{
+ "nom": "crepi-fenetre-habitee",
+ "categorie": "facades",
+ "fichier": "facades/crepi-fenetre-habitee.glb",
+ "quoi": "mur de logement, fenêtre allumée, quelqu'un derrière, bac de persil sur l'appui",
+ "triangles": 32053,
+ "dimensions": [
+  4.007,
+  0.638,
+  3.5
+ ],
+ "octets": 2591168,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

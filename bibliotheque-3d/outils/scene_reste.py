@@ -24,9 +24,11 @@ for m in bpy.data.materials:
     T = m.node_tree; b = next((n for n in T.nodes if n.type == 'BSDF_PRINCIPLED'), None); print('  ', m.name, [round(x, 2) for x in b.inputs['Base Color'].default_value[:3]] if b else None, [q.name + '<' + q.links[0].from_node.type for q in b.inputs if q.is_linked] if b else None)
     for q in b.inputs if b else ():
         if q.is_linked and q.links[0].from_node.type != 'TEX_IMAGE': T.links.remove(q.links[0])
-if sys.argv[1] == 'couennefort': exec(open(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), 'scene_plaine.py'), encoding='utf-8').read())
+if sys.argv[1] in ('couennefort', 'ville'): __import__('sys').path.insert(0, __import__('os').path.dirname(__import__('os').path.abspath(__file__))); exec(open(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), 'scene_plaine.py'), encoding='utf-8').read())
 bpy.context.view_layer.update(); n = len(sc.objects); print(n, 'objets', sum(len(o.data.polygons) for o in sc.objects if o.type == 'MESH'), 'faces')
 if n:
     bpy.ops.export_scene.gltf(filepath=D + 'reste.glb', export_format='GLB', export_apply=True, export_lights=False, export_cameras=False, export_animations=False)
     S = json.load(open(D + 'scene.json'))
-    if 'reste' not in S['pieces']: S['pieces'].append('reste'); S['inst'].append([len(S['pieces']) - 1, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0]); json.dump(S, open(D + 'scene.json', 'w'))
+    if 'reste' not in S['pieces']: S['pieces'].append('reste')
+    nr = S['pieces'].index('reste')
+    if not any(i[0] == nr for i in S['inst']): S['inst'].append([nr, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0]); json.dump(S, open(D + 'scene.json', 'w'))

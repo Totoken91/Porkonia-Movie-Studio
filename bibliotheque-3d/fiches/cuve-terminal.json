@@ -1,0 +1,16 @@
+{
+ "nom": "cuve-terminal",
+ "categorie": "cuves",
+ "fichier": "cuves/cuve-terminal.glb",
+ "quoi": "cuve géante du terminal de la Douzi Ambrée, sur douze pieds, couronne et passerelle : 14 m",
+ "triangles": 232922,
+ "dimensions": [
+  7.53,
+  7.925,
+  14.564
+ ],
+ "octets": 9743872,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

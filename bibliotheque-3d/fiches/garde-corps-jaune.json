@@ -1,0 +1,16 @@
+{
+ "nom": "garde-corps-jaune",
+ "categorie": "quais",
+ "fichier": "quais/garde-corps-jaune.glb",
+ "quoi": "barrière de quai en tube jaune écaillé : 4 m",
+ "triangles": 4532,
+ "dimensions": [
+  4.06,
+  0.162,
+  1.078
+ ],
+ "octets": 594060,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

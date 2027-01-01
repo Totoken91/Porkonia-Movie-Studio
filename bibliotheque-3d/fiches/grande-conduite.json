@@ -1,0 +1,16 @@
+{
+ "nom": "grande-conduite",
+ "categorie": "tuyaux",
+ "fichier": "tuyaux/grande-conduite.glb",
+ "quoi": "pipeline géant de la Douzi Ambrée, calorifugé, cerclé et rouillé aux joints : 4 m, 1,7 m de large",
+ "triangles": 27056,
+ "dimensions": [
+  4.0,
+  1.779,
+  1.779
+ ],
+ "octets": 2139420,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

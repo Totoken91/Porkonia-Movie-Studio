@@ -1,0 +1,16 @@
+{
+ "nom": "evier-cuisine",
+ "categorie": "mobilier",
+ "fichier": "mobilier/evier-cuisine.glb",
+ "quoi": "évier de grès à deux bacs sur meuble, égouttoir et vaisselle : 1,4 m",
+ "triangles": 28685,
+ "dimensions": [
+  1.42,
+  0.602,
+  1.408
+ ],
+ "octets": 1484116,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

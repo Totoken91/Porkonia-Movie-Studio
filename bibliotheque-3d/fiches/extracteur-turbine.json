@@ -1,0 +1,16 @@
+{
+ "nom": "extracteur-turbine",
+ "categorie": "toits",
+ "fichier": "toits/extracteur-turbine.glb",
+ "quoi": "tourelle d'extraction tournante en inox, sur son embase de zinc : 1,1 m",
+ "triangles": 9150,
+ "dimensions": [
+  0.647,
+  0.65,
+  1.108
+ ],
+ "octets": 1002268,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

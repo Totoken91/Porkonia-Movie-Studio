@@ -1,0 +1,16 @@
+{
+ "nom": "sol-de-quai",
+ "categorie": "sol",
+ "fichier": "sol/sol-de-quai.glb",
+ "quoi": "chaussée de béton mouillée du terminal, ornières et flaques : 4 m sur 4 m",
+ "triangles": 6962,
+ "dimensions": [
+  4.0,
+  4.0,
+  0.028
+ ],
+ "octets": 1065804,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

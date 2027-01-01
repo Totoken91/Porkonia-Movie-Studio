@@ -1,0 +1,16 @@
+{
+ "nom": "brique-pleine",
+ "categorie": "facades",
+ "fichier": "facades/brique-pleine.glb",
+ "quoi": "mur de hangar en vieille brique, module plein",
+ "triangles": 11828,
+ "dimensions": [
+  4.0,
+  0.31,
+  3.5
+ ],
+ "octets": 1642824,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

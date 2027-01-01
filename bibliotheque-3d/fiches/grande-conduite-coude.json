@@ -1,0 +1,16 @@
+{
+ "nom": "grande-conduite-coude",
+ "categorie": "tuyaux",
+ "fichier": "tuyaux/grande-conduite-coude.glb",
+ "quoi": "coude du pipeline géant, à segments : part vers +x, sort vers +z",
+ "triangles": 3816,
+ "dimensions": [
+  2.65,
+  1.735,
+  2.693
+ ],
+ "octets": 1160124,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

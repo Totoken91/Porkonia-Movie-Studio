@@ -1,0 +1,16 @@
+{
+ "nom": "toit-zinc-pan",
+ "categorie": "toits",
+ "fichier": "toits/toit-zinc-pan.glb",
+ "quoi": "un pan de toit en zinc à joints debout : 4 m sur 4 m",
+ "triangles": 8214,
+ "dimensions": [
+  4.004,
+  4.292,
+  1.117
+ ],
+ "octets": 1705660,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

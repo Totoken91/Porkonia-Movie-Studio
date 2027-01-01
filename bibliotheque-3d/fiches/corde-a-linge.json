@@ -1,0 +1,16 @@
+{
+ "nom": "corde-a-linge",
+ "categorie": "rue",
+ "fichier": "rue/corde-a-linge.glb",
+ "quoi": "corde à linge chargée, tendue entre deux murs : 4 m",
+ "triangles": 13064,
+ "dimensions": [
+  4.0,
+  0.178,
+  0.913
+ ],
+ "octets": 641508,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

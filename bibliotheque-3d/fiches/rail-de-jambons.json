@@ -1,0 +1,16 @@
+{
+ "nom": "rail-de-jambons",
+ "categorie": "interieurs",
+ "fichier": "interieurs/rail-de-jambons.glb",
+ "quoi": "jambons qui sèchent sous un rail de plafond : 2 m",
+ "triangles": 24801,
+ "dimensions": [
+  2.0,
+  0.21,
+  1.013
+ ],
+ "octets": 2439132,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

@@ -1,0 +1,16 @@
+{
+ "nom": "evaporateur",
+ "categorie": "interieurs",
+ "fichier": "interieurs/evaporateur.glb",
+ "quoi": "évaporateur de chambre froide au plafond, deux hélices, givre : 1,6 m",
+ "triangles": 27410,
+ "dimensions": [
+  1.66,
+  0.602,
+  2.2
+ ],
+ "octets": 1962156,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

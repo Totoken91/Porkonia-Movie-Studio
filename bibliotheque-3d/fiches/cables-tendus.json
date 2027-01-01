@@ -1,0 +1,16 @@
+{
+ "nom": "cables-tendus",
+ "categorie": "rue",
+ "fichier": "rue/cables-tendus.glb",
+ "quoi": "paquet de câbles et de tuyaux souples tendus entre deux murs : 4 m",
+ "triangles": 11484,
+ "dimensions": [
+  4.012,
+  0.499,
+  0.743
+ ],
+ "octets": 903744,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

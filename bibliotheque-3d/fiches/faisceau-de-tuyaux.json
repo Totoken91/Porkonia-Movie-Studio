@@ -1,0 +1,16 @@
+{
+ "nom": "faisceau-de-tuyaux",
+ "categorie": "tuyaux",
+ "fichier": "tuyaux/faisceau-de-tuyaux.glb",
+ "quoi": "colonne montante : cuivre, zinc et fonte côte à côte contre un mur, un étage",
+ "triangles": 38264,
+ "dimensions": [
+  1.2,
+  0.278,
+  3.5
+ ],
+ "octets": 2497536,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

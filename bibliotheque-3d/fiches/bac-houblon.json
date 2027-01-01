@@ -1,0 +1,16 @@
+{
+ "nom": "bac-houblon",
+ "categorie": "toits",
+ "fichier": "toits/bac-houblon.glb",
+ "quoi": "bac de béton planté de houblon sur ses tuteurs, pour les toits : 3,6 m",
+ "triangles": 88783,
+ "dimensions": [
+  3.605,
+  0.916,
+  2.854
+ ],
+ "octets": 6909892,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

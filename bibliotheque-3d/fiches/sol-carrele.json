@@ -1,0 +1,16 @@
+{
+ "nom": "sol-carrele",
+ "categorie": "sol",
+ "fichier": "sol/sol-carrele.glb",
+ "quoi": "sol de cuisine en carreaux de ciment usés, rouge et crème : 4 m sur 4 m",
+ "triangles": 1682,
+ "dimensions": [
+  4.0,
+  4.0,
+  0.009
+ ],
+ "octets": 344408,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

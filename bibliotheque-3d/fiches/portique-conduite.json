@@ -1,0 +1,16 @@
+{
+ "nom": "portique-conduite",
+ "categorie": "acier",
+ "fichier": "acier/portique-conduite.glb",
+ "quoi": "portique d'acier croisillonné qui porte le pipeline géant à 7 m de haut",
+ "triangles": 10360,
+ "dimensions": [
+  1.8,
+  3.604,
+  6.598
+ ],
+ "octets": 1787564,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

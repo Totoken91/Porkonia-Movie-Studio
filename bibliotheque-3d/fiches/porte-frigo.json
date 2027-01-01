@@ -1,0 +1,16 @@
+{
+ "nom": "porte-frigo",
+ "categorie": "interieurs",
+ "fichier": "interieurs/porte-frigo.glb",
+ "quoi": "porte de chambre froide en inox, gros levier et charnières : 2,3 m",
+ "triangles": 20661,
+ "dimensions": [
+  1.5,
+  0.363,
+  2.353
+ ],
+ "octets": 1376048,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

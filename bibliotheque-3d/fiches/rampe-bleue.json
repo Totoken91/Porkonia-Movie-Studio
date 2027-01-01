@@ -1,0 +1,16 @@
+{
+ "nom": "rampe-bleue",
+ "categorie": "interieurs",
+ "fichier": "interieurs/rampe-bleue.glb",
+ "quoi": "escalier de palier en béton, rampe de fer peinte en bleu : une volée de 1,75 m",
+ "triangles": 4750,
+ "dimensions": [
+  2.964,
+  1.1,
+  2.76
+ ],
+ "octets": 1522336,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

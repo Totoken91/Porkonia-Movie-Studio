@@ -1,0 +1,16 @@
+{
+ "nom": "auvent-de-quai",
+ "categorie": "quais",
+ "fichier": "quais/auvent-de-quai.glb",
+ "quoi": "grand auvent de quai en tôle sur poteaux d'acier, néons dessous : 4 m sur 5 m",
+ "triangles": 102842,
+ "dimensions": [
+  4.1,
+  5.148,
+  4.812
+ ],
+ "octets": 4099540,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

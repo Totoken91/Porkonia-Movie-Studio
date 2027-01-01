@@ -1,0 +1,16 @@
+{
+ "nom": "table-formica",
+ "categorie": "mobilier",
+ "fichier": "mobilier/table-formica.glb",
+ "quoi": "table de cuisine en formica, toile cirée, pieds tubulaires : 1,4 m",
+ "triangles": 4244,
+ "dimensions": [
+  1.41,
+  0.853,
+  0.758
+ ],
+ "octets": 607628,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

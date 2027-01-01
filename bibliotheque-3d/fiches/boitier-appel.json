@@ -1,0 +1,16 @@
+{
+ "nom": "boitier-appel",
+ "categorie": "interieurs",
+ "fichier": "interieurs/boitier-appel.glb",
+ "quoi": "boîtier jaune d'appel du monte-charge, trois boutons : monter, descendre, arrêt",
+ "triangles": 11160,
+ "dimensions": [
+  0.13,
+  0.119,
+  0.651
+ ],
+ "octets": 880072,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

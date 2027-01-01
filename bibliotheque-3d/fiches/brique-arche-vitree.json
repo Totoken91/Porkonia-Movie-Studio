@@ -1,0 +1,16 @@
+{
+ "nom": "brique-arche-vitree",
+ "categorie": "facades",
+ "fichier": "facades/brique-arche-vitree.glb",
+ "quoi": "mur de brique, grande baie cintrée à petits carreaux, atelier allumé derrière",
+ "triangles": 12025,
+ "dimensions": [
+  4.0,
+  0.393,
+  3.5
+ ],
+ "octets": 2221880,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

@@ -1,0 +1,16 @@
+{
+ "nom": "rack-a-futs",
+ "categorie": "interieurs",
+ "fichier": "interieurs/rack-a-futs.glb",
+ "quoi": "râtelier d'acier à fûts couchés, deux étages : 2,2 m",
+ "triangles": 282716,
+ "dimensions": [
+  2.26,
+  0.614,
+  1.751
+ ],
+ "octets": 9987520,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

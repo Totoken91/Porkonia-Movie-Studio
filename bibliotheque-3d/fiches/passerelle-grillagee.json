@@ -1,0 +1,16 @@
+{
+ "nom": "passerelle-grillagee",
+ "categorie": "acier",
+ "fichier": "acier/passerelle-grillagee.glb",
+ "quoi": "passerelle de fer entre deux immeubles, garde-corps grillagés : 4 m",
+ "triangles": 18248,
+ "dimensions": [
+  4.0,
+  1.4,
+  1.334
+ ],
+ "octets": 3371428,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

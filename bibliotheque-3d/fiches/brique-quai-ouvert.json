@@ -1,0 +1,16 @@
+{
+ "nom": "brique-quai-ouvert",
+ "categorie": "facades",
+ "fichier": "facades/brique-quai-ouvert.glb",
+ "quoi": "mur de brique ouvert sur une salle de découpe éclairée au néon, porcs suspendus",
+ "triangles": 102067,
+ "dimensions": [
+  4.0,
+  2.631,
+  3.5
+ ],
+ "octets": 4659608,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

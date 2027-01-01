@@ -1,0 +1,16 @@
+{
+ "nom": "rayonnage-viande",
+ "categorie": "interieurs",
+ "fichier": "interieurs/rayonnage-viande.glb",
+ "quoi": "rayonnage d'inox chargé de pièces de porc et de bacs gris : 2 m",
+ "triangles": 58725,
+ "dimensions": [
+  1.992,
+  0.532,
+  2.0
+ ],
+ "octets": 3538020,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

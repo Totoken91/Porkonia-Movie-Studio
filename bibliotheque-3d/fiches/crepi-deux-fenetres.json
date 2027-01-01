@@ -1,0 +1,16 @@
+{
+ "nom": "crepi-deux-fenetres",
+ "categorie": "facades",
+ "fichier": "facades/crepi-deux-fenetres.glb",
+ "quoi": "mur de logement, deux fenêtres étroites, l'une éteinte",
+ "triangles": 31603,
+ "dimensions": [
+  4.0,
+  0.393,
+  3.5
+ ],
+ "octets": 2435864,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

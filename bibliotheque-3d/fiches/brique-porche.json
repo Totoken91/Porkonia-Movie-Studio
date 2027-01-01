@@ -1,0 +1,16 @@
+{
+ "nom": "brique-porche",
+ "categorie": "facades",
+ "fichier": "facades/brique-porche.glb",
+ "quoi": "mur de brique, porche cintré à grande porte de tôle, lampe allumée",
+ "triangles": 43437,
+ "dimensions": [
+  4.0,
+  0.54,
+  3.5
+ ],
+ "octets": 3072056,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

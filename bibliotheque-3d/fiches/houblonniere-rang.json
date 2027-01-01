@@ -1,0 +1,16 @@
+{
+ "nom": "houblonniere-rang",
+ "categorie": "toits",
+ "fichier": "toits/houblonniere-rang.glb",
+ "quoi": "rang de houblon sur poteaux hauts et câbles : 4 m de long, 4 m de haut",
+ "triangles": 148286,
+ "dimensions": [
+  4.048,
+  1.654,
+  4.1
+ ],
+ "octets": 10171584,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

@@ -1,0 +1,16 @@
+{
+ "nom": "etabli-etau",
+ "categorie": "mobilier",
+ "fichier": "mobilier/etabli-etau.glb",
+ "quoi": "établi de mécanicien, étau de fonte, pignons et chiffons : 2 m",
+ "triangles": 23279,
+ "dimensions": [
+  2.0,
+  0.766,
+  1.14
+ ],
+ "octets": 3099500,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

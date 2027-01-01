@@ -1,0 +1,16 @@
+{
+ "nom": "mur-de-soutenement",
+ "categorie": "quais",
+ "fichier": "quais/mur-de-soutenement.glb",
+ "quoi": "mur de soutènement de gros blocs au pied de la ville, barbacanes qui suintent : 4 m sur 3,5 m",
+ "triangles": 21844,
+ "dimensions": [
+  4.0,
+  0.629,
+  3.52
+ ],
+ "octets": 1827784,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

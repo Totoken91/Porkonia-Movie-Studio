@@ -1,0 +1,16 @@
+{
+ "nom": "cuve-ibc",
+ "categorie": "quais",
+ "fichier": "quais/cuve-ibc.glb",
+ "quoi": "cubitainer d'un mètre cube dans sa cage, bière au fond, sur palette",
+ "triangles": 15934,
+ "dimensions": [
+  1.205,
+  1.107,
+  1.151
+ ],
+ "octets": 2265664,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

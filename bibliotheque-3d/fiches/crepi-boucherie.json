@@ -1,0 +1,16 @@
+{
+ "nom": "crepi-boucherie",
+ "categorie": "facades",
+ "fichier": "facades/crepi-boucherie.glb",
+ "quoi": "mur de logement percé d'une vitrine de charcutier, jambons pendus et bocaux",
+ "triangles": 33580,
+ "dimensions": [
+  4.0,
+  1.043,
+  3.5
+ ],
+ "octets": 2889992,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

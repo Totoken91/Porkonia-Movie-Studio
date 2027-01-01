@@ -1,0 +1,16 @@
+{
+ "nom": "cabanon-de-toit",
+ "categorie": "toits",
+ "fichier": "toits/cabanon-de-toit.glb",
+ "quoi": "cabanon de tôle rouillée monté sur un toit, porte, lucarne allumée et cheminée : 3,2 m",
+ "triangles": 91208,
+ "dimensions": [
+  3.36,
+  2.7,
+  3.358
+ ],
+ "octets": 4390872,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

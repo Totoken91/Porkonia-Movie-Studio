@@ -1,0 +1,16 @@
+{
+ "nom": "pignon-de-toit",
+ "categorie": "toits",
+ "fichier": "toits/pignon-de-toit.glb",
+ "quoi": "pignon de crépi sous un toit à deux pans, lucarne ronde : 8 m de large",
+ "triangles": 4620,
+ "dimensions": [
+  8.036,
+  0.295,
+  1.888
+ ],
+ "octets": 729340,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

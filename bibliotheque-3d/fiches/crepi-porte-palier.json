@@ -1,0 +1,16 @@
+{
+ "nom": "crepi-porte-palier",
+ "categorie": "facades",
+ "fichier": "facades/crepi-porte-palier.glb",
+ "quoi": "mur de logement, porte brune de palier, petite fenêtre et applique allumée",
+ "triangles": 38727,
+ "dimensions": [
+  4.006,
+  0.515,
+  3.502
+ ],
+ "octets": 2709648,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

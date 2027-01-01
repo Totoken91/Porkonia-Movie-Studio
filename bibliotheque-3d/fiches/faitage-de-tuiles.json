@@ -1,0 +1,16 @@
+{
+ "nom": "faitage-de-tuiles",
+ "categorie": "toits",
+ "fichier": "toits/faitage-de-tuiles.glb",
+ "quoi": "faîtière de tuiles rondes scellées au mortier : 4 m",
+ "triangles": 2062,
+ "dimensions": [
+  4.043,
+  0.234,
+  0.137
+ ],
+ "octets": 707260,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

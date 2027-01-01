@@ -1,0 +1,16 @@
+{
+ "nom": "corde-a-linge-2",
+ "categorie": "rue",
+ "fichier": "rue/corde-a-linge-2.glb",
+ "quoi": "corde à linge, draps et bleus de travail : 4 m",
+ "triangles": 10328,
+ "dimensions": [
+  4.0,
+  0.175,
+  1.079
+ ],
+ "octets": 554240,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

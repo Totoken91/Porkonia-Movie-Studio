@@ -1,0 +1,16 @@
+{
+ "nom": "table-de-toit",
+ "categorie": "toits",
+ "fichier": "toits/table-de-toit.glb",
+ "quoi": "table pliante, deux chaises de plastique, canettes et jeu de cartes, pour les toits",
+ "triangles": 24152,
+ "dimensions": [
+  1.371,
+  2.195,
+  0.926
+ ],
+ "octets": 1562736,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}
