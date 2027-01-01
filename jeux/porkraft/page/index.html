@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>Porkraft</title>
+<meta name="claude:search" content="Jeu de construction 3D à la première personne, dans le style des jeux PC de 1999. On creuse des tranchées, on pose des tuyaux de cuivre pour amener la bière de la brasserie aux maisons, on sème l'orge et le houblon, on élève des cochons, on brasse, on fume des jambons, on livre les villes en mobylette ou en camionnette, puis on invente tapis roulants, usines automatiques et catapulte à jambons. Un mode chronométré, le Sprint de la Brasserie, demande de poser douze raccords contre un fantôme. Se joue au clavier et à la souris ou au doigt.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fira+Sans+Condensed:wght@600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<div id="cadre"><canvas id="jeu" width="640" height="480"></canvas>
+<div id="hud" hidden>
+  <img id="logo" src="img/logo.png" alt="Porkraft">
+  <div id="quoi"><div id="but"><b></b><span></span></div><div id="suivi" hidden><b></b><span></span></div></div>
+  <div id="sprint" hidden><div id="chrono">0:00,00</div><ul id="cond"></ul></div>
+  <div id="repere"><i></i><span></span></div>
+  <div id="mire"></div><div id="jaugeaction"><i></i></div>
+  <div id="info"></div><div id="geste"></div>
+  <div id="annonce"><b></b><span></span></div>
+  <div id="gains"></div>
+  <div id="rangs"></div><div id="soute"></div>
+  <div id="barre"><img src="img/vignette.png" alt="" id="vignette"><div id="etats"><div><span>Cuve :</span><b id="vCuve"></b></div><div><span>Grain :</span><b id="vGrain"></b></div></div><div id="res"></div><div id="outils"></div></div>
+</div>
+<div id="tactile" hidden><div id="manche"><i></i></div><button id="bAgir">Poser</button><button id="bTour">Tourner</button><button id="bOter">Ôter</button><button id="bE">E</button><button id="bRang">Outils</button><button id="bMenu">Menu</button></div>
+<div id="fondu"></div>
+<div id="menu"><div class="boite" id="page"></div></div>
+</div>
+<script type="module" src="js/jeu.js"></script>
+</body></html>

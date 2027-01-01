@@ -1,0 +1,2 @@
+// écrit par outils/textures.py
+export const TEX={"herbe": 0, "terre": 1, "pierre": 2, "pave": 3, "toit": 4, "poutre": 5, "planche": 6, "cuivre": 7, "torchis": 8, "volet": 9, "fenetre": 10, "fenetre_nuit": 11, "metal": 12, "neutre": 13, "porte": 14, "eau": 15, "biere": 16, "mousse": 17, "paille": 18, "braise": 19, "caisse": 20, "enseigne": 21, "rocher": 22, "feuillage": 23, "buisson": 24, "sapin": 25, "ble": 26, "herbes": 27, "lierre": 28};
