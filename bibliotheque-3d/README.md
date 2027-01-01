@@ -55,7 +55,7 @@ Deux cent cinquante-huit pièces (taverne, table, décor, rue, scène, monuments
 - Dans `catalogue.json`, ces pièces portent `"finition": "loupe"`.
 - Les textures sont en WebP pour que le dépôt reste raisonnable. Les originaux en 4096 PNG (trois fois plus lourds) sont dans les fichiers du projet, `bibliotheque-3d/originaux/` ; ceux de la vieille taverne sont dans `taverne-v2/pieces/`.
 - Elles pèsent 200 000 à 600 000 triangles. Pour une foule d'objets au loin, préférer des copies (`poser` partage la géométrie) à des modèles différents.
-- Pour les regarder de près sans Blender, neuf pages privées reliées entre elles : [place d'Arpagnon](https://claude.ai/artifact/ENwB4rcohEisWxeEgTKPAK), [taverne](https://claude.ai/artifact/7xot7WwSQTENu2Krv26EcT), [murs, charcuterie et rue](https://claude.ai/artifact/W8d4FSHeAWgK2zm6CNNG4z), [marché](https://claude.ai/artifact/YC2ruDYVjLee1zLNk9YPFk), [village](https://claude.ai/artifact/CKjTW3YK969nxCJ3R1yH3y), [cuves, tuyaux et fûts](https://claude.ai/artifact/YYYVm48c9qRYxRsPisWt25), [usine de Couennefort](https://claude.ai/artifact/QpQLRedLUr2R4aV2hKdE4Z), [bourg et campagne](https://claude.ai/artifact/4rqPjywW3HbTifBQ92T6Me), [véhicules et monuments](https://claude.ai/artifact/22dWsq4yQuQXYX5C3cyCTA).
+- Pour les regarder de près sans Blender : [La loupe Porkonia](https://claude.ai/artifact/W8d4FSHeAWgK2zm6CNNG4z), une seule page privée avec les 286 objets de la bibliothèque (ces pièces, les chopes, les instruments, les cassettes, le porc de marche), une recherche et des catégories. Chaque modèle se charge quand on l'ouvre. Les personnages n'y sont pas. Elle remplace les neuf anciennes pages.
 - La vieille taverne (46 pièces) se monte par modules de 2 m : murs `mur-colombage`, `mur-moellons` et `mur-alcove`, sol `dalles-taverne`, plafond `plafond-solives` posé à 2,62 m. La cheminée monte maintenant à 2,60 m au lieu de 2,10 m.
 - Les porko-citoyens, les chopes de verre et le porc de marche n'ont pas été touchés.
 
@@ -91,7 +91,8 @@ bash file.sh 3 /tmp/final liste.txt            # une série, trois à la fois
 | `atelier.py`, `loupe.py` | formes et matières ; sculpture, usure, dépliage et cuisson de la finition « loupe » |
 | `serie.py`, `file.sh`, `vite.py`, `gp.py`, `gpc.py`, `revue.py`, `envers.py` | fabriquer, enchaîner, prévisualiser, contrôler de près |
 | `neufs.py`, `bourg.py`, `temoins.py`, `temoins2.py` | les pièces redessinées à la loupe : objets et monuments ; Arpagnon ; les pièces témoins |
-| `page_faire.py`, `lots_page.py`, `alleger.mjs`, `simplifier.mjs`, `ranger.mjs`, `meshopt.mjs` | copies légères du dépôt et les quatre pages « La loupe Porkonia » (`meshopt.mjs` : copies deux fois et demie plus légères, pour le navigateur seulement, Blender ne les lit pas) |
+| `page_faire.py`, `lots_page.py`, `alleger.mjs`, `simplifier.mjs`, `ranger.mjs`, `meshopt.mjs` | copies légères du dépôt et préparation des objets pour la page « La loupe Porkonia » (`meshopt.mjs` : copies deux fois et demie plus légères, pour le navigateur seulement, Blender ne les lit pas) |
+| `page_unique.py`, `serrer.mjs`, `draco.mjs`, `page/index.html` | la page unique : copies Draco (un tiers plus légères que meshopt, sans différence visible), liste et vignettes. Les modèles sont déposés comme ressources de la page (1 Go au plus, 864 Mo pris) parce qu'une version est limitée à 256 Mo ; le décodeur `draco/` vient du paquet `three` |
 | `pilote.py`, `refaits.py` | le lot taverne ; les objets du moteur remodelés (`serie.py` les reprend à la loupe) |
 | `arpagnon.py`, `arpagnon2.py` | les pièces d'Arpagnon : halle, sol, étals, légumes ; grec, maisons, canal, rue, fourgonnettes |
 | `arpagnon4.py` | la place validée par Kenny le 26 décembre 2026 : halle, sol et neuf maisons en modules |
