@@ -1,0 +1,16 @@
+{
+ "nom": "couloir-tiede",
+ "categorie": "interieurs",
+ "fichier": "interieurs/couloir-tiede.glb",
+ "quoi": "travée de la Traversée tiède : couloir carrelé, conduites de bière chaudes au plafond, lumière dorée : 4 m",
+ "triangles": 39411,
+ "dimensions": [
+  4.001,
+  2.545,
+  2.825
+ ],
+ "octets": 3045664,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

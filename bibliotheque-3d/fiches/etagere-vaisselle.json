@@ -1,0 +1,16 @@
+{
+ "nom": "etagere-vaisselle",
+ "categorie": "mobilier",
+ "fichier": "mobilier/etagere-vaisselle.glb",
+ "quoi": "étagère de cuisine commune : casseroles, chopes dépareillées, bocaux : 1,2 m",
+ "triangles": 63943,
+ "dimensions": [
+  1.226,
+  0.306,
+  1.142
+ ],
+ "octets": 3441112,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

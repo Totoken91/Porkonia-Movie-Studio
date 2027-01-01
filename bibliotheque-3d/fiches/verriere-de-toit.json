@@ -1,0 +1,16 @@
+{
+ "nom": "verriere-de-toit",
+ "categorie": "toits",
+ "fichier": "toits/verriere-de-toit.glb",
+ "quoi": "lanterneau d'usine à deux pans, lumière d'atelier dessous : 4 m",
+ "triangles": 5180,
+ "dimensions": [
+  3.92,
+  2.024,
+  0.988
+ ],
+ "octets": 1236588,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

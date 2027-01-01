@@ -1,0 +1,16 @@
+{
+ "nom": "moteur-electrique",
+ "categorie": "usine",
+ "fichier": "usine/moteur-electrique.glb",
+ "quoi": "gros moteur électrique à ailettes et son réducteur, sur châssis : 1 m",
+ "triangles": 10802,
+ "dimensions": [
+  1.154,
+  0.792,
+  0.721
+ ],
+ "octets": 1937984,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

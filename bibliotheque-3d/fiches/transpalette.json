@@ -1,0 +1,16 @@
+{
+ "nom": "transpalette",
+ "categorie": "quais",
+ "fichier": "quais/transpalette.glb",
+ "quoi": "transpalette à main, orange écaillé",
+ "triangles": 6466,
+ "dimensions": [
+  0.54,
+  1.71,
+  1.304
+ ],
+ "octets": 896796,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

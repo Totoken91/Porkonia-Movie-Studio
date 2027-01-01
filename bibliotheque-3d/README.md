@@ -79,12 +79,12 @@ Pièges : simplifier les matières d'une pièce une à une la déchire ; supprim
 
 ## La finition « loupe »
 
-Deux cent cinquante-huit pièces (taverne, table, décor, rue, scène, monuments, bâtiments, véhicules, Arpagnon, Couennefort) sont faites pour être filmées de tout près : formes sculptées, texture de couleur de 4096 points, relief de 2048, et par-dessus une texture de matière qui se répète (grain du bois, fibres, porosité de la pierre). `charger.poser` branche cette dernière tout seul, depuis `details/`. Un simple import du `.glb` marche aussi, sans ce dernier niveau de détail.
+Trois cent quarante-six pièces (taverne, table, décor, rue, scène, monuments, bâtiments, véhicules, Arpagnon, Couennefort) sont faites pour être filmées de tout près : formes sculptées, texture de couleur de 4096 points, relief de 2048, et par-dessus une texture de matière qui se répète (grain du bois, fibres, porosité de la pierre). `charger.poser` branche cette dernière tout seul, depuis `details/`. Un simple import du `.glb` marche aussi, sans ce dernier niveau de détail.
 
 - Dans `catalogue.json`, ces pièces portent `"finition": "loupe"`.
 - Les textures sont en WebP pour que le dépôt reste raisonnable. Les originaux en 4096 PNG (trois fois plus lourds) sont dans les fichiers du projet, `bibliotheque-3d/originaux/` ; ceux de la vieille taverne sont dans `taverne-v2/pieces/`.
 - Elles pèsent 200 000 à 600 000 triangles. Pour une foule d'objets au loin, préférer des copies (`poser` partage la géométrie) à des modèles différents.
-- Pour les regarder de près sans Blender : [La loupe Porkonia](https://claude.ai/artifact/W8d4FSHeAWgK2zm6CNNG4z), une seule page privée avec les 311 objets de la bibliothèque (ces pièces, les chopes, les instruments, les cassettes, le porc de marche), une recherche et des catégories. Chaque modèle se charge quand on l'ouvre. Les personnages n'y sont pas. Elle remplace les neuf anciennes pages.
+- Pour les regarder de près sans Blender : [La loupe Porkonia](https://claude.ai/artifact/W8d4FSHeAWgK2zm6CNNG4z), une seule page privée avec les 399 objets de la bibliothèque (ces pièces, les chopes, les instruments, les cassettes, le porc de marche), une recherche et des catégories. Chaque modèle se charge quand on l'ouvre. Les personnages n'y sont pas. Elle remplace les neuf anciennes pages.
 - La vieille taverne (46 pièces) se monte par modules de 2 m : murs `mur-colombage`, `mur-moellons` et `mur-alcove`, sol `dalles-taverne`, plafond `plafond-solives` posé à 2,62 m. La cheminée monte maintenant à 2,60 m au lieu de 2,10 m.
 - Les porko-citoyens, les chopes de verre et le porc de marche n'ont pas été touchés.
 

@@ -1,0 +1,16 @@
+{
+ "nom": "panneau-outils",
+ "categorie": "mobilier",
+ "fichier": "mobilier/panneau-outils.glb",
+ "quoi": "panneau d'outils d'atelier, chaque outil dans sa silhouette peinte : 1,6 m",
+ "triangles": 34291,
+ "dimensions": [
+  1.6,
+  0.062,
+  1.003
+ ],
+ "octets": 1895740,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

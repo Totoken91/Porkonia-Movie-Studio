@@ -1,0 +1,16 @@
+{
+ "nom": "noeud-de-conduites",
+ "categorie": "tuyaux",
+ "fichier": "tuyaux/noeud-de-conduites.glb",
+ "quoi": "nœud d'entretien : trois conduites qui se croisent, vannes rouges et manomètres : 2 m",
+ "triangles": 106585,
+ "dimensions": [
+  2.0,
+  0.603,
+  2.2
+ ],
+ "octets": 3782420,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

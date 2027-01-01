@@ -1,0 +1,16 @@
+{
+ "nom": "pile-de-bacs",
+ "categorie": "interieurs",
+ "fichier": "interieurs/pile-de-bacs.glb",
+ "quoi": "pile de bacs gris de boucherie, celui du haut plein",
+ "triangles": 10703,
+ "dimensions": [
+  0.621,
+  0.454,
+  0.848
+ ],
+ "octets": 1346872,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

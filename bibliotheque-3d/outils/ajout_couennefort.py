@@ -79,19 +79,19 @@ porte-frigo|Porte de chambre froide|Porte frigo
 evaporateur|Évaporateur de chambre froide|Évaporateur
 couloir-tiede|La Traversée tiède|Couloir
 passe-plat-mure|Passe-plat muré|Passe-plat
-rampe-bleue|Rampe de tubes bleus|Tubes bleus
 etabli-etau|Établi et son étau|Établi
 moteur-electrique|Moteur électrique|Moteur
 etagere-pieces|Étagère de pièces détachées|Pièces
 panneau-outils|Panneau à outils|Outils
 Charcuterie
 rayonnage-viande|Rayonnage de viande|Rayonnage
-pile-de-bacs|Pile de bacs rouges|Bacs
+pile-de-bacs|Pile de bacs de viande|Bacs
 chariot-plateaux|Chariot à plateaux|Chariot
 rail-de-jambons|Rail de jambons|Jambons
 Fûts et casiers
 rack-a-futs|Râtelier à fûts|Râtelier
 Logement
+rampe-bleue|Volée d’escalier à rampe bleue|Rampe bleue
 evier-cuisine|Évier de cuisine|Évier
 gaziniere|Gazinière|Gazinière
 radiateur-fonte|Radiateur en fonte|Radiateur
@@ -108,7 +108,7 @@ for l in T.split('\n'):
     if '|' in l: n, t, c = l.split('|'); L.append(dict(nom=n, titre=t, court=c, groupe=g))
     else: g = l
 ORDRE = ['Scènes', 'Arrière-Service', 'Taverne', 'Charcuterie', 'Marché', 'Place', 'Village', 'Campagne', 'Rue', 'Façades', 'Toits', 'Acier', 'Quais', 'Logement', 'Murs et sols', 'Cuves', 'Tuyaux', 'Fûts et casiers', 'Usine', 'Monuments', 'Véhicules', 'Musique', 'Objets', 'Animaux']
-DESSOUS = {'plafond-de-logement', 'evaporateur', 'suspension-emaillee', 'voute-brique', 'rampe-bleue'}; DEDANS = {'voute-brique', 'couloir-tiede'}
+DESSOUS = {'plafond-de-logement', 'evaporateur', 'suspension-emaillee', 'voute-brique'}; DEDANS = {'voute-brique', 'couloir-tiede'}
 if __name__ == '__main__':
     k, n_ = map(int, (sys.argv[2:] or ['0/1'])[0].split('/')); os.makedirs(X, exist_ok=True); os.makedirs(Q + 'modeles', exist_ok=True); F = {f['nom']: f for f in (json.load(open(p)) for p in glob.glob(B + 'fiches/*.json'))}; M = [e for e in L if e['nom'] in F and (sys.argv[1] != 'liste' or os.path.exists(f"{Q}modeles/{e['nom']}.glb") and os.path.exists(f"{X}{e['nom']}.json"))]
     for e in M[k::n_]:
@@ -120,5 +120,6 @@ if __name__ == '__main__':
         for e in M:
             n, f = e['nom'], F[e['nom']]; e.update(quoi=f['quoi'], tri=f['triangles'], taille=f['dimensions'], points=json.load(open(f'{X}{n}.json')), poids=os.path.getsize(f'{Q}modeles/{n}.glb'), u=f'modeles/{n}.glb'); R.append(e)
             if n in DESSOUS - DEDANS: e['vue'] = [28, -38]
+            if n == 'couloir-tiede': e['vue'] = [72, 4]
             if os.path.exists(f'{X}{n}.jpg'): V[n] = 'data:image/jpeg;base64,' + base64.b64encode(open(f'{X}{n}.jpg', 'rb').read()).decode()
         R.sort(key=lambda e: ORDRE.index(e['groupe'])); open(Q + 'liste.json', 'w').write('[\n' + ',\n'.join(json.dumps(e, ensure_ascii=False) for e in R) + '\n]'); json.dump(V, open(Q + 'vues.json', 'w')); print(len(M), 'pièces sur', len(L), ';', len(R), 'entrées', round(sum(e['poids'] for e in M) / 1e6), 'Mo')

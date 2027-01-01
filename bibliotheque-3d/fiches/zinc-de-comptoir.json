@@ -1,0 +1,16 @@
+{
+ "nom": "zinc-de-comptoir",
+ "categorie": "mobilier",
+ "fichier": "mobilier/zinc-de-comptoir.glb",
+ "quoi": "comptoir de zinc de bar de palier, tireuse à trois becs, chopes : 2,4 m",
+ "triangles": 28896,
+ "dimensions": [
+  2.5,
+  0.763,
+  1.606
+ ],
+ "octets": 1770988,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

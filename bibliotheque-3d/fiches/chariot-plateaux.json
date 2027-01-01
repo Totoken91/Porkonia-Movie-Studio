@@ -1,0 +1,16 @@
+{
+ "nom": "chariot-plateaux",
+ "categorie": "interieurs",
+ "fichier": "interieurs/chariot-plateaux.glb",
+ "quoi": "chariot à plateaux d'inox, saucisses en attente : 1,7 m",
+ "triangles": 73387,
+ "dimensions": [
+  0.6,
+  0.58,
+  1.702
+ ],
+ "octets": 3207260,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

@@ -1,0 +1,16 @@
+{
+ "nom": "camion-citerne",
+ "categorie": "vehicules",
+ "fichier": "vehicules/camion-citerne.glb",
+ "quoi": "camion-citerne à bière, cuve inox cerclée et passerelle : 9 m",
+ "triangles": 141884,
+ "dimensions": [
+  9.306,
+  2.92,
+  3.959
+ ],
+ "octets": 5530036,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

@@ -1,0 +1,16 @@
+{
+ "nom": "radiateur-fonte",
+ "categorie": "mobilier",
+ "fichier": "mobilier/radiateur-fonte.glb",
+ "quoi": "radiateur de fonte à colonnes, peinture écaillée : 1,1 m",
+ "triangles": 11258,
+ "dimensions": [
+  1.216,
+  0.195,
+  0.804
+ ],
+ "octets": 2319532,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

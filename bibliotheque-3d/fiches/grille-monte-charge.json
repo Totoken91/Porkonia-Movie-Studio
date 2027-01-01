@@ -1,0 +1,16 @@
+{
+ "nom": "grille-monte-charge",
+ "categorie": "acier",
+ "fichier": "acier/grille-monte-charge.glb",
+ "quoi": "grille extensible de monte-charge, repliée à demi : 1,8 m sur 2,2 m",
+ "triangles": 20484,
+ "dimensions": [
+  1.8,
+  0.152,
+  2.25
+ ],
+ "octets": 2119004,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

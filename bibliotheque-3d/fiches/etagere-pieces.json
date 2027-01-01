@@ -1,0 +1,16 @@
+{
+ "nom": "etagere-pieces",
+ "categorie": "mobilier",
+ "fichier": "mobilier/etagere-pieces.glb",
+ "quoi": "rayonnage de pièces détachées : boîtes, poulies, bobines de câble : 1,8 m",
+ "triangles": 184048,
+ "dimensions": [
+  1.845,
+  0.497,
+  2.1
+ ],
+ "octets": 8688320,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

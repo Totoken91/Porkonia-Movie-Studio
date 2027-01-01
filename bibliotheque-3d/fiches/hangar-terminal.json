@@ -1,0 +1,16 @@
+{
+ "nom": "hangar-terminal",
+ "categorie": "facades",
+ "fichier": "facades/hangar-terminal.glb",
+ "quoi": "bardage de tôle du terminal, soubassement de brique et bandeau vitré : 4 m sur 7 m",
+ "triangles": 56292,
+ "dimensions": [
+  4.12,
+  0.378,
+  7.132
+ ],
+ "octets": 3573908,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

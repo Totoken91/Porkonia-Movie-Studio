@@ -1,0 +1,16 @@
+{
+ "nom": "bollard-jaune",
+ "categorie": "quais",
+ "fichier": "quais/bollard-jaune.glb",
+ "quoi": "potelet de protection jaune cabossé : 1 m",
+ "triangles": 9506,
+ "dimensions": [
+  0.26,
+  0.261,
+  1.021
+ ],
+ "octets": 826844,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

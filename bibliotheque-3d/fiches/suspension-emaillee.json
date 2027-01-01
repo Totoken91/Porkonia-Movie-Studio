@@ -1,0 +1,16 @@
+{
+ "nom": "suspension-emaillee",
+ "categorie": "eclairage",
+ "fichier": "eclairage/suspension-emaillee.glb",
+ "quoi": "suspension d'atelier en tôle émaillée verte, allumée",
+ "triangles": 17816,
+ "dimensions": [
+  0.419,
+  0.419,
+  0.747
+ ],
+ "octets": 852712,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

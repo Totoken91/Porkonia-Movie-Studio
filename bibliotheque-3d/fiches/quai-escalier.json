@@ -1,0 +1,16 @@
+{
+ "nom": "quai-escalier",
+ "categorie": "quais",
+ "fichier": "quais/quai-escalier.glb",
+ "quoi": "escalier de béton de quai et sa rampe jaune : 1,1 m de haut",
+ "triangles": 9976,
+ "dimensions": [
+  1.301,
+  1.812,
+  2.021
+ ],
+ "octets": 1463448,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

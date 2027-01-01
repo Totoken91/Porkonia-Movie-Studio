@@ -222,7 +222,8 @@ def quais(P, M, g):
     for x, y, la, v in ((-60, -88, 90, 'fourgonnette'), (-20, -87, -90, 'fourgonnette-boucherie'), (10, -88, 84, 'camion-brasseur'), (-110, -87, 90, 'fourgonnette')): P.pose(v, x, y, .01, la)
 def interieurs(P, M, g):
     """Les lieux du manifeste, à l'intérieur du bloc, à leur vraie place."""
-    V = []; C_ = lambda *c: list(c)
+    V = []; BL = (1, .80, .56)      # dedans, des ampoules blanc chaud : au sodium de la rue, tout virait à l'orange
+    def lampe(x, y, z, w, c=BL, r=.14): P.lampe(x, y, z, w * 2.4, c, r)
     def piece(x, y, z, nx, ny, mur, sol, plaf, ouv=(), zp=N3, teinte=None):      # une salle : murs tournés vers l'intérieur
         for la, n, (cx, cy) in ((0, nx, (x, y + ny * 4)), (-90, ny, (x + nx * 4, y + ny * 4)), (180, nx, (x + nx * 4, y)), (90, ny, (x, y))):
             m = Mur(P, cx, cy, la)
@@ -235,28 +236,28 @@ def interieurs(P, M, g):
     for i in range(nx):
         for j in range(ny):
             cx, cy = x + i * 4 + 2, y + j * 4 + 2; P.pose('voute-brique', cx, cy, 0)
-            if (i + j) % 2 == 0: P.pose('suspension-emaillee', cx, cy, 3.22); P.lampe(cx, cy, 2.35, 34)
+            if (i + j) % 2 == 0: P.pose('suspension-emaillee', cx, cy, 3.22); lampe(cx, cy, 2.35, 34)
     for i in range(0, 6, 1): P.pose('cuve-couchee', x + i * 4 + 2, y + 1.9, .02, 90, .92) if i % 3 != 2 else P.pose('foudre-debout', x + i * 4 + 2, y + 1.8, .02, 20 * i)
     [P.pose('porte-frigo', x + i * 4 + 2, y + ny * 4 - .02, 0) for i in (1, 3, 5)]; [P.pose('rayonnage-viande', x + i * 4 + 2, y + ny * 4 - .3, 0) for i in (0, 4)]; P.pose('rack-a-futs', x + 26, y + 15.7, 0); [P.pose('rail-de-jambons', x + i * 4 + 2, y + 10, 3.15, 90) for i in range(1, 7, 2)]; [P.pose('pile-de-bacs', x + a, y + b, 0, r) for a, b, r in ((7.2, 11, 12), (15, 13.2, -8), (22.5, 6, 30))]; [P.pose('chariot-plateaux', x + a, y + b, 0, r) for a, b, r in ((10.4, 12.3, 5), (18.5, 7, 70))]; P.pose('tuyau-souple', x + 13, y + 6, .02, 40); P.pose('pompe-a-biere', x + 12, y + 4.7, .02, 15)
-    V += [dict(nom='Fond des Cuves', de=[x + 30.5, y + 7.0, 1.65], vers=[x + 8, y + 6.0, 1.5])]
+    V += [dict(nom='Fond des Cuves', de=[x + 26.6, y + 6.3, 1.65], vers=[x + 6, y + 2.6, 1.3])]
     for q, f in ((3.02, 'inox'), (2.86, 'laiton')): P.tuyau(f, (x + .3, y + 8 - .9, q), (x + 31.5, y + 8 - .9, q), ech=.9)
     # --- la Traversée tiède : un couloir à l'étage, de la cour au monte-charge
-    P.zone = 'traversee-tiede'; x, y, z = -44, -18, 7.0; n = 8; [P.pose('couloir-tiede', x + i * 4 + 2, y, z + .02) for i in range(n)]; [P.lampe(x + i * 4 + 2, y, z + 2.35, 26, (1, .52, .15), .3) for i in range(n)]; P.pose('passe-plat-mure', x + 14, y + 1.145, z + .02); P.pose('crepi-porte-palier', x + n * 4, y, z, -90); P.pose('crepi-porte-palier', x - .05, y, z, 90); [P.pose('fut-inox', x + a, y + b, z + .03, 40 * a) for a, b in ((20.5, .78), (21.1, .80), (6.2, -.80))]; P.pose('diable-a-futs', x + 22.2, y + .72, z + .03, 200); P.pose('boitier-appel', x + 30.4, y + 1.14, z + 1.35)
+    P.zone = 'traversee-tiede'; x, y, z = -44, -18, 7.0; n = 8; [P.pose('couloir-tiede', x + i * 4 + 2, y, z + .02) for i in range(n)]; [lampe(x + i * 4 + 2, y, z + 2.35, 15, (1, .66, .34), .3) for i in range(n)]; P.pose('passe-plat-mure', x + 14, y + 1.145, z + .02); P.pose('crepi-porte-palier', x + n * 4, y, z, -90); P.pose('crepi-porte-palier', x - .05, y, z, 90); [P.pose('fut-inox', x + a, y + b, z + .03, 40 * a) for a, b in ((20.5, .78), (21.1, .80), (6.2, -.80))]; P.pose('diable-a-futs', x + 22.2, y + .72, z + .03, 200); P.pose('boitier-appel', x + 30.4, y + 1.14, z + 1.35)
     V += [dict(nom='Traversée tiède', de=[x + 2.2, y - .25, z + 1.62], vers=[x + 24, y + .25, z + 1.3])]
     # --- la cuisine commune, au quatrième, fenêtres sur la Cour des Ficelles
     P.zone = 'cuisine-commune'; x, y, z = -73.2, -4, 10.5; piece(x, y, z, 2, 2, lambda a, i: 'crepi-plein', 'sol-carrele', 'plafond-de-logement', {(180, 0): 'crepi-porte-palier', (-90, 0): 'crepi-fenetre', (-90, 1): 'crepi-fenetre-habitee'}, teinte=[1.0, .90, .70]); P.pose('evier-cuisine', x + 1.2, y + 7.97, z); P.pose('gaziniere', x + 2.35, y + 7.97, z); P.pose('etagere-vaisselle', x + 1.5, y + 7.97, z + 1.62); P.pose('radiateur-fonte', x + 5.4, y + 7.97, z); P.pose('etagere-vaisselle', x + .03, y + 5.2, z + 1.3, 90)
     for a, b in ((3.4, 4.2), (4.85, 4.2)): P.pose('table-formica', x + a, y + b, z + .01)
-    [P.pose('chaise-formica', x + a, y + b, z + .01, r + g.uniform(-14, 14)) for a, b, r in ((3.0, 5.0, 0), (3.9, 5.05, 0), (5.1, 5.0, 0), (3.1, 3.4, 180), (4.4, 3.35, 180), (5.3, 3.4, 180), (6.3, 4.2, -90))]; P.pose('suspension-emaillee', x + 4.1, y + 4.2, z + 3.3, 0); P.lampe(x + 4.1, y + 4.2, z + 2.45, 75, (1, .66, .32), .1); P.lampe(x + 2, y + 6.8, z + 2.5, 22); P.pose('chope-douzi-pleine', x + 3.6, y + 4.3, z + .76); P.pose('miche', x + 4.5, y + 4.25, z + .76, 20); P.pose('planche-charcuterie', x + 5.1, y + 4.1, z + .76, 70)
+    [P.pose('chaise-formica', x + a, y + b, z + .01, r + g.uniform(-14, 14)) for a, b, r in ((3.0, 5.0, 0), (3.9, 5.05, 0), (5.1, 5.0, 0), (3.1, 3.4, 180), (4.4, 3.35, 180), (5.3, 3.4, 180), (6.3, 4.2, -90))]; P.pose('suspension-emaillee', x + 4.1, y + 4.2, z + 3.3, 0); lampe(x + 4.1, y + 4.2, z + 2.45, 70, BL, .1); lampe(x + 2, y + 6.8, z + 2.5, 22); P.pose('chope-douzi-pleine', x + 3.6, y + 4.3, z + .76); P.pose('miche', x + 4.5, y + 4.25, z + .76, 20); P.pose('planche-charcuterie', x + 5.1, y + 4.1, z + .76, 70)
     V += [dict(nom='Cuisine commune', de=[x + 7.3, y + .9, z + 1.62], vers=[x + 2.2, y + 6.0, z + 1.15])]
     # --- l'atelier de réparation du monte-charge, sous le puits
     P.zone = 'atelier-monte-charge'; x, y = -72, 36; piece(x, y, 0, 3, 2, lambda a, i: 'brique-pleine', 'sol-de-cave', None, {(0, 2): None, (0, 1): None}); P.pose('brique-pleine', x + 6, y + 8, 0)
-    for i in range(3): [P.pose('voute-brique', x + i * 4 + 2, y + j * 4 + 2, 0) for j in range(2)]; P.pose('suspension-emaillee', x + i * 4 + 2, y + 3.9 if i == 1 else y + 2.4, 3.2); P.lampe(x + i * 4 + 2, y + 3.9 if i == 1 else y + 2.4, 2.35, 42)
-    P.pose('etabli-etau', x + 2.2, y + 7.6, 0); P.pose('panneau-outils', x + 2.0, y + 7.96, 1.15); P.pose('etagere-pieces', x + .40, y + 3.2, 0, 90); P.pose('etagere-pieces', x + 5.9, y + 7.6, 0); P.pose('moteur-electrique', x + 4.2, y + 4.6, 0, 35); P.pose('moteur-electrique', x + 7.6, y + 1.6, 0, -60); P.pose('grille-monte-charge', x + 10, y + 7.9, 0, 0, (1.2, 1, 1)); P.pose('boitier-appel', x + 8.35, y + 7.72, 1.35); P.pose('monte-charge-cabine', x + 10, y + 9.2, .05, 0, (1.25, 1.1, 1)); P.pose('noeud-de-conduites', x + 11.96, y + 3, 0, -90); P.lampe(x + 10, y + 9, 2.2, 24, (.95, .9, .7))
+    for i in range(3): [P.pose('voute-brique', x + i * 4 + 2, y + j * 4 + 2, 0) for j in range(2)]; P.pose('suspension-emaillee', x + i * 4 + 2, y + 3.9 if i == 1 else y + 2.4, 3.2); lampe(x + i * 4 + 2, y + 3.9 if i == 1 else y + 2.4, 2.35, 42)
+    P.pose('etabli-etau', x + 2.2, y + 7.6, 0); P.pose('panneau-outils', x + 2.0, y + 7.96, 1.15); P.pose('etagere-pieces', x + .40, y + 3.2, 0, 90); P.pose('etagere-pieces', x + 5.9, y + 7.6, 0); P.pose('moteur-electrique', x + 4.2, y + 4.6, 0, 35); P.pose('moteur-electrique', x + 7.6, y + 1.6, 0, -60); P.pose('grille-monte-charge', x + 10, y + 7.9, 0, 0, (1.2, 1, 1)); P.pose('boitier-appel', x + 8.35, y + 7.72, 1.35); P.pose('monte-charge-cabine', x + 10, y + 9.2, .05, 0, (1.25, 1.1, 1)); P.pose('noeud-de-conduites', x + 11.96, y + 3, 0, -90); lampe(x + 10, y + 9, 2.2, 24, (.95, .9, .7))
     V += [dict(nom='Atelier du monte-charge', de=[x + 9.4, y + .8, 1.62], vers=[x + 3.0, y + 6.6, 1.1])]
     # --- le Changement d'Équipe : le bar de zinc, au pied de la cour
     P.zone = 'changement-d-equipe'; x, y = -48, 8; piece(x, y, 0, 3, 2, lambda a, i: 'brique-pleine' if a in (0, 90) else 'brique-arche-vitree', 'sol-carrele', 'plafond-de-logement', {(180, 1): 'brique-porche'}); P.pose('zinc-de-comptoir', x + 4.0, y + 6.3, .01); P.pose('zinc-de-comptoir', x + 6.45, y + 6.3, .01); P.pose('etagere-vaisselle', x + 4, y + 7.97, 1.2); P.pose('etagere-vaisselle', x + 6, y + 7.97, 1.2); P.pose('affiche-mille-chopes', x + 8.2, y + 7.95, 1.6)
-    for a, b in ((3, 2.2), (6.6, 2.8), (9.8, 3.6)): P.pose('table-formica', x + a, y + b, .01, g.uniform(-12, 12)); [P.pose('chaise-formica', x + a + c, y + b + d, .01, r + g.uniform(-15, 15)) for c, d, r in ((-.35, .8, 0), (.35, .85, 0), (.1, -.8, 180))]; [P.pose(k_, x + a + g.uniform(-.4, .4), y + b + g.uniform(-.2, .2), .775) for k_ in ('chope-douzi-entamee', 'chope-douzi-vide')]; P.pose('suspension-emaillee', x + a, y + b, 3.25); P.lampe(x + a, y + b, 2.42, 40)
-    P.lampe(x + 5.2, y + 6.2, 2.6, 40); P.pose('tonneau-en-perce', x + 10.6, y + 7.2, .01, 180) ; V += [dict(nom='Changement d’Équipe', de=[x + 10.9, y + 1.0, 1.62], vers=[x + 4.2, y + 6.0, 1.15])]
+    for a, b in ((3, 2.2), (6.6, 2.8), (9.8, 3.6)): P.pose('table-formica', x + a, y + b, .01, g.uniform(-12, 12)); [P.pose('chaise-formica', x + a + c, y + b + d, .01, r + g.uniform(-15, 15)) for c, d, r in ((-.35, .8, 0), (.35, .85, 0), (.1, -.8, 180))]; [P.pose(k_, x + a + g.uniform(-.4, .4), y + b + g.uniform(-.2, .2), .775) for k_ in ('chope-douzi-entamee', 'chope-douzi-vide')]; P.pose('suspension-emaillee', x + a, y + b, 3.25); lampe(x + a, y + b, 2.42, 40)
+    lampe(x + 5.2, y + 6.2, 2.6, 40); P.pose('tonneau-en-perce', x + 10.6, y + 7.2, .01, 180) ; V += [dict(nom='Changement d’Équipe', de=[x + 10.9, y + 1.0, 1.62], vers=[x + 4.2, y + 6.0, 1.15])]
     return V
 def monter(bras, graine=11):
     M = Masse(graine); P = Plan(); g = np.random.default_rng(77); P.zone = 'brasserie'
@@ -268,7 +269,11 @@ def monter(bras, graine=11):
         n = S['pieces'][i[0]]
         if n == 'reste' or (n in loin and gene(i[4], i[8])): continue
         P.zone = 'campagne' if n in loin else 'brasserie'; P.mat(n, i[1:13], i[13] if len(i) > 13 else None)
-    P.L = list(S['lampes']); P.F = list(S['feux']); P.zone = 'ville'; batir(P, M); P.zone = 'sols'; sols(P, M, g); quais(P, M, g); V = interieurs(P, M, g); faubourg(P, M, g); return M, P, V
+    P.L = list(S['lampes']); P.F = list(S['feux']); P.zone = 'ville'; batir(P, M); P.zone = 'sols'; sols(P, M, g); quais(P, M, g); V = interieurs(P, M, g); faubourg(P, M, g)
+    def perce(i, z):      # la Traversée passe d'un bloc à l'autre : ce que la ville y avait posé s'en va
+        n = list(P.N)[i[0]]; w = [(i[1] * a + i[4], i[5] * a + i[8]) for a in (-1.9, -1, 0, 1, 1.9)] if n.startswith(('crepi', 'brique', 'facade', 'enduit')) else [(i[4], i[8])]
+        return z == 'ville' and any(-43.7 < a < -12.3 and -18.9 < b < -17.1 for a, b in w) and 6.9 <= i[12] < 10.2
+    G = [k for k, (i, z) in enumerate(zip(P.I, P.zones)) if not perce(i, z)]; P.I = [P.I[k] for k in G]; P.zones = [P.zones[k] for k in G]; return M, P, V
 if __name__ == '__main__':
     bras, sortie = sys.argv[1:3]; M, P, V = monter(bras); json.dump(dict(pieces=[str(n) for n in P.N], variantes={}, inst=P.I, lampes=P.L, feux=P.F, zones=P.zones, vues=V), open(sortie, 'w'), default=float); import collections; c = collections.Counter(i[0] for i in P.I); nm = list(P.N); print(len(P.I), 'posées', len(P.N), 'pièces', len(P.L), 'lampes', dict(collections.Counter(P.zones))); print(', '.join(f'{nm[a]} {b}' for a, b in c.most_common(70)))
 

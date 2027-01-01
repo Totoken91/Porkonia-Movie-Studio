@@ -1,0 +1,16 @@
+{
+ "nom": "hangar-porte",
+ "categorie": "facades",
+ "fichier": "facades/hangar-porte.glb",
+ "quoi": "porte de hangar du terminal, rideau de tôle à demi levé, lampe au-dessus : 4 m sur 7 m",
+ "triangles": 41348,
+ "dimensions": [
+  4.03,
+  1.385,
+  7.134
+ ],
+ "octets": 3227036,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

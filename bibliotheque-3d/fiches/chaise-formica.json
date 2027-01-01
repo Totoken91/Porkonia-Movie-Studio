@@ -1,0 +1,16 @@
+{
+ "nom": "chaise-formica",
+ "categorie": "mobilier",
+ "fichier": "mobilier/chaise-formica.glb",
+ "quoi": "chaise de cuisine tubulaire à dossier de formica",
+ "triangles": 4915,
+ "dimensions": [
+  0.382,
+  0.432,
+  0.863
+ ],
+ "octets": 484932,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

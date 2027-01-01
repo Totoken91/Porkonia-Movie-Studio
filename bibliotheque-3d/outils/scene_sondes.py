@@ -41,7 +41,7 @@ if 'monde' in G: sc.world.node_tree.nodes['Background'].inputs[1].default_value 
 x0, y0, z0, x1, y1, z1 = G['boite']; px, py, pz = G['pas']; nx, ny, nz = [max(2, round((b - a) / p) + 1) for a, b, p in ((x0, x1, px), (y0, y1, py), (z0, z1, pz))]; X, Y, Z = np.linspace(x0, x1, nx), np.linspace(y0, y1, ny), np.linspace(z0, z1, nz); P = np.stack(np.meshgrid(Z, Y, X, indexing='ij')[::-1], -1).reshape(-1, 3); dit('grille', nx, ny, nz, len(P))
 ax = [(1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1), (0, 0, -1)]; e = 2e-3; T = []
 for n in ax: n = np.array(n, float); u = np.roll(np.abs(n), 1); v = np.cross(n, u); T.append(np.array([u, -.5 * u + .87 * v, -.5 * u - .87 * v]) * e + n * e)
-bvh = BVHTree.FromPolygons(V.tolist(), Fb.tolist()) if len(Fb) < 4e6 else None; ok = np.ones(len(P), bool)
+bu, bi = np.unique(Fb, return_inverse=True); dit('matière pleine :', len(Fb), 'triangles'); bvh = BVHTree.FromPolygons(V[bu].tolist(), bi.reshape(-1, 3).tolist()) if len(Fb) < 6e6 else None; ok = np.ones(len(P), bool)
 if bvh:
     for i, p in enumerate(P):
         q = Vector(p); dedans = 0

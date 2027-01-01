@@ -1,0 +1,16 @@
+{
+ "nom": "voute-brique",
+ "categorie": "interieurs",
+ "fichier": "interieurs/voute-brique.glb",
+ "quoi": "travée de cave voûtée en brique, deux piliers : 4 m sur 4 m, 3,4 m sous clé",
+ "triangles": 7057,
+ "dimensions": [
+  4.06,
+  4.065,
+  3.503
+ ],
+ "octets": 2552584,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

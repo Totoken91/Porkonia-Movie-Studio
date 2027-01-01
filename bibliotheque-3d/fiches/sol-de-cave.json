@@ -1,0 +1,16 @@
+{
+ "nom": "sol-de-cave",
+ "categorie": "sol",
+ "fichier": "sol/sol-de-cave.glb",
+ "quoi": "sol de cave trempé, caniveau central et grilles : 4 m sur 4 m",
+ "triangles": 7412,
+ "dimensions": [
+  4.0,
+  4.002,
+  0.128
+ ],
+ "octets": 1584788,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

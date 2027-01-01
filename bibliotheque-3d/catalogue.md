@@ -1,4 +1,4 @@
-# Catalogue : 383 modèles
+# Catalogue : 471 modèles
 
 Fait par `outils/catalogue.py`. Le nom est celui à donner à `charger.poser`.
 
@@ -109,7 +109,7 @@ Fait par `outils/catalogue.py`. Le nom est celui à donner à `charger.poser`.
 | `pile-de-jetons` | trois jetons de consigne empilés, comme sur la photo du Guichet Zéro | 0,17 × 0,17 × 0,14 | 353 930 |  |
 | `pilier-groins` | pilier carré tapissé de groins : 60 cm de côté | 0,62 × 0,62 × 2,50 | 2 738 |  |
 
-## Cuves de brasserie (10)
+## Cuves de brasserie (11)
 
 | Nom | Quoi | Taille (m) | Triangles | Actions |
 |---|---|---|---|---|
@@ -120,17 +120,22 @@ Fait par `outils/catalogue.py`. Le nom est celui à donner à `charger.poser`.
 | `cuve-fermentation` | cuve de fermentation à fond conique sur quatre pieds, robinetterie de laiterie : 4,6 m | 2,13 × 2,20 × 4,34 | 60 813 |  |
 | `cuve-garde-geante` | très haute cuve de garde en inox, dôme, trou d'homme, crinoline, niveau : 10,6 m | 5,19 × 4,94 × 10,97 | 134 120 |  |
 | `cuve-moyenne` | cuve inox moyenne à dôme et trappe, sur couronne basse : 6 m | 2,79 × 2,76 × 5,92 | 63 214 |  |
+| `cuve-terminal` | cuve géante du terminal de la Douzi Ambrée, sur douze pieds, couronne et passerelle : 14 m | 7,53 × 7,92 × 14,56 | 232 922 |  |
 | `cuve-trapue` | énorme cuve basse en tôle peinte, coulures de rouille, garde-corps sur le toit : 7,4 m de large | 7,96 × 8,42 × 5,82 | 144 458 |  |
 | `foudre-debout` | grande cuve de bois cerclée, bière en pleine fermentation sous sa mousse : 2,6 m | 2,61 × 2,87 × 2,68 | 153 466 |  |
 | `tremie-houblon` | trémie à houblon en tôle nervurée sur quatre pieds, trappe à glissière : 4,2 m | 2,12 × 2,12 × 3,81 | 212 888 |  |
 
-## Tuyaux et robinetterie (25)
+## Tuyaux et robinetterie (29)
 
 | Nom | Quoi | Taille (m) | Triangles | Actions |
 |---|---|---|---|---|
 | `collecteur-robinets` | rampe de six robinets sur collecteur, chacun son étiquette de cave | 1,97 × 0,39 × 1,72 | 109 370 |  |
+| `faisceau-de-tuyaux` | colonne montante : cuivre, zinc et fonte côte à côte contre un mur, un étage | 1,20 × 0,28 × 3,50 | 38 264 |  |
+| `grande-conduite` | pipeline géant de la Douzi Ambrée, calorifugé, cerclé et rouillé aux joints : 4 m, 1,7 m de large | 4,00 × 1,78 × 1,78 | 27 056 |  |
+| `grande-conduite-coude` | coude du pipeline géant, à segments : part vers +x, sort vers +z | 2,65 × 1,74 × 2,69 | 3 816 |  |
 | `manometre` | manomètre de brasserie sur son siphon, cadran 0 à 6 bars | 0,16 × 0,06 × 0,38 | 19 284 |  |
 | `nappe-de-tuyaux` | pont de tuyaux : six conduites de tailles différentes sur deux portiques, 4 m | 4,00 × 1,60 × 1,51 | 71 280 |  |
+| `noeud-de-conduites` | nœud d'entretien : trois conduites qui se croisent, vannes rouges et manomètres : 2 m | 2,00 × 0,60 × 2,20 | 106 585 |  |
 | `pompe-a-biere` | pompe centrifuge et son moteur vert sur châssis à roulettes | 0,94 × 0,42 × 0,64 | 93 713 |  |
 | `robinet-laiton` | robinet de brassin en laiton à volant, bec vers le bas | 0,42 × 0,17 × 0,44 | 32 545 |  |
 | `support-tuyaux` | console murale à deux étages pour porter les conduites | 0,10 × 0,86 × 1,24 | 11 404 |  |
@@ -170,13 +175,29 @@ Fait par `outils/catalogue.py`. Le nom est celui à donner à `charger.poser`.
 | `palette-de-futs` | palette de dix fûts sur deux rangs, sangle bleue | 1,23 × 0,85 × 1,21 | 381 039 |  |
 | `pile-de-caisses` | palette de casiers mélangés, rouge, bleu et jaune, un peu de travers | 1,24 × 0,80 × 1,59 | 434 753 |  |
 
-## Façades et toits d'usine (22)
+## Façades et toits d'usine (40)
 
 | Nom | Quoi | Taille (m) | Triangles | Actions |
 |---|---|---|---|---|
 | `auvent-tole` | auvent de tôle ondulée sur consoles, 3 m | 3,06 × 1,50 × 0,77 | 29 060 |  |
 | `bandeau-beton` | bandeau de plancher en saillie, coulures et lichens, 4 m | 4,00 × 0,53 × 0,23 | 1 860 |  |
+| `brique-arche-vitree` | mur de brique, grande baie cintrée à petits carreaux, atelier allumé derrière | 4,00 × 0,39 × 3,50 | 12 025 |  |
+| `brique-fenetre` | mur de brique, deux petites fenêtres d'atelier, dont une allumée | 4,00 × 0,39 × 3,50 | 13 586 |  |
+| `brique-pleine` | mur de hangar en vieille brique, module plein | 4,00 × 0,31 × 3,50 | 11 828 |  |
+| `brique-porche` | mur de brique, porche cintré à grande porte de tôle, lampe allumée | 4,00 × 0,54 × 3,50 | 43 437 |  |
+| `brique-quai-ouvert` | mur de brique ouvert sur une salle de découpe éclairée au néon, porcs suspendus | 4,00 × 2,63 × 3,50 | 102 067 |  |
 | `corniche-beton` | couronnement de façade : acrotère de béton et couvertine de zinc, 4 m | 4,00 × 0,41 × 0,64 | 7 981 |  |
+| `crepi-boucherie` | mur de logement percé d'une vitrine de charcutier, jambons pendus et bocaux | 4,00 × 1,04 × 3,50 | 33 580 |  |
+| `crepi-brique` | mur de logement, le crépi est tombé, la brique se voit | 4,00 × 0,31 × 3,50 | 11 828 |  |
+| `crepi-descente` | mur de logement, descentes de fonte, tuyau de bière en cuivre et câbles | 4,01 × 0,48 × 3,50 | 24 663 |  |
+| `crepi-deux-fenetres` | mur de logement, deux fenêtres étroites, l'une éteinte | 4,00 × 0,39 × 3,50 | 31 603 |  |
+| `crepi-deux-portes` | mur de logement, deux portes de palier voisines et leurs compteurs | 4,00 × 0,52 × 3,50 | 30 068 |  |
+| `crepi-fenetre` | mur de logement, fenêtre à deux vantaux, éteinte | 4,00 × 0,39 × 3,50 | 23 020 |  |
+| `crepi-fenetre-allumee` | mur de logement, fenêtre allumée sur une cuisine | 4,00 × 0,39 × 3,50 | 23 008 |  |
+| `crepi-fenetre-habitee` | mur de logement, fenêtre allumée, quelqu'un derrière, bac de persil sur l'appui | 4,01 × 0,64 × 3,50 | 32 053 |  |
+| `crepi-petite-fenetre` | mur de logement, une lucarne de cabinet et une bouche de ventilation | 4,00 × 0,39 × 3,50 | 19 590 |  |
+| `crepi-plein` | mur de logement, crépi crème taché, module plein | 4,00 × 0,34 × 3,50 | 15 408 |  |
+| `crepi-porte-palier` | mur de logement, porte brune de palier, petite fenêtre et applique allumée | 4,01 × 0,52 × 3,50 | 38 727 |  |
 | `enduit-baie` | mur d'usine enduit de crème, grande baie noire ouverte | 4,00 × 1,49 × 3,50 | 9 853 |  |
 | `enduit-descente` | mur d'usine enduit de crème, descente de zinc et câbles | 4,00 × 0,47 × 3,50 | 17 076 |  |
 | `enduit-fenetre` | mur d'usine enduit de crème, fenêtre d'atelier rouillée aux carreaux cassés | 4,00 × 0,39 × 3,50 | 11 585 |  |
@@ -192,26 +213,109 @@ Fait par `outils/catalogue.py`. Le nom est celui à donner à `charger.poser`.
 | `facade-verriere` | façade de béton, longue verrière d'atelier allumée | 4,00 × 0,39 × 3,50 | 9 458 |  |
 | `galerie-inclinee` | convoyeur couvert en tôle ondulée, travée inclinée de 6 m | 6,37 × 1,64 × 4,41 | 173 108 |  |
 | `galerie-vitree` | galerie vitrée d'usine, allumée, allège de tôle ondulée : 4 m | 4,08 × 2,40 × 2,77 | 90 642 |  |
+| `hangar-porte` | porte de hangar du terminal, rideau de tôle à demi levé, lampe au-dessus : 4 m sur 7 m | 4,03 × 1,39 × 7,13 | 41 348 |  |
+| `hangar-terminal` | bardage de tôle du terminal, soubassement de brique et bandeau vitré : 4 m sur 7 m | 4,12 × 0,38 × 7,13 | 56 292 |  |
 | `parapet-lichens` | couronnement de parapet en vieux béton couvert de lichens blancs, gris et orangés : 4 m | 4,00 × 0,65 × 0,30 | 400 315 |  |
 | `toit-croupe-tole` | toit à quatre pans en tôle ondulée, pour un bâtiment de 8 m sur 8 m | 8,82 × 8,81 × 2,86 | 157 422 |  |
 | `toit-de-tole` | pan de toit en tôle ondulée rouillée, 4 m sur 3 m | 4,00 × 2,94 × 0,89 | 69 448 |  |
 | `toit-plat` | terrasse d'usine : étanchéité rapiécée, relevés, flaque, 4 m sur 4 m | 4,00 × 4,00 × 0,17 | 50 249 |  |
 
-## Passerelles et monte-charge (9)
+## Toits et houblonnières (15)
 
 | Nom | Quoi | Taille (m) | Triangles | Actions |
 |---|---|---|---|---|
+| `antenne-rateau` | antennes râteau et parabole rouillée sur un mât de toit : 3 m | 1,90 × 1,76 × 3,00 | 14 674 |  |
+| `bac-houblon` | bac de béton planté de houblon sur ses tuteurs, pour les toits : 3,6 m | 3,60 × 0,92 × 2,85 | 88 783 |  |
+| `barbecue-fut` | demi-fût ouvert en barbecue, grille, braises et saucisses : 1 m | 0,89 × 0,67 × 0,90 | 41 533 |  |
+| `cabanon-de-toit` | cabanon de tôle rouillée monté sur un toit, porte, lucarne allumée et cheminée : 3,2 m | 3,36 × 2,70 × 3,36 | 91 208 |  |
+| `edicule-escalier` | sortie d'escalier sur le toit : édicule de crépi, porte brune, applique : 2,9 m | 2,76 × 3,20 × 2,67 | 19 572 |  |
+| `extracteur-turbine` | tourelle d'extraction tournante en inox, sur son embase de zinc : 1,1 m | 0,65 × 0,65 × 1,11 | 9 150 |  |
+| `faitage-de-tuiles` | faîtière de tuiles rondes scellées au mortier : 4 m | 4,04 × 0,23 × 0,14 | 2 062 |  |
+| `houblonniere-rang` | rang de houblon sur poteaux hauts et câbles : 4 m de long, 4 m de haut | 4,05 × 1,65 × 4,10 | 148 286 |  |
+| `pignon-de-toit` | pignon de crépi sous un toit à deux pans, lucarne ronde : 8 m de large | 8,04 × 0,29 × 1,89 | 4 620 |  |
+| `serre-de-toit` | serre de fer et de verre à deux pans, houblon et salades dedans : 4 m sur 3 m | 4,14 × 3,14 × 2,67 | 127 324 |  |
+| `souche-de-cheminees` | souche de brique à cinq conduits, poteries et chapeaux de zinc : 2,6 m | 2,38 × 0,88 × 2,61 | 19 237 |  |
+| `table-de-toit` | table pliante, deux chaises de plastique, canettes et jeu de cartes, pour les toits | 1,37 × 2,19 × 0,93 | 24 152 |  |
+| `toit-tuiles-pan` | un pan de toit de vieilles tuiles, à adosser à un autre ou à un mur : 4 m sur 4 m | 4,10 × 4,33 × 2,20 | 255 183 |  |
+| `toit-zinc-pan` | un pan de toit en zinc à joints debout : 4 m sur 4 m | 4,00 × 4,29 × 1,12 | 8 214 |  |
+| `verriere-de-toit` | lanterneau d'usine à deux pans, lumière d'atelier dessous : 4 m | 3,92 × 2,02 × 0,99 | 5 180 |  |
+
+## Quais, cours et terminal (8)
+
+| Nom | Quoi | Taille (m) | Triangles | Actions |
+|---|---|---|---|---|
+| `auvent-de-quai` | grand auvent de quai en tôle sur poteaux d'acier, néons dessous : 4 m sur 5 m | 4,10 × 5,15 × 4,81 | 102 842 |  |
+| `bollard-jaune` | potelet de protection jaune cabossé : 1 m | 0,26 × 0,26 × 1,02 | 9 506 |  |
+| `cuve-ibc` | cubitainer d'un mètre cube dans sa cage, bière au fond, sur palette | 1,21 × 1,11 × 1,15 | 15 934 |  |
+| `garde-corps-jaune` | barrière de quai en tube jaune écaillé : 4 m | 4,06 × 0,16 × 1,08 | 4 532 |  |
+| `mur-de-soutenement` | mur de soutènement de gros blocs au pied de la ville, barbacanes qui suintent : 4 m sur 3,5 m | 4,00 × 0,63 × 3,52 | 21 844 |  |
+| `quai-beton` | quai de chargement en béton, butoirs de caoutchouc et nez d'acier jaune : 4 m sur 4 m, 1,1 m | 4,00 × 4,14 × 1,16 | 6 022 |  |
+| `quai-escalier` | escalier de béton de quai et sa rampe jaune : 1,1 m de haut | 1,30 × 1,81 × 2,02 | 9 976 |  |
+| `transpalette` | transpalette à main, orange écaillé | 0,54 × 1,71 × 1,30 | 6 466 |  |
+
+## Dedans : caves, ateliers, cuisines (13)
+
+| Nom | Quoi | Taille (m) | Triangles | Actions |
+|---|---|---|---|---|
+| `boitier-appel` | boîtier jaune d'appel du monte-charge, trois boutons : monter, descendre, arrêt | 0,13 × 0,12 × 0,65 | 11 160 |  |
+| `chariot-plateaux` | chariot à plateaux d'inox, saucisses en attente : 1,7 m | 0,60 × 0,58 × 1,70 | 73 387 |  |
+| `couloir-tiede` | travée de la Traversée tiède : couloir carrelé, conduites de bière chaudes au plafond, lumière dorée : 4 m | 4,00 × 2,54 × 2,83 | 39 411 |  |
+| `evaporateur` | évaporateur de chambre froide au plafond, deux hélices, givre : 1,6 m | 1,66 × 0,60 × 2,20 | 27 410 |  |
+| `passe-plat-mure` | le passe-plat muré de la Traversée tiède : tablette d'inox, briques mal posées, coulures de rouille | 1,60 × 0,35 × 2,04 | 24 922 |  |
+| `pile-de-bacs` | pile de bacs gris de boucherie, celui du haut plein | 0,62 × 0,45 × 0,85 | 10 703 |  |
+| `plafond-de-logement` | plafond de plâtre taché par les fuites, solives apparentes par endroits : 4 m sur 4 m | 4,00 × 4,00 × 0,36 | 1 453 |  |
+| `porte-frigo` | porte de chambre froide en inox, gros levier et charnières : 2,3 m | 1,50 × 0,36 × 2,35 | 20 661 |  |
+| `rack-a-futs` | râtelier d'acier à fûts couchés, deux étages : 2,2 m | 2,26 × 0,61 × 1,75 | 282 716 |  |
+| `rail-de-jambons` | jambons qui sèchent sous un rail de plafond : 2 m | 2,00 × 0,21 × 1,01 | 24 801 |  |
+| `rampe-bleue` | escalier de palier en béton, rampe de fer peinte en bleu : une volée de 1,75 m | 2,96 × 1,10 × 2,76 | 4 750 |  |
+| `rayonnage-viande` | rayonnage d'inox chargé de pièces de porc et de bacs gris : 2 m | 1,99 × 0,53 × 2,00 | 58 725 |  |
+| `voute-brique` | travée de cave voûtée en brique, deux piliers : 4 m sur 4 m, 3,4 m sous clé | 4,06 × 4,07 × 3,50 | 7 057 |  |
+
+## Mobilier (10)
+
+| Nom | Quoi | Taille (m) | Triangles | Actions |
+|---|---|---|---|---|
+| `chaise-formica` | chaise de cuisine tubulaire à dossier de formica | 0,38 × 0,43 × 0,86 | 4 915 |  |
+| `etabli-etau` | établi de mécanicien, étau de fonte, pignons et chiffons : 2 m | 2,00 × 0,77 × 1,14 | 23 279 |  |
+| `etagere-pieces` | rayonnage de pièces détachées : boîtes, poulies, bobines de câble : 1,8 m | 1,84 × 0,50 × 2,10 | 184 048 |  |
+| `etagere-vaisselle` | étagère de cuisine commune : casseroles, chopes dépareillées, bocaux : 1,2 m | 1,23 × 0,31 × 1,14 | 63 943 |  |
+| `evier-cuisine` | évier de grès à deux bacs sur meuble, égouttoir et vaisselle : 1,4 m | 1,42 × 0,60 × 1,41 | 28 685 |  |
+| `gaziniere` | vieille gazinière émaillée, marmite qui mijote et poêle : 60 cm | 0,71 × 0,66 × 1,08 | 22 429 |  |
+| `panneau-outils` | panneau d'outils d'atelier, chaque outil dans sa silhouette peinte : 1,6 m | 1,60 × 0,06 × 1,00 | 34 291 |  |
+| `radiateur-fonte` | radiateur de fonte à colonnes, peinture écaillée : 1,1 m | 1,22 × 0,20 × 0,80 | 11 258 |  |
+| `table-formica` | table de cuisine en formica, toile cirée, pieds tubulaires : 1,4 m | 1,41 × 0,85 × 0,76 | 4 244 |  |
+| `zinc-de-comptoir` | comptoir de zinc de bar de palier, tireuse à trois becs, chopes : 2,4 m | 2,50 × 0,76 × 1,61 | 28 896 |  |
+
+## Éclairage (1)
+
+| Nom | Quoi | Taille (m) | Triangles | Actions |
+|---|---|---|---|---|
+| `suspension-emaillee` | suspension d'atelier en tôle émaillée verte, allumée | 0,42 × 0,42 × 0,75 | 17 816 |  |
+
+## Passerelles et monte-charge (18)
+
+| Nom | Quoi | Taille (m) | Triangles | Actions |
+|---|---|---|---|---|
+| `balcon` | petit balcon de fer devant une fenêtre, caillebotis et houblon grimpant : 1,8 m | 2,15 × 1,17 × 2,07 | 12 946 |  |
 | `charpente` | travée de charpente d'acier contreventée : 4 m sur 3,5 m | 4,40 × 0,36 × 3,50 | 7 360 |  |
+| `coursive` | coursive de logement : dalle sur consoles de fer, garde-corps à barreaux, module de 4 m | 4,03 × 1,17 × 1,89 | 8 856 |  |
+| `coursive-bout` | retour de garde-corps pour fermer une coursive | 0,04 × 1,13 × 1,04 | 464 |  |
+| `coursive-habitee` | coursive de logement encombrée : linge, pots de houblon, fût vide, bassine et chaise | 4,14 × 1,71 × 1,98 | 66 404 |  |
 | `echelle-crinoline` | échelle murale à crinoline, module de 4 m | 0,73 × 0,90 × 4,00 | 9 608 |  |
+| `escalier-facade` | escalier de fer en zigzag contre une façade, un étage (3,5 m), deux volées et palier | 4,02 × 1,92 × 4,64 | 14 166 |  |
 | `escalier-metal` | escalier d'usine à marches de caillebotis : 3,5 m de haut | 4,66 × 1,04 × 4,63 | 36 582 |  |
+| `gaine-monte-charge` | gaine grillagée de monte-charge en façade, cornières et croisillons : un étage | 2,07 × 1,85 × 3,50 | 6 372 |  |
+| `grille-monte-charge` | grille extensible de monte-charge, repliée à demi : 1,8 m sur 2,2 m | 1,80 × 0,15 × 2,25 | 20 484 |  |
 | `monte-charge-cabine` | cabine de monte-charge grillagée, avec ses galets et sa barrière | 1,26 × 1,23 × 2,36 | 19 577 |  |
 | `monte-charge-rails` | rails de monte-charge contre un mur, module de 3,5 m | 1,40 × 0,38 × 3,50 | 12 822 |  |
 | `monte-charge-treuil` | treuil de monte-charge : poulie, réducteur, moteur, sur sa poutre | 2,02 × 0,74 × 1,11 | 44 730 |  |
 | `passerelle` | passerelle de caillebotis à deux garde-corps, module de 2 m | 2,10 × 1,10 × 1,24 | 11 484 |  |
 | `passerelle-angle` | passerelle de caillebotis, angle droit | 1,10 × 1,10 × 1,24 | 9 464 |  |
+| `passerelle-grillagee` | passerelle de fer entre deux immeubles, garde-corps grillagés : 4 m | 4,00 × 1,40 × 1,33 | 18 248 |  |
 | `passerelle-ronde` | passerelle circulaire qui ceinture une cuve de 2,3 m, plancher de caillebotis | 4,04 × 4,04 × 1,83 | 67 418 |  |
+| `portique-conduite` | portique d'acier croisillonné qui porte le pipeline géant à 7 m de haut | 1,80 × 3,60 × 6,60 | 10 360 |  |
 
-## Équipement d'usine (8)
+## Équipement d'usine (9)
 
 | Nom | Quoi | Taille (m) | Triangles | Actions |
 |---|---|---|---|---|
@@ -220,6 +324,7 @@ Fait par `outils/catalogue.py`. Le nom est celui à donner à `charger.poser`.
 | `extracteur-toit` | extracteur de toiture à chapeau, sur costière | 1,14 × 1,15 × 1,09 | 19 457 |  |
 | `hublot-etanche` | hublot étanche grillagé, allumé | 0,26 × 0,12 × 0,59 | 24 420 |  |
 | `lampe-sodium` | lampe d'usine au sodium sur bras, lumière orange | 0,48 × 1,04 × 0,33 | 25 620 |  |
+| `moteur-electrique` | gros moteur électrique à ailettes et son réducteur, sur châssis : 1 m | 1,15 × 0,79 × 0,72 | 10 802 |  |
 | `porc-suspendu` | porc entier suspendu par les pattes arrière, prêt à sécher | 0,44 × 0,37 × 1,94 | 41 715 |  |
 | `rail-de-porcs` | rail de séchoir avec cinq porcs suspendus, module de 2,6 m | 2,60 × 0,44 × 2,44 | 215 225 |  |
 | `tube-fluorescent` | réglette fluorescente jaunie de 1,3 m, à deux tubes | 1,28 × 0,17 × 0,44 | 2 156 |  |
@@ -407,7 +512,7 @@ Fait par `outils/catalogue.py`. Le nom est celui à donner à `charger.poser`.
 | `maison-volets-bruns` | maison mitoyenne de 8,40 m, enduit terre, volets bruns | 8,43 × 9,45 × 12,69 | 354 508 |  |
 | `maison-volets-sauge` | maison mitoyenne de 9 m, enduit crème, volets vert sauge, deux lucarnes | 9,03 × 8,25 × 12,29 | 375 016 |  |
 
-## Sols (8)
+## Sols (11)
 
 | Nom | Quoi | Taille (m) | Triangles | Actions |
 |---|---|---|---|---|
@@ -418,6 +523,9 @@ Fait par `outils/catalogue.py`. Le nom est celui à donner à `charger.poser`.
 | `paves-uses` | dalle de vieux pavés de 4 m x 4 m, rangs ondulés selon x ; se raccorde à elle-même et aux deux autres | 4,24 × 4,05 × 0,17 | 159 782 |  |
 | `paves-uses-2` | la même dalle de 4 m, autres pierres : à alterner pour varier | 4,25 × 4,06 × 0,17 | 159 664 |  |
 | `plaque-egout` | plaque d'égout ronde de la ville d'Arpagnon | 0,64 × 0,64 × 0,04 | 86 115 |  |
+| `sol-carrele` | sol de cuisine en carreaux de ciment usés, rouge et crème : 4 m sur 4 m | 4,00 × 4,00 × 0,01 | 1 682 |  |
+| `sol-de-cave` | sol de cave trempé, caniveau central et grilles : 4 m sur 4 m | 4,00 × 4,00 × 0,13 | 7 412 |  |
+| `sol-de-quai` | chaussée de béton mouillée du terminal, ornières et flaques : 4 m sur 4 m | 4,00 × 4,00 × 0,03 | 6 962 |  |
 | `trottoir` | trottoir : bordure de granit, caniveau, petits pavés (module de 2 m, 1,20 m de profondeur) | 2,01 × 1,41 × 0,23 | 294 416 |  |
 
 ## Canal et lavoir (6)
@@ -445,7 +553,7 @@ Fait par `outils/catalogue.py`. Le nom est celui à donner à `charger.poser`.
 | `sapin` | sapin sombre, étages de branches qui retombent : 12 m | 5,28 × 5,51 × 12,10 | 559 203 |  |
 | `tilleul-rond` | tilleul de bord de champ, couronne ovale : 10 m | 8,30 × 7,38 × 10,76 | 367 849 |  |
 
-## Rue (17)
+## Rue (20)
 
 | Nom | Quoi | Taille (m) | Triangles | Actions |
 |---|---|---|---|---|
@@ -453,9 +561,12 @@ Fait par `outils/catalogue.py`. Le nom est celui à donner à `charger.poser`.
 | `balle-de-foin` | balle de foin ronde, ficelée : 1,40 m | 1,48 × 1,60 × 1,58 | 106 792 |  |
 | `banc-public` | le banc que la mairie a remis un peu plus loin : lames de bois, piétements de fonte | 1,80 × 0,64 × 0,90 | 388 250 |  |
 | `bonhomme-de-neige` | le bonhomme de neige, un porc : neige tassée à la main, écharpe tricotée, boutons de charbon, couronne de laiton | 1,45 × 1,52 × 2,35 | 264 932 |  |
+| `cables-tendus` | paquet de câbles et de tuyaux souples tendus entre deux murs : 4 m | 4,01 × 0,50 × 0,74 | 11 484 |  |
 | `caddie-ecossais` | caddie de marché en tissu écossais | 0,40 × 0,40 × 1,02 | 26 108 |  |
 | `candelabre` | un candélabre de la Place du Porc, remodelé | 1,40 × 1,34 × 7,47 | 309 012 |  |
 | `cloture-pre` | clôture de pré : piquets de châtaignier et trois fils de fer, 4 m | 4,00 × 0,15 × 1,42 | 7 344 |  |
+| `corde-a-linge` | corde à linge chargée, tendue entre deux murs : 4 m | 4,00 × 0,18 × 0,91 | 13 064 |  |
+| `corde-a-linge-2` | corde à linge, draps et bleus de travail : 4 m | 4,00 × 0,17 × 1,08 | 10 328 |  |
 | `enseigne-geante` | l'enseigne « TOUJOURS PLUS » du boulevard : deux pylônes en treillis, ampoules une à une, cadre de néon rose | 23,00 × 3,59 × 27,53 | 253 363 |  |
 | `guerite` | la guérite des gardes, remodelée | 2,00 × 2,10 × 3,45 | 494 838 |  |
 | `lampadaire-douzi` | un lampadaire de l'avenue, remodelé | 1,23 × 0,52 × 5,39 | 128 102 |  |
@@ -467,10 +578,12 @@ Fait par `outils/catalogue.py`. Le nom est celui à donner à `charger.poser`.
 | `reverbere-neige` | un réverbère de la rue enneigée, remodelé | 0,69 × 0,45 × 4,78 | 124 856 |  |
 | `tribune-officielle` | la tribune officielle de la Grande Parade : tentures bordeaux, dais rayé, potelets dorés, « PORKONIA » en lettres | 16,30 × 8,64 × 5,52 | 588 403 |  |
 
-## Véhicules (5)
+## Véhicules (7)
 
 | Nom | Quoi | Taille (m) | Triangles | Actions |
 |---|---|---|---|---|
+| `camion-brasseur` | camion de livraison à caisse de tôle, hayon ouvert sur des fûts : 7,5 m | 8,67 × 2,92 × 3,23 | 320 001 |  |
+| `camion-citerne` | camion-citerne à bière, cuve inox cerclée et passerelle : 9 m | 9,31 × 2,92 × 3,96 | 141 884 |  |
 | `fourgonnette` | fourgonnette grise des années 2000, un peu crottée | 2,17 × 4,26 × 2,38 | 407 469 |  |
 | `fourgonnette-boucherie` | la fourgonnette blanche du boucher d'Arpagnon | 2,17 × 4,26 × 2,38 | 407 469 |  |
 | `gras-fond-2` | le sous-marin de croisière « LE GRAS-FOND II » : coque rivetée bordeaux, liseré d’or, hublots allumés, hélice de bronze | 9,60 × 37,00 × 11,87 | 461 778 |  |

@@ -18,6 +18,7 @@ for p in P:
     elif 'seul' in r: q['loin'] = 3500
     else: q['loin'] = R.get(n, {}).get('loin') if 'feuilles' in r else max(60, min(round(tri * .25), round(9000 / k[n] ** .5)))
     if 'errLoin' not in q and not md: q['errLoin'] = [.01, .03, .08, .2]
+    if k[n] > 100 and not md and 'feuilles' not in r: q['loin'] = min(q['loin'], 220); q['errLoin'] = [.02, .06, .15, .35]
     if p in S['variantes']: q['affaisse'] = S['variantes'][p]
     L.append((q['tri'] * k[n], q))
 if manque and 'absent' not in sys.argv: sys.exit('pas encore cuites : ' + ' '.join(manque))

@@ -2,6 +2,8 @@
 import base64, json, sys, zlib, numpy as np
 W = '/tmp/loupe/scn/'; nom = sys.argv[1]; D = W + nom + '/'; S = json.load(open(D + 'scene.json')); V = json.load(open(D + 'vue.json')); Z = np.load(D + 'lumiere.npz'); b = lambda a: base64.b64encode(zlib.compress(a.tobytes(), 9)).decode()
 L = Z['L'].astype(np.float32); nz, ny, nx = L.shape[:3]; 
+if V.pop('doux', 0):      # une sonde collée sous une ampoule ne doit pas éclairer tout son carré : pas plus de deux fois ses voisines
+    a = np.pad(L, [(0, 0), (1, 1), (1, 1), (0, 0), (0, 0)], 'edge'); v = (a[:, :-2, 1:-1] + a[:, 2:, 1:-1] + a[:, 1:-1, :-2] + a[:, 1:-1, 2:]) / 4; lu = lambda q: q.max((-1, -2), keepdims=True); L = L * np.minimum(1, (1.6 * lu(v) + .02) / np.maximum(lu(L), 1e-6))
 for d in range(3):      # un léger flou entre voisines : le grain du calcul ne se voit plus
     a = np.pad(L, [(1, 1) if i == d else (0, 0) for i in range(5)], 'edge'); k = [slice(None)] * 5; u = lambda i: a[tuple(slice(i, a.shape[d] - 2 + i) if j == d else slice(None) for j in range(5))]; L = .25 * u(0) + .5 * u(1) + .25 * u(2)
 mx = float(np.percentile(L, V.pop('plafond', 99.9))); q = np.round(np.sqrt(np.clip(L / mx, 0, 1)) * 255).astype(np.uint8); q = np.moveaxis(q, 3, 0)      # [direction, z, y, x, rgb]

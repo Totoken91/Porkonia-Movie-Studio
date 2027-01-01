@@ -1,0 +1,16 @@
+{
+ "nom": "gaziniere",
+ "categorie": "mobilier",
+ "fichier": "mobilier/gaziniere.glb",
+ "quoi": "vieille gazinière émaillée, marmite qui mijote et poêle : 60 cm",
+ "triangles": 22429,
+ "dimensions": [
+  0.706,
+  0.655,
+  1.083
+ ],
+ "octets": 1055664,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

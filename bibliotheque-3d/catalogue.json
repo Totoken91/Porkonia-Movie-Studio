@@ -1,5 +1,21 @@
 [
 {
+"nom": "balcon",
+"categorie": "acier",
+"fichier": "acier/balcon.glb",
+"quoi": "petit balcon de fer devant une fenêtre, caillebotis et houblon grimpant : 1,8 m",
+"triangles": 12946,
+"dimensions": [
+2.151,
+1.167,
+2.069
+],
+"octets": 2198544,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
 "nom": "charpente",
 "categorie": "acier",
 "fichier": "acier/charpente.glb",
@@ -11,6 +27,54 @@
 3.501
 ],
 "octets": 1607544,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "coursive",
+"categorie": "acier",
+"fichier": "acier/coursive.glb",
+"quoi": "coursive de logement : dalle sur consoles de fer, garde-corps à barreaux, module de 4 m",
+"triangles": 8856,
+"dimensions": [
+4.032,
+1.167,
+1.89
+],
+"octets": 1930716,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "coursive-bout",
+"categorie": "acier",
+"fichier": "acier/coursive-bout.glb",
+"quoi": "retour de garde-corps pour fermer une coursive",
+"triangles": 464,
+"dimensions": [
+0.038,
+1.132,
+1.039
+],
+"octets": 810484,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "coursive-habitee",
+"categorie": "acier",
+"fichier": "acier/coursive-habitee.glb",
+"quoi": "coursive de logement encombrée : linge, pots de houblon, fût vide, bassine et chaise",
+"triangles": 66404,
+"dimensions": [
+4.14,
+1.711,
+1.977
+],
+"octets": 3871260,
 "actions": [],
 "source": "atelier",
 "finition": "loupe"
@@ -32,6 +96,22 @@
 "finition": "loupe"
 },
 {
+"nom": "escalier-facade",
+"categorie": "acier",
+"fichier": "acier/escalier-facade.glb",
+"quoi": "escalier de fer en zigzag contre une façade, un étage (3,5 m), deux volées et palier",
+"triangles": 14166,
+"dimensions": [
+4.02,
+1.916,
+4.645
+],
+"octets": 2729784,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
 "nom": "escalier-metal",
 "categorie": "acier",
 "fichier": "acier/escalier-metal.glb",
@@ -43,6 +123,38 @@
 4.626
 ],
 "octets": 2701552,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "gaine-monte-charge",
+"categorie": "acier",
+"fichier": "acier/gaine-monte-charge.glb",
+"quoi": "gaine grillagée de monte-charge en façade, cornières et croisillons : un étage",
+"triangles": 6372,
+"dimensions": [
+2.07,
+1.85,
+3.5
+],
+"octets": 2194368,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "grille-monte-charge",
+"categorie": "acier",
+"fichier": "acier/grille-monte-charge.glb",
+"quoi": "grille extensible de monte-charge, repliée à demi : 1,8 m sur 2,2 m",
+"triangles": 20484,
+"dimensions": [
+1.8,
+0.152,
+2.25
+],
+"octets": 2119004,
 "actions": [],
 "source": "atelier",
 "finition": "loupe"
@@ -128,6 +240,22 @@
 "finition": "loupe"
 },
 {
+"nom": "passerelle-grillagee",
+"categorie": "acier",
+"fichier": "acier/passerelle-grillagee.glb",
+"quoi": "passerelle de fer entre deux immeubles, garde-corps grillagés : 4 m",
+"triangles": 18248,
+"dimensions": [
+4.0,
+1.4,
+1.334
+],
+"octets": 3371428,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
 "nom": "passerelle-ronde",
 "categorie": "acier",
 "fichier": "acier/passerelle-ronde.glb",
@@ -139,6 +267,22 @@
 1.828
 ],
 "octets": 5013752,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "portique-conduite",
+"categorie": "acier",
+"fichier": "acier/portique-conduite.glb",
+"quoi": "portique d'acier croisillonné qui porte le pipeline géant à 7 m de haut",
+"triangles": 10360,
+"dimensions": [
+1.8,
+3.604,
+6.598
+],
+"octets": 1787564,
 "actions": [],
 "source": "atelier",
 "finition": "loupe"
@@ -902,6 +1046,22 @@
 "finition": "loupe"
 },
 {
+"nom": "cuve-terminal",
+"categorie": "cuves",
+"fichier": "cuves/cuve-terminal.glb",
+"quoi": "cuve géante du terminal de la Douzi Ambrée, sur douze pieds, couronne et passerelle : 14 m",
+"triangles": 232922,
+"dimensions": [
+7.53,
+7.925,
+14.564
+],
+"octets": 9743872,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
 "nom": "cuve-trapue",
 "categorie": "cuves",
 "fichier": "cuves/cuve-trapue.glb",
@@ -1286,6 +1446,22 @@
 "finition": "loupe"
 },
 {
+"nom": "suspension-emaillee",
+"categorie": "eclairage",
+"fichier": "eclairage/suspension-emaillee.glb",
+"quoi": "suspension d'atelier en tôle émaillée verte, allumée",
+"triangles": 17816,
+"dimensions": [
+0.419,
+0.419,
+0.747
+],
+"octets": 852712,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
 "nom": "auvent-tole",
 "categorie": "facades",
 "fichier": "facades/auvent-tole.glb",
@@ -1318,6 +1494,86 @@
 "finition": "loupe"
 },
 {
+"nom": "brique-arche-vitree",
+"categorie": "facades",
+"fichier": "facades/brique-arche-vitree.glb",
+"quoi": "mur de brique, grande baie cintrée à petits carreaux, atelier allumé derrière",
+"triangles": 12025,
+"dimensions": [
+4.0,
+0.393,
+3.5
+],
+"octets": 2221880,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "brique-fenetre",
+"categorie": "facades",
+"fichier": "facades/brique-fenetre.glb",
+"quoi": "mur de brique, deux petites fenêtres d'atelier, dont une allumée",
+"triangles": 13586,
+"dimensions": [
+4.0,
+0.393,
+3.5
+],
+"octets": 2564792,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "brique-pleine",
+"categorie": "facades",
+"fichier": "facades/brique-pleine.glb",
+"quoi": "mur de hangar en vieille brique, module plein",
+"triangles": 11828,
+"dimensions": [
+4.0,
+0.31,
+3.5
+],
+"octets": 1642824,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "brique-porche",
+"categorie": "facades",
+"fichier": "facades/brique-porche.glb",
+"quoi": "mur de brique, porche cintré à grande porte de tôle, lampe allumée",
+"triangles": 43437,
+"dimensions": [
+4.0,
+0.54,
+3.5
+],
+"octets": 3072056,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "brique-quai-ouvert",
+"categorie": "facades",
+"fichier": "facades/brique-quai-ouvert.glb",
+"quoi": "mur de brique ouvert sur une salle de découpe éclairée au néon, porcs suspendus",
+"triangles": 102067,
+"dimensions": [
+4.0,
+2.631,
+3.5
+],
+"octets": 4659608,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
 "nom": "corniche-beton",
 "categorie": "facades",
 "fichier": "facades/corniche-beton.glb",
@@ -1329,6 +1585,182 @@
 0.638
 ],
 "octets": 1182352,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "crepi-boucherie",
+"categorie": "facades",
+"fichier": "facades/crepi-boucherie.glb",
+"quoi": "mur de logement percé d'une vitrine de charcutier, jambons pendus et bocaux",
+"triangles": 33580,
+"dimensions": [
+4.0,
+1.043,
+3.5
+],
+"octets": 2889992,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "crepi-brique",
+"categorie": "facades",
+"fichier": "facades/crepi-brique.glb",
+"quoi": "mur de logement, le crépi est tombé, la brique se voit",
+"triangles": 11828,
+"dimensions": [
+4.0,
+0.311,
+3.5
+],
+"octets": 1618136,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "crepi-descente",
+"categorie": "facades",
+"fichier": "facades/crepi-descente.glb",
+"quoi": "mur de logement, descentes de fonte, tuyau de bière en cuivre et câbles",
+"triangles": 24663,
+"dimensions": [
+4.006,
+0.478,
+3.5
+],
+"octets": 1815288,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "crepi-deux-fenetres",
+"categorie": "facades",
+"fichier": "facades/crepi-deux-fenetres.glb",
+"quoi": "mur de logement, deux fenêtres étroites, l'une éteinte",
+"triangles": 31603,
+"dimensions": [
+4.0,
+0.393,
+3.5
+],
+"octets": 2435864,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "crepi-deux-portes",
+"categorie": "facades",
+"fichier": "facades/crepi-deux-portes.glb",
+"quoi": "mur de logement, deux portes de palier voisines et leurs compteurs",
+"triangles": 30068,
+"dimensions": [
+4.0,
+0.515,
+3.502
+],
+"octets": 2428124,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "crepi-fenetre",
+"categorie": "facades",
+"fichier": "facades/crepi-fenetre.glb",
+"quoi": "mur de logement, fenêtre à deux vantaux, éteinte",
+"triangles": 23020,
+"dimensions": [
+4.0,
+0.392,
+3.5
+],
+"octets": 1878608,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "crepi-fenetre-allumee",
+"categorie": "facades",
+"fichier": "facades/crepi-fenetre-allumee.glb",
+"quoi": "mur de logement, fenêtre allumée sur une cuisine",
+"triangles": 23008,
+"dimensions": [
+4.0,
+0.392,
+3.5
+],
+"octets": 1961476,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "crepi-fenetre-habitee",
+"categorie": "facades",
+"fichier": "facades/crepi-fenetre-habitee.glb",
+"quoi": "mur de logement, fenêtre allumée, quelqu'un derrière, bac de persil sur l'appui",
+"triangles": 32053,
+"dimensions": [
+4.007,
+0.638,
+3.5
+],
+"octets": 2591168,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "crepi-petite-fenetre",
+"categorie": "facades",
+"fichier": "facades/crepi-petite-fenetre.glb",
+"quoi": "mur de logement, une lucarne de cabinet et une bouche de ventilation",
+"triangles": 19590,
+"dimensions": [
+4.0,
+0.392,
+3.5
+],
+"octets": 1884992,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "crepi-plein",
+"categorie": "facades",
+"fichier": "facades/crepi-plein.glb",
+"quoi": "mur de logement, crépi crème taché, module plein",
+"triangles": 15408,
+"dimensions": [
+4.005,
+0.343,
+3.5
+],
+"octets": 1331768,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "crepi-porte-palier",
+"categorie": "facades",
+"fichier": "facades/crepi-porte-palier.glb",
+"quoi": "mur de logement, porte brune de palier, petite fenêtre et applique allumée",
+"triangles": 38727,
+"dimensions": [
+4.006,
+0.515,
+3.502
+],
+"octets": 2709648,
 "actions": [],
 "source": "atelier",
 "finition": "loupe"
@@ -1569,6 +2001,38 @@
 2.771
 ],
 "octets": 4711888,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "hangar-porte",
+"categorie": "facades",
+"fichier": "facades/hangar-porte.glb",
+"quoi": "porte de hangar du terminal, rideau de tôle à demi levé, lampe au-dessus : 4 m sur 7 m",
+"triangles": 41348,
+"dimensions": [
+4.03,
+1.385,
+7.134
+],
+"octets": 3227036,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "hangar-terminal",
+"categorie": "facades",
+"fichier": "facades/hangar-terminal.glb",
+"quoi": "bardage de tôle du terminal, soubassement de brique et bandeau vitré : 4 m sur 7 m",
+"triangles": 56292,
+"dimensions": [
+4.12,
+0.378,
+7.132
+],
+"octets": 3573908,
 "actions": [],
 "source": "atelier",
 "finition": "loupe"
@@ -2001,6 +2465,214 @@
 7.102
 ],
 "octets": 16518240,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "boitier-appel",
+"categorie": "interieurs",
+"fichier": "interieurs/boitier-appel.glb",
+"quoi": "boîtier jaune d'appel du monte-charge, trois boutons : monter, descendre, arrêt",
+"triangles": 11160,
+"dimensions": [
+0.13,
+0.119,
+0.651
+],
+"octets": 880072,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "chariot-plateaux",
+"categorie": "interieurs",
+"fichier": "interieurs/chariot-plateaux.glb",
+"quoi": "chariot à plateaux d'inox, saucisses en attente : 1,7 m",
+"triangles": 73387,
+"dimensions": [
+0.6,
+0.58,
+1.702
+],
+"octets": 3207260,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "couloir-tiede",
+"categorie": "interieurs",
+"fichier": "interieurs/couloir-tiede.glb",
+"quoi": "travée de la Traversée tiède : couloir carrelé, conduites de bière chaudes au plafond, lumière dorée : 4 m",
+"triangles": 39411,
+"dimensions": [
+4.001,
+2.545,
+2.825
+],
+"octets": 3045664,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "evaporateur",
+"categorie": "interieurs",
+"fichier": "interieurs/evaporateur.glb",
+"quoi": "évaporateur de chambre froide au plafond, deux hélices, givre : 1,6 m",
+"triangles": 27410,
+"dimensions": [
+1.66,
+0.602,
+2.2
+],
+"octets": 1962156,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "passe-plat-mure",
+"categorie": "interieurs",
+"fichier": "interieurs/passe-plat-mure.glb",
+"quoi": "le passe-plat muré de la Traversée tiède : tablette d'inox, briques mal posées, coulures de rouille",
+"triangles": 24922,
+"dimensions": [
+1.6,
+0.348,
+2.045
+],
+"octets": 2215496,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "pile-de-bacs",
+"categorie": "interieurs",
+"fichier": "interieurs/pile-de-bacs.glb",
+"quoi": "pile de bacs gris de boucherie, celui du haut plein",
+"triangles": 10703,
+"dimensions": [
+0.621,
+0.454,
+0.848
+],
+"octets": 1346872,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "plafond-de-logement",
+"categorie": "interieurs",
+"fichier": "interieurs/plafond-de-logement.glb",
+"quoi": "plafond de plâtre taché par les fuites, solives apparentes par endroits : 4 m sur 4 m",
+"triangles": 1453,
+"dimensions": [
+4.0,
+4.003,
+0.357
+],
+"octets": 1390132,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "porte-frigo",
+"categorie": "interieurs",
+"fichier": "interieurs/porte-frigo.glb",
+"quoi": "porte de chambre froide en inox, gros levier et charnières : 2,3 m",
+"triangles": 20661,
+"dimensions": [
+1.5,
+0.363,
+2.353
+],
+"octets": 1376048,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "rack-a-futs",
+"categorie": "interieurs",
+"fichier": "interieurs/rack-a-futs.glb",
+"quoi": "râtelier d'acier à fûts couchés, deux étages : 2,2 m",
+"triangles": 282716,
+"dimensions": [
+2.26,
+0.614,
+1.751
+],
+"octets": 9987520,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "rail-de-jambons",
+"categorie": "interieurs",
+"fichier": "interieurs/rail-de-jambons.glb",
+"quoi": "jambons qui sèchent sous un rail de plafond : 2 m",
+"triangles": 24801,
+"dimensions": [
+2.0,
+0.21,
+1.013
+],
+"octets": 2439132,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "rampe-bleue",
+"categorie": "interieurs",
+"fichier": "interieurs/rampe-bleue.glb",
+"quoi": "escalier de palier en béton, rampe de fer peinte en bleu : une volée de 1,75 m",
+"triangles": 4750,
+"dimensions": [
+2.964,
+1.1,
+2.76
+],
+"octets": 1522336,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "rayonnage-viande",
+"categorie": "interieurs",
+"fichier": "interieurs/rayonnage-viande.glb",
+"quoi": "rayonnage d'inox chargé de pièces de porc et de bacs gris : 2 m",
+"triangles": 58725,
+"dimensions": [
+1.992,
+0.532,
+2.0
+],
+"octets": 3538020,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "voute-brique",
+"categorie": "interieurs",
+"fichier": "interieurs/voute-brique.glb",
+"quoi": "travée de cave voûtée en brique, deux piliers : 4 m sur 4 m, 3,4 m sous clé",
+"triangles": 7057,
+"dimensions": [
+4.06,
+4.065,
+3.503
+],
+"octets": 2552584,
 "actions": [],
 "source": "atelier",
 "finition": "loupe"
@@ -2561,6 +3233,166 @@
 0.764
 ],
 "octets": 9489760,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "chaise-formica",
+"categorie": "mobilier",
+"fichier": "mobilier/chaise-formica.glb",
+"quoi": "chaise de cuisine tubulaire à dossier de formica",
+"triangles": 4915,
+"dimensions": [
+0.382,
+0.432,
+0.863
+],
+"octets": 484932,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "etabli-etau",
+"categorie": "mobilier",
+"fichier": "mobilier/etabli-etau.glb",
+"quoi": "établi de mécanicien, étau de fonte, pignons et chiffons : 2 m",
+"triangles": 23279,
+"dimensions": [
+2.0,
+0.766,
+1.14
+],
+"octets": 3099500,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "etagere-pieces",
+"categorie": "mobilier",
+"fichier": "mobilier/etagere-pieces.glb",
+"quoi": "rayonnage de pièces détachées : boîtes, poulies, bobines de câble : 1,8 m",
+"triangles": 184048,
+"dimensions": [
+1.845,
+0.497,
+2.1
+],
+"octets": 8688320,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "etagere-vaisselle",
+"categorie": "mobilier",
+"fichier": "mobilier/etagere-vaisselle.glb",
+"quoi": "étagère de cuisine commune : casseroles, chopes dépareillées, bocaux : 1,2 m",
+"triangles": 63943,
+"dimensions": [
+1.226,
+0.306,
+1.142
+],
+"octets": 3441112,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "evier-cuisine",
+"categorie": "mobilier",
+"fichier": "mobilier/evier-cuisine.glb",
+"quoi": "évier de grès à deux bacs sur meuble, égouttoir et vaisselle : 1,4 m",
+"triangles": 28685,
+"dimensions": [
+1.42,
+0.602,
+1.408
+],
+"octets": 1484116,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "gaziniere",
+"categorie": "mobilier",
+"fichier": "mobilier/gaziniere.glb",
+"quoi": "vieille gazinière émaillée, marmite qui mijote et poêle : 60 cm",
+"triangles": 22429,
+"dimensions": [
+0.706,
+0.655,
+1.083
+],
+"octets": 1055664,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "panneau-outils",
+"categorie": "mobilier",
+"fichier": "mobilier/panneau-outils.glb",
+"quoi": "panneau d'outils d'atelier, chaque outil dans sa silhouette peinte : 1,6 m",
+"triangles": 34291,
+"dimensions": [
+1.6,
+0.062,
+1.003
+],
+"octets": 1895740,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "radiateur-fonte",
+"categorie": "mobilier",
+"fichier": "mobilier/radiateur-fonte.glb",
+"quoi": "radiateur de fonte à colonnes, peinture écaillée : 1,1 m",
+"triangles": 11258,
+"dimensions": [
+1.216,
+0.195,
+0.804
+],
+"octets": 2319532,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "table-formica",
+"categorie": "mobilier",
+"fichier": "mobilier/table-formica.glb",
+"quoi": "table de cuisine en formica, toile cirée, pieds tubulaires : 1,4 m",
+"triangles": 4244,
+"dimensions": [
+1.41,
+0.853,
+0.758
+],
+"octets": 607628,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "zinc-de-comptoir",
+"categorie": "mobilier",
+"fichier": "mobilier/zinc-de-comptoir.glb",
+"quoi": "comptoir de zinc de bar de palier, tireuse à trois becs, chopes : 2,4 m",
+"triangles": 28896,
+"dimensions": [
+2.5,
+0.763,
+1.606
+],
+"octets": 1770988,
 "actions": [],
 "source": "atelier",
 "finition": "loupe"
@@ -5561,6 +6393,134 @@
 "quoi": "sportif bandeau"
 },
 {
+"nom": "auvent-de-quai",
+"categorie": "quais",
+"fichier": "quais/auvent-de-quai.glb",
+"quoi": "grand auvent de quai en tôle sur poteaux d'acier, néons dessous : 4 m sur 5 m",
+"triangles": 102842,
+"dimensions": [
+4.1,
+5.148,
+4.812
+],
+"octets": 4099540,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "bollard-jaune",
+"categorie": "quais",
+"fichier": "quais/bollard-jaune.glb",
+"quoi": "potelet de protection jaune cabossé : 1 m",
+"triangles": 9506,
+"dimensions": [
+0.26,
+0.261,
+1.021
+],
+"octets": 826844,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "cuve-ibc",
+"categorie": "quais",
+"fichier": "quais/cuve-ibc.glb",
+"quoi": "cubitainer d'un mètre cube dans sa cage, bière au fond, sur palette",
+"triangles": 15934,
+"dimensions": [
+1.205,
+1.107,
+1.151
+],
+"octets": 2265664,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "garde-corps-jaune",
+"categorie": "quais",
+"fichier": "quais/garde-corps-jaune.glb",
+"quoi": "barrière de quai en tube jaune écaillé : 4 m",
+"triangles": 4532,
+"dimensions": [
+4.06,
+0.162,
+1.078
+],
+"octets": 594060,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "mur-de-soutenement",
+"categorie": "quais",
+"fichier": "quais/mur-de-soutenement.glb",
+"quoi": "mur de soutènement de gros blocs au pied de la ville, barbacanes qui suintent : 4 m sur 3,5 m",
+"triangles": 21844,
+"dimensions": [
+4.0,
+0.629,
+3.52
+],
+"octets": 1827784,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "quai-beton",
+"categorie": "quais",
+"fichier": "quais/quai-beton.glb",
+"quoi": "quai de chargement en béton, butoirs de caoutchouc et nez d'acier jaune : 4 m sur 4 m, 1,1 m",
+"triangles": 6022,
+"dimensions": [
+4.001,
+4.144,
+1.162
+],
+"octets": 1578108,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "quai-escalier",
+"categorie": "quais",
+"fichier": "quais/quai-escalier.glb",
+"quoi": "escalier de béton de quai et sa rampe jaune : 1,1 m de haut",
+"triangles": 9976,
+"dimensions": [
+1.301,
+1.812,
+2.021
+],
+"octets": 1463448,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "transpalette",
+"categorie": "quais",
+"fichier": "quais/transpalette.glb",
+"quoi": "transpalette à main, orange écaillé",
+"triangles": 6466,
+"dimensions": [
+0.54,
+1.71,
+1.304
+],
+"octets": 896796,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
 "nom": "applique-lanterne",
 "categorie": "rue",
 "fichier": "rue/applique-lanterne.glb",
@@ -5625,6 +6585,22 @@
 "finition": "loupe"
 },
 {
+"nom": "cables-tendus",
+"categorie": "rue",
+"fichier": "rue/cables-tendus.glb",
+"quoi": "paquet de câbles et de tuyaux souples tendus entre deux murs : 4 m",
+"triangles": 11484,
+"dimensions": [
+4.012,
+0.499,
+0.743
+],
+"octets": 903744,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
 "nom": "caddie-ecossais",
 "categorie": "rue",
 "fichier": "rue/caddie-ecossais.glb",
@@ -5668,6 +6644,38 @@
 1.417
 ],
 "octets": 605096,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "corde-a-linge",
+"categorie": "rue",
+"fichier": "rue/corde-a-linge.glb",
+"quoi": "corde à linge chargée, tendue entre deux murs : 4 m",
+"triangles": 13064,
+"dimensions": [
+4.0,
+0.178,
+0.913
+],
+"octets": 641508,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "corde-a-linge-2",
+"categorie": "rue",
+"fichier": "rue/corde-a-linge-2.glb",
+"quoi": "corde à linge, draps et bleus de travail : 4 m",
+"triangles": 10328,
+"dimensions": [
+4.0,
+0.175,
+1.079
+],
+"octets": 554240,
 "actions": [],
 "source": "atelier",
 "finition": "loupe"
@@ -5988,6 +6996,54 @@
 0.043
 ],
 "octets": 4073700,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "sol-carrele",
+"categorie": "sol",
+"fichier": "sol/sol-carrele.glb",
+"quoi": "sol de cuisine en carreaux de ciment usés, rouge et crème : 4 m sur 4 m",
+"triangles": 1682,
+"dimensions": [
+4.0,
+4.0,
+0.009
+],
+"octets": 344408,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "sol-de-cave",
+"categorie": "sol",
+"fichier": "sol/sol-de-cave.glb",
+"quoi": "sol de cave trempé, caniveau central et grilles : 4 m sur 4 m",
+"triangles": 7412,
+"dimensions": [
+4.0,
+4.002,
+0.128
+],
+"octets": 1584788,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "sol-de-quai",
+"categorie": "sol",
+"fichier": "sol/sol-de-quai.glb",
+"quoi": "chaussée de béton mouillée du terminal, ornières et flaques : 4 m sur 4 m",
+"triangles": 6962,
+"dimensions": [
+4.0,
+4.0,
+0.028
+],
+"octets": 1065804,
 "actions": [],
 "source": "atelier",
 "finition": "loupe"
@@ -6793,6 +7849,246 @@
 "finition": "loupe"
 },
 {
+"nom": "antenne-rateau",
+"categorie": "toits",
+"fichier": "toits/antenne-rateau.glb",
+"quoi": "antennes râteau et parabole rouillée sur un mât de toit : 3 m",
+"triangles": 14674,
+"dimensions": [
+1.899,
+1.756,
+3.002
+],
+"octets": 886968,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "bac-houblon",
+"categorie": "toits",
+"fichier": "toits/bac-houblon.glb",
+"quoi": "bac de béton planté de houblon sur ses tuteurs, pour les toits : 3,6 m",
+"triangles": 88783,
+"dimensions": [
+3.605,
+0.916,
+2.854
+],
+"octets": 6909892,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "barbecue-fut",
+"categorie": "toits",
+"fichier": "toits/barbecue-fut.glb",
+"quoi": "demi-fût ouvert en barbecue, grille, braises et saucisses : 1 m",
+"triangles": 41533,
+"dimensions": [
+0.886,
+0.668,
+0.902
+],
+"octets": 2729624,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "cabanon-de-toit",
+"categorie": "toits",
+"fichier": "toits/cabanon-de-toit.glb",
+"quoi": "cabanon de tôle rouillée monté sur un toit, porte, lucarne allumée et cheminée : 3,2 m",
+"triangles": 91208,
+"dimensions": [
+3.36,
+2.7,
+3.358
+],
+"octets": 4390872,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "edicule-escalier",
+"categorie": "toits",
+"fichier": "toits/edicule-escalier.glb",
+"quoi": "sortie d'escalier sur le toit : édicule de crépi, porte brune, applique : 2,9 m",
+"triangles": 19572,
+"dimensions": [
+2.76,
+3.197,
+2.668
+],
+"octets": 2172012,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "extracteur-turbine",
+"categorie": "toits",
+"fichier": "toits/extracteur-turbine.glb",
+"quoi": "tourelle d'extraction tournante en inox, sur son embase de zinc : 1,1 m",
+"triangles": 9150,
+"dimensions": [
+0.647,
+0.65,
+1.108
+],
+"octets": 1002268,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "faitage-de-tuiles",
+"categorie": "toits",
+"fichier": "toits/faitage-de-tuiles.glb",
+"quoi": "faîtière de tuiles rondes scellées au mortier : 4 m",
+"triangles": 2062,
+"dimensions": [
+4.043,
+0.234,
+0.137
+],
+"octets": 707260,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "houblonniere-rang",
+"categorie": "toits",
+"fichier": "toits/houblonniere-rang.glb",
+"quoi": "rang de houblon sur poteaux hauts et câbles : 4 m de long, 4 m de haut",
+"triangles": 148286,
+"dimensions": [
+4.048,
+1.654,
+4.1
+],
+"octets": 10171584,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "pignon-de-toit",
+"categorie": "toits",
+"fichier": "toits/pignon-de-toit.glb",
+"quoi": "pignon de crépi sous un toit à deux pans, lucarne ronde : 8 m de large",
+"triangles": 4620,
+"dimensions": [
+8.036,
+0.295,
+1.888
+],
+"octets": 729340,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "serre-de-toit",
+"categorie": "toits",
+"fichier": "toits/serre-de-toit.glb",
+"quoi": "serre de fer et de verre à deux pans, houblon et salades dedans : 4 m sur 3 m",
+"triangles": 127324,
+"dimensions": [
+4.14,
+3.144,
+2.67
+],
+"octets": 7224904,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "souche-de-cheminees",
+"categorie": "toits",
+"fichier": "toits/souche-de-cheminees.glb",
+"quoi": "souche de brique à cinq conduits, poteries et chapeaux de zinc : 2,6 m",
+"triangles": 19237,
+"dimensions": [
+2.38,
+0.883,
+2.606
+],
+"octets": 2193328,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "table-de-toit",
+"categorie": "toits",
+"fichier": "toits/table-de-toit.glb",
+"quoi": "table pliante, deux chaises de plastique, canettes et jeu de cartes, pour les toits",
+"triangles": 24152,
+"dimensions": [
+1.371,
+2.195,
+0.926
+],
+"octets": 1562736,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "toit-tuiles-pan",
+"categorie": "toits",
+"fichier": "toits/toit-tuiles-pan.glb",
+"quoi": "un pan de toit de vieilles tuiles, à adosser à un autre ou à un mur : 4 m sur 4 m",
+"triangles": 255183,
+"dimensions": [
+4.096,
+4.33,
+2.204
+],
+"octets": 13456852,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "toit-zinc-pan",
+"categorie": "toits",
+"fichier": "toits/toit-zinc-pan.glb",
+"quoi": "un pan de toit en zinc à joints debout : 4 m sur 4 m",
+"triangles": 8214,
+"dimensions": [
+4.004,
+4.292,
+1.117
+],
+"octets": 1705660,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "verriere-de-toit",
+"categorie": "toits",
+"fichier": "toits/verriere-de-toit.glb",
+"quoi": "lanterneau d'usine à deux pans, lumière d'atelier dessous : 4 m",
+"triangles": 5180,
+"dimensions": [
+3.92,
+2.024,
+0.988
+],
+"octets": 1236588,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
 "nom": "collecteur-robinets",
 "categorie": "tuyaux",
 "fichier": "tuyaux/collecteur-robinets.glb",
@@ -6804,6 +8100,54 @@
 1.72
 ],
 "octets": 4897988,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "faisceau-de-tuyaux",
+"categorie": "tuyaux",
+"fichier": "tuyaux/faisceau-de-tuyaux.glb",
+"quoi": "colonne montante : cuivre, zinc et fonte côte à côte contre un mur, un étage",
+"triangles": 38264,
+"dimensions": [
+1.2,
+0.278,
+3.5
+],
+"octets": 2497536,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "grande-conduite",
+"categorie": "tuyaux",
+"fichier": "tuyaux/grande-conduite.glb",
+"quoi": "pipeline géant de la Douzi Ambrée, calorifugé, cerclé et rouillé aux joints : 4 m, 1,7 m de large",
+"triangles": 27056,
+"dimensions": [
+4.0,
+1.779,
+1.779
+],
+"octets": 2139420,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "grande-conduite-coude",
+"categorie": "tuyaux",
+"fichier": "tuyaux/grande-conduite-coude.glb",
+"quoi": "coude du pipeline géant, à segments : part vers +x, sort vers +z",
+"triangles": 3816,
+"dimensions": [
+2.65,
+1.735,
+2.693
+],
+"octets": 1160124,
 "actions": [],
 "source": "atelier",
 "finition": "loupe"
@@ -6836,6 +8180,22 @@
 1.509
 ],
 "octets": 5438720,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "noeud-de-conduites",
+"categorie": "tuyaux",
+"fichier": "tuyaux/noeud-de-conduites.glb",
+"quoi": "nœud d'entretien : trois conduites qui se croisent, vannes rouges et manomètres : 2 m",
+"triangles": 106585,
+"dimensions": [
+2.0,
+0.603,
+2.2
+],
+"octets": 3782420,
 "actions": [],
 "source": "atelier",
 "finition": "loupe"
@@ -7273,6 +8633,22 @@
 "finition": "loupe"
 },
 {
+"nom": "moteur-electrique",
+"categorie": "usine",
+"fichier": "usine/moteur-electrique.glb",
+"quoi": "gros moteur électrique à ailettes et son réducteur, sur châssis : 1 m",
+"triangles": 10802,
+"dimensions": [
+1.154,
+0.792,
+0.721
+],
+"octets": 1937984,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
 "nom": "porc-suspendu",
 "categorie": "usine",
 "fichier": "usine/porc-suspendu.glb",
@@ -7460,6 +8836,38 @@
 10.759
 ],
 "octets": 17841836,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "camion-brasseur",
+"categorie": "vehicules",
+"fichier": "vehicules/camion-brasseur.glb",
+"quoi": "camion de livraison à caisse de tôle, hayon ouvert sur des fûts : 7,5 m",
+"triangles": 320001,
+"dimensions": [
+8.671,
+2.92,
+3.228
+],
+"octets": 12603436,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "camion-citerne",
+"categorie": "vehicules",
+"fichier": "vehicules/camion-citerne.glb",
+"quoi": "camion-citerne à bière, cuve inox cerclée et passerelle : 9 m",
+"triangles": 141884,
+"dimensions": [
+9.306,
+2.92,
+3.959
+],
+"octets": 5530036,
 "actions": [],
 "source": "atelier",
 "finition": "loupe"
