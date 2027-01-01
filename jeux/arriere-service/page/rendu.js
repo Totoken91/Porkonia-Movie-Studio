@@ -26,16 +26,27 @@ vec3 sortie(vec3 c, vec3 p) {      // l'air un peu sale au loin, puis la courbe 
 const SOMMET = `precision highp float; in vec3 position, normal; in vec2 uv; in vec4 sorte; in vec4 pose; in vec2 etat; uniform mat4 vueP; out vec3 vP, vN; out vec2 vU; flat out float vE; out vec4 vS;
 void main() { float c = cos(pose.w), s = sin(pose.w), a = cos(etat.y), b = sin(etat.y); vec3 p = position, n = normal; p = vec3(p.x, p.y * a - p.z * b, p.y * b + p.z * a); n = vec3(n.x, n.y * a - n.z * b, n.y * b + n.z * a); p = vec3(p.x * c + p.z * s, p.y, -p.x * s + p.z * c) + pose.xyz; vN = vec3(n.x * c + n.z * s, n.y, -n.x * s + n.z * c); vP = p; vU = uv; vE = etat.x; vS = sorte; gl_Position = vueP * vec4(p, 1.0); }`;
 const MATIERE = COMMUN + `
-uniform sampler2D tC, tN, tR, tD; in vec3 vP, vN; in vec2 vU; flat in float vE; in vec4 vS; out vec4 o;
+uniform sampler2D tC, tN, tR, tD, tU, tF, tZ; in vec3 vP, vN; in vec2 vU; flat in float vE; in vec4 vS; out vec4 o;
+// la grande échelle, lue dans l'usure de la moquette ; tout se raccorde sur 72 m, le pas du recalage
+float ample(vec2 p) { return textureLod(tU, p / 24.0, 3.0).g / .090; }
+float humide(vec2 p) { return smoothstep(1.03, .90, textureLod(tU, p / 36.0 + .37, 4.5).g / .090); }
 mat3 repere(vec3 p, vec3 n, vec2 u) { vec3 a = dFdx(p), b = dFdy(p); vec2 s = dFdx(u), t = dFdy(u); vec3 q = cross(b, n), r = cross(n, a), T = q * s.x + r * t.x, B = q * s.y + r * t.y; float d = max(dot(T, T), dot(B, B)); float k = d == 0.0 ? 0.0 : inversesqrt(d); return mat3(T * k, B * k, n); }
 void main() {
   vec3 G = normalize(vN), V = oeil - vP; float d = length(V); V /= d;
   if (vS.a > .5 && vS.a < 1.5) { float k = (vE < .5 ? 1.0 : vE < 1.5 ? cli.x : cli.y) * vagueA(vP.xz); vec2 q = fract(vU); o = vec4(sortie(mix(vec3(.26, .25, .16), vec3(9.0, 9.0, 6.4), k), mix(vP, oeil, .55)), 1.0); return; }
-  bool nu = vS.a > 1.5; vec3 C = nu ? vS.rgb : texture(tC, vU).rgb * vS.rgb, N = G; vec3 R = nu ? vec3(1.0, .16, 0.0) : texture(tR, vU).rgb;
+  float eau = 0.0; bool nu = vS.a > 1.5; vec3 C = nu ? vS.rgb : texture(tC, vU).rgb * vS.rgb, N = G; vec3 R = nu ? vec3(1.0, .16, 0.0) : texture(tR, vU).rgb;
   if (!nu) { vec3 m = texture(tN, vU).xyz * 2.0 - 1.0; m.xy *= vec2(RELIEF, -RELIEF); N = normalize(repere(-V * d, G, vU) * m); }
   float ro = clamp(R.g, .08, 1.0), me = R.b;
 #ifdef DETAIL
   if (d < 7.0) { vec2 u = (abs(G.y) > .7 ? vP.xz : abs(G.x) > .7 ? vP.zy : vP.xy) / DETAIL; vec3 t = texture(tD, u).rgb; float k = smoothstep(7.0, 1.5, d); C *= 1.0 + (t.b - .5) * 2.0 * DC * k; vec2 g = (t.rg - .5) * DN * k; N = normalize(N + (abs(G.y) > .7 ? vec3(g.x, 0.0, g.y) : abs(G.x) > .7 ? vec3(0.0, g.y, g.x) : vec3(g, 0.0))); }
+#endif
+#ifdef SOL
+  { vec2 p = vP.xz; C = texture(tU, p / 8.0).rgb; C = mix(vec3(.150, .088, .030), C, .74) * .80; float a = ample(p); C *= mix(1.0, a, .40); C = mix(C, dot(C, vec3(.3, .6, .1)) * vec3(1.47, .945, .36), .5);
+    vec3 f = texture(tF, p).rgb, f2 = texture(tF, vec2(p.y, -p.x) * 3.0).rgb; float k = smoothstep(4.0, .9, d); C *= 1.0 + (f.b - .5) * 1.4 + (f2.b - .5) * .9 * k; vec2 g = (f.rg - .5) * .9 + (f2.rg - .5) * .7 * k; N = normalize(vec3(g.x, 1.0, -g.y));
+    eau = humide(p) * smoothstep(1.02, .84, texture(tU, p / 8.0, 2.0).g / .090); C *= 1.0 - .38 * eau; }
+#endif
+#ifdef PLAFOND_
+  { vec2 p = vP.xz; vec3 z1 = texture(tZ, p / 8.0).rgb, z2 = texture(tZ, vec2(p.y, -p.x) * 7.0 / 72.0 + .31).rgb; float k = mix(.25, 1.0, humide(p)); vec3 z = mix(vec3(1.0), z1, k) * mix(vec3(1.0), z2, humide(p)); C = mix(C, dot(C, vec3(.3, .6, .1)) * vec3(1.06, 1.0, .80), .45); C *= pow(z, vec3(2.05, 2.35, 2.2)) * mix(1.0, ample(p), .30); }
 #endif
   vec3 D = G * DECALE; float oc = R.r;
 #ifdef MUR
@@ -47,14 +58,14 @@ void main() {
 #endif
   vec3 T = torche(vP, N);
 #ifdef PLAT
-  { vec2 u = carte(vP.xz); float a = texture(tE, u).a; E *= mix(.42, 1.0, a * a); C *= mix(.84, 1.10, br(vP.xz * .23)); }
+  { vec2 u = carte(vP.xz); float a = texture(tE, u).a; E *= mix(.42, 1.0, a * a); }
   if (G.y < 0.0) { float g = 0.0; for (int i = 0; i < 4; i++) { float a = float(i) * 1.5708 + .6; g += pave(vP.xz + vec2(cos(a), sin(a)) * .24); } E += NEON * g * .055 * vagueA(vP.xz); }
 #endif
   vec3 c = C * (1.0 - me) * (E + .012 * NEON * vague.w + T) * mix(1.0, oc, .8);
   // les reflets : les pavés du plafond vus dans ce qui brille, et la torche
   float f0 = .04, br_ = 1.0 - ro;
 #ifdef SOL
-  float mouille = smoothstep(.90, .62, R.g); C = mix(C, vec3(.150, .088, .026), .6); C = mix(vec3(dot(C, vec3(.33))), C, .80) * vec3(.86, 1.0, 1.0); br_ = mouille * .42;
+  br_ = eau * .14;
 #endif
   if (br_ > .05) { vec3 S = reflect(-V, normalize(mix(G, N, me > .5 ? 1.0 : .30))), F = mix(vec3(f0), C, me); F += (1.0 - F) * pow(1.0 - max(0.0, dot(N, V)), 5.0) * br_; vec3 amb = recue(vP, D, S) * .55; float n = 0.0;
     if (S.y > .05) { float t = (HAUT - vP.y) / S.y; if (t < 26.0) { vec2 h = vP.xz + S.xz * t, e = vec2(.06 + ro * .28) * t * .28, sa = normalize(S.xz + 1e-4); n = (pave(h) * 2.0 + pave(h + sa * e * 1.6) + pave(h - sa * e * 1.6) + pave(h + vec2(-sa.y, sa.x) * e) + pave(h - vec2(-sa.y, sa.x) * e)) / 6.0 * vagueA(h); } }
@@ -72,7 +83,8 @@ export class Rendu {
   }
   async charger(avance) {
     const L = new GLTFLoader(), lire = async (u, i, poids) => { const r = await fetch(u); if (!r.ok) throw new Error(u + ' : ' + r.status); const q = r.body.getReader(), m = []; let n = 0; for (;;) { const { done, value } = await q.read(); if (done) break; m.push(value); n += value.length; avance(i, n / poids) } return L.parseAsync(await new Blob(m).arrayBuffer(), '') };
-    const taille = window.POIDS || [8.3e6, 5e6], [a, b] = await Promise.all([lire('murs.glb', 0, taille[0]), lire('objets.glb', 1, taille[1])]), T = new THREE.TextureLoader(), det = {}; for (const k of ['papier', 'tissu', 'pierre']) { const t = det[k] = await T.loadAsync('detail-' + k + '.webp'); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 4 }
+    const taille = window.POIDS || [8.3e6, 5e6], [a, b] = await Promise.all([lire('murs.glb', 0, taille[0]), lire('objets.glb', 1, taille[1])]), T = new THREE.TextureLoader(), det = {}; for (const k of ['papier', 'pierre']) { const t = det[k] = await T.loadAsync('detail-' + k + '.webp'); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 4 }
+    for (const [k, f] of [['tU', 'moquette-usure'], ['tF', 'moquette-fibre'], ['tZ', 'aureoles']]) { const t = await T.loadAsync(f + '.webp'); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = this.petit ? 4 : 8; if (k === 'tU') t.colorSpace = THREE.SRGBColorSpace; this.U[k] = { value: t } }
     const an = Math.min(this.petit ? 4 : 8, this.R.capabilities.getMaxAnisotropy()), blanc = new THREE.DataTexture(new Uint8Array([255, 255, 255, 255]), 1, 1); blanc.needsUpdate = true; this.blanc = blanc;
     for (const g of [a, b]) { g.scene.updateMatrixWorld(true); for (const r of g.scene.children) { const nom = (r.userData.name || r.name).replace(/^kit:?/, ''), mm = []; r.traverse(x => { if (x.isMesh) mm.push(x) }); this.piece(nom, mm, det, an) } }
     this.ombre(); this.quais = await T.loadAsync('quais.webp'); this.quais.colorSpace = THREE.SRGBColorSpace; this.fenetre();
@@ -84,8 +96,8 @@ export class Rendu {
       for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i).applyMatrix4(x.matrixWorld); P.push(v.x, v.y, v.z); rayon = Math.max(rayon, Math.hypot(v.x, v.z)); haut = Math.max(haut, v.y); v.fromBufferAttribute(q, i).applyMatrix3(nm).normalize(); N.push(v.x, v.y, v.z); u ? U.push(u.getX(i), u.getY(i)) : U.push(0, 0); K.push(...c, lum ? 1 : nu ? 2 : 0) } for (let i = 0; i < g.index.count; i++) I.push(g.index.getX(i) + n) }
     const sorte = /^(cloison|pilier|guichet)/.test(nom) ? 'mur' : /^moquette/.test(nom) ? 'sol' : /^faux/.test(nom) ? 'plafond' : 'objet';
     for (const t of [map, nor, rug]) if (t) { if (this.petit && t.image.width > 1024) { const c = document.createElement('canvas'); c.width = c.height = 1024; const x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(t.image, 0, 0, 1024, 1024); t.image.close?.(); t.image = c; t.flipY = false } t.anisotropy = an; t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping; t.needsUpdate = true }
-    const d = { mur: { MUR: 1, RELIEF: '1.4', DECALE: '.13', DETAIL: '.085', DC: '.16', DN: '.20' }, sol: { PLAT: 1, SOL: 1, RELIEF: '1.1', DECALE: '0.0', DETAIL: '.060', DC: '.34', DN: '.55' }, plafond: { PLAT: 1, RELIEF: '1.0', DECALE: '0.0', DETAIL: '.16', DC: '.22', DN: '.40' }, objet: { RELIEF: '1.0', DECALE: '.06' } }[sorte];
-    const M = new THREE.RawShaderMaterial({ glslVersion: THREE.GLSL3, vertexShader: SOMMET, fragmentShader: MATIERE, defines: d, uniforms: { ...this.U, tC: { value: map || this.blanc }, tN: { value: nor || this.blanc }, tR: { value: rug || this.blanc }, tD: { value: det[{ mur: 'papier', sol: 'tissu', plafond: 'pierre' }[sorte]] || this.blanc } } });
+    const d = { mur: { MUR: 1, RELIEF: '1.4', DECALE: '.13', DETAIL: '.085', DC: '.16', DN: '.20' }, sol: { PLAT: 1, SOL: 1, RELIEF: '1.0', DECALE: '0.0' }, plafond: { PLAT: 1, PLAFOND_: 1, RELIEF: '.8', DECALE: '0.0', DETAIL: '.16', DC: '.13', DN: '.25' }, objet: { RELIEF: '1.0', DECALE: '.06' } }[sorte];
+    const M = new THREE.RawShaderMaterial({ glslVersion: THREE.GLSL3, vertexShader: SOMMET, fragmentShader: MATIERE, defines: d, uniforms: { ...this.U, tC: { value: map || this.blanc }, tN: { value: nor || this.blanc }, tR: { value: rug || this.blanc }, tD: { value: det[{ mur: 'papier', plafond: 'pierre' }[sorte]] || this.blanc } } });
     const G = new THREE.InstancedBufferGeometry(); const at = (n, t, k) => G.setAttribute(n, new THREE.BufferAttribute(new Float32Array(t), k)); at('position', P, 3); at('normal', N, 3); at('uv', U, 2); at('sorte', K, 4); G.setIndex(I); this.ajouter(nom, G, M, { rayon, haut, sorte, ordre: { mur: 1, objet: 2, sol: 3, plafond: 4 }[sorte], tri: I.length / 3 });
   }
   ajouter(nom, G, M, o) { const max = o.sorte === 'objet' ? 256 : 1024; G.setAttribute('pose', new THREE.InstancedBufferAttribute(new Float32Array(max * 4), 4).setUsage(THREE.DynamicDrawUsage)); G.setAttribute('etat', new THREE.InstancedBufferAttribute(new Float32Array(max * 2), 2).setUsage(THREE.DynamicDrawUsage)); const m = new THREE.Mesh(G, M); m.frustumCulled = false; m.renderOrder = o.ordre; G.instanceCount = 0; this.S.add(m); this.pieces.set(nom, { ...o, G, M, m, a: G.attributes.pose, b: G.attributes.etat, n: 0, max }) }

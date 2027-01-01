@@ -14,11 +14,8 @@ cloison-groins-passage arriere-service 500 .0010 2048 2048 512
 pilier-groins arriere-service 260 .0012 2048 2048 256
 guichet-zero arriere-service 1400 .0008 2048 2048 512
 faux-plafond arriere-service 2600 .0006 2048 2048 256
-faux-plafond-taches arriere-service 3000 .0006 2048 2048 256
 faux-plafond-vide-neon arriere-service 2600 .0006 2048 2048 256
-moquette arriere-service 2 .01 1024 1024 256
-moquette-humide arriere-service 2 .01 1024 1024 256
-moquette-trempee arriere-service 2 .01 1024 1024 256
+moquette arriere-service 2 .01 64 64 64
 neon-allume arriere-service 300 .002 512 512 256
 neon-eteint arriere-service 300 .002 1024 1024 256
 machine-a-jetons-vide arriere-service 9000 .0015 1024 2048 512
@@ -46,7 +43,7 @@ const un = async ([nom, cat, tri, err, tc, tn, tr]) => {
   console.log(nom.padEnd(26), avant, '->', ap, Math.round(im / 1024) + ' Ko', R.listMaterials().map(m => m.getName()).join(',')); return d };
 // d'une dalle de plafond on ne voit que le dessous : le dos, à 2 mm, passerait à travers une fois simplifié
 function dessous(d) { for (const m of d.getRoot().listMeshes()) for (const p of m.listPrimitives()) { if (!/pierre_2/.test(p.getMaterial().getName())) continue; const P = p.getAttribute('POSITION'), I = p.getIndices().getArray(), o = [], a = [], b = [], c = []; for (let i = 0; i < I.length; i += 3) { P.getElement(I[i], a); P.getElement(I[i + 1], b); P.getElement(I[i + 2], c); const u = b.map((x, k) => x - a[k]), v = c.map((x, k) => x - a[k]), n = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]]; if (Math.abs(n[1]) < .5 * Math.hypot(...n)) o.push(I[i], I[i + 1], I[i + 2]) } p.getIndices().setArray(new Uint32Array(o)) } }
-// la moquette n'est qu'un carré : le relief est dans la texture
+// la moquette n'est qu'un carré : sa matière vient de matieres-photo/, posée en continu par rendu.js, comme les auréoles du plafond
 function plat(d) { const T = d.getRoot().listMeshes().flatMap(m => m.listPrimitives().map(p => [m, p])).sort((a, b) => b[1].getIndices().getCount() - a[1].getIndices().getCount()); for (const [m, p] of T.slice(1)) m.removePrimitive(p); for (const [, p] of T.slice(0, 1)) { const P = p.getAttribute('POSITION'), N = p.getAttribute('NORMAL'), U = p.getAttribute('TEXCOORD_0'), c = []; for (const [x, z] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) { let b = -1, db = 9; for (let i = 0; i < P.getCount(); i++) { const q = P.getElement(i, []), n = N.getElement(i, []); if (n[1] < .5) continue; const e = Math.hypot(q[0] - x, q[2] - z); if (e < db) { db = e; b = i } } c.push(b) }
   const b = d.getRoot().listBuffers()[0], A = (t, a) => d.createAccessor().setType(t).setArray(a).setBuffer(b); p.setAttribute('POSITION', A('VEC3', new Float32Array([-1, 0, -1, 1, 0, -1, 1, 0, 1, -1, 0, 1]))).setAttribute('NORMAL', A('VEC3', new Float32Array([0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0]))).setAttribute('TEXCOORD_0', A('VEC2', new Float32Array(c.flatMap(i => U.getElement(i, []))))).setIndices(A('SCALAR', new Uint16Array([0, 2, 1, 0, 3, 2]))) } }
 const murs = l => /^(cloison|pilier|guichet|faux|moquette|neon)/.test(l[0]);

@@ -24,6 +24,10 @@ Dépendances de l'outil : `@gltf-transform/core`, `extensions`, `functions`, `me
 
 Pour l'essayer : `python3 -m http.server` dans `page/`, puis ouvrir l'adresse donnée.
 
+## Moquette et plafond
+
+`page/moquette-usure.webp`, `moquette-fibre.webp` et `aureoles.webp` sont les copies de `bibliotheque-3d/matieres-photo/`, tirées de la photo du Guichet Zéro. `rendu.js` les pose en continu sur tout le niveau (pas de carreau de 2 m), et sème les auréoles dans les coins humides.
+
 ## Pièges
 
 - `copyTextureToTexture` de three 0.170 peut écrire dans la mauvaise texture si l'unité 0 n'est pas réactivée avant ; `rendu.js` le fait.

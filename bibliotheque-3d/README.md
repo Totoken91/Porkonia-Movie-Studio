@@ -52,6 +52,8 @@ Couennefort (`outils/couennefort_vue.py`, plan dans `outils/couennefort_plan.py`
 
 Le secteur d'entrée de l'Arrière-Service, 31 pièces (`arriere-service/`, fabriquées par `outils/arriere.py` et `outils/arriere2.py`). Tout se pose sur une trame de 20 cm, celle des groins du papier peint : le motif se raccorde d'un module à l'autre. Cloisons : 20 cm d'épaisseur, 2,50 m de haut, face vers -y. Faux plafonds et néons : le dessous est à z = 0, à poser à 2,50 m. Moquettes : le dessus est à z = 0. `faux-plafond-vide-neon` laisse une case de 1,33 m sur 0,67 m, centrée en (0, -0,33), pour un néon. `outils/salle_zero.py <dossier des .glb> image.jpg large|pres` monte une salle entière avec ces pièces.
 
+La moquette et les auréoles du plafond viennent de la photo de la Porkopédia : `outils/matieres_photo.py` redresse le sol et le plafond, retire l'éclairage et étend la matière (`matieres-photo/`, des images qui se raccordent, utilisables ailleurs) ; `outils/matieres_glb.mjs` et `outils/matieres_pieces.py` les posent sur `moquette`, `moquette-humide`, `moquette-trempee` et `faux-plafond-taches` sans refaire la cuisson. Une nouvelle cuisson par `arriere.py` rendrait les anciennes matières calculées : repasser ces deux outils après. Les versions d'avant sont dans l'historique Git et dans les fichiers du projet, `bibliotheque-3d/originaux/arriere-service/avant-photo/`.
+
 Le jeu `jeux/arriere-service/` est monté avec ces mêmes pièces. Ce qui lui manque est fabriqué ici d'abord, à la finition de la loupe, puis allégé pour lui : porte et huisserie, téléphone débranché, file d'attente et bordereau sont arrivés comme ça.
 
 La photo de la Porkopédia a aussi sa reconstitution exacte, à part : `outils/guichet-zero/` (voir son README).
