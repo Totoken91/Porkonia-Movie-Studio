@@ -1,4 +1,4 @@
-# Catalogue : 335 modèles
+# Catalogue : 358 modèles
 
 Fait par `outils/catalogue.py`. Le nom est celui à donner à `charger.poser`.
 
@@ -140,13 +140,18 @@ Fait par `outils/catalogue.py`. Le nom est celui à donner à `charger.poser`.
 | `palette-de-futs` | palette de dix fûts sur deux rangs, sangle bleue | 1,23 × 0,85 × 1,21 | 381 039 |  |
 | `pile-de-caisses` | palette de casiers mélangés, rouge, bleu et jaune, un peu de travers | 1,24 × 0,80 × 1,59 | 434 753 |  |
 
-## Façades et toits d'usine (16)
+## Façades et toits d'usine (22)
 
 | Nom | Quoi | Taille (m) | Triangles | Actions |
 |---|---|---|---|---|
 | `auvent-tole` | auvent de tôle ondulée sur consoles, 3 m | 3,06 × 1,50 × 0,77 | 29 060 |  |
 | `bandeau-beton` | bandeau de plancher en saillie, coulures et lichens, 4 m | 4,00 × 0,53 × 0,23 | 1 860 |  |
 | `corniche-beton` | couronnement de façade : acrotère de béton et couvertine de zinc, 4 m | 4,00 × 0,41 × 0,64 | 7 981 |  |
+| `enduit-baie` | mur d'usine enduit de crème, grande baie noire ouverte | 4,00 × 1,49 × 3,50 | 9 853 |  |
+| `enduit-descente` | mur d'usine enduit de crème, descente de zinc et câbles | 4,00 × 0,47 × 3,50 | 17 076 |  |
+| `enduit-fenetre` | mur d'usine enduit de crème, fenêtre d'atelier rouillée aux carreaux cassés | 4,00 × 0,39 × 3,50 | 11 585 |  |
+| `enduit-fenetre-bleue` | mur d'usine enduit de crème, petite fenêtre à cadre bleu | 4,00 × 0,39 × 3,50 | 12 024 |  |
+| `enduit-plein` | mur d'usine enduit de crème, module plein de 4 m sur 3,5 m | 4,00 × 0,31 × 3,50 | 11 828 |  |
 | `facade-deux-fenetres` | façade de béton, deux petites fenêtres dont une allumée | 4,00 × 0,39 × 3,50 | 12 900 |  |
 | `facade-fenetre` | façade de béton, fenêtre d'atelier à petits carreaux, éteinte | 4,00 × 0,39 × 3,50 | 12 287 |  |
 | `facade-fenetre-allumee` | façade de béton, fenêtre d'atelier allumée | 4,00 × 0,39 × 3,50 | 12 292 |  |
@@ -158,6 +163,7 @@ Fait par `outils/catalogue.py`. Le nom est celui à donner à `charger.poser`.
 | `galerie-inclinee` | convoyeur couvert en tôle ondulée, travée inclinée de 6 m | 6,37 × 1,64 × 4,41 | 173 108 |  |
 | `galerie-vitree` | galerie vitrée d'usine, allumée, allège de tôle ondulée : 4 m | 4,08 × 2,40 × 2,77 | 90 642 |  |
 | `parapet-lichens` | couronnement de parapet en vieux béton couvert de lichens blancs, gris et orangés : 4 m | 4,00 × 0,65 × 0,30 | 400 315 |  |
+| `toit-croupe-tole` | toit à quatre pans en tôle ondulée, pour un bâtiment de 8 m sur 8 m | 8,82 × 8,81 × 2,86 | 157 422 |  |
 | `toit-de-tole` | pan de toit en tôle ondulée rouillée, 4 m sur 3 m | 4,00 × 2,94 × 0,89 | 69 448 |  |
 | `toit-plat` | terrasse d'usine : étanchéité rapiécée, relevés, flaque, 4 m sur 4 m | 4,00 × 4,00 × 0,17 | 50 249 |  |
 
@@ -343,12 +349,16 @@ Fait par `outils/catalogue.py`. Le nom est celui à donner à `charger.poser`.
 | `comptoir-grec` | la baraque à grec : comptoir, store rayé, enseigne, ardoise au mur du fond (vide : on y pose la broche et la caisse) | 3,56 × 3,22 × 3,00 | 83 565 |  |
 | `grec-au-porc` | le grec au porc dans son papier : pain grillé, porc à la broche, oignons rouges, salade, sauce blanche | 0,29 × 0,20 × 0,18 | 437 664 |  |
 
-## Maisons (17)
+## Maisons (23)
 
 | Nom | Quoi | Taille (m) | Triangles | Actions |
 |---|---|---|---|---|
 | `depot-douzibuild` | le garage Douzibuild, ancien dépôt communal : deux rideaux bordeaux, une gouttière qui n’a jamais tenu droit | 12,03 × 9,17 × 6,48 | 521 107 |  |
+| `eglise-bourg` | église de bourg, haut clocher carré, flèche d'ardoise élancée et nef couverte de tuiles : 31 m | 7,92 × 22,88 × 30,10 | 593 364 |  |
 | `eglise-village` | petite église de village, clocher à flèche d'ardoise : 21 m | 8,13 × 17,59 × 21,30 | 342 444 |  |
+| `fermette` | fermette de plain-pied, grand toit de tuiles rouges, deux lucarnes | 12,43 × 9,25 × 8,65 | 561 714 |  |
+| `grange` | grange de pierre aux tuiles rouges, grande porte de bois : 11 m | 11,33 × 9,68 × 8,72 | 443 064 |  |
+| `maison-basse` | petite maison de plain-pied, enduit gris, toit brun moussu | 7,43 × 8,05 × 7,89 | 532 814 |  |
 | `maison-boucherie` | maison de la place : boucherie au rez-de-chaussée, volets bleus, lucarne | 7,03 × 9,07 × 10,94 | 624 692 |  |
 | `maison-boulangerie` | maison de la place : boulangerie, store jaune, enduit clair | 6,23 × 9,07 × 10,94 | 499 133 |  |
 | `maison-cafe` | maison mitoyenne de 9 m : le Café de la Halle, store rouge rayé | 9,03 × 9,07 × 12,07 | 436 278 |  |
@@ -361,6 +371,8 @@ Fait par `outils/catalogue.py`. Le nom est celui à donner à `charger.poser`.
 | `maison-mercerie` | maison mitoyenne de 9 m : mercerie, store vert rayé | 9,03 × 9,07 × 12,07 | 574 433 |  |
 | `maison-rose` | maison rose passé, volets bruns, deux lucarnes | 7,43 × 8,24 × 10,94 | 639 113 |  |
 | `maison-tabac` | maison mitoyenne de 9 m : tabac, store rouge rayé | 9,03 × 9,07 × 12,07 | 385 043 |  |
+| `maison-tuiles-blanche` | maison de bourg enduite de clair, toit de tuiles rouges, volets blancs | 9,03 × 9,45 × 11,22 | 399 812 |  |
+| `maison-tuiles-bleue` | maison de bourg ocre, toit de tuiles rouges, volets bleus | 7,63 × 8,84 × 10,91 | 651 658 |  |
 | `maison-volets-bleus` | maison mitoyenne de 9 m, enduit clair, volets gris-bleu, une lucarne | 9,03 × 9,45 × 13,22 | 394 843 |  |
 | `maison-volets-bruns` | maison mitoyenne de 8,40 m, enduit terre, volets bruns | 8,43 × 9,45 × 12,69 | 354 508 |  |
 | `maison-volets-sauge` | maison mitoyenne de 9 m, enduit crème, volets vert sauge, deux lucarnes | 9,03 × 8,25 × 12,29 | 375 016 |  |
@@ -389,28 +401,39 @@ Fait par `outils/catalogue.py`. Le nom est celui à donner à `charger.poser`.
 | `lavoir` | le vieux lavoir : piliers de pierre, toit moussu, dalles à savonner ; ouvert côté canal (-y) | 6,81 × 3,74 × 4,57 | 439 324 |  |
 | `pont-pierre` | le petit pont de pierre en dos d’âne du passage du lavoir (franchit le canal selon y, 2 m de large) | 2,07 × 4,23 × 1,34 | 292 177 |  |
 
-## Végétation (2)
+## Végétation (9)
 
 | Nom | Quoi | Taille (m) | Triangles | Actions |
 |---|---|---|---|---|
 | `arbre` | tilleul de la place, 7 m | 4,03 × 5,09 × 6,32 | 475 111 |  |
+| `arbre-roux` | arbre d'octobre, feuillage roux clairsemé : 8 m | 7,34 × 6,21 × 8,66 | 183 571 |  |
+| `buisson` | buisson rond et touffu : 2 m | 2,68 × 2,64 × 2,05 | 184 501 |  |
+| `chene` | grand chêne de campagne, couronne large : 13 m | 13,36 × 13,54 × 13,35 | 550 194 |  |
+| `haie` | haie champêtre, module de 4 m, 1,80 m de haut | 4,87 × 1,63 × 2,10 | 324 706 |  |
 | `lierre` | pan de lierre à plaquer sur un mur (dos à y = 0, 2 m de haut) | 1,68 × 0,24 × 2,21 | 294 685 |  |
+| `peuplier` | peuplier d'Italie, tout en hauteur : 18 m | 4,99 × 4,81 × 19,00 | 432 424 |  |
+| `sapin` | sapin sombre, étages de branches qui retombent : 12 m | 5,28 × 5,51 × 12,10 | 559 203 |  |
+| `tilleul-rond` | tilleul de bord de champ, couronne ovale : 10 m | 8,30 × 7,38 × 10,76 | 367 849 |  |
 
-## Rue (13)
+## Rue (17)
 
 | Nom | Quoi | Taille (m) | Triangles | Actions |
 |---|---|---|---|---|
 | `applique-lanterne` | lanterne de façade sur sa potence de fer (dos au mur, à y = 0) | 0,37 × 0,78 × 0,69 | 44 896 |  |
+| `balle-de-foin` | balle de foin ronde, ficelée : 1,40 m | 1,48 × 1,60 × 1,58 | 106 792 |  |
 | `banc-public` | le banc que la mairie a remis un peu plus loin : lames de bois, piétements de fonte | 1,80 × 0,64 × 0,90 | 388 250 |  |
 | `bonhomme-de-neige` | le bonhomme de neige, un porc : neige tassée à la main, écharpe tricotée, boutons de charbon, couronne de laiton | 1,45 × 1,52 × 2,35 | 264 932 |  |
 | `caddie-ecossais` | caddie de marché en tissu écossais | 0,40 × 0,40 × 1,02 | 26 108 |  |
 | `candelabre` | un candélabre de la Place du Porc, remodelé | 1,40 × 1,34 × 7,47 | 309 012 |  |
+| `cloture-pre` | clôture de pré : piquets de châtaignier et trois fils de fer, 4 m | 4,00 × 0,15 × 1,42 | 7 344 |  |
 | `enseigne-geante` | l'enseigne « TOUJOURS PLUS » du boulevard : deux pylônes en treillis, ampoules une à une, cadre de néon rose | 23,00 × 3,59 × 27,53 | 253 363 |  |
 | `guerite` | la guérite des gardes, remodelée | 2,00 × 2,10 × 3,45 | 494 838 |  |
 | `lampadaire-douzi` | un lampadaire de l'avenue, remodelé | 1,23 × 0,52 × 5,39 | 128 102 |  |
 | `mat-drapeau` | un mât de l'esplanade : socle de pierre, fût laqué, drisse nouée et drapeau bordeaux à bande d'or | 2,62 × 0,72 × 7,43 | 248 481 |  |
+| `muret-moellons` | muret de jardin en moellons, chaperon de pierre moussu : 4 m | 4,01 × 0,59 × 1,29 | 369 342 |  |
 | `panier-osier` | panier de marché en osier tressé | 0,45 × 0,31 × 0,39 | 154 368 |  |
 | `panneau-arpagnon` | le panneau d'entrée de la ville | 1,50 × 0,09 × 1,98 | 2 150 |  |
+| `poteau-electrique` | poteau électrique de béton ajouré, ferrure et isolateurs : 9 m | 1,50 × 0,30 × 9,12 | 22 676 |  |
 | `reverbere-neige` | un réverbère de la rue enneigée, remodelé | 0,69 × 0,45 × 4,78 | 124 856 |  |
 | `tribune-officielle` | la tribune officielle de la Grande Parade : tentures bordeaux, dais rayé, potelets dorés, « PORKONIA » en lettres | 16,30 × 8,64 × 5,52 | 588 403 |  |
 

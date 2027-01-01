@@ -1,0 +1,16 @@
+{
+ "nom": "enduit-fenetre",
+ "categorie": "facades",
+ "fichier": "facades/enduit-fenetre.glb",
+ "quoi": "mur d'usine enduit de crème, fenêtre d'atelier rouillée aux carreaux cassés",
+ "triangles": 11585,
+ "dimensions": [
+  4.0,
+  0.393,
+  3.5
+ ],
+ "octets": 1996844,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

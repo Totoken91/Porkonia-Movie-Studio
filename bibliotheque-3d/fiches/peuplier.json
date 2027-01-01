@@ -1,0 +1,16 @@
+{
+ "nom": "peuplier",
+ "categorie": "vegetation",
+ "fichier": "vegetation/peuplier.glb",
+ "quoi": "peuplier d'Italie, tout en hauteur : 18 m",
+ "triangles": 432424,
+ "dimensions": [
+  4.993,
+  4.813,
+  19.002
+ ],
+ "octets": 20271784,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

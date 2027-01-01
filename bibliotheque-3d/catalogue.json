@@ -934,6 +934,86 @@
 "finition": "loupe"
 },
 {
+"nom": "enduit-baie",
+"categorie": "facades",
+"fichier": "facades/enduit-baie.glb",
+"quoi": "mur d'usine enduit de crème, grande baie noire ouverte",
+"triangles": 9853,
+"dimensions": [
+4.0,
+1.493,
+3.5
+],
+"octets": 1656964,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "enduit-descente",
+"categorie": "facades",
+"fichier": "facades/enduit-descente.glb",
+"quoi": "mur d'usine enduit de crème, descente de zinc et câbles",
+"triangles": 17076,
+"dimensions": [
+4.0,
+0.471,
+3.5
+],
+"octets": 1696512,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "enduit-fenetre",
+"categorie": "facades",
+"fichier": "facades/enduit-fenetre.glb",
+"quoi": "mur d'usine enduit de crème, fenêtre d'atelier rouillée aux carreaux cassés",
+"triangles": 11585,
+"dimensions": [
+4.0,
+0.393,
+3.5
+],
+"octets": 1996844,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "enduit-fenetre-bleue",
+"categorie": "facades",
+"fichier": "facades/enduit-fenetre-bleue.glb",
+"quoi": "mur d'usine enduit de crème, petite fenêtre à cadre bleu",
+"triangles": 12024,
+"dimensions": [
+4.0,
+0.392,
+3.5
+],
+"octets": 1780236,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "enduit-plein",
+"categorie": "facades",
+"fichier": "facades/enduit-plein.glb",
+"quoi": "mur d'usine enduit de crème, module plein de 4 m sur 3,5 m",
+"triangles": 11828,
+"dimensions": [
+4.0,
+0.31,
+3.5
+],
+"octets": 1183592,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
 "nom": "facade-deux-fenetres",
 "categorie": "facades",
 "fichier": "facades/facade-deux-fenetres.glb",
@@ -1105,6 +1185,22 @@
 0.297
 ],
 "octets": 16296236,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "toit-croupe-tole",
+"categorie": "facades",
+"fichier": "facades/toit-croupe-tole.glb",
+"quoi": "toit à quatre pans en tôle ondulée, pour un bâtiment de 8 m sur 8 m",
+"triangles": 157422,
+"dimensions": [
+8.822,
+8.806,
+2.863
+],
+"octets": 6215124,
 "actions": [],
 "source": "atelier",
 "finition": "loupe"
@@ -1526,6 +1622,22 @@
 "finition": "loupe"
 },
 {
+"nom": "eglise-bourg",
+"categorie": "maisons",
+"fichier": "maisons/eglise-bourg.glb",
+"quoi": "église de bourg, haut clocher carré, flèche d'ardoise élancée et nef couverte de tuiles : 31 m",
+"triangles": 593364,
+"dimensions": [
+7.916,
+22.884,
+30.1
+],
+"octets": 26978212,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
 "nom": "eglise-village",
 "categorie": "maisons",
 "fichier": "maisons/eglise-village.glb",
@@ -1537,6 +1649,54 @@
 21.303
 ],
 "octets": 16067396,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "fermette",
+"categorie": "maisons",
+"fichier": "maisons/fermette.glb",
+"quoi": "fermette de plain-pied, grand toit de tuiles rouges, deux lucarnes",
+"triangles": 561714,
+"dimensions": [
+12.428,
+9.251,
+8.654
+],
+"octets": 26742040,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "grange",
+"categorie": "maisons",
+"fichier": "maisons/grange.glb",
+"quoi": "grange de pierre aux tuiles rouges, grande porte de bois : 11 m",
+"triangles": 443064,
+"dimensions": [
+11.327,
+9.68,
+8.716
+],
+"octets": 21308592,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "maison-basse",
+"categorie": "maisons",
+"fichier": "maisons/maison-basse.glb",
+"quoi": "petite maison de plain-pied, enduit gris, toit brun moussu",
+"triangles": 532814,
+"dimensions": [
+7.428,
+8.046,
+7.893
+],
+"octets": 21624772,
 "actions": [],
 "source": "atelier",
 "finition": "loupe"
@@ -1729,6 +1889,38 @@
 12.073
 ],
 "octets": 18499000,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "maison-tuiles-blanche",
+"categorie": "maisons",
+"fichier": "maisons/maison-tuiles-blanche.glb",
+"quoi": "maison de bourg enduite de clair, toit de tuiles rouges, volets blancs",
+"triangles": 399812,
+"dimensions": [
+9.028,
+9.452,
+11.22
+],
+"octets": 19508452,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "maison-tuiles-bleue",
+"categorie": "maisons",
+"fichier": "maisons/maison-tuiles-bleue.glb",
+"quoi": "maison de bourg ocre, toit de tuiles rouges, volets bleus",
+"triangles": 651658,
+"dimensions": [
+7.628,
+8.843,
+10.914
+],
+"octets": 26694468,
 "actions": [],
 "source": "atelier",
 "finition": "loupe"
@@ -4985,6 +5177,22 @@
 "finition": "loupe"
 },
 {
+"nom": "balle-de-foin",
+"categorie": "rue",
+"fichier": "rue/balle-de-foin.glb",
+"quoi": "balle de foin ronde, ficelée : 1,40 m",
+"triangles": 106792,
+"dimensions": [
+1.476,
+1.6,
+1.583
+],
+"octets": 7922100,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
 "nom": "banc-public",
 "categorie": "rue",
 "fichier": "rue/banc-public.glb",
@@ -5044,6 +5252,22 @@
 7.467
 ],
 "octets": 9978260,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "cloture-pre",
+"categorie": "rue",
+"fichier": "rue/cloture-pre.glb",
+"quoi": "clôture de pré : piquets de châtaignier et trois fils de fer, 4 m",
+"triangles": 7344,
+"dimensions": [
+4.0,
+0.149,
+1.417
+],
+"octets": 605096,
 "actions": [],
 "source": "atelier",
 "finition": "loupe"
@@ -5113,6 +5337,22 @@
 "finition": "loupe"
 },
 {
+"nom": "muret-moellons",
+"categorie": "rue",
+"fichier": "rue/muret-moellons.glb",
+"quoi": "muret de jardin en moellons, chaperon de pierre moussu : 4 m",
+"triangles": 369342,
+"dimensions": [
+4.015,
+0.586,
+1.292
+],
+"octets": 20363412,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
 "nom": "panier-osier",
 "categorie": "rue",
 "fichier": "rue/panier-osier.glb",
@@ -5140,6 +5380,22 @@
 1.98
 ],
 "octets": 649292,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "poteau-electrique",
+"categorie": "rue",
+"fichier": "rue/poteau-electrique.glb",
+"quoi": "poteau électrique de béton ajouré, ferrure et isolateurs : 9 m",
+"triangles": 22676,
+"dimensions": [
+1.5,
+0.297,
+9.124
+],
+"octets": 846884,
 "actions": [],
 "source": "atelier",
 "finition": "loupe"
@@ -6681,6 +6937,70 @@
 "finition": "loupe"
 },
 {
+"nom": "arbre-roux",
+"categorie": "vegetation",
+"fichier": "vegetation/arbre-roux.glb",
+"quoi": "arbre d'octobre, feuillage roux clairsemé : 8 m",
+"triangles": 183571,
+"dimensions": [
+7.343,
+6.211,
+8.66
+],
+"octets": 11337180,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "buisson",
+"categorie": "vegetation",
+"fichier": "vegetation/buisson.glb",
+"quoi": "buisson rond et touffu : 2 m",
+"triangles": 184501,
+"dimensions": [
+2.676,
+2.638,
+2.051
+],
+"octets": 11126044,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "chene",
+"categorie": "vegetation",
+"fichier": "vegetation/chene.glb",
+"quoi": "grand chêne de campagne, couronne large : 13 m",
+"triangles": 550194,
+"dimensions": [
+13.363,
+13.542,
+13.348
+],
+"octets": 24731412,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "haie",
+"categorie": "vegetation",
+"fichier": "vegetation/haie.glb",
+"quoi": "haie champêtre, module de 4 m, 1,80 m de haut",
+"triangles": 324706,
+"dimensions": [
+4.869,
+1.632,
+2.104
+],
+"octets": 16359292,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
 "nom": "lierre",
 "categorie": "vegetation",
 "fichier": "vegetation/lierre.glb",
@@ -6692,6 +7012,54 @@
 2.212
 ],
 "octets": 14982720,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "peuplier",
+"categorie": "vegetation",
+"fichier": "vegetation/peuplier.glb",
+"quoi": "peuplier d'Italie, tout en hauteur : 18 m",
+"triangles": 432424,
+"dimensions": [
+4.993,
+4.813,
+19.002
+],
+"octets": 20271784,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "sapin",
+"categorie": "vegetation",
+"fichier": "vegetation/sapin.glb",
+"quoi": "sapin sombre, étages de branches qui retombent : 12 m",
+"triangles": 559203,
+"dimensions": [
+5.281,
+5.508,
+12.1
+],
+"octets": 39887392,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "tilleul-rond",
+"categorie": "vegetation",
+"fichier": "vegetation/tilleul-rond.glb",
+"quoi": "tilleul de bord de champ, couronne ovale : 10 m",
+"triangles": 367849,
+"dimensions": [
+8.302,
+7.377,
+10.759
+],
+"octets": 17841836,
 "actions": [],
 "source": "atelier",
 "finition": "loupe"

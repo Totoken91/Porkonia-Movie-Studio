@@ -1,0 +1,16 @@
+{
+ "nom": "toit-croupe-tole",
+ "categorie": "facades",
+ "fichier": "facades/toit-croupe-tole.glb",
+ "quoi": "toit à quatre pans en tôle ondulée, pour un bâtiment de 8 m sur 8 m",
+ "triangles": 157422,
+ "dimensions": [
+  8.822,
+  8.806,
+  2.863
+ ],
+ "octets": 6215124,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

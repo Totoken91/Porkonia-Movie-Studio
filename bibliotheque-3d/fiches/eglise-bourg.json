@@ -1,0 +1,16 @@
+{
+ "nom": "eglise-bourg",
+ "categorie": "maisons",
+ "fichier": "maisons/eglise-bourg.glb",
+ "quoi": "église de bourg, haut clocher carré, flèche d'ardoise élancée et nef couverte de tuiles : 31 m",
+ "triangles": 593364,
+ "dimensions": [
+  7.916,
+  22.884,
+  30.1
+ ],
+ "octets": 26978212,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

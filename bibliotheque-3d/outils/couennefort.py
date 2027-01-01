@@ -451,18 +451,19 @@ def _():
 
 # ---------------------------------------------------------------- l'église du village
 @asset('eglise-village', 'maisons', 'petite église de village, clocher à flèche d\'ardoise : 21 m')
-def _():
-    m = B.crepi((.52, .455, .345), .8); p = B.granit() if hasattr(B, 'granit') else beton(); ar = Q.matiere('ardoise', (.062, .070, .082), (.040, .045, .053), .52, 'pierre', 90, .0010); W = 3.6; H = 10.0; no = vitre_noire()
+def _(): _eglise()
+def _eglise(W=3.6, H=10.0, z1=20.2, ar=None, tu=None, cr=(.52, .455, .345), ln=13.0, hn=5.2, f=3.9):
+    m = B.crepi(cr, .8); p = B.granit() if hasattr(B, 'granit') else beton(); ar = ar or Q.matiere('ardoise', (.062, .070, .082), (.040, .045, .053), .52, 'pierre', 90, .0010); tu = tu or ar; no = vitre_noire()
     def pan(l, h, tr, pos, lac): o = mur(l, h, tr, .5, m, int(A.R.integers(99)), .22, joints=False); A.place(o, pos, (0, 0, lac)); [A.place(A.maille('vitrail', [(a, .22, c), (b, .22, c), (b, .22, d), (a, .22, d)], [(0, 1, 2, 3)], no), pos, (0, 0, lac)) for a, b, c, d in tr]
-    c = W / 2; ouie = [(-.95, -.25, 7.2, 9.2), (.25, .95, 7.2, 9.2)]
-    pan(W, H, ouie + [(-.35, .35, 4.2, 5.6)], (0, -c, 0), 0); pan(W, H, ouie, (c, 0, 0), PI / 2); pan(W, H, ouie, (0, c, 0), PI); pan(W, H, ouie, (-c, 0, 0), -PI / 2)
-    for z in (6.6, H - .05): A.planche('bandeau', (W + .36, W + .36, .22), p, (0, 0, z), ar=.03, jeu=.004) if z > 7 else [A.planche('bandeau', (W + .24, .16, .18), p, q, (0, 0, a), ar=.03, jeu=.004) for q, a in (((0, -c - .04, z), 0), ((0, c + .04, z), 0), ((c + .04, 0, z), PI / 2), ((-c - .04, 0, z), PI / 2))]
+    c = W / 2; ouie = [(-.95, -.25, H - 2.8, H - .8), (.25, .95, H - 2.8, H - .8)]
+    pan(W, H, ouie + [(-.35, .35, H - 5.8, H - 4.4)], (0, -c, 0), 0); pan(W, H, ouie, (c, 0, 0), PI / 2); pan(W, H, ouie, (0, c, 0), PI); pan(W, H, ouie, (-c, 0, 0), -PI / 2)
+    for z in (H - 3.4, H - .05): A.planche('bandeau', (W + .36, W + .36, .22), p, (0, 0, z), ar=.03, jeu=.004) if z > H - 1 else [A.planche('bandeau', (W + .24, .16, .18), p, q, (0, 0, a), ar=.03, jeu=.004) for q, a in (((0, -c - .04, z), 0), ((0, c + .04, z), 0), ((c + .04, 0, z), PI / 2), ((-c - .04, 0, z), PI / 2))]
     for s0 in range(4):
         with au((0, 0, 0), (0, 0, s0 * PI / 2)):
             for x in (-.60, .60):
-                for i in range(9): A.planche('abat-son', (.70, .24, .02), Q.bois('fonce', cire=.05), (x, -c + .16, 7.32 + i * .215), (.6, 0, 0), ar=.003)
+                for i in range(9): A.planche('abat-son', (.70, .24, .02), Q.bois('fonce', cire=.05), (x, -c + .16, H - 2.68 + i * .215), (.6, 0, 0), ar=.003)
     # flèche octogonale, ardoises en rangs
-    z0, z1, r0 = H + .06, 20.2, W * .66; N_ = 46; C_, D_, M_ = [], [], []
+    z0, r0 = H + .06, W * .66; N_ = int((z1 - H) * 4.5); C_, D_, M_ = [], [], []
     for i in range(N_):
         u = i / N_; r = r0 * (1 - u) * (1 + .20 * (1 - u) ** 8); z = z0 + (z1 - z0) * u; la = 2 * r * math.tan(PI / 8); n = max(1, round(la / .24)); pen = math.atan2(r0, z1 - z0)
         for f in range(8):
@@ -471,14 +472,14 @@ def _():
     B.LOIN[0] = True; B.doux('ardoises', np.array(C_), np.array(D_), ar, np.array(M_), .004, .0010, 1, 1, True); a = np.arange(8) * TAU / 8 + PI / 8; A.maille('noyau', [(r0 * 1.06 * math.cos(t) * .98, r0 * 1.06 * math.sin(t) * .98, z0) for t in a] + [(0, 0, z1)], [(i, (i + 1) % 8, 8) for i in range(8)], ar, angle=10)
     A.tube('croix', [(0, 0, z1 - .2), (0, 0, z1 + 1.1)], .035, noirci(), 12); A.tube('croix', [(-.32, 0, z1 + .72), (.32, 0, z1 + .72)], .028, noirci(), 12); A.sphere('boule', (.12, .12, .12), laiton_(), (0, 0, z1 + .02), n=24)
     # la nef
-    L_, l, h = 13.0, 7.4, 5.2; tr = [(x - .45, x + .45, 1.8, 4.2) for x in (-4.4, -1.5, 1.4, 4.3)]; y0 = c - .2
-    pan(L_, h, tr, (l / 2, y0 + L_ / 2, 0), PI / 2); pan(L_, h, tr, (-l / 2, y0 + L_ / 2, 0), -PI / 2); f = 3.9
+    L_, l, h = ln, 7.4, hn; tr = [(x - .45, x + .45, h - 3.4, h - 1.0) for x in np.linspace(-L_ / 2 + 2.1, L_ / 2 - 2.2, max(4, int(L_ / 3.2)))]; y0 = c - .2
+    pan(L_, h, tr, (l / 2, y0 + L_ / 2, 0), PI / 2); pan(L_, h, tr, (-l / 2, y0 + L_ / 2, 0), -PI / 2)
     for y, k in ((y0, 1), (y0 + L_, -1)): v = np.array([(-l / 2, y, 0), (l / 2, y, 0), (l / 2, y, h), (0, y, h + f), (-l / 2, y, h)]); A.maille('pignon', v, [(0, 1, 2, 3, 4)[::k]], m, repere=v)
     pen = math.atan2(f, l / 2); lo = math.hypot(f, l / 2) + .4; C_, M_, D_ = [], [], []; nr = int(lo / .20)
     for s_ in (-1, 1):
         ex = np.array([0, s_ * 1.0, 0]); up = np.array([-s_ * math.cos(pen), 0, math.sin(pen)]); nn = np.cross(ex, up)
         for i in range(nr):
             for j in range(int(L_ / .27)): q = np.array([s_ * l / 2, y0 + (j + .5 + .5 * (i % 2)) * .27, h]) + up * (-.35 + i * .20) + nn * .03; C_.append(q); D_.append((.262, .30, .011)); M_.append(np.stack([ex, up, nn], 1) @ np.array([[1, 0, 0], [0, 1, -.05], [0, .05, 1]]))
-        a_, b_ = np.array([s_ * l / 2, y0 - .05, h]) - up * .38, np.array([0, y0 - .05, h + f]); A.maille('voliges', [a_, a_ + [0, L_ + .15, 0], b_ + [0, L_ + .15, 0], b_][::s_], [(0, 1, 2, 3)], ar, angle=5)
-    B.doux('ardoises', np.array(C_), np.array(D_), ar, np.array(M_), .004, .0010, 1, 1, True); B.LOIN[0] = False; A.tube('faitage', [(0, y0, h + f + .06), (0, y0 + L_, h + f + .06)], .10, B.joint() if False else ar, 14)
+        a_, b_ = np.array([s_ * l / 2, y0 - .05, h]) - up * .38, np.array([0, y0 - .05, h + f]); A.maille('voliges', [a_, a_ + [0, L_ + .15, 0], b_ + [0, L_ + .15, 0], b_][::s_], [(0, 1, 2, 3)], tu, angle=5)
+    B.doux('ardoises', np.array(C_), np.array(D_), tu, np.array(M_), .004, .0010, 1, 1, True); B.LOIN[0] = False; A.tube('faitage', [(0, y0, h + f + .06), (0, y0 + L_, h + f + .06)], .10, tu, 14)
     A.planche('porte', (2.4, 1.4, .08), Q.bois('fonce', cire=.1), (0, -c - .03, 1.2), (PI / 2, -PI / 2, 0), ar=.01); [A.planche('jambage', (2.7, .28, .20), p, (x, -c - .06, 1.35), (PI / 2, -PI / 2, 0), ar=.03, jeu=.004) for x in (-.86, .86)]; A.planche('linteau', (2.1, .30, .22), p, (0, -c - .06, 2.82), (PI / 2, 0, 0), ar=.03, jeu=.004)

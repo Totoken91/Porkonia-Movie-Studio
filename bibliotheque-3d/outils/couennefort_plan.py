@@ -56,7 +56,7 @@ for i in range(2):
     for y in (.5, 1.5, 2.5): S.pose('rail-de-porcs', i * 4 + 2 - .6, y, 21.45); S.pose('rail-de-porcs', i * 4 + 2 + .9, y + .5, 21.45); S.pose('rail-de-porcs', i * 4 + 2 - .2, y, 24.85)
     S.pose('toit-de-tole', i * 4 + 2, -.6, 24.95, ech=(1, 1.7, 1)); mur(S, 'p' if 0 else 'pp', 14.6, y=4.2); S.pose('auvent-tole', i * 3 + 1.6, 0, 25.0)
 garde(S, 0, 8, -.6, 18.2); garde(S, 0, 8, -.6, 21.8); S.pose('bac-de-ramassage', 6.4, .3, 18.25, ech=1); [S.pose('toit-plat', i * 4 + 2, 2, 18.0) for i in range(2)]
-S.pose('lampe-sodium', 7.6, -.9, 24.3, ech=1.4); lampe(S(7.4, -1.4, 24.0), 700); [lampe(S(x, .2, z), 34, (1, .46, .16)) for x in (1.6, 5) for z in (21.0, 24.3)]; tuyau('rouille', S(0, -.4, 25.2), S(8.2, -.4, 25.2), S(8.2, -.4, 18.6)); [S.pose('support-tuyaux', x, 0, 24.6) for x in (1, 5)]
+S.pose('lampe-sodium', 7.6, -.9, 24.3, ech=1.4); feu(S(7.5, -1.5, 24.0), 760); [lampe(S(x, .2, z), 34, (1, .46, .16)) for x in (1.6, 5) for z in (21.0, 24.3)]; tuyau('rouille', S(0, -.4, 25.2), S(8.2, -.4, 25.2), S(8.2, -.4, 18.6)); [S.pose('support-tuyaux', x, 0, 24.6) for x in (1, 5)]
 # les gros tuyaux en U
 for i, x in enumerate((2.15, 3.0, 3.85)): tuyau('calorifuge', (x, 50.2 + i * .1, 8.6), (x, 50.2 + i * .1, 21.6 + .1 * i), (x, 55.6, 21.6 + .1 * i), (x, 55.6, 17), ech=1.15)
 # ================================================================ le monte-charge
@@ -84,27 +84,39 @@ for i in range(9):
     y = 44 + i * 2.05; P(g.choice(['pile-de-caisses', 'pile-de-caisses', 'palette-de-futs']), (12.9 + .1 * i + g.uniform(-.12, .12), y, 0), lacet=90 + g.uniform(-7, 7))
     if i > 1 or i == 0: P(g.choice(['bac-de-ramassage', 'pile-de-caisses', 'bac-de-ramassage']), (9.75 + g.uniform(-.1, .1), y + .4, 0), lacet=g.uniform(-7, 7)); i % 2 and P('bac-de-ramassage', (9.75 + g.uniform(-.1, .1), y + .4, 1.15), lacet=g.uniform(-9, 9))
 [P('caisse-bleue', (11.75 + g.uniform(-.05, .05), 48.5 + j * .5, .01 + .26 * k), lacet=90 + g.uniform(-4, 4)) for j in range(7) for k in range(2 + j % 3)]; P('diable-a-futs', (10.9, 51.5, 0), lacet=150); P('palette-de-futs', (8.0, 41.8, 0), lacet=20); P('fut-inox', (11.1, 47.3, 0)); P('fut-inox', (11.6, 47.0, 0)); P('caisse-bleue', (11.0, 53.2, 0), lacet=20); P('diable-a-futs', (10.9, 58, 0), lacet=30)
-r, h = bloc(10.4, 66, 0, 'Dp qp', 'pp pp', gauche='pp pp', ex=.9); lampe((12.4, 64.6, 4.6), 260, (1, .72, .36)); P('lampe-sodium', (12.2, 66, 4.6))
+r, h = bloc(10.4, 66, 0, 'Dp qp', 'pp pp', gauche='pp pp', ex=.9); feu((12.4, 65.4, 4.6), 300, (1, .66, .32), .11); P('lampe-sodium', (12.2, 66, 4.6))
 # le bâtiment rose, la maison aux tuiles et les convoyeurs inclinés
-r, h = bloc(11.4, 62.5, 7, 'd p d p', 'pp pp pp pp', gauche='pp pp pp pp', ex=1.15); [r.pose('toit-de-tole', 2.3, j * 2.9 - .3, 21.1 + j * .83, ech=(1.2, 1, 1)) for j in range(2)]
-r, h = bloc(17.7, 62.5, 0, 'pf fp pp df pp pp', 'pf pp fp pp pp pp', gauche='pp ' * 6, ex=.86, ez=.88); [r.pose('toit-de-tole', 1.7 + i * 3.5, j * 2.9 - .3, 18.6 + j * .83, ech=(.9, 1, 1)) for i in range(2) for j in range(2)]; tuyau('inox', r(3.4, -.3, 8), r(3.4, -.3, 16.8), r(6.6, -.3, 16.8))
-for i in range(3): a = math.radians(13); o = P('galerie-inclinee', (22.8 - i * 5.96 * math.cos(a), 56.0, 7.6 + i * 5.96 * math.sin(a)), ech=(1, 1, 1)); o.rotation_euler = (0, math.radians(11), math.radians(180))
-for i in range(2): o = P('galerie-inclinee', (22.6 - i * 5.55, 60.0, 8.8 + i * 2.2)); o.rotation_euler = (0, math.radians(2.4), math.radians(180))
+avant = set(bpy.data.objects); r, h = bloc(11.4, 62.5, 7, 'd p d p', 'pp pp pp pp', gauche='pp pp pp pp', ex=1.05); [r.pose('toit-de-tole', 2.1, j * 2.9 - .3, 21.1 + j * .83, ech=(1.2, 1, 1)) for j in range(2)]; rose = [o for o in bpy.data.objects if o not in avant]
+r, h = bloc(17.1, 63.4, 0, 'eb ee ee xe ee ee', 'ew ee ee we ee ee', gauche='ee ' * 6, ex=.80, ez=.94, lacet=-14, toit=False); r.pose('toit-croupe-tole', 3.2, 4, h + .06, ech=(.80, 1, .52))      # le bâtiment crème et son toit à quatre pans
+q = r(3.0, -1.7); a = bloc(q.x, q.y, 0, 'n n w e e', 'e e e e e', gauche='e e e e e', ex=.95, ez=.95, prof=1, lacet=-14)[0]; tuyau('calorifuge', a(-.45, -.3, 5.2), a(-.45, -.3, 15.6), ech=.5); tuyau('calorifuge', a(-1.0, .9, 5.2), a(-1.0, .9, 14.6), ech=.42); tuyau('rouille', r(2.2, -.12, 4), r(2.2, -.12, 19.4), ech=.5)
+tole = []
+for i in range(3): a = math.radians(13); o = P('galerie-inclinee', (22.8 - i * 5.96 * math.cos(a), 56.0, 7.6 + i * 5.96 * math.sin(a)), ech=(1, 1, 1)); o.rotation_euler = (0, math.radians(11), math.radians(180)); tole.append(o)
+for i in range(2): o = P('galerie-inclinee', (22.6 - i * 5.55, 60.0, 8.8 + i * 2.2)); o.rotation_euler = (0, math.radians(2.4), math.radians(180)); tole.append(o)
 for x, z in ((10.8, 10.2), (16.2, 9.0), (21.5, 7.8)): [P('charpente', (x, 56.6, z - 3.5 * k), ech=(.45, 1, 1)) for k in range(1, 4) if z - 3.5 * k > -3.6]
 # ================================================================ à droite : les cuves éclairées au sodium
-for x, y, z, e in ((13.9, 44.0, 0, 1.36), (18.2, 44.6, 0, 1.36), (13.4, 48.6, 1.6, 1.36), (17.4, 49.0, 1.6, 1.36)): P('cuve-moyenne', (x, y, z), lacet=g.uniform(0, 360), ech=(1.12, 1.12, e))
-for x, y in ((13.9, 44.0), (18.2, 44.6)): P('passerelle-ronde', (x, y, 6.9), ech=(1.18, 1.18, 1))
-V_ = Repere(12.4, 46.4); garde(V_, 0, 8, 0, 9.9); garde(V_, 0, 8, 0, 8.2); [V_.pose('charpente', 2 + 4 * i, 0, 8.2 - 3.5 * k) for i in range(2) for k in range(1, 3)]
-for x, y, z in ((16.2, 45.2, 11.2), (17.7, 43.6, 9.7), (12.6, 46.3, 11.0)): P('lampe-sodium', (x, y, z)); lampe((x, y - .7, z - .25), 430)
-lampe((16.0, 42.4, 6.6), 330); lampe((11.9, 45.6, 6.0), 120)
-tuyau('inox', (12.0, 43.2, 1.2), (12.0, 43.2, 10.8), (20.4, 43.2, 10.8), (20.4, 43.2, .5), ech=1.0); tuyau('calorifuge', (15.9, 46.9, .5), (15.9, 46.9, 10.6), (21.8, 46.9, 10.6), (21.8, 57.2, 10.6), ech=.7); tuyau('rouille', (12.2, 47.6, 9.4), (21.0, 47.6, 9.4), (21.0, 47.6, 1), ech=.8)
-r, h = bloc(16.0, 57.0, 0, 'ppvp qppd pppp', 'pp pp pp'); garde(r, 0, 16, 1.2, 10.6); [P(n, r(x, y, 10.5), ech=e, lacet=l) for n, x, y, e, l in (('cuve-couchee', 5.2, 4.4, 1, 10), ('cuve-a-chapeau', 9.0, 3.6, .9, 0), ('cuve-a-chapeau', 11.8, 4.2, .9, 60), ('citerne-sur-pieds', 14.4, 5.0, .8, 0), ('tremie-houblon', 2.0, 5.0, 1, 0))]; [(P('lampe-sodium', r(x, 1.4, 14.2)), lampe(r(x, .7, 13.9), 260)) for x in (4, 10.6)]; tuyau('calorifuge', r(0, -.5, 7.6), r(16, -.5, 7.6), ech=.8); tuyau('rouille', r(0, -.4, 6.6), r(16, -.4, 6.6), ech=.7); tuyau('inox', r(1, 1.8, 11.4), r(15, 1.8, 11.4), ech=1.4)
-for i in range(4): [P('bac-de-ramassage', (22.4 + 1.5 * j, 47 + i * 1.5, 1.2 * k), lacet=g.uniform(-6, 6)) for j in range(2) for k in range(1 + (i + j) % 3)]
-r, h = bloc(21.0, 41.0, 0, 'pp p.'.replace('.', 'p'), 'pp pp', gauche='pd pp', prof=2, toit=True); P('cuve-a-chapeau', (24.6, 43.6, 7), ech=.95); garde(r, 0, 8, .6, 7.1)
+for px, y, z, e in ((1175, 44.0, 0, 1.36), (1304, 44.6, 0, 1.33), (1160, 48.9, 1.7, 1.36), (1272, 49.4, 1.7, 1.36), (1147, 53.6, 3.0, 1.36), (1246, 54, 3.0, 1.36)): P('cuve-moyenne', (W(px, 900, y)[0], y, z), lacet=g.uniform(0, 360), ech=(1.10, 1.10, e))
+bacs = []; fer = []      # les passerelles de fer noirci, au-dessus des cuves
+for px, py, y in ((1203, 846, 46.6), (1284, 846, 46.6), (1168, 792, 50.6), (1240, 792, 50.6), (1158, 742, 54.4), (1232, 742, 54.4)): x, z = W(px, py, y); fer.append(P('passerelle-ronde', (x, y, z - .7)))
+for px, py, y in ((1175, 848, 46.2), (1270, 795, 50.4)): x, z = W(px, py, y); P('charpente', (x + .9, y, z - 3.4), ech=(.9, 1, 1)); P('charpente', (x + .9, y, z - 6.9), ech=(.9, 1, 1))
+for px, py, y, w_ in ((1267, 762, 48.2, 1100), (1301, 819, 44.8, 900)): x, z = W(px, py, y); P('lampe-sodium', (x, y, z), ech=1.6); feu((x, y - .9, z - .25), w_ * 1.3)
+for p, w_ in (((17.4, 42.4, 9.2), 600), ((12.3, 46.2, 9.0), 420), ((16.6, 46.8, 5.0), 600)): lampe(p, w_, SODIUM)
+tuyau('inox', (12.0, 43.2, .5), (12.0, 43.2, 7.4), ech=.8); 
+r, h = bloc(16.0, 57.0, 0, 'eexe wewe eeee', 'ee ee ee'); garde(r, 0, 16, .9, 10.6)
+for px, py, y, e in ((1387, 692, 59.4, 1.12), (1310, 690, 60.5, .8)): x, z = W(px, py, y); P('cuve-moyenne', (x, y, 10.5), ech=(e, e, .60)); P('passerelle-ronde', (x, y, 10.5 + 5.9 * .6 - 1.35), ech=(e * .84, e * .84, .9))
+P('cuve-moyenne', (r(13.2, 2.2, 0).x, 59.2, 7.6), ech=(1.2, 1.2, .62)); [P('pile-de-caisses', r(x, 1.9, 10.55), lacet=g.uniform(-8, 8)) for x in (6.4, 7.6, 9.0)]; tuyau('inox', r(5.4, 1.5, 11.0), r(5.4, 1.5, 13.0), r(15.5, 1.5, 13.0), ech=.9)
+for px, py, y in ((1285, 587, 62.0), (1316, 609, 58.6), (1290, 619, 58.4)): x, z = W(px, py, y); P('lampe-sodium', (x, y, z)); feu((x, y - .7, z - .2), 420, (1, .66, .32), .11)
+tuyau('rouille', r(0, -.4, 5.4), r(16, -.4, 5.4), ech=.7)
+q0, q1 = Vector((20.6, 55.6, 9.9)), Vector((31.5, 54.6, 6.6)); d_ = q1 - q0      # le chemin de tuyaux qui descend vers la droite
+for k, f_ in enumerate(('inox', 'rouille', 'inox', 'calorifuge')): [Pm(f'tuyau-{f_}-long', q0 + d_ * (i / 4) + Vector((0, .32 * k, 0)), d_, (0, 0, 1), (d_.length / 12, .8 if k < 3 else .45, .8 if k < 3 else .45)) for i in range(4)]
+x, _ = W(1452, 1000, 38.0); P('cuve-moyenne', (x, 38.6, 0), ech=(1.02, 1.02, 1.14)); fer.append(P('passerelle-ronde', (x, 38.6, 5.5)))
+bloc(23.0, 46.0, 0, 'ee ee', 'ee ee', gauche='ee ee', prof=2); [bacs.append(P(n_, (24.0 + 1.45 * j, 46.9 + 1.5 * i, 7.05 + .76 * k), lacet=g.uniform(-5, 5))) for i in range(3) for j in range(4) for k, n_ in enumerate(('bac-de-ramassage',) * (3 - (i + j) % 2))]
 # le mur au premier plan, à droite, et son chapeau de lichens
 a = Repere(12.7, 33.2, 0, 90); [a.pose('facade-pleine', 2 + 4 * i, 0, z, lacet=180) for i in range(2) for z in (4.3, .8)]; [a.pose('parapet-lichens', 2 + 4 * i, .1, 8.05) for i in range(2)]; tuyau('calorifuge', a(0, -.55, 7.9), a(8, -.55, 7.9), ech=.8)
 # ================================================================ la cheminée, la vapeur
-P('cheminee-usine', (W(1070, 435, 80)[0], 80, 13.4), ech=(1.35, 1.35, 1.2)); bloc(16.2, 77, 0, 'pp pp pp pp', None, toit=True, prof=2, ez=.95); lampe((19.0, 76, 15.6), 700); [P('lampe-sodium', (18 + i * 1.8, 76.6, 15.6), ech=1.4) for i in range(2)]
+chem = P('cheminee-usine', (W(1067, 435, 80)[0], 80, 13.4), ech=(1.05, 1.05, 1.27)); bloc(16.2, 80, 0, 'pp pp pp pp', None, toit=True, prof=2, ez=.95)
+for z in (8.2, 11.7, 15.2): garde(Repere(W(1060, 440, 70)[0], 70.4), 0, 2.3, 0, z + 3.45); P('charpente', (W(1080, 440, 70)[0], 70.6, z), ech=(.52, 1, 1)); P('charpente', (W(1080, 440, 70)[0], 72.4, z), ech=(.52, 1, 1))      # la tourelle au pied de la cheminée, éclairée comme en plein jour
+for px, py in ((1063, 440), (1094, 440), (1078, 441)): x, z = W(px, py, 70.0); P('lampe-sodium', (x, 70.0, z), ech=1.8); feu((x, 69.4, z - .35), 260, r=.15)
+for px, py, w_ in ((1063, 446, 700), (1094, 446, 700), (1078, 500, 420), (1078, 540, 260)): x, z = W(px, py, 70.0); lampe((x, 71.2, z), w_ * 1.0, SODIUM)
 # ================================================================ le toit d'où l'on regarde
 A_, B_ = Vector((-2.12, 3.95)), Vector((-.30, 1.24)); d = (B_ - A_).normalized(); n = Vector((d.y, -d.x)); la = math.degrees(math.atan2(d.y, d.x))
 for i in (-1, 0, 1): q = A_ + d * (1.6 + 4 * i) + n * .31; P('parapet-lichens', (q.x, q.y, 27.2 + .012), lacet=la, ech=(1, 1, 1))
@@ -117,40 +129,17 @@ def matiere(nom, c, rug=.9, c2=None, ech=1.0, spec=.3):
     return m
 def maille(nom, v, f, m, lisse=False): h_ = bpy.data.meshes.new(nom); h_.from_pydata([tuple(map(float, q)) for q in v], [], [tuple(map(int, q)) for q in f]); h_.materials.append(m); lisse and h_.polygons.foreach_set('use_smooth', [True] * len(h_.polygons)); o = bpy.data.objects.new(nom, h_); sc.collection.objects.link(o); return o
 maille('cour', [(-40, 20, 0), (45, 20, 0), (45, 90, 0), (-40, 90, 0)], [(0, 1, 2, 3)], matiere('bitume', (.040, .039, .038), .38, (.085, .078, .068), .9, .5))
-# le relief : la vallée puis deux rangs de collines ; les parcelles sont des taches de Voronoï
-def bruit(x, y, g_): r_ = np.random.default_rng(g_); return sum(np.sin(x * r_.normal(0, 1) + y * r_.normal(0, 1) + r_.uniform(0, 6)) for _ in range(9)) / 3
-def relief(x, y): return -6 + 10 * bruit(x / 160, y / 160, 1) * np.clip((y - 150) / 500, 0, 1) + 26 * np.clip((y - 700) / 1500, 0, 1) ** 1.2 + 34 * np.clip((y - 2200) / 1600, 0, 1) + 9 * bruit(x / 420, y / 420, 2) * np.clip((y - 900) / 900, 0, 1)
-ys = np.concatenate([np.linspace(88, 600, 70), np.geomspace(610, 5200, 110)]); n = 150; V, F = [], []
-for i, y in enumerate(ys): x = np.linspace(-.75, .95, n) * y; V += list(zip(x, np.full(n, y), relief(x, np.full(n, y))))
-F = [(i * n + j, i * n + j + 1, (i + 1) * n + j + 1, (i + 1) * n + j) for i in range(len(ys) - 1) for j in range(n - 1)]; m = matiere('campagne', (.05, .09, .03), .95); t = m.node_tree; N, L = t.nodes, t.links; ge = N.new('ShaderNodeNewGeometry'); mp = N.new('ShaderNodeMapping'); mp.inputs['Scale'].default_value = (.0052, .0021, 0); mp.inputs['Rotation'].default_value = (0, 0, .2); L.new(ge.outputs['Position'], mp.inputs[0]); vo = N.new('ShaderNodeTexVoronoi'); vo.distance = 'CHEBYCHEV'; vo.inputs['Scale'].default_value = 1; L.new(mp.outputs[0], vo.inputs['Vector']); se = N.new('ShaderNodeSeparateColor'); L.new(vo.outputs['Color'], se.inputs[0]); cr = N.new('ShaderNodeValToRGB'); cr.color_ramp.interpolation = 'CONSTANT'; e = cr.color_ramp.elements
-for k, (p_, c_) in enumerate(((0, (.150, .180, .090)), (.22, (.095, .130, .060)), (.42, (.38, .31, .165)), (.58, (.175, .205, .105)), (.74, (.25, .20, .12)), (.86, (.115, .150, .070)))): q = e[k] if k < 2 else e.new(p_); q.position = p_; q.color = (*c_, 1)
-L.new(se.outputs[0], cr.inputs[0]); L.new(cr.outputs[0], N['Principled BSDF'].inputs['Base Color']); maille('campagne', V, F, m, True)
-# les arbres lointains : trois boules de feuillage bosselées, posées par milliers en haies et en bois
-bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=3, radius=1); ico = bpy.context.object; b0 = np.array([v.co for v in ico.data.vertices]); f0 = [tuple(p.vertices) for p in ico.data.polygons]; bpy.data.objects.remove(ico); feu = [matiere(f'feuillage{i}', c_, 1, tuple(x * 1.9 for x in c_), .7, .1) for i, c_ in enumerate(((.045, .075, .030), (.062, .092, .032), (.088, .092, .036)))]; ARB = []
-for k in range(3):
-    v_, f_ = [], []
-    for j in range(7): a = R.normal(0, .42, 3) * [1, 1, .55] + [0, 0, .95]; s_ = R.uniform(.38, .62); q = b0 * s_ * (1 + .16 * np.sin(b0 @ R.normal(0, 7, 3) + 1)[:, None] + .13 * np.sin(b0 @ R.normal(0, 13, 3))[:, None]) + a; f_ += [tuple(x + len(v_) for x in p) for p in f0]; v_ += list(q)
-    h_ = bpy.data.meshes.new('arbre lointain'); h_.from_pydata([tuple(x) for x in v_], [], f_); h_.materials.append(feu[k]); ARB.append(h_)
-def arbre(x, y, s): o = bpy.data.objects.new('a', ARB[int(R.integers(3))]); sc.collection.objects.link(o); o.location = (x, y, float(relief(np.array([x]), np.array([y]))[0]) - .1 * s); o.scale = (s * R.uniform(.8, 1.15), s * R.uniform(.8, 1.15), s * R.uniform(.85, 1.3)); o.rotation_euler = (0, 0, R.uniform(0, 6))
-for _ in range(34):      # les haies
-    y = R.uniform(330, 2100); x = R.uniform(.02, .62) * y; a = R.normal(0, .25) + (pi / 2 if R.random() < .15 else 0); l = R.uniform(40, 260); n = int(l / 9); [arbre(x + math.cos(a) * l * t + R.normal(0, 1.5), y + math.sin(a) * l * t + R.normal(0, 1.5), R.uniform(3.5, 6.5)) for t in np.linspace(0, 1, n)]
-for _ in range(9):      # les bois
-    y = R.uniform(700, 3600); x = R.uniform(-.02, .66) * y; s_ = R.uniform(20, 70) * (y / 1200) ** .7; [arbre(x + R.normal(0, 2.2) * s_, y + R.normal(0, .5) * s_, R.uniform(6, 10) * (1 + y / 3500)) for _ in range(45)]
-VI = ['maison-rose', 'maison-grise', 'maison-geraniums', 'maison-volets-bruns', 'maison-volets-sauge', 'maison-longue']
-xe, _ = W(1222, 440, 262); P('eglise-village', (xe, 262, -5.5), lacet=38); 
-for i in range(46):
-    y = R.uniform(150, 420); x, _ = W(R.uniform(1075, 1500), 400, y)
-    if abs(x - xe) < 14 and abs(y - 262) < 24: continue
-    P(VI[int(R.integers(len(VI)))], (x, y, float(relief(np.array([x]), np.array([y]))[0]) - 3.2 * (y > 200)), lacet=R.uniform(0, 360), ech=(R.uniform(.9, 1.4), R.uniform(1, 1.4), R.uniform(.68, .86)))
-for i in range(95): y = R.uniform(215, 620); x, _ = W(R.uniform(1060, 1520), 400, y); arbre(x, y, R.uniform(2.4, 4.6))
+exec(open(os.path.join(ICI, 'couennefort_campagne.py'), encoding='utf-8').read())
 # ================================================================ le ciel bas d'un soir d'octobre, la brume, la vapeur
-w = bpy.data.worlds.new('w'); sc.world = w; w.use_nodes = True; t = w.node_tree; bg = t.nodes['Background']; co = t.nodes.new('ShaderNodeTexCoord'); no = t.nodes.new('ShaderNodeTexNoise'); no.inputs['Scale'].default_value = 2.2; no.inputs['Detail'].default_value = 7; no.inputs['Distortion'].default_value = .5; mp = t.nodes.new('ShaderNodeMapping'); mp.inputs['Scale'].default_value = (1, 1, 4.5); t.links.new(co.outputs['Generated'], mp.inputs[0]); t.links.new(mp.outputs[0], no.inputs['Vector']); ra = t.nodes.new('ShaderNodeValToRGB'); ra.color_ramp.elements[0].position = .32; ra.color_ramp.elements[0].color = (.30, .35, .45, 1); ra.color_ramp.elements[1].position = .70; ra.color_ramp.elements[1].color = (.52, .57, .66, 1); t.links.new(no.outputs[0], ra.inputs[0]); t.links.new(ra.outputs[0], bg.inputs[0]); bg.inputs[1].default_value = float(os.environ.get('CIEL', .80))
+w = bpy.data.worlds.new('w'); sc.world = w; w.use_nodes = True; t = w.node_tree; bg = t.nodes['Background']; co = t.nodes.new('ShaderNodeTexCoord'); no = t.nodes.new('ShaderNodeTexNoise'); no.inputs['Scale'].default_value = 2.2; no.inputs['Detail'].default_value = 7; no.inputs['Distortion'].default_value = .5; mp = t.nodes.new('ShaderNodeMapping'); mp.inputs['Scale'].default_value = (1, 1, 4.5); t.links.new(co.outputs['Generated'], mp.inputs[0]); t.links.new(mp.outputs[0], no.inputs['Vector']); ra = t.nodes.new('ShaderNodeValToRGB'); ra.color_ramp.elements[0].position = .32; ra.color_ramp.elements[0].color = (.215, .285, .47, 1); ra.color_ramp.elements[1].position = .70; ra.color_ramp.elements[1].color = (.38, .465, .69, 1); t.links.new(no.outputs[0], ra.inputs[0]); t.links.new(ra.outputs[0], bg.inputs[0]); lp = t.nodes.new('ShaderNodeLightPath'); mu = t.nodes.new('ShaderNodeMapRange'); mu.name = 'force'; mu.inputs[3].default_value = float(os.environ.get('CIEL', .62)); mu.inputs[4].default_value = 1.12; t.links.new(lp.outputs['Is Camera Ray'], mu.inputs[0]); t.links.new(mu.outputs[0], bg.inputs[1])
 def fumee(p, d, dens, c=(.80, .82, .86), e=2.0):
     bpy.ops.mesh.primitive_cube_add(size=1, location=p); f = bpy.context.object; f.scale = d; m = bpy.data.materials.new('fumee'); m.use_nodes = True; q = m.node_tree; q.nodes.clear(); ou = q.nodes.new('ShaderNodeOutputMaterial'); v = q.nodes.new('ShaderNodeVolumePrincipled'); q.links.new(v.outputs[0], ou.inputs[1]); v.inputs['Color'].default_value = (*c, 1); tc = q.nodes.new('ShaderNodeTexCoord'); n_ = q.nodes.new('ShaderNodeTexNoise'); n_.inputs['Scale'].default_value = e; n_.inputs['Detail'].default_value = 4; n_.inputs['Distortion'].default_value = 1.1; q.links.new(tc.outputs['Object'], n_.inputs['Vector']); gr = q.nodes.new('ShaderNodeTexGradient'); gr.gradient_type = 'SPHERICAL'; mp_ = q.nodes.new('ShaderNodeMapping'); mp_.inputs['Scale'].default_value = (2, 2, 2); q.links.new(tc.outputs['Object'], mp_.inputs[0]); q.links.new(mp_.outputs[0], gr.inputs[0]); mr = q.nodes.new('ShaderNodeMapRange'); mr.inputs[1].default_value = .40; mr.inputs[2].default_value = .70; q.links.new(n_.outputs[0], mr.inputs[0]); a = None
     for s in (mr, gr): u = q.nodes.new('ShaderNodeMath'); u.operation = 'MULTIPLY'; q.links.new(s.outputs[0], u.inputs[0]); u.inputs[1].default_value = dens if a is None else 1; a and q.links.new(a.outputs[0], u.inputs[1]); a = u
     q.links.new(a.outputs[0], v.inputs['Density']); u = q.nodes.new('ShaderNodeMath'); u.operation = 'MULTIPLY'; u.inputs[1].default_value = .30; q.links.new(a.outputs[0], u.inputs[0]); q.links.new(u.outputs[0], v.inputs['Emission Strength']); v.inputs['Emission Color'].default_value = (.80, .86, .95, 1); f.data.materials.append(m)
-if not os.environ.get('SEC') and not BO: fumee((17.0, 75, 21.5), (8, 5, 13), 5.0); fumee((18.6, 80, 32.0), (7, 5, 6), 5.0); fumee((14.8, 82, 35.0), (13, 6, 8), 2.6); fumee((21.6, 78, 18.0), (5, 4, 6), 3.0); fumee((9.8, 60, 17.5), (3.5, 3, 4), 2.0)
-# la distance bleuit : un voile très léger, seulement au loin
-
+if not os.environ.get('SEC') and not BO:      # le panache de la cheminée, puis la vapeur des cuiseurs, devant le bloc gris et derrière le bâtiment rose
+    for px, py, y, d, k, e_ in ((1064, 226, 80, (2.6, 2.6, 2.6), 5, 1.4), (1050, 205, 80, (4.6, 3, 3.2), 2.6, 1.5), (1026, 184, 80, (6.5, 4, 4.2), 1.3, 1.5), (994, 158, 80, (8.5, 5, 6), .75, 1.4), (950, 130, 80, (11, 5, 7), .4, 1.3),
+        (1035, 415, 68, (5.5, 4, 5), 5.5, 2.0), (1000, 385, 67.5, (6.5, 4, 7), 4.2, 1.9), (1030, 345, 68, (5.5, 4, 7), 3.0, 1.8), (985, 320, 67.5, (7, 4, 8), 2.6, 1.7), (1015, 285, 68, (7, 4, 7), 1.3, 1.6), (960, 285, 67.5, (6, 4, 8), 1.6, 1.6), (1105, 415, 74, (5, 4, 4.5), 1.6, 2.0)): x, z = W(px, py, y); fumee((x, y, z), d, k, e=e_)
 # un reste de jour qui tombe du ciel, côté spectateur
-l = bpy.data.lights.new('jour', 'SUN'); l.energy = float(os.environ.get('JOUR', .7)); l.angle = 1.6; l.color = (.86, .91, 1); o = bpy.data.objects.new('jour', l); sc.collection.objects.link(o); o.rotation_euler = (math.radians(42), 0, math.radians(-24))
+l = bpy.data.lights.new('jour', 'SUN'); l.energy = float(os.environ.get('JOUR', .5)); l.angle = 1.6; l.color = (.86, .91, 1); o = bpy.data.objects.new('jour', l); sc.collection.objects.link(o); o.rotation_euler = (math.radians(42), 0, math.radians(-24))
+
+TEINTES = [(rose, (1.32, 1.02, .90)), (fer, (.34, .27, .23)), (tole, (.44, .60, .80)), ([chem], (.30, .33, .38)), (bacs, (.34, .32, .33))]      # le bâtiment rose, le fer noirci des passerelles

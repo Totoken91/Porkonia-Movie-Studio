@@ -1,0 +1,16 @@
+{
+ "nom": "grange",
+ "categorie": "maisons",
+ "fichier": "maisons/grange.glb",
+ "quoi": "grange de pierre aux tuiles rouges, grande porte de bois : 11 m",
+ "triangles": 443064,
+ "dimensions": [
+  11.327,
+  9.68,
+  8.716
+ ],
+ "octets": 21308592,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

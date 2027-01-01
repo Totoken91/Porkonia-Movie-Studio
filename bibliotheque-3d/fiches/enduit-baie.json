@@ -1,0 +1,16 @@
+{
+ "nom": "enduit-baie",
+ "categorie": "facades",
+ "fichier": "facades/enduit-baie.glb",
+ "quoi": "mur d'usine enduit de crème, grande baie noire ouverte",
+ "triangles": 9853,
+ "dimensions": [
+  4.0,
+  1.493,
+  3.5
+ ],
+ "octets": 1656964,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}
