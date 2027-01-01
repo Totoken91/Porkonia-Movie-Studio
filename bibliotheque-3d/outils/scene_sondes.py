@@ -15,6 +15,13 @@ for r in [o for o in neufs if o.name.startswith('piece:')]: modele[r.name[6:]] =
 if len(S['inst']) > 1000 or G.get('loin'):      # une grande scène : la lumière se contente des versions lointaines
     for r in [o for o in neufs if o.name.startswith('loin:')]: modele[r.name[5:]] = [(o.data, o.matrix_world.copy()) for o in r.children_recursive if o.type == 'MESH']
 for o in neufs: bpy.data.objects.remove(o)
+BO = G.get('boucle')      # une scène qui se répète : ses huit voisines l'éclairent aussi
+if BO:
+    S['inst'] = [[*i[:4], i[4] + a * BO[2], *i[5:8], i[8] + b * BO[3], *i[9:]] for a in (-1, 0, 1) for b in (-1, 0, 1) for i in S['inst']]
+    for o in [o for o in sc.objects if o.type == 'LIGHT']:
+        for a in (-1, 0, 1):
+            for b in (-1, 0, 1):
+                if a or b: q = o.copy(); sc.collection.objects.link(q); q.location.x += a * BO[2]; q.location.y += b * BO[3]
 Vt, Ft, n0 = [], [], 0; C = {}
 for i in S['inst']:
     p = S['pieces'][i[0]]; M = Matrix([i[1:5], i[5:9], i[9:13], (0, 0, 0, 1)])
@@ -68,9 +75,10 @@ while not plein.all():
 # --- où marcher : tout ce qui dépasse entre le genou et la tête arrête
 M = {}
 if G.get('marche'):
-    a0, b0, a1, b1 = G['marche']; c_ = .05; h, w = round((b1 - b0) / c_), round((a1 - a0) / c_); B = np.zeros((h, w), bool); t = V[F]; zz = t[..., 2]; zs = G.get('zsol', 0); t = t[(zz.max(1) > zs + .35) & (zz.min(1) < zs + 1.75)]; l = np.maximum(np.linalg.norm(t[:, 1] - t[:, 0], axis=1), np.linalg.norm(t[:, 2] - t[:, 0], axis=1)); N = np.clip(np.ceil(l / c_ * 1.5), 1, 400).astype(int)
-    for n in np.unique(N): q = t[N == n]; u, v_ = np.meshgrid(np.linspace(0, 1, n + 1), np.linspace(0, 1, n + 1)); s = u + v_ <= 1.0001; u, v_ = u[s][:, None], v_[s][:, None]; [B.__setitem__((np.clip(((p[:, 1] - b0) / c_).astype(int), 0, h - 1), np.clip(((p[:, 0] - a0) / c_).astype(int), 0, w - 1)), True) for k in range(0, len(q), 20000) for p in [(q[k:k + 20000, None, 0] * (1 - u - v_) + q[k:k + 20000, None, 1] * u + q[k:k + 20000, None, 2] * v_).reshape(-1, 3)] for p in [p[(p[:, 2] > zs + .35) & (p[:, 2] < zs + 1.75)]]]
-    B[[0, -1]] = B[:, [0, -1]] = True; r_ = int(G.get('rayon', .22) / c_); E = B.copy()
+    a0, b0, a1, b1 = G['marche']; c_ = .05; h, w = round((b1 - b0) / c_), round((a1 - a0) / c_); B = np.zeros((h, w), bool); t = V[F]; zz = t[..., 2]; zs = G.get('zsol', 0); t = t[(zz.max(1) > zs + .35) & (t[..., 0].max(1) > a0) & (t[..., 0].min(1) < a1) & (t[..., 1].max(1) > b0) & (t[..., 1].min(1) < b1) & (zz.min(1) < zs + 1.75)]; l = np.maximum(np.linalg.norm(t[:, 1] - t[:, 0], axis=1), np.linalg.norm(t[:, 2] - t[:, 0], axis=1)); N = np.clip(np.ceil(l / c_ * 1.5), 1, 400).astype(int)
+    for n in np.unique(N): q = t[N == n]; u, v_ = np.meshgrid(np.linspace(0, 1, n + 1), np.linspace(0, 1, n + 1)); s = u + v_ <= 1.0001; u, v_ = u[s][:, None], v_[s][:, None]; [B.__setitem__(((lambda j, i: (j % h, i % w) if BO else (np.clip(j, 0, h - 1), np.clip(i, 0, w - 1)))(np.floor((p[:, 1] - b0) / c_).astype(int), np.floor((p[:, 0] - a0) / c_).astype(int))), True) for k in range(0, len(q), 20000) for p in [(q[k:k + 20000, None, 0] * (1 - u - v_) + q[k:k + 20000, None, 1] * u + q[k:k + 20000, None, 2] * v_).reshape(-1, 3)] for p in [p[(p[:, 2] > zs + .35) & (p[:, 2] < zs + 1.75)]]]
+    if not BO: B[[0, -1]] = B[:, [0, -1]] = True
+    r_ = int(G.get('rayon', .22) / c_); E = B.copy()
     for i in range(-r_, r_ + 1):
         for j in range(-r_, r_ + 1):
             if i * i + j * j <= r_ * r_: E |= np.roll(np.roll(B, i, 0), j, 1)

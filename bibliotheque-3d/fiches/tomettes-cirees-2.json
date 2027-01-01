@@ -1,0 +1,16 @@
+{
+ "nom": "tomettes-cirees-2",
+ "categorie": "arriere-service",
+ "fichier": "arriere-service/tomettes-cirees-2.glb",
+ "quoi": "le même sol, autres carreaux : à alterner",
+ "triangles": 182400,
+ "dimensions": [
+  4.0,
+  4.0,
+  0.04
+ ],
+ "octets": 8727620,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

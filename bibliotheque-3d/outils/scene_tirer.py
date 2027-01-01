@@ -21,6 +21,8 @@ VAR = {}; bpy.ops.render.__class__
 src = open(script, encoding='utf-8').read()
 if nom == 'guichet-zero':
     src = src.replace('X = [-9, -5', "PL = []\ndef pose(n, x=0, y=0, z=0, r=0): o = jeton(n); o.matrix_world = Matrix.Translation((x, y, z)) @ Matrix.Rotation(math.radians(r), 4, 'Z'); sc.collection.objects.link(o)\nX = [-9, -5", 1)
+elif '# relevé : scene_tirer.py' in src:
+    src = src.replace('# relevé : scene_tirer.py', "def pose(n, x=0, y=0, z=0, r=0, e=(1, 1, 1), rx=0): o = jeton(n); o.matrix_world = Matrix.Translation((x, y, z)) @ Matrix.Rotation(math.radians(r), 4, 'Z') @ Matrix.Rotation(math.radians(rx), 4, 'X') @ Matrix.Diagonal((*e, 1)); sc.collection.objects.link(o)\n#", 1)
 else:
     sys.path.insert(0, os.environ.get('BIB', '/home/user/Porkonia-Movie-Studio/bibliotheque-3d')); import charger as C
     def lire(n):

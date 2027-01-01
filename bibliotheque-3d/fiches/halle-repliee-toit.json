@@ -1,0 +1,16 @@
+{
+ "nom": "halle-repliee-toit",
+ "categorie": "arriere-service",
+ "fichier": "arriere-service/halle-repliee-toit.glb",
+ "quoi": "travée de toit replié, 8 m sur 6 : voliges, dix-huit chevrons, joue de planches au fond ; se pose sur la panne, pente vers -y",
+ "triangles": 98464,
+ "dimensions": [
+  8.001,
+  6.138,
+  1.656
+ ],
+ "octets": 6259624,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

@@ -1,0 +1,16 @@
+{
+ "nom": "assiette-plate-blanche",
+ "categorie": "arriere-service",
+ "fichier": "arriere-service/assiette-plate-blanche.glb",
+ "quoi": "assiette plate de faïence blanche, 27 cm",
+ "triangles": 33408,
+ "dimensions": [
+  0.272,
+  0.272,
+  0.022
+ ],
+ "octets": 1108048,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

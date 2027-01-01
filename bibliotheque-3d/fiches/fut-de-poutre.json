@@ -1,0 +1,16 @@
+{
+ "nom": "fut-de-poutre",
+ "categorie": "arriere-service",
+ "fichier": "arriere-service/fut-de-poutre.glb",
+ "quoi": "fût de bière en inox de 30 litres, cerclé, sans marque : celui qui est posé sur une poutre de la Halle repliée",
+ "triangles": 67824,
+ "dimensions": [
+  0.408,
+  0.408,
+  0.367
+ ],
+ "octets": 2385888,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}
