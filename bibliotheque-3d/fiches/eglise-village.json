@@ -1,0 +1,16 @@
+{
+ "nom": "eglise-village",
+ "categorie": "maisons",
+ "fichier": "maisons/eglise-village.glb",
+ "quoi": "petite église de village, clocher à flèche d'ardoise : 21 m",
+ "triangles": 342444,
+ "dimensions": [
+  8.127,
+  17.595,
+  21.303
+ ],
+ "octets": 16067396,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

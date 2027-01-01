@@ -1,0 +1,16 @@
+{
+ "nom": "assiette-ebrechee",
+ "categorie": "arriere-service",
+ "fichier": "arriere-service/assiette-ebrechee.glb",
+ "quoi": "assiette de la trouvaille de Steaky : émail crème piqué, éclats bruns sur le bord",
+ "triangles": 35640,
+ "dimensions": [
+  0.284,
+  0.284,
+  0.026
+ ],
+ "octets": 2173936,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

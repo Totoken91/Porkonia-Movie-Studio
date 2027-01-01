@@ -1,0 +1,16 @@
+{
+ "nom": "facade-pleine",
+ "categorie": "facades",
+ "fichier": "facades/facade-pleine.glb",
+ "quoi": "façade de béton banché, module plein de 4 m sur 3,5 m",
+ "triangles": 11828,
+ "dimensions": [
+  4.0,
+  0.312,
+  3.5
+ ],
+ "octets": 1079936,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

@@ -1,0 +1,16 @@
+{
+ "nom": "rail-de-porcs",
+ "categorie": "usine",
+ "fichier": "usine/rail-de-porcs.glb",
+ "quoi": "rail de séchoir avec cinq porcs suspendus, module de 2,6 m",
+ "triangles": 215225,
+ "dimensions": [
+  2.6,
+  0.436,
+  2.443
+ ],
+ "octets": 8135664,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

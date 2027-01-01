@@ -1,0 +1,16 @@
+{
+ "nom": "jeton-de-consigne",
+ "categorie": "arriere-service",
+ "fichier": "arriere-service/jeton-de-consigne.glb",
+ "quoi": "jeton de consigne en bois épais, groin gravé",
+ "triangles": 167999,
+ "dimensions": [
+  0.166,
+  0.165,
+  0.049
+ ],
+ "octets": 6391496,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

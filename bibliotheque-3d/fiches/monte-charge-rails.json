@@ -1,0 +1,16 @@
+{
+ "nom": "monte-charge-rails",
+ "categorie": "acier",
+ "fichier": "acier/monte-charge-rails.glb",
+ "quoi": "rails de monte-charge contre un mur, module de 3,5 m",
+ "triangles": 12822,
+ "dimensions": [
+  1.4,
+  0.38,
+  3.501
+ ],
+ "octets": 2126452,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

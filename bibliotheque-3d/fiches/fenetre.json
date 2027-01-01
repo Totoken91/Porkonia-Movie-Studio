@@ -1,0 +1,16 @@
+{
+ "nom": "fenetre",
+ "categorie": "decor",
+ "fichier": "decor/fenetre.glb",
+ "quoi": "petite fenêtre de taverne : bois taillé à la main, douze carreaux de verre soufflé, deux culs-de-bouteille (1,00 x 1,20 m)",
+ "triangles": 416730,
+ "dimensions": [
+  1.105,
+  0.2,
+  1.243
+ ],
+ "octets": 11956924,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

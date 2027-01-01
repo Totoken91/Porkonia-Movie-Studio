@@ -1,0 +1,16 @@
+{
+ "nom": "cloture-pre",
+ "categorie": "rue",
+ "fichier": "rue/cloture-pre.glb",
+ "quoi": "clôture de pré : piquets de châtaignier et trois fils de fer, 4 m",
+ "triangles": 7344,
+ "dimensions": [
+  4.0,
+  0.149,
+  1.417
+ ],
+ "octets": 605096,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

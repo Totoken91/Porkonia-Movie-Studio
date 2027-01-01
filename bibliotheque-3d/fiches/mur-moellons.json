@@ -1,0 +1,16 @@
+{
+ "nom": "mur-moellons",
+ "categorie": "decor",
+ "fichier": "decor/mur-moellons.glb",
+ "quoi": "pan de mur en moellons, l'enduit de chaux qui tombe par plaques (module de 2 m x 2,60 m)",
+ "triangles": 520544,
+ "dimensions": [
+  2.0,
+  0.113,
+  2.6
+ ],
+ "octets": 18893684,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

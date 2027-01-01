@@ -1,0 +1,16 @@
+{
+ "nom": "arc-toujours-plus",
+ "categorie": "monuments",
+ "fichier": "monuments/arc-toujours-plus.glb",
+ "quoi": "l'arc de triomphe de la Grande Parade : pierre de taille, « TOUJOURS PLUS » en or, guirlandes de fanions sous la voûte",
+ "triangles": 546204,
+ "dimensions": [
+  37.0,
+  11.4,
+  27.304
+ ],
+ "octets": 22977552,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

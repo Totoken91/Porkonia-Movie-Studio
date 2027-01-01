@@ -1,0 +1,16 @@
+{
+ "nom": "maison-tuiles-bleue",
+ "categorie": "maisons",
+ "fichier": "maisons/maison-tuiles-bleue.glb",
+ "quoi": "maison de bourg ocre, toit de tuiles rouges, volets bleus",
+ "triangles": 651658,
+ "dimensions": [
+  7.628,
+  8.843,
+  10.914
+ ],
+ "octets": 26694468,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

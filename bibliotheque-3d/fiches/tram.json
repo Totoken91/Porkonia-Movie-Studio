@@ -1,0 +1,16 @@
+{
+ "nom": "tram",
+ "categorie": "vehicules",
+ "fichier": "vehicules/tram.glb",
+ "quoi": "le tram de Douzi City, ligne de la Place du Porc : caisse à rivets, vitres allumées, voyageurs, perche et câble",
+ "triangles": 421363,
+ "dimensions": [
+  2.685,
+  14.62,
+  5.458
+ ],
+ "octets": 15598108,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

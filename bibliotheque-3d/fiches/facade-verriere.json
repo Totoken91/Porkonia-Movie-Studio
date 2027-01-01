@@ -1,0 +1,16 @@
+{
+ "nom": "facade-verriere",
+ "categorie": "facades",
+ "fichier": "facades/facade-verriere.glb",
+ "quoi": "façade de béton, longue verrière d'atelier allumée",
+ "triangles": 9458,
+ "dimensions": [
+  4.0,
+  0.393,
+  3.5
+ ],
+ "octets": 2196476,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

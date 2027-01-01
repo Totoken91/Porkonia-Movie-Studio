@@ -1,0 +1,16 @@
+{
+ "nom": "table-taverne",
+ "categorie": "taverne",
+ "fichier": "taverne/table-taverne.glb",
+ "quoi": "table de taverne en vieilles planches grasses, tréteaux chevillés, ronds de chope et coups de couteau",
+ "triangles": 241159,
+ "dimensions": [
+  1.418,
+  0.7,
+  0.635
+ ],
+ "octets": 9836744,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

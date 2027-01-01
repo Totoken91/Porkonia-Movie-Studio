@@ -1,0 +1,16 @@
+{
+ "nom": "pompe-a-biere",
+ "categorie": "tuyaux",
+ "fichier": "tuyaux/pompe-a-biere.glb",
+ "quoi": "pompe centrifuge et son moteur vert sur châssis à roulettes",
+ "triangles": 93713,
+ "dimensions": [
+  0.944,
+  0.422,
+  0.635
+ ],
+ "octets": 3792696,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

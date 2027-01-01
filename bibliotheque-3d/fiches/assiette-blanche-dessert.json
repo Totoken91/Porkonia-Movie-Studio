@@ -1,0 +1,16 @@
+{
+ "nom": "assiette-blanche-dessert",
+ "categorie": "arriere-service",
+ "fichier": "arriere-service/assiette-blanche-dessert.glb",
+ "quoi": "petite assiette de faïence blanche, 21 cm",
+ "triangles": 33408,
+ "dimensions": [
+  0.212,
+  0.212,
+  0.02
+ ],
+ "octets": 993032,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

@@ -1,0 +1,16 @@
+{
+ "nom": "muret-moellons",
+ "categorie": "rue",
+ "fichier": "rue/muret-moellons.glb",
+ "quoi": "muret de jardin en moellons, chaperon de pierre moussu : 4 m",
+ "triangles": 369342,
+ "dimensions": [
+  4.015,
+  0.586,
+  1.292
+ ],
+ "octets": 20363412,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

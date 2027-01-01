@@ -1,0 +1,16 @@
+{
+ "nom": "chaise-paillee",
+ "categorie": "taverne",
+ "fichier": "taverne/chaise-paillee.glb",
+ "quoi": "chaise de campagne à assise de paille tressée",
+ "triangles": 111583,
+ "dimensions": [
+  0.381,
+  0.418,
+  0.846
+ ],
+ "octets": 6377292,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

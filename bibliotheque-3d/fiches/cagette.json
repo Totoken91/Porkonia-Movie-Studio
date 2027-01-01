@@ -1,0 +1,16 @@
+{
+ "nom": "cagette",
+ "categorie": "marche",
+ "fichier": "marche/cagette.glb",
+ "quoi": "cagette de peuplier vide",
+ "triangles": 422714,
+ "dimensions": [
+  0.5,
+  0.364,
+  0.202
+ ],
+ "octets": 14921300,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

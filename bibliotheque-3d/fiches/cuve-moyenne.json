@@ -1,0 +1,16 @@
+{
+ "nom": "cuve-moyenne",
+ "categorie": "cuves",
+ "fichier": "cuves/cuve-moyenne.glb",
+ "quoi": "cuve inox moyenne à dôme et trappe, sur couronne basse : 6 m",
+ "triangles": 63214,
+ "dimensions": [
+  2.789,
+  2.761,
+  5.925
+ ],
+ "octets": 3285068,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

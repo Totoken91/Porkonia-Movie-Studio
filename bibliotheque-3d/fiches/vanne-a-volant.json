@@ -1,0 +1,16 @@
+{
+ "nom": "vanne-a-volant",
+ "categorie": "tuyaux",
+ "fichier": "tuyaux/vanne-a-volant.glb",
+ "quoi": "grosse vanne à volant rouge, pour la conduite rouillée : 60 cm",
+ "triangles": 93393,
+ "dimensions": [
+  0.56,
+  0.462,
+  1.209
+ ],
+ "octets": 5068760,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

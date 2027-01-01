@@ -1,0 +1,16 @@
+{
+ "nom": "maison-geraniums",
+ "categorie": "maisons",
+ "fichier": "maisons/maison-geraniums.glb",
+ "quoi": "maison du passage : volets vert d’eau, géraniums, porte sur perron",
+ "triangles": 378542,
+ "dimensions": [
+  6.628,
+  8.245,
+  10.937
+ ],
+ "octets": 19141208,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

@@ -1,0 +1,16 @@
+{
+ "nom": "tuyau-inox-coude",
+ "categorie": "tuyaux",
+ "fichier": "tuyaux/tuyau-inox-coude.glb",
+ "quoi": "tuyau à bière en inox, coude à 90 degrés",
+ "triangles": 17723,
+ "dimensions": [
+  0.404,
+  0.241,
+  0.449
+ ],
+ "octets": 852544,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

@@ -1,0 +1,16 @@
+{
+ "nom": "chene",
+ "categorie": "vegetation",
+ "fichier": "vegetation/chene.glb",
+ "quoi": "grand chêne de campagne, couronne large : 13 m",
+ "triangles": 550194,
+ "dimensions": [
+  13.363,
+  13.542,
+  13.348
+ ],
+ "octets": 24731412,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

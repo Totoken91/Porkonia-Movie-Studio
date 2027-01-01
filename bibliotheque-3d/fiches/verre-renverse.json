@@ -1,0 +1,16 @@
+{
+ "nom": "verre-renverse",
+ "categorie": "arriere-service",
+ "fichier": "arriere-service/verre-renverse.glb",
+ "quoi": "gobelet à côtes couché, comme celui qui roulait vers le bord de la table",
+ "triangles": 28224,
+ "dimensions": [
+  0.119,
+  0.095,
+  0.072
+ ],
+ "octets": 417428,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

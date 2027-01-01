@@ -1,0 +1,16 @@
+{
+ "nom": "mur-alcove",
+ "categorie": "decor",
+ "fichier": "decor/mur-alcove.glb",
+ "quoi": "le même mur de moellons, percé d’une alcôve voûtée à claveaux (module de 2 m x 2,60 m, 0,90 m de profondeur derrière le mur) ; le Fût Perpétuel y loge",
+ "triangles": 567943,
+ "dimensions": [
+  2.0,
+  1.037,
+  2.607
+ ],
+ "octets": 20420152,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

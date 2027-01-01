@@ -1,0 +1,16 @@
+{
+ "nom": "affiche-mille-chopes",
+ "categorie": "taverne",
+ "fichier": "taverne/affiche-mille-chopes.glb",
+ "quoi": "affiche « Nuit des Mille Chopes », papier piqué, un coin qui rebique (dos au mur)",
+ "triangles": 49800,
+ "dimensions": [
+  0.4,
+  0.056,
+  0.57
+ ],
+ "octets": 1754800,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

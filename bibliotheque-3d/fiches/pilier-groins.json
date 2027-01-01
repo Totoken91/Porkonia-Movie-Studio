@@ -1,0 +1,16 @@
+{
+ "nom": "pilier-groins",
+ "categorie": "arriere-service",
+ "fichier": "arriere-service/pilier-groins.glb",
+ "quoi": "pilier carré tapissé de groins : 60 cm de côté",
+ "triangles": 2738,
+ "dimensions": [
+  0.623,
+  0.624,
+  2.5
+ ],
+ "octets": 983696,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

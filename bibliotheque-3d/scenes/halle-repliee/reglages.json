@@ -1,0 +1,159 @@
+{
+ "halle-repliee-pilier": {
+  "px": 2048,
+  "tri": 7000,
+  "loin": 1100,
+  "errLoin": [
+   0.01,
+   0.03,
+   0.1,
+   0.3
+  ],
+  "err": [
+   0.003,
+   0.008,
+   0.02
+  ],
+  "souple": 1
+ },
+ "halle-repliee-poteau": {
+  "px": 1024,
+  "tri": 2594,
+  "loin": 260
+ },
+ "halle-repliee-entrait": {
+  "px": 1024,
+  "tri": 1400,
+  "loin": 120
+ },
+ "halle-repliee-panne": {
+  "px": 1024,
+  "tri": 1400,
+  "loin": 120
+ },
+ "halle-repliee-toit": {
+  "px": 2048,
+  "tri": 9000,
+  "loin": 900,
+  "rel": 1,
+  "errLoin": [
+   0.01,
+   0.03,
+   0.1,
+   0.3
+  ],
+  "tout": 0.001,
+  "souple": 1
+ },
+ "tomettes-cirees": {
+  "px": 2048,
+  "tri": 24000,
+  "loin": 1000,
+  "err": [
+   0.001,
+   0.002,
+   0.003
+  ],
+  "errLoin": [
+   0.002,
+   0.01,
+   0.03
+  ],
+  "tout": 0.35
+ },
+ "tomettes-cirees-2": {
+  "px": 2048,
+  "tri": 24000,
+  "loin": 1000,
+  "err": [
+   0.001,
+   0.002,
+   0.003
+  ],
+  "errLoin": [
+   0.002,
+   0.01,
+   0.03
+  ],
+  "tout": 0.35
+ },
+ "table-nappee": {
+  "px": 1024,
+  "tri": 12000,
+  "loin": 600,
+  "rel": 1,
+  "errLoin": [
+   0.01,
+   0.03,
+   0.1,
+   0.3
+  ],
+  "tout": 0.001,
+  "souple": 1,
+  "err": [
+   0.001,
+   0.002,
+   0.004
+  ]
+ },
+ "chaise-de-cantine": {
+  "px": 1024,
+  "tri": 6000,
+  "loin": 420,
+  "errLoin": [
+   0.01,
+   0.03,
+   0.1,
+   0.3
+  ],
+  "tout": 0.001,
+  "souple": 1
+ },
+ "couvert-dresse": {
+  "px": 1024,
+  "tri": 14000,
+  "loin": 600,
+  "errLoin": [
+   0.01,
+   0.03,
+   0.1,
+   0.3
+  ],
+  "tout": 0.001,
+  "souple": 1
+ },
+ "fluo-etanche-allume": {
+  "px": 512,
+  "tri": 3000,
+  "loin": 200
+ },
+ "fluo-etanche-eteint": {
+  "px": 512,
+  "tri": 3000,
+  "loin": 200
+ },
+ "fut-de-poutre": {
+  "px": 1024,
+  "tri": 9000
+ },
+ "vanne-de-fut": {
+  "px": 512,
+  "tri": 4000
+ },
+ "conduite-de-biere": {
+  "px": 512,
+  "tri": 4000
+ },
+ "bec-de-tirage": {
+  "px": 1024,
+  "tri": 9000
+ },
+ "assiette-ebrechee": {
+  "px": 1024,
+  "tri": 5000
+ },
+ "verre-renverse": {
+  "px": 512,
+  "tri": 6000
+ }
+}

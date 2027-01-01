@@ -1,0 +1,16 @@
+{
+ "nom": "halle-poteau",
+ "categorie": "halle",
+ "fichier": "halle/halle-poteau.glb",
+ "quoi": "poteau du milieu de la halle : chêne à peine équarri sur sa pile de calcaire, quatre jambes de force",
+ "triangles": 6144,
+ "dimensions": [
+  2.506,
+  2.497,
+  3.301
+ ],
+ "octets": 2382908,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

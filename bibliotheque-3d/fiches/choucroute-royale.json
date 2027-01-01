@@ -1,0 +1,16 @@
+{
+ "nom": "choucroute-royale",
+ "categorie": "charcuterie",
+ "fichier": "charcuterie/choucroute-royale.glb",
+ "quoi": "grand plat de choucroute, saucisses, jambonneau, lard et pommes de terre",
+ "triangles": 74940,
+ "dimensions": [
+  0.44,
+  0.321,
+  0.161
+ ],
+ "octets": 5382916,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

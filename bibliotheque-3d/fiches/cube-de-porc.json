@@ -1,0 +1,16 @@
+{
+ "nom": "cube-de-porc",
+ "categorie": "monuments",
+ "fichier": "monuments/cube-de-porc.glb",
+ "quoi": "le Cube de Porc, 120 mètres d’arête : couenne dorée, gras et maigre en strates, persillé",
+ "triangles": 222010,
+ "dimensions": [
+  122.369,
+  122.17,
+  120.281
+ ],
+ "octets": 10026848,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

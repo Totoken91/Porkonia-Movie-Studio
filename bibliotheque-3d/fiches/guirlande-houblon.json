@@ -1,0 +1,16 @@
+{
+ "nom": "guirlande-houblon",
+ "categorie": "taverne",
+ "fichier": "taverne/guirlande-houblon.glb",
+ "quoi": "guirlande de houblon sec, 1,20 m, à courir le long d’une poutre (accroche en haut)",
+ "triangles": 253802,
+ "dimensions": [
+  1.227,
+  0.142,
+  0.16
+ ],
+ "octets": 14764876,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

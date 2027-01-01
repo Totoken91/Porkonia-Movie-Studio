@@ -1,0 +1,16 @@
+{
+ "nom": "toit-plat",
+ "categorie": "facades",
+ "fichier": "facades/toit-plat.glb",
+ "quoi": "terrasse d'usine : étanchéité rapiécée, relevés, flaque, 4 m sur 4 m",
+ "triangles": 50249,
+ "dimensions": [
+  4.0,
+  4.0,
+  0.171
+ ],
+ "octets": 3069088,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

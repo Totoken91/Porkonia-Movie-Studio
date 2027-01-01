@@ -1,0 +1,16 @@
+{
+ "nom": "fourchette-de-cantine",
+ "categorie": "arriere-service",
+ "fichier": "arriere-service/fourchette-de-cantine.glb",
+ "quoi": "fourchette en inox, quatre dents",
+ "triangles": 7236,
+ "dimensions": [
+  0.024,
+  0.196,
+  0.01
+ ],
+ "octets": 364404,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

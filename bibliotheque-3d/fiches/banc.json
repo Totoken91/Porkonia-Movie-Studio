@@ -1,0 +1,16 @@
+{
+ "nom": "banc",
+ "categorie": "taverne",
+ "fichier": "taverne/banc.glb",
+ "quoi": "banc de taverne, assise creusée par l'usage, pieds écartés",
+ "triangles": 94192,
+ "dimensions": [
+  1.245,
+  0.285,
+  0.377
+ ],
+ "octets": 3336736,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

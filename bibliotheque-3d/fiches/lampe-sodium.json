@@ -1,0 +1,16 @@
+{
+ "nom": "lampe-sodium",
+ "categorie": "usine",
+ "fichier": "usine/lampe-sodium.glb",
+ "quoi": "lampe d'usine au sodium sur bras, lumière orange",
+ "triangles": 25620,
+ "dimensions": [
+  0.484,
+  1.043,
+  0.33
+ ],
+ "octets": 1471148,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

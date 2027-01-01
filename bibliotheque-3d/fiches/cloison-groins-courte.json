@@ -1,0 +1,16 @@
+{
+ "nom": "cloison-groins-courte",
+ "categorie": "arriere-service",
+ "fichier": "arriere-service/cloison-groins-courte.glb",
+ "quoi": "cloison à groins, module droit de 1 m",
+ "triangles": 1518,
+ "dimensions": [
+  1.0,
+  0.222,
+  2.5
+ ],
+ "octets": 734936,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

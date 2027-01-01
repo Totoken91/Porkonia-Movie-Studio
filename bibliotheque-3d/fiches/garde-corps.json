@@ -1,0 +1,16 @@
+{
+ "nom": "garde-corps",
+ "categorie": "eau",
+ "fichier": "eau/garde-corps.glb",
+ "quoi": "garde-corps de fer vert à croisillons (module de 2 m)",
+ "triangles": 7580,
+ "dimensions": [
+  2.005,
+  0.055,
+  1.045
+ ],
+ "octets": 517272,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

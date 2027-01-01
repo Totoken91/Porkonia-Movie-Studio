@@ -1,0 +1,16 @@
+{
+ "nom": "tabouret-rondin",
+ "categorie": "taverne",
+ "fichier": "taverne/tabouret-rondin.glb",
+ "quoi": "tabouret taillé dans une tranche de rondin, écorce comprise, trois pieds de branche",
+ "triangles": 89287,
+ "dimensions": [
+  0.369,
+  0.38,
+  0.408
+ ],
+ "octets": 3977720,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

@@ -1,0 +1,16 @@
+{
+ "nom": "nappe-de-tuyaux",
+ "categorie": "tuyaux",
+ "fichier": "tuyaux/nappe-de-tuyaux.glb",
+ "quoi": "pont de tuyaux : six conduites de tailles différentes sur deux portiques, 4 m",
+ "triangles": 71280,
+ "dimensions": [
+  4.002,
+  1.6,
+  1.509
+ ],
+ "octets": 5438720,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

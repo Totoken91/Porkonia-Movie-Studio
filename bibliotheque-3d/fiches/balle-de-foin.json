@@ -1,0 +1,16 @@
+{
+ "nom": "balle-de-foin",
+ "categorie": "rue",
+ "fichier": "rue/balle-de-foin.glb",
+ "quoi": "balle de foin ronde, ficelée : 1,40 m",
+ "triangles": 106792,
+ "dimensions": [
+  1.476,
+  1.6,
+  1.583
+ ],
+ "octets": 7922100,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

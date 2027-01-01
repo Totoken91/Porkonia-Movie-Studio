@@ -1,0 +1,16 @@
+{
+ "nom": "tas-de-bois",
+ "categorie": "taverne",
+ "fichier": "taverne/tas-de-bois.glb",
+ "quoi": "tas de bûches, moitié rondins sous écorce, moitié quartiers fendus",
+ "triangles": 420021,
+ "dimensions": [
+  0.777,
+  0.544,
+  0.539
+ ],
+ "octets": 16736764,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

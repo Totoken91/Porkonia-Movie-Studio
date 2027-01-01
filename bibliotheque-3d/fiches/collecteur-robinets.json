@@ -1,0 +1,16 @@
+{
+ "nom": "collecteur-robinets",
+ "categorie": "tuyaux",
+ "fichier": "tuyaux/collecteur-robinets.glb",
+ "quoi": "rampe de six robinets sur collecteur, chacun son étiquette de cave",
+ "triangles": 109370,
+ "dimensions": [
+  1.966,
+  0.386,
+  1.72
+ ],
+ "octets": 4897988,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

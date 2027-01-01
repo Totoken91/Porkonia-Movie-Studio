@@ -1,0 +1,16 @@
+{
+ "nom": "support-tuyaux",
+ "categorie": "tuyaux",
+ "fichier": "tuyaux/support-tuyaux.glb",
+ "quoi": "console murale à deux étages pour porter les conduites",
+ "triangles": 11404,
+ "dimensions": [
+  0.097,
+  0.862,
+  1.242
+ ],
+ "octets": 1406188,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

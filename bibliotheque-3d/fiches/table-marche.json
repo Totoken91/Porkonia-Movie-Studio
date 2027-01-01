@@ -1,0 +1,16 @@
+{
+ "nom": "table-marche",
+ "categorie": "marche",
+ "fichier": "marche/table-marche.glb",
+ "quoi": "table à tréteaux du marché, plateau bleu",
+ "triangles": 314553,
+ "dimensions": [
+  2.102,
+  0.763,
+  0.764
+ ],
+ "octets": 9489760,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

@@ -1,0 +1,16 @@
+{
+ "nom": "guichet-zero",
+ "categorie": "arriere-service",
+ "fichier": "arriere-service/guichet-zero.glb",
+ "quoi": "le Guichet Zéro : cloison à groins percée à hauteur de comptoir, tablette vernie ; module de 3 m, sans la machine",
+ "triangles": 7774,
+ "dimensions": [
+  3.0,
+  0.596,
+  2.5
+ ],
+ "octets": 1259872,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

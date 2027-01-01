@@ -1,0 +1,16 @@
+{
+ "nom": "verre-a-cotes",
+ "categorie": "arriere-service",
+ "fichier": "arriere-service/verre-a-cotes.glb",
+ "quoi": "gobelet de cantine à côtes, 10 cm",
+ "triangles": 28224,
+ "dimensions": [
+  0.072,
+  0.072,
+  0.104
+ ],
+ "octets": 417388,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

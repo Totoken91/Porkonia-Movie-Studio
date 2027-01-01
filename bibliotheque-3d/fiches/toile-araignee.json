@@ -1,0 +1,16 @@
+{
+ "nom": "toile-araignee",
+ "categorie": "taverne",
+ "fichier": "taverne/toile-araignee.glb",
+ "quoi": "toile d'araignée d'angle, à glisser dans un coin de poutre (accroche en haut à gauche)",
+ "triangles": 32916,
+ "dimensions": [
+  0.44,
+  0.068,
+  0.421
+ ],
+ "octets": 2860304,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

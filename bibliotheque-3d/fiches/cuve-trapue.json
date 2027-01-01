@@ -1,0 +1,16 @@
+{
+ "nom": "cuve-trapue",
+ "categorie": "cuves",
+ "fichier": "cuves/cuve-trapue.glb",
+ "quoi": "énorme cuve basse en tôle peinte, coulures de rouille, garde-corps sur le toit : 7,4 m de large",
+ "triangles": 144458,
+ "dimensions": [
+  7.96,
+  8.417,
+  5.821
+ ],
+ "octets": 10620232,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

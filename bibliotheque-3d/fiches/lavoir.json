@@ -1,0 +1,16 @@
+{
+ "nom": "lavoir",
+ "categorie": "eau",
+ "fichier": "eau/lavoir.glb",
+ "quoi": "le vieux lavoir : piliers de pierre, toit moussu, dalles à savonner ; ouvert côté canal (-y)",
+ "triangles": 439324,
+ "dimensions": [
+  6.806,
+  3.738,
+  4.572
+ ],
+ "octets": 22319488,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

@@ -1,0 +1,16 @@
+{
+ "nom": "tilleul-rond",
+ "categorie": "vegetation",
+ "fichier": "vegetation/tilleul-rond.glb",
+ "quoi": "tilleul de bord de champ, couronne ovale : 10 m",
+ "triangles": 367849,
+ "dimensions": [
+  8.302,
+  7.377,
+  10.759
+ ],
+ "octets": 17841836,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

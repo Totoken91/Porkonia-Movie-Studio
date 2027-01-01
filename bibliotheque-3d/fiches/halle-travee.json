@@ -1,0 +1,16 @@
+{
+ "nom": "halle-travee",
+ "categorie": "halle",
+ "fichier": "halle/halle-travee.glb",
+ "quoi": "une travée du toit de la halle (pas de 3,63 m) : vieilles tuiles, voliges, chevrons, sablières ; se répète à volonté",
+ "triangles": 298620,
+ "dimensions": [
+  3.802,
+  14.16,
+  7.102
+ ],
+ "octets": 16518240,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

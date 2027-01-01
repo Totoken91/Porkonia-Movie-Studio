@@ -1,0 +1,16 @@
+{
+ "nom": "buisson",
+ "categorie": "vegetation",
+ "fichier": "vegetation/buisson.glb",
+ "quoi": "buisson rond et touffu : 2 m",
+ "triangles": 184501,
+ "dimensions": [
+  2.676,
+  2.638,
+  2.051
+ ],
+ "octets": 11126044,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

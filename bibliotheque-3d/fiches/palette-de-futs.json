@@ -1,0 +1,16 @@
+{
+ "nom": "palette-de-futs",
+ "categorie": "futs",
+ "fichier": "futs/palette-de-futs.glb",
+ "quoi": "palette de dix fûts sur deux rangs, sangle bleue",
+ "triangles": 381039,
+ "dimensions": [
+  1.226,
+  0.847,
+  1.206
+ ],
+ "octets": 14159740,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

@@ -1,0 +1,16 @@
+{
+ "nom": "monte-charge-cabine",
+ "categorie": "acier",
+ "fichier": "acier/monte-charge-cabine.glb",
+ "quoi": "cabine de monte-charge grillagée, avec ses galets et sa barrière",
+ "triangles": 19577,
+ "dimensions": [
+  1.262,
+  1.228,
+  2.36
+ ],
+ "octets": 2124328,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

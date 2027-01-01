@@ -1,0 +1,16 @@
+{
+ "nom": "arbre",
+ "categorie": "vegetation",
+ "fichier": "vegetation/arbre.glb",
+ "quoi": "tilleul de la place, 7 m",
+ "triangles": 475111,
+ "dimensions": [
+  4.034,
+  5.09,
+  6.32
+ ],
+ "octets": 27044720,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

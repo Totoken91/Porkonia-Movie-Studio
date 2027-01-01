@@ -1,0 +1,16 @@
+{
+ "nom": "halle-ferme",
+ "categorie": "halle",
+ "fichier": "halle/halle-ferme.glb",
+ "quoi": "la ferme de la halle, à poser au droit des poteaux : entraits, poinçon, arbalétriers",
+ "triangles": 10730,
+ "dimensions": [
+  0.329,
+  12.661,
+  6.088
+ ],
+ "octets": 1834128,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

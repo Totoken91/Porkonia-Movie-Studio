@@ -1,0 +1,16 @@
+{
+ "nom": "chaudiere-cuivre",
+ "categorie": "cuves",
+ "fichier": "cuves/chaudiere-cuivre.glb",
+ "quoi": "chaudière de brassage en cuivre à col de cygne, porte vitrée, socle de carreaux : 5,4 m",
+ "triangles": 126878,
+ "dimensions": [
+  3.169,
+  3.138,
+  5.215
+ ],
+ "octets": 7580688,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

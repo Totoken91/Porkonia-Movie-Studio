@@ -1,0 +1,16 @@
+{
+ "nom": "armoire-electrique",
+ "categorie": "usine",
+ "fichier": "usine/armoire-electrique.glb",
+ "quoi": "armoire électrique de commande des pompes, boutons et voyants",
+ "triangles": 58842,
+ "dimensions": [
+  0.804,
+  0.379,
+  2.702
+ ],
+ "octets": 2642512,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

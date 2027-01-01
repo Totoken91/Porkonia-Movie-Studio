@@ -1,0 +1,16 @@
+{
+ "nom": "maison-grise",
+ "categorie": "maisons",
+ "fichier": "maisons/maison-grise.glb",
+ "quoi": "maison étroite, toit d'ardoise, volets gris-bleu",
+ "triangles": 419993,
+ "dimensions": [
+  4.827,
+  8.244,
+  11.258
+ ],
+ "octets": 18116392,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

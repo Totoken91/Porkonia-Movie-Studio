@@ -1,0 +1,7947 @@
+[
+{
+"nom": "charpente",
+"categorie": "acier",
+"fichier": "acier/charpente.glb",
+"quoi": "travée de charpente d'acier contreventée : 4 m sur 3,5 m",
+"triangles": 7360,
+"dimensions": [
+4.4,
+0.361,
+3.501
+],
+"octets": 1607544,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "echelle-crinoline",
+"categorie": "acier",
+"fichier": "acier/echelle-crinoline.glb",
+"quoi": "échelle murale à crinoline, module de 4 m",
+"triangles": 9608,
+"dimensions": [
+0.728,
+0.904,
+4.0
+],
+"octets": 1446032,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "escalier-metal",
+"categorie": "acier",
+"fichier": "acier/escalier-metal.glb",
+"quoi": "escalier d'usine à marches de caillebotis : 3,5 m de haut",
+"triangles": 36582,
+"dimensions": [
+4.664,
+1.042,
+4.626
+],
+"octets": 2701552,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "monte-charge-cabine",
+"categorie": "acier",
+"fichier": "acier/monte-charge-cabine.glb",
+"quoi": "cabine de monte-charge grillagée, avec ses galets et sa barrière",
+"triangles": 19577,
+"dimensions": [
+1.262,
+1.228,
+2.36
+],
+"octets": 2124328,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "monte-charge-rails",
+"categorie": "acier",
+"fichier": "acier/monte-charge-rails.glb",
+"quoi": "rails de monte-charge contre un mur, module de 3,5 m",
+"triangles": 12822,
+"dimensions": [
+1.4,
+0.38,
+3.501
+],
+"octets": 2126452,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "monte-charge-treuil",
+"categorie": "acier",
+"fichier": "acier/monte-charge-treuil.glb",
+"quoi": "treuil de monte-charge : poulie, réducteur, moteur, sur sa poutre",
+"triangles": 44730,
+"dimensions": [
+2.02,
+0.742,
+1.111
+],
+"octets": 2810460,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "passerelle",
+"categorie": "acier",
+"fichier": "acier/passerelle.glb",
+"quoi": "passerelle de caillebotis à deux garde-corps, module de 2 m",
+"triangles": 11484,
+"dimensions": [
+2.102,
+1.102,
+1.241
+],
+"octets": 2079228,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "passerelle-angle",
+"categorie": "acier",
+"fichier": "acier/passerelle-angle.glb",
+"quoi": "passerelle de caillebotis, angle droit",
+"triangles": 9464,
+"dimensions": [
+1.102,
+1.102,
+1.241
+],
+"octets": 1714204,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "passerelle-ronde",
+"categorie": "acier",
+"fichier": "acier/passerelle-ronde.glb",
+"quoi": "passerelle circulaire qui ceinture une cuve de 2,3 m, plancher de caillebotis",
+"triangles": 67418,
+"dimensions": [
+4.042,
+4.042,
+1.828
+],
+"octets": 5013752,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "porc-de-marche",
+"categorie": "animaux",
+"fichier": "animaux/porc-de-marche.glb",
+"quoi": "le porc de marche de la Grande Parade, modèle figé",
+"triangles": 13994,
+"dimensions": [
+1.239,
+2.709,
+1.754
+],
+"octets": 1260236,
+"actions": [
+{
+"nom": "marche",
+"images": 29
+}
+],
+"source": "moteur-3d"
+},
+{
+"nom": "porc-de-marche-chrome",
+"categorie": "animaux",
+"fichier": "animaux/porc-de-marche-chrome.glb",
+"quoi": "le porc de marche de la Grande Parade, modèle figé",
+"triangles": 13994,
+"dimensions": [
+1.239,
+2.709,
+1.754
+],
+"octets": 1216356,
+"actions": [
+{
+"nom": "marche",
+"images": 29
+}
+],
+"source": "moteur-3d"
+},
+{
+"nom": "porc-de-marche-or",
+"categorie": "animaux",
+"fichier": "animaux/porc-de-marche-or.glb",
+"quoi": "le porc de marche de la Grande Parade, modèle figé",
+"triangles": 13994,
+"dimensions": [
+1.239,
+2.709,
+1.754
+],
+"octets": 1088760,
+"actions": [
+{
+"nom": "marche",
+"images": 29
+}
+],
+"source": "moteur-3d"
+},
+{
+"nom": "assiette-blanche-dessert",
+"categorie": "arriere-service",
+"fichier": "arriere-service/assiette-blanche-dessert.glb",
+"quoi": "petite assiette de faïence blanche, 21 cm",
+"triangles": 33408,
+"dimensions": [
+0.212,
+0.212,
+0.02
+],
+"octets": 993032,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "assiette-ebrechee",
+"categorie": "arriere-service",
+"fichier": "arriere-service/assiette-ebrechee.glb",
+"quoi": "assiette de la trouvaille de Steaky : émail crème piqué, éclats bruns sur le bord",
+"triangles": 35640,
+"dimensions": [
+0.284,
+0.284,
+0.026
+],
+"octets": 2173936,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "assiette-plate-blanche",
+"categorie": "arriere-service",
+"fichier": "arriere-service/assiette-plate-blanche.glb",
+"quoi": "assiette plate de faïence blanche, 27 cm",
+"triangles": 33408,
+"dimensions": [
+0.272,
+0.272,
+0.022
+],
+"octets": 1108048,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "bec-de-tirage",
+"categorie": "arriere-service",
+"fichier": "arriere-service/bec-de-tirage.glb",
+"quoi": "robinet de tirage en inox à longue poignée noire, celui qui dépasse de la poutre ; le dos est à y = 0",
+"triangles": 49126,
+"dimensions": [
+0.129,
+0.085,
+0.288
+],
+"octets": 1674988,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "chaise-de-cantine",
+"categorie": "arriere-service",
+"fichier": "arriere-service/chaise-de-cantine.glb",
+"quoi": "chaise de collectivité : assise et dossier de contreplaqué moulé verni, tube laqué usé ; le dossier est vers -y",
+"triangles": 51988,
+"dimensions": [
+0.435,
+0.513,
+0.849
+],
+"octets": 2016384,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "cloison-groins",
+"categorie": "arriere-service",
+"fichier": "arriere-service/cloison-groins.glb",
+"quoi": "cloison au papier peint à groins en relief, module droit de 2 m, 2,50 m de haut, deux faces",
+"triangles": 2614,
+"dimensions": [
+2.0,
+0.222,
+2.5
+],
+"octets": 936952,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "cloison-groins-angle",
+"categorie": "arriere-service",
+"fichier": "arriere-service/cloison-groins-angle.glb",
+"quoi": "angle de cloison à groins : deux bras de 1 m",
+"triangles": 3063,
+"dimensions": [
+1.112,
+1.111,
+2.5
+],
+"octets": 1263956,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "cloison-groins-bout",
+"categorie": "arriere-service",
+"fichier": "arriere-service/cloison-groins-bout.glb",
+"quoi": "cloison à groins qui s’arrête net au milieu de la pièce : 1 m, le bout à droite",
+"triangles": 2240,
+"dimensions": [
+1.012,
+0.223,
+2.5
+],
+"octets": 719448,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "cloison-groins-courte",
+"categorie": "arriere-service",
+"fichier": "arriere-service/cloison-groins-courte.glb",
+"quoi": "cloison à groins, module droit de 1 m",
+"triangles": 1518,
+"dimensions": [
+1.0,
+0.222,
+2.5
+],
+"octets": 734936,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "cloison-groins-humide",
+"categorie": "arriere-service",
+"fichier": "arriere-service/cloison-groins-humide.glb",
+"quoi": "cloison à groins où l’eau a coulé du plafond, module droit de 2 m",
+"triangles": 2614,
+"dimensions": [
+2.0,
+0.222,
+2.5
+],
+"octets": 996928,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "cloison-groins-passage",
+"categorie": "arriere-service",
+"fichier": "arriere-service/cloison-groins-passage.glb",
+"quoi": "cloison à groins percée d’un passage sans porte de 1,20 m, module de 3 m",
+"triangles": 4000,
+"dimensions": [
+3.0,
+0.223,
+2.5
+],
+"octets": 1113464,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "comptoir-de-guichet",
+"categorie": "arriere-service",
+"fichier": "arriere-service/comptoir-de-guichet.glb",
+"quoi": "tablette de guichet vernie, chant usé : 1,30 m",
+"triangles": 4700,
+"dimensions": [
+1.318,
+0.498,
+0.042
+],
+"octets": 868848,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "conduite-de-biere",
+"categorie": "arriere-service",
+"fichier": "arriere-service/conduite-de-biere.glb",
+"quoi": "conduite de bière en inox brossé, 2,60 m, trois colliers, bout coudé qui plonge dans la poutre",
+"triangles": 14277,
+"dimensions": [
+2.592,
+0.034,
+0.087
+],
+"octets": 463764,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "couteau-de-table",
+"categorie": "arriere-service",
+"fichier": "arriere-service/couteau-de-table.glb",
+"quoi": "couteau de table en inox, bout rond",
+"triangles": 4308,
+"dimensions": [
+0.02,
+0.21,
+0.007
+],
+"octets": 175956,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "couvert-dresse",
+"categorie": "arriere-service",
+"fichier": "arriere-service/couvert-dresse.glb",
+"quoi": "le couvert complet d’une seule personne : deux assiettes, serviette en chapeau, fourchette, couteau, deux verres ; à poser sur une table",
+"triangles": 185311,
+"dimensions": [
+0.47,
+0.312,
+0.217
+],
+"octets": 4378004,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "dalle-blanche",
+"categorie": "arriere-service",
+"fichier": "arriere-service/dalle-blanche.glb",
+"quoi": "dalle de faux plafond, la blanche",
+"triangles": 4096,
+"dimensions": [
+1.325,
+0.659,
+0.016
+],
+"octets": 897536,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "dalle-coin-mouille",
+"categorie": "arriere-service",
+"fichier": "arriere-service/dalle-coin-mouille.glb",
+"quoi": "dalle de faux plafond, la troisième : le coin a pris l’eau",
+"triangles": 4096,
+"dimensions": [
+1.325,
+0.659,
+0.036
+],
+"octets": 1324276,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "dalle-jaunie",
+"categorie": "arriere-service",
+"fichier": "arriere-service/dalle-jaunie.glb",
+"quoi": "dalle de faux plafond, la jaunie",
+"triangles": 4096,
+"dimensions": [
+1.325,
+0.659,
+0.02
+],
+"octets": 884896,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "faux-plafond",
+"categorie": "arriere-service",
+"fichier": "arriere-service/faux-plafond.glb",
+"quoi": "faux plafond de dalles minérales sur ossature, module de 4 m sur 4 : des blanches, des jaunies",
+"triangles": 74505,
+"dimensions": [
+4.012,
+4.008,
+0.037
+],
+"octets": 3254948,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "faux-plafond-taches",
+"categorie": "arriere-service",
+"fichier": "arriere-service/faux-plafond-taches.glb",
+"quoi": "faux plafond qui a pris l’eau : auréoles brunes et dalles gondolées, module de 4 m sur 4",
+"triangles": 74504,
+"dimensions": [
+4.012,
+4.008,
+0.063
+],
+"octets": 3244132,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "faux-plafond-vide-neon",
+"categorie": "arriere-service",
+"fichier": "arriere-service/faux-plafond-vide-neon.glb",
+"quoi": "faux plafond, module de 4 m sur 4, une case laissée vide pour y poser un néon",
+"triangles": 70617,
+"dimensions": [
+4.012,
+4.008,
+0.037
+],
+"octets": 3057508,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "fluo-etanche-allume",
+"categorie": "arriere-service",
+"fichier": "arriere-service/fluo-etanche-allume.glb",
+"quoi": "réglette fluorescente étanche à deux tubes, 1,50 m, allumée ; se fixe sous une poutre, le dos à z = 10 cm",
+"triangles": 9300,
+"dimensions": [
+1.5,
+0.141,
+0.1
+],
+"octets": 357016,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "fluo-etanche-eteint",
+"categorie": "arriere-service",
+"fichier": "arriere-service/fluo-etanche-eteint.glb",
+"quoi": "la même réglette, éteinte : là où l’éclairage de la Halle s’arrête",
+"triangles": 9076,
+"dimensions": [
+1.5,
+0.141,
+0.1
+],
+"octets": 519348,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "fourchette-de-cantine",
+"categorie": "arriere-service",
+"fichier": "arriere-service/fourchette-de-cantine.glb",
+"quoi": "fourchette en inox, quatre dents",
+"triangles": 7236,
+"dimensions": [
+0.024,
+0.196,
+0.01
+],
+"octets": 364404,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "fut-de-poutre",
+"categorie": "arriere-service",
+"fichier": "arriere-service/fut-de-poutre.glb",
+"quoi": "fût de bière en inox de 30 litres, cerclé, sans marque : celui qui est posé sur une poutre de la Halle repliée",
+"triangles": 67824,
+"dimensions": [
+0.408,
+0.408,
+0.367
+],
+"octets": 2385888,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "guichet-zero",
+"categorie": "arriere-service",
+"fichier": "arriere-service/guichet-zero.glb",
+"quoi": "le Guichet Zéro : cloison à groins percée à hauteur de comptoir, tablette vernie ; module de 3 m, sans la machine",
+"triangles": 7774,
+"dimensions": [
+3.0,
+0.596,
+2.5
+],
+"octets": 1259872,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "halle-repliee-entrait",
+"categorie": "arriere-service",
+"fichier": "arriere-service/halle-repliee-entrait.glb",
+"quoi": "entrait de châtaignier de la Halle repliée, 7,66 m : se loge entre deux poteaux ; dessous à z = 0",
+"triangles": 1780,
+"dimensions": [
+7.667,
+0.292,
+0.292
+],
+"octets": 504764,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "halle-repliee-panne",
+"categorie": "arriere-service",
+"fichier": "arriere-service/halle-repliee-panne.glb",
+"quoi": "panne basse du toit replié, 8 m, se raccorde bout à bout ; dessous à z = 0",
+"triangles": 1860,
+"dimensions": [
+8.006,
+0.253,
+0.318
+],
+"octets": 388424,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "halle-repliee-pilier",
+"categorie": "arriere-service",
+"fichier": "arriere-service/halle-repliee-pilier.glb",
+"quoi": "pilier carré de la Halle repliée, calcaire taillé à la pointe, base et chapiteau : 2,40 m",
+"triangles": 264222,
+"dimensions": [
+0.564,
+0.564,
+2.407
+],
+"octets": 11909020,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "halle-repliee-poteau",
+"categorie": "arriere-service",
+"fichier": "arriere-service/halle-repliee-poteau.glb",
+"quoi": "poteau de châtaignier sur son dé, deux jambes de force chevillées vers -x et +x ; à poser sur le pilier, le pied à 2,40 m",
+"triangles": 2594,
+"dimensions": [
+2.13,
+0.361,
+1.15
+],
+"octets": 2381364,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "halle-repliee-toit",
+"categorie": "arriere-service",
+"fichier": "arriere-service/halle-repliee-toit.glb",
+"quoi": "travée de toit replié, 8 m sur 6 : voliges, dix-huit chevrons, joue de planches au fond ; se pose sur la panne, pente vers -y",
+"triangles": 98464,
+"dimensions": [
+8.001,
+6.138,
+1.656
+],
+"octets": 6259624,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "jeton-de-consigne",
+"categorie": "arriere-service",
+"fichier": "arriere-service/jeton-de-consigne.glb",
+"quoi": "jeton de consigne en bois épais, groin gravé",
+"triangles": 167999,
+"dimensions": [
+0.166,
+0.165,
+0.049
+],
+"octets": 6391496,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "machine-a-jetons",
+"categorie": "arriere-service",
+"fichier": "arriere-service/machine-a-jetons.glb",
+"quoi": "machine en laiton du Guichet Zéro qui rend des jetons de consigne, levier à poignée noire, quatrième jeton à moitié sorti",
+"triangles": 401512,
+"dimensions": [
+0.314,
+0.309,
+0.495
+],
+"octets": 13509472,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "machine-a-jetons-vide",
+"categorie": "arriere-service",
+"fichier": "arriere-service/machine-a-jetons-vide.glb",
+"quoi": "la même machine, goulotte vide et levier baissé vers le client",
+"triangles": 286535,
+"dimensions": [
+0.314,
+0.299,
+0.406
+],
+"octets": 10214732,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "moquette",
+"categorie": "arriere-service",
+"fichier": "arriere-service/moquette.glb",
+"quoi": "moquette de bureau brune, module de 2 m sur 2",
+"triangles": 12808,
+"dimensions": [
+2.0,
+2.0,
+0.014
+],
+"octets": 2349572,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "moquette-humide",
+"categorie": "arriere-service",
+"fichier": "arriere-service/moquette-humide.glb",
+"quoi": "moquette humide du Guichet Zéro : grandes traînées sombres, module de 2 m sur 2",
+"triangles": 12808,
+"dimensions": [
+2.0,
+2.0,
+0.014
+],
+"octets": 2272572,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "moquette-trempee",
+"categorie": "arriere-service",
+"fichier": "arriere-service/moquette-trempee.glb",
+"quoi": "moquette trempée, l’eau affleure et fait des auréoles, module de 2 m sur 2",
+"triangles": 12808,
+"dimensions": [
+2.0,
+2.0,
+0.014
+],
+"octets": 2214796,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "neon-allume",
+"categorie": "arriere-service",
+"fichier": "arriere-service/neon-allume.glb",
+"quoi": "pavé fluorescent encastré, allumé, lumière jaune-vert ; même taille qu’une dalle",
+"triangles": 2522,
+"dimensions": [
+1.321,
+0.655,
+0.132
+],
+"octets": 466476,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "neon-eteint",
+"categorie": "arriere-service",
+"fichier": "arriere-service/neon-eteint.glb",
+"quoi": "pavé fluorescent éteint, diffuseur jauni, quelques mouches mortes dedans",
+"triangles": 2500,
+"dimensions": [
+1.321,
+0.655,
+0.132
+],
+"octets": 709720,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "neon-ouvert",
+"categorie": "arriere-service",
+"fichier": "arriere-service/neon-ouvert.glb",
+"quoi": "pavé fluorescent sans diffuseur : trois tubes sur quatre, un seul grillé",
+"triangles": 34537,
+"dimensions": [
+1.321,
+0.655,
+0.132
+],
+"octets": 1392868,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "pile-de-jetons",
+"categorie": "arriere-service",
+"fichier": "arriere-service/pile-de-jetons.glb",
+"quoi": "trois jetons de consigne empilés, comme sur la photo du Guichet Zéro",
+"triangles": 353930,
+"dimensions": [
+0.172,
+0.169,
+0.142
+],
+"octets": 13771116,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "pilier-groins",
+"categorie": "arriere-service",
+"fichier": "arriere-service/pilier-groins.glb",
+"quoi": "pilier carré tapissé de groins : 60 cm de côté",
+"triangles": 2738,
+"dimensions": [
+0.623,
+0.624,
+2.5
+],
+"octets": 983696,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "serviette-en-chapeau",
+"categorie": "arriere-service",
+"fichier": "arriere-service/serviette-en-chapeau.glb",
+"quoi": "serviette de coton pliée en cône, debout",
+"triangles": 55456,
+"dimensions": [
+0.172,
+0.192,
+0.202
+],
+"octets": 2046196,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "table-nappee",
+"categorie": "arriere-service",
+"fichier": "arriere-service/table-nappee.glb",
+"quoi": "table de la Halle repliée : piètement de tube, nappe de coton blanc cassé dont les quatre coins pendent",
+"triangles": 197201,
+"dimensions": [
+1.091,
+0.904,
+0.777
+],
+"octets": 7053512,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "tomettes-cirees",
+"categorie": "arriere-service",
+"fichier": "arriere-service/tomettes-cirees.glb",
+"quoi": "sol de terre cuite cirée, carreaux de 20 cm, module de 4 m sur 4 ; le dessus est à z = 0",
+"triangles": 182400,
+"dimensions": [
+4.0,
+4.0,
+0.04
+],
+"octets": 8755860,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "tomettes-cirees-2",
+"categorie": "arriere-service",
+"fichier": "arriere-service/tomettes-cirees-2.glb",
+"quoi": "le même sol, autres carreaux : à alterner",
+"triangles": 182400,
+"dimensions": [
+4.0,
+4.0,
+0.04
+],
+"octets": 8727620,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "vanne-de-fut",
+"categorie": "arriere-service",
+"fichier": "arriere-service/vanne-de-fut.glb",
+"quoi": "les deux vannes debout au pied du fût : tige, chapeau, papillon",
+"triangles": 17565,
+"dimensions": [
+0.104,
+0.033,
+0.116
+],
+"octets": 784044,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "verre-a-cotes",
+"categorie": "arriere-service",
+"fichier": "arriere-service/verre-a-cotes.glb",
+"quoi": "gobelet de cantine à côtes, 10 cm",
+"triangles": 28224,
+"dimensions": [
+0.072,
+0.072,
+0.104
+],
+"octets": 417388,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "verre-a-pied",
+"categorie": "arriere-service",
+"fichier": "arriere-service/verre-a-pied.glb",
+"quoi": "verre de bistrot à pied, ballon, 15 cm",
+"triangles": 64512,
+"dimensions": [
+0.075,
+0.075,
+0.155
+],
+"octets": 920808,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "verre-renverse",
+"categorie": "arriere-service",
+"fichier": "arriere-service/verre-renverse.glb",
+"quoi": "gobelet à côtes couché, comme celui qui roulait vers le bord de la table",
+"triangles": 28224,
+"dimensions": [
+0.119,
+0.095,
+0.072
+],
+"octets": 417428,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "bal-des-neiges",
+"categorie": "batiments",
+"fichier": "batiments/bal-des-neiges.glb",
+"quoi": "le Bal des Neiges : brique et pierre, enseigne de néon rose, tour à rosace, coupole de cuivre et porc d’or, affiche de Fatbass",
+"triangles": 715502,
+"dimensions": [
+32.92,
+27.14,
+18.372
+],
+"octets": 41201780,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "garage",
+"categorie": "batiments",
+"fichier": "../assets-3d/la-repet/modeles/garage.glb",
+"quoi": "le garage de La Répèt', décor complet",
+"triangles": 80660,
+"octets": 5918020,
+"actions": [],
+"source": "la-repet"
+},
+{
+"nom": "halles",
+"categorie": "batiments",
+"fichier": "batiments/halles.glb",
+"quoi": "les Halles : fonte verte, brique, grande voûte de verre, étals et lampes à l’intérieur",
+"triangles": 563679,
+"dimensions": [
+41.4,
+20.692,
+20.518
+],
+"octets": 30638792,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "ministere-du-porc",
+"categorie": "batiments",
+"fichier": "batiments/ministere-du-porc.glb",
+"quoi": "le Ministère du Porc : huit colonnes, fronton à horloge, enseigne de néon bleu, coupole de cuivre",
+"triangles": 510093,
+"dimensions": [
+61.68,
+33.043,
+31.336
+],
+"octets": 22580640,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "senat-des-taverniers",
+"categorie": "batiments",
+"fichier": "batiments/senat-des-taverniers.glb",
+"quoi": "le Sénat des Taverniers : rez-de-chaussée de pierre, pans de bois, toit rapiécé d’ardoise et de tuile, néon rose",
+"triangles": 619672,
+"dimensions": [
+43.254,
+20.465,
+23.131
+],
+"octets": 32994828,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "chapelet-saucisses",
+"categorie": "charcuterie",
+"fichier": "charcuterie/chapelet-saucisses.glb",
+"quoi": "chapelet de neuf saucisses, à pendre (1,20 m)",
+"triangles": 50524,
+"dimensions": [
+1.25,
+0.043,
+0.372
+],
+"octets": 2286380,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "choucroute-royale",
+"categorie": "charcuterie",
+"fichier": "charcuterie/choucroute-royale.glb",
+"quoi": "grand plat de choucroute, saucisses, jambonneau, lard et pommes de terre",
+"triangles": 74940,
+"dimensions": [
+0.44,
+0.321,
+0.161
+],
+"octets": 5382916,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "fromage",
+"categorie": "charcuterie",
+"fichier": "charcuterie/fromage.glb",
+"quoi": "meule de fromage entamée, un quartier à côté",
+"triangles": 49367,
+"dimensions": [
+0.411,
+0.374,
+0.09
+],
+"octets": 3177436,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "jambon",
+"categorie": "charcuterie",
+"fichier": "charcuterie/jambon.glb",
+"quoi": "jambon entier pendu à sa corde",
+"triangles": 82232,
+"dimensions": [
+0.254,
+0.168,
+0.753
+],
+"octets": 4080168,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "miche",
+"categorie": "charcuterie",
+"fichier": "charcuterie/miche.glb",
+"quoi": "miche de campagne farinée, grignée en croix",
+"triangles": 26000,
+"dimensions": [
+0.26,
+0.245,
+0.101
+],
+"octets": 3162188,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "planche-charcuterie",
+"categorie": "charcuterie",
+"fichier": "charcuterie/planche-charcuterie.glb",
+"quoi": "planche d'olivier garnie : saucisson, jambon, cornichons, moutarde, couteau",
+"triangles": 179086,
+"dimensions": [
+0.577,
+0.241,
+0.077
+],
+"octets": 7276636,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "saucisson",
+"categorie": "charcuterie",
+"fichier": "charcuterie/saucisson.glb",
+"quoi": "saucisson sec, fleur blanche et filet de ficelle",
+"triangles": 22772,
+"dimensions": [
+0.297,
+0.064,
+0.058
+],
+"octets": 1833224,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "chaudiere-cuivre",
+"categorie": "cuves",
+"fichier": "cuves/chaudiere-cuivre.glb",
+"quoi": "chaudière de brassage en cuivre à col de cygne, porte vitrée, socle de carreaux : 5,4 m",
+"triangles": 126878,
+"dimensions": [
+3.169,
+3.138,
+5.215
+],
+"octets": 7580688,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "citerne-sur-pieds",
+"categorie": "cuves",
+"fichier": "cuves/citerne-sur-pieds.glb",
+"quoi": "réservoir d'eau rouillé sur pylône de cornières, pour les toits : 6,2 m",
+"triangles": 55489,
+"dimensions": [
+2.585,
+2.423,
+5.96
+],
+"octets": 5536732,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "cuve-a-chapeau",
+"categorie": "cuves",
+"fichier": "cuves/cuve-a-chapeau.glb",
+"quoi": "cuve inox à toit conique et chapeau de ventilation : 5,6 m",
+"triangles": 48317,
+"dimensions": [
+2.4,
+2.731,
+5.562
+],
+"octets": 2530284,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "cuve-couchee",
+"categorie": "cuves",
+"fichier": "cuves/cuve-couchee.glb",
+"quoi": "cuve de garde couchée sur ses berceaux, porte ronde : 4,8 m de long",
+"triangles": 58872,
+"dimensions": [
+4.736,
+2.255,
+2.885
+],
+"octets": 2958552,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "cuve-fermentation",
+"categorie": "cuves",
+"fichier": "cuves/cuve-fermentation.glb",
+"quoi": "cuve de fermentation à fond conique sur quatre pieds, robinetterie de laiterie : 4,6 m",
+"triangles": 60813,
+"dimensions": [
+2.128,
+2.198,
+4.339
+],
+"octets": 2678432,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "cuve-garde-geante",
+"categorie": "cuves",
+"fichier": "cuves/cuve-garde-geante.glb",
+"quoi": "très haute cuve de garde en inox, dôme, trou d'homme, crinoline, niveau : 10,6 m",
+"triangles": 134120,
+"dimensions": [
+5.192,
+4.94,
+10.972
+],
+"octets": 7272964,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "cuve-moyenne",
+"categorie": "cuves",
+"fichier": "cuves/cuve-moyenne.glb",
+"quoi": "cuve inox moyenne à dôme et trappe, sur couronne basse : 6 m",
+"triangles": 63214,
+"dimensions": [
+2.789,
+2.761,
+5.925
+],
+"octets": 3285068,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "cuve-trapue",
+"categorie": "cuves",
+"fichier": "cuves/cuve-trapue.glb",
+"quoi": "énorme cuve basse en tôle peinte, coulures de rouille, garde-corps sur le toit : 7,4 m de large",
+"triangles": 144458,
+"dimensions": [
+7.96,
+8.417,
+5.821
+],
+"octets": 10620232,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "foudre-debout",
+"categorie": "cuves",
+"fichier": "cuves/foudre-debout.glb",
+"quoi": "grande cuve de bois cerclée, bière en pleine fermentation sous sa mousse : 2,6 m",
+"triangles": 153466,
+"dimensions": [
+2.607,
+2.869,
+2.684
+],
+"octets": 10826640,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "tremie-houblon",
+"categorie": "cuves",
+"fichier": "cuves/tremie-houblon.glb",
+"quoi": "trémie à houblon en tôle nervurée sur quatre pieds, trappe à glissière : 4,2 m",
+"triangles": 212888,
+"dimensions": [
+2.12,
+2.121,
+3.807
+],
+"octets": 18928872,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "aisselier",
+"categorie": "decor",
+"fichier": "decor/aisselier.glb",
+"quoi": "l'équerre de vieux bois courbe entre un mur et une poutre",
+"triangles": 42872,
+"dimensions": [
+0.528,
+0.145,
+0.608
+],
+"octets": 2417480,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "cheminee",
+"categorie": "decor",
+"fichier": "decor/cheminee.glb",
+"quoi": "grande cheminée de taverne : jambages de pierre, manteau tordu, hotte de brique enfumée jusqu’au plafond (2,60 m), le feu dedans",
+"triangles": 670369,
+"dimensions": [
+1.988,
+0.894,
+2.6
+],
+"octets": 22032084,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "dalles-biere",
+"categorie": "decor",
+"fichier": "decor/dalles-biere.glb",
+"quoi": "les mêmes dalles, avec la bière renversée (se raccorde aux dalles-taverne)",
+"triangles": 401376,
+"dimensions": [
+2.0,
+2.0,
+0.068
+],
+"octets": 14951024,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "dalles-taverne",
+"categorie": "decor",
+"fichier": "decor/dalles-taverne.glb",
+"quoi": "sol de grandes dalles usées, joints de terre (module de 2 m x 2 m, se raccorde sur les quatre côtés)",
+"triangles": 401376,
+"dimensions": [
+2.0,
+2.0,
+0.068
+],
+"octets": 13998084,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "estrade",
+"categorie": "decor",
+"fichier": "decor/estrade.glb",
+"quoi": "estrade basse de planches clouées, une rustine de tôle (2,40 m x 1,20 m)",
+"triangles": 391123,
+"dimensions": [
+2.446,
+1.259,
+0.201
+],
+"octets": 13989296,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "fenetre",
+"categorie": "decor",
+"fichier": "decor/fenetre.glb",
+"quoi": "petite fenêtre de taverne : bois taillé à la main, douze carreaux de verre soufflé, deux culs-de-bouteille (1,00 x 1,20 m)",
+"triangles": 416730,
+"dimensions": [
+1.105,
+0.2,
+1.243
+],
+"octets": 11956924,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "mur-alcove",
+"categorie": "decor",
+"fichier": "decor/mur-alcove.glb",
+"quoi": "le même mur de moellons, percé d’une alcôve voûtée à claveaux (module de 2 m x 2,60 m, 0,90 m de profondeur derrière le mur) ; le Fût Perpétuel y loge",
+"triangles": 567943,
+"dimensions": [
+2.0,
+1.037,
+2.607
+],
+"octets": 20420152,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "mur-colombage",
+"categorie": "decor",
+"fichier": "decor/mur-colombage.glb",
+"quoi": "pan de mur : vieux colombage tordu, torchis crevé jusqu’au clayonnage, soubassement de pierre (module de 2 m x 2,60 m)",
+"triangles": 491516,
+"dimensions": [
+2.007,
+0.161,
+2.611
+],
+"octets": 17141736,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "mur-moellons",
+"categorie": "decor",
+"fichier": "decor/mur-moellons.glb",
+"quoi": "pan de mur en moellons, l'enduit de chaux qui tombe par plaques (module de 2 m x 2,60 m)",
+"triangles": 520544,
+"dimensions": [
+2.0,
+0.113,
+2.6
+],
+"octets": 18893684,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "plafond-solives",
+"categorie": "decor",
+"fichier": "decor/plafond-solives.glb",
+"quoi": "plafond bas : solives équarries sous planches enfumées (module de 2 m x 2 m, dessus à z = 0)",
+"triangles": 414299,
+"dimensions": [
+2.006,
+2.006,
+0.18
+],
+"octets": 14368964,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "plancher",
+"categorie": "decor",
+"fichier": "decor/plancher.glb",
+"quoi": "vieux plancher de larges lames clouées, usé au passage (module de 2 m x 2 m) ; retourné, il sert de plafond",
+"triangles": 405900,
+"dimensions": [
+2.003,
+1.997,
+0.046
+],
+"octets": 14186312,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "porte-taverne",
+"categorie": "decor",
+"fichier": "decor/porte-taverne.glb",
+"quoi": "lourde porte de taverne : planches cloutées, pentures de fer forgé, judas grillé, anneau, seuil de pierre creusé (1,20 x 2,20 m, dos au mur)",
+"triangles": 272932,
+"dimensions": [
+1.366,
+0.374,
+2.296
+],
+"octets": 9778856,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "poteau",
+"categorie": "decor",
+"fichier": "decor/poteau.glb",
+"quoi": "poteau de vieux bois taillé à la hache sur son dé de pierre, collier de fer et crochet (2,50 m)",
+"triangles": 143387,
+"dimensions": [
+0.394,
+0.376,
+2.503
+],
+"octets": 5090640,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "poteau-mille-chopes",
+"categorie": "decor",
+"fichier": "decor/poteau-mille-chopes.glb",
+"quoi": "le même poteau, avec les comptes à la craie de la Nuit des Mille Chopes",
+"triangles": 143589,
+"dimensions": [
+0.377,
+0.366,
+2.503
+],
+"octets": 4944848,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "poutre",
+"categorie": "decor",
+"fichier": "decor/poutre.glb",
+"quoi": "vieille poutre de plafond tordue, équarrie à la hache, fendue (4 m)",
+"triangles": 158100,
+"dimensions": [
+4.006,
+0.251,
+0.261
+],
+"octets": 5546176,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "borne-boule",
+"categorie": "eau",
+"fichier": "eau/borne-boule.glb",
+"quoi": "poteau de fer vert à boule, au bout d'un garde-corps",
+"triangles": 19597,
+"dimensions": [
+0.156,
+0.156,
+1.16
+],
+"octets": 833624,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "canal",
+"categorie": "eau",
+"fichier": "eau/canal.glb",
+"quoi": "un bout du canal de la Mousse : deux quais de pierre et l'eau (module de 2 m de long, 2,60 m de large, l'eau à 82 cm sous la rue)",
+"triangles": 330437,
+"dimensions": [
+2.034,
+3.28,
+1.4
+],
+"octets": 18006788,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "garde-corps",
+"categorie": "eau",
+"fichier": "eau/garde-corps.glb",
+"quoi": "garde-corps de fer vert à croisillons (module de 2 m)",
+"triangles": 7580,
+"dimensions": [
+2.005,
+0.055,
+1.045
+],
+"octets": 517272,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "garde-corps-pont",
+"categorie": "eau",
+"fichier": "eau/garde-corps-pont.glb",
+"quoi": "le même garde-corps, cintré pour suivre le dos d’âne du pont (4 m)",
+"triangles": 15116,
+"dimensions": [
+4.005,
+0.055,
+1.304
+],
+"octets": 1189864,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "lavoir",
+"categorie": "eau",
+"fichier": "eau/lavoir.glb",
+"quoi": "le vieux lavoir : piliers de pierre, toit moussu, dalles à savonner ; ouvert côté canal (-y)",
+"triangles": 439324,
+"dimensions": [
+6.806,
+3.738,
+4.572
+],
+"octets": 22319488,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "pont-pierre",
+"categorie": "eau",
+"fichier": "eau/pont-pierre.glb",
+"quoi": "le petit pont de pierre en dos d’âne du passage du lavoir (franchit le canal selon y, 2 m de large)",
+"triangles": 292177,
+"dimensions": [
+2.07,
+4.234,
+1.342
+],
+"octets": 16757292,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "auvent-tole",
+"categorie": "facades",
+"fichier": "facades/auvent-tole.glb",
+"quoi": "auvent de tôle ondulée sur consoles, 3 m",
+"triangles": 29060,
+"dimensions": [
+3.06,
+1.496,
+0.767
+],
+"octets": 3910144,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "bandeau-beton",
+"categorie": "facades",
+"fichier": "facades/bandeau-beton.glb",
+"quoi": "bandeau de plancher en saillie, coulures et lichens, 4 m",
+"triangles": 1860,
+"dimensions": [
+4.0,
+0.53,
+0.231
+],
+"octets": 463744,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "corniche-beton",
+"categorie": "facades",
+"fichier": "facades/corniche-beton.glb",
+"quoi": "couronnement de façade : acrotère de béton et couvertine de zinc, 4 m",
+"triangles": 7981,
+"dimensions": [
+4.0,
+0.406,
+0.638
+],
+"octets": 1182352,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "enduit-baie",
+"categorie": "facades",
+"fichier": "facades/enduit-baie.glb",
+"quoi": "mur d'usine enduit de crème, grande baie noire ouverte",
+"triangles": 9853,
+"dimensions": [
+4.0,
+1.493,
+3.5
+],
+"octets": 1656964,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "enduit-descente",
+"categorie": "facades",
+"fichier": "facades/enduit-descente.glb",
+"quoi": "mur d'usine enduit de crème, descente de zinc et câbles",
+"triangles": 17076,
+"dimensions": [
+4.0,
+0.471,
+3.5
+],
+"octets": 1696512,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "enduit-fenetre",
+"categorie": "facades",
+"fichier": "facades/enduit-fenetre.glb",
+"quoi": "mur d'usine enduit de crème, fenêtre d'atelier rouillée aux carreaux cassés",
+"triangles": 11585,
+"dimensions": [
+4.0,
+0.393,
+3.5
+],
+"octets": 1996844,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "enduit-fenetre-bleue",
+"categorie": "facades",
+"fichier": "facades/enduit-fenetre-bleue.glb",
+"quoi": "mur d'usine enduit de crème, petite fenêtre à cadre bleu",
+"triangles": 12024,
+"dimensions": [
+4.0,
+0.392,
+3.5
+],
+"octets": 1780236,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "enduit-plein",
+"categorie": "facades",
+"fichier": "facades/enduit-plein.glb",
+"quoi": "mur d'usine enduit de crème, module plein de 4 m sur 3,5 m",
+"triangles": 11828,
+"dimensions": [
+4.0,
+0.31,
+3.5
+],
+"octets": 1183592,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "facade-deux-fenetres",
+"categorie": "facades",
+"fichier": "facades/facade-deux-fenetres.glb",
+"quoi": "façade de béton, deux petites fenêtres dont une allumée",
+"triangles": 12900,
+"dimensions": [
+4.0,
+0.392,
+3.5
+],
+"octets": 2002468,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "facade-fenetre",
+"categorie": "facades",
+"fichier": "facades/facade-fenetre.glb",
+"quoi": "façade de béton, fenêtre d'atelier à petits carreaux, éteinte",
+"triangles": 12287,
+"dimensions": [
+4.0,
+0.392,
+3.5
+],
+"octets": 1779372,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "facade-fenetre-allumee",
+"categorie": "facades",
+"fichier": "facades/facade-fenetre-allumee.glb",
+"quoi": "façade de béton, fenêtre d'atelier allumée",
+"triangles": 12292,
+"dimensions": [
+4.0,
+0.392,
+3.5
+],
+"octets": 1813744,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "facade-loggia",
+"categorie": "facades",
+"fichier": "facades/facade-loggia.glb",
+"quoi": "façade de béton ouverte sur un séchoir, garde-corps et dalle",
+"triangles": 13223,
+"dimensions": [
+4.0,
+2.014,
+3.5
+],
+"octets": 1710824,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "facade-pleine",
+"categorie": "facades",
+"fichier": "facades/facade-pleine.glb",
+"quoi": "façade de béton banché, module plein de 4 m sur 3,5 m",
+"triangles": 11828,
+"dimensions": [
+4.0,
+0.312,
+3.5
+],
+"octets": 1079936,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "facade-pleine-2",
+"categorie": "facades",
+"fichier": "facades/facade-pleine-2.glb",
+"quoi": "façade de béton banché, module plein aux ancrages rouillés et à la descente d'eau",
+"triangles": 24445,
+"dimensions": [
+4.0,
+0.447,
+3.5
+],
+"octets": 1773760,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "facade-porte",
+"categorie": "facades",
+"fichier": "facades/facade-porte.glb",
+"quoi": "façade de béton, porte coulissante d'usine sur son rail, éclairage étanche",
+"triangles": 39610,
+"dimensions": [
+4.0,
+0.487,
+3.5
+],
+"octets": 2233684,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "facade-verriere",
+"categorie": "facades",
+"fichier": "facades/facade-verriere.glb",
+"quoi": "façade de béton, longue verrière d'atelier allumée",
+"triangles": 9458,
+"dimensions": [
+4.0,
+0.393,
+3.5
+],
+"octets": 2196476,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "galerie-inclinee",
+"categorie": "facades",
+"fichier": "facades/galerie-inclinee.glb",
+"quoi": "convoyeur couvert en tôle ondulée, travée inclinée de 6 m",
+"triangles": 173108,
+"dimensions": [
+6.372,
+1.644,
+4.412
+],
+"octets": 8767852,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "galerie-vitree",
+"categorie": "facades",
+"fichier": "facades/galerie-vitree.glb",
+"quoi": "galerie vitrée d'usine, allumée, allège de tôle ondulée : 4 m",
+"triangles": 90642,
+"dimensions": [
+4.08,
+2.4,
+2.771
+],
+"octets": 4711888,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "parapet-lichens",
+"categorie": "facades",
+"fichier": "facades/parapet-lichens.glb",
+"quoi": "couronnement de parapet en vieux béton couvert de lichens blancs, gris et orangés : 4 m",
+"triangles": 400315,
+"dimensions": [
+4.0,
+0.645,
+0.297
+],
+"octets": 16296236,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "toit-croupe-tole",
+"categorie": "facades",
+"fichier": "facades/toit-croupe-tole.glb",
+"quoi": "toit à quatre pans en tôle ondulée, pour un bâtiment de 8 m sur 8 m",
+"triangles": 157422,
+"dimensions": [
+8.822,
+8.806,
+2.863
+],
+"octets": 6215124,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "toit-de-tole",
+"categorie": "facades",
+"fichier": "facades/toit-de-tole.glb",
+"quoi": "pan de toit en tôle ondulée rouillée, 4 m sur 3 m",
+"triangles": 69448,
+"dimensions": [
+4.0,
+2.941,
+0.891
+],
+"octets": 5036088,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "toit-plat",
+"categorie": "facades",
+"fichier": "facades/toit-plat.glb",
+"quoi": "terrasse d'usine : étanchéité rapiécée, relevés, flaque, 4 m sur 4 m",
+"triangles": 50249,
+"dimensions": [
+4.0,
+4.0,
+0.171
+],
+"octets": 3069088,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "bac-de-ramassage",
+"categorie": "futs",
+"fichier": "futs/bac-de-ramassage.glb",
+"quoi": "grand bac rouge ajouré plein de morceaux de porc",
+"triangles": 49210,
+"dimensions": [
+1.248,
+1.048,
+0.746
+],
+"octets": 2863840,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "caisse-bleue",
+"categorie": "futs",
+"fichier": "futs/caisse-bleue.glb",
+"quoi": "casier bleu de vingt bouteilles",
+"triangles": 27729,
+"dimensions": [
+0.413,
+0.312,
+0.284
+],
+"octets": 1887456,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "caisse-jaune-vide",
+"categorie": "futs",
+"fichier": "futs/caisse-jaune-vide.glb",
+"quoi": "casier jaune, vide",
+"triangles": 15879,
+"dimensions": [
+0.413,
+0.312,
+0.284
+],
+"octets": 1455564,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "caisse-rouge",
+"categorie": "futs",
+"fichier": "futs/caisse-rouge.glb",
+"quoi": "casier rouge de vingt bouteilles",
+"triangles": 27729,
+"dimensions": [
+0.413,
+0.312,
+0.284
+],
+"octets": 1924056,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "diable-a-futs",
+"categorie": "futs",
+"fichier": "futs/diable-a-futs.glb",
+"quoi": "diable de brasseur chargé de deux fûts",
+"triangles": 119409,
+"dimensions": [
+0.56,
+1.112,
+1.257
+],
+"octets": 4723440,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "fut-inox",
+"categorie": "futs",
+"fichier": "futs/fut-inox.glb",
+"quoi": "fût de bière en inox de 50 litres, bandeau Douzi Ambrée",
+"triangles": 39812,
+"dimensions": [
+0.425,
+0.423,
+0.53
+],
+"octets": 1608548,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "fut-inox-petit",
+"categorie": "futs",
+"fichier": "futs/fut-inox-petit.glb",
+"quoi": "petit fût de bière en inox de 20 litres",
+"triangles": 39793,
+"dimensions": [
+0.312,
+0.311,
+0.46
+],
+"octets": 1581852,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "fut-perce",
+"categorie": "futs",
+"fichier": "futs/fut-perce.glb",
+"quoi": "fût en perce : tête de tirage, manomètre, tuyau de bière",
+"triangles": 79853,
+"dimensions": [
+0.674,
+0.87,
+0.813
+],
+"octets": 2782720,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "palette",
+"categorie": "futs",
+"fichier": "futs/palette.glb",
+"quoi": "palette de bois fatiguée",
+"triangles": 11312,
+"dimensions": [
+1.205,
+0.802,
+0.146
+],
+"octets": 2878856,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "palette-de-futs",
+"categorie": "futs",
+"fichier": "futs/palette-de-futs.glb",
+"quoi": "palette de dix fûts sur deux rangs, sangle bleue",
+"triangles": 381039,
+"dimensions": [
+1.226,
+0.847,
+1.206
+],
+"octets": 14159740,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "pile-de-caisses",
+"categorie": "futs",
+"fichier": "futs/pile-de-caisses.glb",
+"quoi": "palette de casiers mélangés, rouge, bleu et jaune, un peu de travers",
+"triangles": 434753,
+"dimensions": [
+1.236,
+0.802,
+1.589
+],
+"octets": 18603572,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "bac-porc-tranche",
+"categorie": "grec",
+"fichier": "grec/bac-porc-tranche.glb",
+"quoi": "bac inox plein de porc fraîchement coupé",
+"triangles": 221158,
+"dimensions": [
+0.451,
+0.331,
+0.099
+],
+"octets": 11487360,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "broche-grec",
+"categorie": "grec",
+"fichier": "grec/broche-grec.glb",
+"quoi": "broche de porc devant son gril vertical, bac à jus (à poser sur le comptoir)",
+"triangles": 358837,
+"dimensions": [
+0.5,
+0.545,
+0.992
+],
+"octets": 17866896,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "caisse-enregistreuse",
+"categorie": "grec",
+"fichier": "grec/caisse-enregistreuse.glb",
+"quoi": "vieille caisse enregistreuse beige, touches rondes, manivelle",
+"triangles": 123739,
+"dimensions": [
+0.465,
+0.436,
+0.487
+],
+"octets": 4797400,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "comptoir-grec",
+"categorie": "grec",
+"fichier": "grec/comptoir-grec.glb",
+"quoi": "la baraque à grec : comptoir, store rayé, enseigne, ardoise au mur du fond (vide : on y pose la broche et la caisse)",
+"triangles": 83565,
+"dimensions": [
+3.56,
+3.22,
+3.003
+],
+"octets": 4761008,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "grec-au-porc",
+"categorie": "grec",
+"fichier": "grec/grec-au-porc.glb",
+"quoi": "le grec au porc dans son papier : pain grillé, porc à la broche, oignons rouges, salade, sauce blanche",
+"triangles": 437664,
+"dimensions": [
+0.286,
+0.196,
+0.18
+],
+"octets": 16187224,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "guirlande-ampoules",
+"categorie": "halle",
+"fichier": "halle/guirlande-ampoules.glb",
+"quoi": "fil d'ampoules pendu entre deux poteaux (4,60 m), déjà allumé",
+"triangles": 341566,
+"dimensions": [
+4.632,
+0.063,
+0.427
+],
+"octets": 7789388,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "halle-croupe",
+"categorie": "halle",
+"fichier": "halle/halle-croupe.glb",
+"quoi": "le bout du toit de la halle, en croupe, côté x négatif ; à tourner de 180° pour l'autre bout",
+"triangles": 453494,
+"dimensions": [
+4.732,
+14.19,
+7.095
+],
+"octets": 23314552,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "halle-ferme",
+"categorie": "halle",
+"fichier": "halle/halle-ferme.glb",
+"quoi": "la ferme de la halle, à poser au droit des poteaux : entraits, poinçon, arbalétriers",
+"triangles": 10730,
+"dimensions": [
+0.329,
+12.661,
+6.088
+],
+"octets": 1834128,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "halle-poteau",
+"categorie": "halle",
+"fichier": "halle/halle-poteau.glb",
+"quoi": "poteau du milieu de la halle : chêne à peine équarri sur sa pile de calcaire, quatre jambes de force",
+"triangles": 6144,
+"dimensions": [
+2.506,
+2.497,
+3.301
+],
+"octets": 2382908,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "halle-poteau-angle",
+"categorie": "halle",
+"fichier": "halle/halle-poteau-angle.glb",
+"quoi": "poteau d'angle de la halle, deux jambes de force (vers +x et +y)",
+"triangles": 4612,
+"dimensions": [
+1.597,
+1.634,
+3.301
+],
+"octets": 2150008,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "halle-poteau-rive",
+"categorie": "halle",
+"fichier": "halle/halle-poteau-rive.glb",
+"quoi": "poteau de rive de la halle, trois jambes de force (rien vers -y)",
+"triangles": 5398,
+"dimensions": [
+2.506,
+1.632,
+3.301
+],
+"octets": 2345436,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "halle-travee",
+"categorie": "halle",
+"fichier": "halle/halle-travee.glb",
+"quoi": "une travée du toit de la halle (pas de 3,63 m) : vieilles tuiles, voliges, chevrons, sablières ; se répète à volonté",
+"triangles": 298620,
+"dimensions": [
+3.802,
+14.16,
+7.102
+],
+"octets": 16518240,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "depot-douzibuild",
+"categorie": "maisons",
+"fichier": "maisons/depot-douzibuild.glb",
+"quoi": "le garage Douzibuild, ancien dépôt communal : deux rideaux bordeaux, une gouttière qui n’a jamais tenu droit",
+"triangles": 521107,
+"dimensions": [
+12.029,
+9.172,
+6.477
+],
+"octets": 22167252,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "eglise-bourg",
+"categorie": "maisons",
+"fichier": "maisons/eglise-bourg.glb",
+"quoi": "église de bourg, haut clocher carré, flèche d'ardoise élancée et nef couverte de tuiles : 31 m",
+"triangles": 593364,
+"dimensions": [
+7.916,
+22.884,
+30.1
+],
+"octets": 26978212,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "eglise-village",
+"categorie": "maisons",
+"fichier": "maisons/eglise-village.glb",
+"quoi": "petite église de village, clocher à flèche d'ardoise : 21 m",
+"triangles": 342444,
+"dimensions": [
+8.127,
+17.595,
+21.303
+],
+"octets": 16067396,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "fermette",
+"categorie": "maisons",
+"fichier": "maisons/fermette.glb",
+"quoi": "fermette de plain-pied, grand toit de tuiles rouges, deux lucarnes",
+"triangles": 561714,
+"dimensions": [
+12.428,
+9.251,
+8.654
+],
+"octets": 26742040,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "grange",
+"categorie": "maisons",
+"fichier": "maisons/grange.glb",
+"quoi": "grange de pierre aux tuiles rouges, grande porte de bois : 11 m",
+"triangles": 443064,
+"dimensions": [
+11.327,
+9.68,
+8.716
+],
+"octets": 21308592,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "maison-basse",
+"categorie": "maisons",
+"fichier": "maisons/maison-basse.glb",
+"quoi": "petite maison de plain-pied, enduit gris, toit brun moussu",
+"triangles": 532814,
+"dimensions": [
+7.428,
+8.046,
+7.893
+],
+"octets": 21624772,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "maison-boucherie",
+"categorie": "maisons",
+"fichier": "maisons/maison-boucherie.glb",
+"quoi": "maison de la place : boucherie au rez-de-chaussée, volets bleus, lucarne",
+"triangles": 624692,
+"dimensions": [
+7.028,
+9.066,
+10.937
+],
+"octets": 25446836,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "maison-boulangerie",
+"categorie": "maisons",
+"fichier": "maisons/maison-boulangerie.glb",
+"quoi": "maison de la place : boulangerie, store jaune, enduit clair",
+"triangles": 499133,
+"dimensions": [
+6.228,
+9.067,
+10.937
+],
+"octets": 21234592,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "maison-cafe",
+"categorie": "maisons",
+"fichier": "maisons/maison-cafe.glb",
+"quoi": "maison mitoyenne de 9 m : le Café de la Halle, store rouge rayé",
+"triangles": 436278,
+"dimensions": [
+9.028,
+9.072,
+12.073
+],
+"octets": 19693548,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "maison-colombage",
+"categorie": "maisons",
+"fichier": "maisons/maison-colombage.glb",
+"quoi": "maison à pans de bois, étroite, la plus vieille de la place",
+"triangles": 378589,
+"dimensions": [
+5.029,
+8.249,
+10.615
+],
+"octets": 17074004,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "maison-cremerie",
+"categorie": "maisons",
+"fichier": "maisons/maison-cremerie.glb",
+"quoi": "maison mitoyenne de 10,80 m : crèmerie au store jaune, porte et fenêtre",
+"triangles": 531081,
+"dimensions": [
+10.828,
+10.269,
+13.113
+],
+"octets": 24657036,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "maison-des-commerces",
+"categorie": "maisons",
+"fichier": "maisons/maison-des-commerces.glb",
+"quoi": "grande maison mitoyenne de 9,80 m : boulangerie et charcuterie au rez-de-chaussée, volets gris-bleu",
+"triangles": 488823,
+"dimensions": [
+9.828,
+10.268,
+13.328
+],
+"octets": 23064304,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "maison-geraniums",
+"categorie": "maisons",
+"fichier": "maisons/maison-geraniums.glb",
+"quoi": "maison du passage : volets vert d’eau, géraniums, porte sur perron",
+"triangles": 378542,
+"dimensions": [
+6.628,
+8.245,
+10.937
+],
+"octets": 19141208,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "maison-grise",
+"categorie": "maisons",
+"fichier": "maisons/maison-grise.glb",
+"quoi": "maison étroite, toit d'ardoise, volets gris-bleu",
+"triangles": 419993,
+"dimensions": [
+4.827,
+8.244,
+11.258
+],
+"octets": 18116392,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "maison-longue",
+"categorie": "maisons",
+"fichier": "maisons/maison-longue.glb",
+"quoi": "longue maison basse de 12 m, volets gris-bleu",
+"triangles": 431979,
+"dimensions": [
+12.027,
+8.246,
+11.537
+],
+"octets": 20956292,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "maison-mercerie",
+"categorie": "maisons",
+"fichier": "maisons/maison-mercerie.glb",
+"quoi": "maison mitoyenne de 9 m : mercerie, store vert rayé",
+"triangles": 574433,
+"dimensions": [
+9.028,
+9.071,
+12.073
+],
+"octets": 26688636,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "maison-rose",
+"categorie": "maisons",
+"fichier": "maisons/maison-rose.glb",
+"quoi": "maison rose passé, volets bruns, deux lucarnes",
+"triangles": 639113,
+"dimensions": [
+7.428,
+8.242,
+10.937
+],
+"octets": 26828248,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "maison-tabac",
+"categorie": "maisons",
+"fichier": "maisons/maison-tabac.glb",
+"quoi": "maison mitoyenne de 9 m : tabac, store rouge rayé",
+"triangles": 385043,
+"dimensions": [
+9.028,
+9.071,
+12.073
+],
+"octets": 18499000,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "maison-tuiles-blanche",
+"categorie": "maisons",
+"fichier": "maisons/maison-tuiles-blanche.glb",
+"quoi": "maison de bourg enduite de clair, toit de tuiles rouges, volets blancs",
+"triangles": 399812,
+"dimensions": [
+9.028,
+9.452,
+11.22
+],
+"octets": 19508452,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "maison-tuiles-bleue",
+"categorie": "maisons",
+"fichier": "maisons/maison-tuiles-bleue.glb",
+"quoi": "maison de bourg ocre, toit de tuiles rouges, volets bleus",
+"triangles": 651658,
+"dimensions": [
+7.628,
+8.843,
+10.914
+],
+"octets": 26694468,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "maison-volets-bleus",
+"categorie": "maisons",
+"fichier": "maisons/maison-volets-bleus.glb",
+"quoi": "maison mitoyenne de 9 m, enduit clair, volets gris-bleu, une lucarne",
+"triangles": 394843,
+"dimensions": [
+9.028,
+9.452,
+13.22
+],
+"octets": 19619416,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "maison-volets-bruns",
+"categorie": "maisons",
+"fichier": "maisons/maison-volets-bruns.glb",
+"quoi": "maison mitoyenne de 8,40 m, enduit terre, volets bruns",
+"triangles": 354508,
+"dimensions": [
+8.428,
+9.45,
+12.685
+],
+"octets": 17645548,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "maison-volets-sauge",
+"categorie": "maisons",
+"fichier": "maisons/maison-volets-sauge.glb",
+"quoi": "maison mitoyenne de 9 m, enduit crème, volets vert sauge, deux lucarnes",
+"triangles": 375016,
+"dimensions": [
+9.028,
+8.247,
+12.287
+],
+"octets": 18728892,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "cagette",
+"categorie": "marche",
+"fichier": "marche/cagette.glb",
+"quoi": "cagette de peuplier vide",
+"triangles": 422714,
+"dimensions": [
+0.5,
+0.364,
+0.202
+],
+"octets": 14921300,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "cagette-carottes",
+"categorie": "marche",
+"fichier": "marche/cagette-carottes.glb",
+"quoi": "cagette de carottes et leurs fanes",
+"triangles": 570688,
+"dimensions": [
+0.547,
+0.466,
+0.227
+],
+"octets": 24049920,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "cagette-choux",
+"categorie": "marche",
+"fichier": "marche/cagette-choux.glb",
+"quoi": "cagette de choux verts frisés",
+"triangles": 539244,
+"dimensions": [
+0.57,
+0.404,
+0.295
+],
+"octets": 20684064,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "cagette-oignons",
+"categorie": "marche",
+"fichier": "marche/cagette-oignons.glb",
+"quoi": "cagette d'oignons jaunes",
+"triangles": 421344,
+"dimensions": [
+0.5,
+0.364,
+0.217
+],
+"octets": 21060940,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "cagette-poireaux",
+"categorie": "marche",
+"fichier": "marche/cagette-poireaux.glb",
+"quoi": "cagette de poireaux, ceux qui ne sentent rien à cinquante mètres",
+"triangles": 537153,
+"dimensions": [
+0.543,
+0.616,
+0.265
+],
+"octets": 18951256,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "cagette-pommes",
+"categorie": "marche",
+"fichier": "marche/cagette-pommes.glb",
+"quoi": "cagette de pommes",
+"triangles": 678289,
+"dimensions": [
+0.5,
+0.364,
+0.204
+],
+"octets": 25231720,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "cagette-pommes-de-terre",
+"categorie": "marche",
+"fichier": "marche/cagette-pommes-de-terre.glb",
+"quoi": "cagette de pommes de terre",
+"triangles": 640933,
+"dimensions": [
+0.5,
+0.364,
+0.202
+],
+"octets": 22881028,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "cagette-tomates",
+"categorie": "marche",
+"fichier": "marche/cagette-tomates.glb",
+"quoi": "cagette de tomates : peuplier agrafé, tampon du marché, tomates encore sur leur pédoncule",
+"triangles": 619281,
+"dimensions": [
+0.501,
+0.364,
+0.202
+],
+"octets": 23197744,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "chariot-boucher",
+"categorie": "marche",
+"fichier": "marche/chariot-boucher.glb",
+"quoi": "diable du boucher : deux bacs rouges ajourés, pièces de porc",
+"triangles": 74880,
+"dimensions": [
+0.72,
+0.606,
+1.054
+],
+"octets": 3579552,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "etal-rouge",
+"categorie": "marche",
+"fichier": "marche/etal-rouge.glb",
+"quoi": "étal de marché, toile rayée rouge et crème (plateau à 82 cm, vide : on le garnit de cagettes)",
+"triangles": 371545,
+"dimensions": [
+2.7,
+1.52,
+2.666
+],
+"octets": 11943380,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "etal-vert",
+"categorie": "marche",
+"fichier": "marche/etal-vert.glb",
+"quoi": "étal de marché, toile rayée verte et crème",
+"triangles": 371545,
+"dimensions": [
+2.7,
+1.52,
+2.666
+],
+"octets": 11931692,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "table-marche",
+"categorie": "marche",
+"fichier": "marche/table-marche.glb",
+"quoi": "table à tréteaux du marché, plateau bleu",
+"triangles": 314553,
+"dimensions": [
+2.102,
+0.763,
+0.764
+],
+"octets": 9489760,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "arc-toujours-plus",
+"categorie": "monuments",
+"fichier": "monuments/arc-toujours-plus.glb",
+"quoi": "l'arc de triomphe de la Grande Parade : pierre de taille, « TOUJOURS PLUS » en or, guirlandes de fanions sous la voûte",
+"triangles": 546204,
+"dimensions": [
+37.0,
+11.4,
+27.304
+],
+"octets": 22977552,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "cube-de-porc",
+"categorie": "monuments",
+"fichier": "monuments/cube-de-porc.glb",
+"quoi": "le Cube de Porc, 120 mètres d’arête : couenne dorée, gras et maigre en strates, persillé",
+"triangles": 222010,
+"dimensions": [
+122.369,
+122.17,
+120.281
+],
+"octets": 10026848,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "lettres-douzi-city",
+"categorie": "monuments",
+"fichier": "monuments/lettres-douzi-city.glb",
+"quoi": "les lettres géantes « DOUZI CITY », 80 mètres d’or en feuilles rivetées",
+"triangles": 202791,
+"dimensions": [
+79.88,
+2.394,
+10.517
+],
+"octets": 5625768,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "lettres-porkonia",
+"categorie": "monuments",
+"fichier": "monuments/lettres-porkonia.glb",
+"quoi": "les lettres géantes « PORKONIA », 82 mètres d’or en feuilles rivetées",
+"triangles": 210407,
+"dimensions": [
+82.58,
+2.494,
+10.916
+],
+"octets": 5815464,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "porc-couronne",
+"categorie": "monuments",
+"fichier": "monuments/porc-couronne.glb",
+"quoi": "le Porc couronné : le porc d’or sur son tambour de marbre cannelé, frise rouge et or, plaque de bronze",
+"triangles": 584581,
+"dimensions": [
+11.542,
+11.542,
+11.291
+],
+"octets": 22969660,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "porte-des-pelerins",
+"categorie": "monuments",
+"fichier": "monuments/porte-des-pelerins.glb",
+"quoi": "la porte des pèlerins du Cube, « COMPTEZ VOS PROCHES » : piles appareillées, linteau, corniche et deux globes",
+"triangles": 195856,
+"dimensions": [
+18.68,
+3.78,
+12.506
+],
+"octets": 8584524,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "statue-du-porc",
+"categorie": "monuments",
+"fichier": "monuments/statue-du-porc.glb",
+"quoi": "la statue de la Place du Porc : porc de chrome couronné d’or sur socle de pierre à degrés",
+"triangles": 383421,
+"dimensions": [
+7.012,
+9.815,
+7.406
+],
+"octets": 13777056,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "ampli",
+"categorie": "musique",
+"fichier": "../assets-3d/la-repet/modeles/ampli.glb",
+"quoi": "l'ampli du garage",
+"triangles": 17106,
+"octets": 968256,
+"actions": [],
+"source": "la-repet"
+},
+{
+"nom": "baguettes",
+"categorie": "musique",
+"fichier": "../assets-3d/la-repet/modeles/baguettes.glb",
+"quoi": "les baguettes",
+"triangles": 960,
+"octets": 134112,
+"actions": [],
+"source": "la-repet"
+},
+{
+"nom": "basse",
+"categorie": "musique",
+"fichier": "../assets-3d/la-repet/modeles/basse.glb",
+"quoi": "la basse",
+"triangles": 65706,
+"octets": 2851076,
+"actions": [],
+"source": "la-repet"
+},
+{
+"nom": "batterie",
+"categorie": "musique",
+"fichier": "../assets-3d/la-repet/modeles/batterie.glb",
+"quoi": "la batterie",
+"triangles": 22660,
+"octets": 600584,
+"actions": [],
+"source": "la-repet"
+},
+{
+"nom": "clavier",
+"categorie": "musique",
+"fichier": "../assets-3d/la-repet/modeles/clavier.glb",
+"quoi": "le clavier",
+"triangles": 25816,
+"octets": 1402812,
+"actions": [],
+"source": "la-repet"
+},
+{
+"nom": "guitare-electrique",
+"categorie": "musique",
+"fichier": "../assets-3d/la-repet/modeles/guitare-electrique.glb",
+"quoi": "la guitare électrique",
+"triangles": 83494,
+"octets": 3572608,
+"actions": [],
+"source": "la-repet"
+},
+{
+"nom": "guitare-folk",
+"categorie": "musique",
+"fichier": "../assets-3d/la-repet/modeles/guitare-folk.glb",
+"quoi": "la guitare folk",
+"triangles": 37070,
+"octets": 1721884,
+"actions": [],
+"source": "la-repet"
+},
+{
+"nom": "mediator",
+"categorie": "musique",
+"fichier": "../assets-3d/la-repet/modeles/mediator.glb",
+"quoi": "le médiator",
+"triangles": 716,
+"octets": 36888,
+"actions": [],
+"source": "la-repet"
+},
+{
+"nom": "micro",
+"categorie": "musique",
+"fichier": "../assets-3d/la-repet/modeles/micro.glb",
+"quoi": "le micro",
+"triangles": 5396,
+"octets": 179860,
+"actions": [],
+"source": "la-repet"
+},
+{
+"nom": "pedale-orange",
+"categorie": "musique",
+"fichier": "../assets-3d/la-repet/modeles/pedale-orange.glb",
+"quoi": "pédale orange",
+"triangles": 1862,
+"octets": 91412,
+"actions": [],
+"source": "la-repet"
+},
+{
+"nom": "pedale-verte",
+"categorie": "musique",
+"fichier": "../assets-3d/la-repet/modeles/pedale-verte.glb",
+"quoi": "pédale verte",
+"triangles": 1862,
+"octets": 87696,
+"actions": [],
+"source": "la-repet"
+},
+{
+"nom": "pedale-violette",
+"categorie": "musique",
+"fichier": "../assets-3d/la-repet/modeles/pedale-violette.glb",
+"quoi": "pédale violette",
+"triangles": 1862,
+"octets": 90444,
+"actions": [],
+"source": "la-repet"
+},
+{
+"nom": "cassette-bleu",
+"categorie": "objets",
+"fichier": "../assets-3d/la-repet/modeles/cassette-bleu.glb",
+"quoi": "cassette bleu",
+"triangles": 22810,
+"octets": 1057444,
+"actions": [],
+"source": "la-repet"
+},
+{
+"nom": "cassette-noir",
+"categorie": "objets",
+"fichier": "../assets-3d/la-repet/modeles/cassette-noir.glb",
+"quoi": "cassette noir",
+"triangles": 22810,
+"octets": 1055944,
+"actions": [],
+"source": "la-repet"
+},
+{
+"nom": "cassette-orange",
+"categorie": "objets",
+"fichier": "../assets-3d/la-repet/modeles/cassette-orange.glb",
+"quoi": "cassette orange",
+"triangles": 22810,
+"octets": 1057280,
+"actions": [],
+"source": "la-repet"
+},
+{
+"nom": "cassette-vert",
+"categorie": "objets",
+"fichier": "../assets-3d/la-repet/modeles/cassette-vert.glb",
+"quoi": "cassette vert",
+"triangles": 22810,
+"octets": 1055448,
+"actions": [],
+"source": "la-repet"
+},
+{
+"nom": "cassette-violet",
+"categorie": "objets",
+"fichier": "../assets-3d/la-repet/modeles/cassette-violet.glb",
+"quoi": "cassette violet",
+"triangles": 22810,
+"octets": 1057148,
+"actions": [],
+"source": "la-repet"
+},
+{
+"nom": "compteur-des-annees",
+"categorie": "objets",
+"fichier": "objets/compteur-des-annees.glb",
+"quoi": "le compteur officiel de l'année, 1999 à 3000",
+"triangles": 16354,
+"dimensions": [
+2.08,
+1.098,
+1.45
+],
+"octets": 3720008,
+"actions": [],
+"source": "atelier",
+"origine": "habillage 3000"
+},
+{
+"nom": "digicam",
+"categorie": "objets",
+"fichier": "../assets-3d/la-repet/modeles/digicam.glb",
+"quoi": "l'appareil photo compact",
+"triangles": 15928,
+"octets": 758776,
+"actions": [],
+"source": "la-repet"
+},
+{
+"nom": "medaille-rien-du-tout",
+"categorie": "objets",
+"fichier": "objets/medaille-rien-du-tout.glb",
+"quoi": "la médaille « Rien du tout », niveau 12, au nom de Maman Boule",
+"triangles": 167016,
+"dimensions": [
+0.221,
+0.052,
+0.845
+],
+"octets": 16699748,
+"actions": [],
+"source": "atelier",
+"origine": "habillage 3000"
+},
+{
+"nom": "bassiste-basse-anime",
+"categorie": "personnages",
+"fichier": "../assets-3d/la-repet/animations/bassiste-basse.glb",
+"quoi": "le bassiste qui joue",
+"triangles": 235968,
+"octets": 12075372,
+"actions": [
+"bassiste-basse"
+],
+"source": "la-repet"
+},
+{
+"nom": "batteur-batterie-anime",
+"categorie": "personnages",
+"fichier": "../assets-3d/la-repet/animations/batteur-batterie.glb",
+"quoi": "le batteur qui joue",
+"triangles": 136780,
+"octets": 6850020,
+"actions": [
+"batteur-batterie"
+],
+"source": "la-repet"
+},
+{
+"nom": "biscuit",
+"categorie": "personnages",
+"fichier": "../assets-3d/la-repet/modeles/biscuit.glb",
+"quoi": "Biscuit, le guitariste de La Répèt'",
+"triangles": 109648,
+"octets": 5537320,
+"actions": [],
+"source": "la-repet"
+},
+{
+"nom": "biscuit-bassiste",
+"categorie": "personnages",
+"fichier": "../assets-3d/la-repet/modeles/biscuit-bassiste.glb",
+"quoi": "le bassiste de La Répèt'",
+"triangles": 101116,
+"octets": 5791308,
+"actions": [],
+"source": "la-repet"
+},
+{
+"nom": "biscuit-batteur",
+"categorie": "personnages",
+"fichier": "../assets-3d/la-repet/modeles/biscuit-batteur.glb",
+"quoi": "le batteur de La Répèt'",
+"triangles": 113160,
+"octets": 5881208,
+"actions": [],
+"source": "la-repet"
+},
+{
+"nom": "biscuit-chanteur",
+"categorie": "personnages",
+"fichier": "../assets-3d/la-repet/modeles/biscuit-chanteur.glb",
+"quoi": "le chanteur de La Répèt'",
+"triangles": 144736,
+"octets": 6440880,
+"actions": [],
+"source": "la-repet"
+},
+{
+"nom": "biscuit-clavier-anime",
+"categorie": "personnages",
+"fichier": "../assets-3d/la-repet/animations/biscuit-clavier.glb",
+"quoi": "Biscuit au clavier",
+"triangles": 203894,
+"octets": 10703752,
+"actions": [
+"biscuit-clavier"
+],
+"source": "la-repet"
+},
+{
+"nom": "biscuit-danse-anime",
+"categorie": "personnages",
+"fichier": "../assets-3d/la-repet/animations/biscuit-danse.glb",
+"quoi": "Biscuit danse",
+"triangles": 109648,
+"octets": 5743148,
+"actions": [
+"biscuit-danse"
+],
+"source": "la-repet"
+},
+{
+"nom": "biscuit-filme-anime",
+"categorie": "personnages",
+"fichier": "../assets-3d/la-repet/animations/biscuit-filme.glb",
+"quoi": "Biscuit se filme",
+"triangles": 125576,
+"octets": 6550848,
+"actions": [
+"biscuit-filme"
+],
+"source": "la-repet"
+},
+{
+"nom": "biscuit-guitare-electrique-anime",
+"categorie": "personnages",
+"fichier": "../assets-3d/la-repet/animations/biscuit-guitare-electrique.glb",
+"quoi": "Biscuit à la guitare électrique",
+"triangles": 262288,
+"octets": 12541220,
+"actions": [
+"biscuit-guitare-electrique"
+],
+"source": "la-repet"
+},
+{
+"nom": "biscuit-guitare-folk-anime",
+"categorie": "personnages",
+"fichier": "../assets-3d/la-repet/animations/biscuit-guitare-folk.glb",
+"quoi": "Biscuit à la guitare folk",
+"triangles": 215864,
+"octets": 10691212,
+"actions": [
+"biscuit-guitare-folk"
+],
+"source": "la-repet"
+},
+{
+"nom": "biscuit-guitariste-2",
+"categorie": "personnages",
+"fichier": "../assets-3d/la-repet/modeles/biscuit-guitariste-2.glb",
+"quoi": "Biscuit, seconde tenue",
+"triangles": 109648,
+"octets": 5537504,
+"actions": [],
+"source": "la-repet"
+},
+{
+"nom": "biscuit-parle-anime",
+"categorie": "personnages",
+"fichier": "../assets-3d/la-repet/animations/biscuit-parle.glb",
+"quoi": "Biscuit parle",
+"triangles": 109648,
+"octets": 5707608,
+"actions": [
+"biscuit-parle"
+],
+"source": "la-repet"
+},
+{
+"nom": "biscuit-repos-anime",
+"categorie": "personnages",
+"fichier": "../assets-3d/la-repet/animations/biscuit-repos.glb",
+"quoi": "Biscuit au repos",
+"triangles": 109648,
+"octets": 5770472,
+"actions": [
+"biscuit-repos"
+],
+"source": "la-repet"
+},
+{
+"nom": "biscuit-salue-anime",
+"categorie": "personnages",
+"fichier": "../assets-3d/la-repet/animations/biscuit-salue.glb",
+"quoi": "Biscuit salue",
+"triangles": 109648,
+"octets": 5672864,
+"actions": [
+"biscuit-salue"
+],
+"source": "la-repet"
+},
+{
+"nom": "chanteur-micro-anime",
+"categorie": "personnages",
+"fichier": "../assets-3d/la-repet/animations/chanteur-micro.glb",
+"quoi": "le chanteur au micro",
+"triangles": 195608,
+"octets": 8996916,
+"actions": [
+"chanteur-micro"
+],
+"source": "la-repet"
+},
+{
+"nom": "chanteuse",
+"categorie": "personnages",
+"fichier": "personnages/chanteuse.glb",
+"triangles": 15628,
+"hauteur": 1.5,
+"octets": 2428344,
+"actions": [
+{
+"nom": "attente",
+"images": 101
+},
+{
+"nom": "marche",
+"images": 26
+},
+{
+"nom": "salut",
+"images": 76
+},
+{
+"nom": "garde_a_vous",
+"images": 61
+},
+{
+"nom": "trinque",
+"images": 61
+},
+{
+"nom": "danse",
+"images": 67
+}
+],
+"visage": [
+"regard_gauche",
+"regard_droite",
+"regard_haut",
+"regard_bas",
+"mi_clos",
+"fermes",
+"contents",
+"parle",
+"ouverte",
+"rond"
+],
+"quoi": "la chanteuse du Bal"
+},
+{
+"nom": "citoyen-beret",
+"categorie": "personnages",
+"fichier": "personnages/citoyen-beret.glb",
+"triangles": 15800,
+"hauteur": 1.53,
+"octets": 2389880,
+"actions": [
+{
+"nom": "attente",
+"images": 101
+},
+{
+"nom": "marche",
+"images": 26
+},
+{
+"nom": "salut",
+"images": 76
+},
+{
+"nom": "garde_a_vous",
+"images": 61
+},
+{
+"nom": "trinque",
+"images": 61
+},
+{
+"nom": "danse",
+"images": 67
+}
+],
+"visage": [
+"regard_gauche",
+"regard_droite",
+"regard_haut",
+"regard_bas",
+"mi_clos",
+"fermes",
+"contents",
+"parle",
+"ouverte",
+"rond"
+],
+"quoi": "citoyen : beret"
+},
+{
+"nom": "citoyen-court",
+"categorie": "personnages",
+"fichier": "personnages/citoyen-court.glb",
+"triangles": 15792,
+"hauteur": 1.53,
+"octets": 2512164,
+"actions": [
+{
+"nom": "attente",
+"images": 101
+},
+{
+"nom": "marche",
+"images": 26
+},
+{
+"nom": "salut",
+"images": 76
+},
+{
+"nom": "garde_a_vous",
+"images": 61
+},
+{
+"nom": "trinque",
+"images": 61
+},
+{
+"nom": "danse",
+"images": 67
+}
+],
+"visage": [
+"regard_gauche",
+"regard_droite",
+"regard_haut",
+"regard_bas",
+"mi_clos",
+"fermes",
+"contents",
+"parle",
+"ouverte",
+"rond"
+],
+"quoi": "citoyen : court"
+},
+{
+"nom": "citoyen-salopette",
+"categorie": "personnages",
+"fichier": "personnages/citoyen-salopette.glb",
+"triangles": 15802,
+"hauteur": 1.56,
+"octets": 2617340,
+"actions": [
+{
+"nom": "attente",
+"images": 101
+},
+{
+"nom": "marche",
+"images": 26
+},
+{
+"nom": "salut",
+"images": 76
+},
+{
+"nom": "garde_a_vous",
+"images": 61
+},
+{
+"nom": "trinque",
+"images": 61
+},
+{
+"nom": "danse",
+"images": 67
+}
+],
+"visage": [
+"regard_gauche",
+"regard_droite",
+"regard_haut",
+"regard_bas",
+"mi_clos",
+"fermes",
+"contents",
+"parle",
+"ouverte",
+"rond"
+],
+"quoi": "citoyen : salopette"
+},
+{
+"nom": "citoyen-tablier",
+"categorie": "personnages",
+"fichier": "personnages/citoyen-tablier.glb",
+"triangles": 15792,
+"hauteur": 1.57,
+"octets": 2575168,
+"actions": [
+{
+"nom": "attente",
+"images": 101
+},
+{
+"nom": "marche",
+"images": 26
+},
+{
+"nom": "salut",
+"images": 76
+},
+{
+"nom": "garde_a_vous",
+"images": 61
+},
+{
+"nom": "trinque",
+"images": 61
+},
+{
+"nom": "danse",
+"images": 67
+}
+],
+"visage": [
+"regard_gauche",
+"regard_droite",
+"regard_haut",
+"regard_bas",
+"mi_clos",
+"fermes",
+"contents",
+"parle",
+"ouverte",
+"rond"
+],
+"quoi": "citoyen : tablier"
+},
+{
+"nom": "citoyenne-longs-cheveux",
+"categorie": "personnages",
+"fichier": "personnages/citoyenne-longs-cheveux.glb",
+"triangles": 15802,
+"hauteur": 1.5,
+"octets": 2443840,
+"actions": [
+{
+"nom": "attente",
+"images": 101
+},
+{
+"nom": "marche",
+"images": 26
+},
+{
+"nom": "salut",
+"images": 76
+},
+{
+"nom": "garde_a_vous",
+"images": 61
+},
+{
+"nom": "trinque",
+"images": 61
+},
+{
+"nom": "danse",
+"images": 67
+}
+],
+"visage": [
+"regard_gauche",
+"regard_droite",
+"regard_haut",
+"regard_bas",
+"mi_clos",
+"fermes",
+"contents",
+"parle",
+"ouverte",
+"rond"
+],
+"quoi": "citoyenne : longs cheveux"
+},
+{
+"nom": "citoyenne-pois",
+"categorie": "personnages",
+"fichier": "personnages/citoyenne-pois.glb",
+"triangles": 15628,
+"hauteur": 1.5,
+"octets": 2726888,
+"actions": [
+{
+"nom": "attente",
+"images": 101
+},
+{
+"nom": "marche",
+"images": 26
+},
+{
+"nom": "salut",
+"images": 76
+},
+{
+"nom": "garde_a_vous",
+"images": 61
+},
+{
+"nom": "trinque",
+"images": 61
+},
+{
+"nom": "danse",
+"images": 67
+}
+],
+"visage": [
+"regard_gauche",
+"regard_droite",
+"regard_haut",
+"regard_bas",
+"mi_clos",
+"fermes",
+"contents",
+"parle",
+"ouverte",
+"rond"
+],
+"quoi": "citoyenne : pois"
+},
+{
+"nom": "corps-armoire",
+"categorie": "personnages",
+"fichier": "personnages/corps-armoire.glb",
+"triangles": 17997,
+"hauteur": 1.78,
+"octets": 2121764,
+"actions": [
+{
+"nom": "attente",
+"images": 101
+},
+{
+"nom": "danse",
+"images": 529
+}
+],
+"visage": [
+"regard_gauche",
+"regard_droite",
+"regard_haut",
+"regard_bas",
+"mi_clos",
+"fermes",
+"contents"
+],
+"quoi": "le corps « armoire », celui de John Pork (tenue à choisir)"
+},
+{
+"nom": "corps-bedaine",
+"categorie": "personnages",
+"fichier": "personnages/corps-bedaine.glb",
+"triangles": 17996,
+"hauteur": 1.84,
+"octets": 2153152,
+"actions": [
+{
+"nom": "attente",
+"images": 101
+},
+{
+"nom": "danse",
+"images": 529
+}
+],
+"visage": [
+"regard_gauche",
+"regard_droite",
+"regard_haut",
+"regard_bas",
+"mi_clos",
+"fermes",
+"contents"
+],
+"quoi": "corps du Danseur : bedaine"
+},
+{
+"nom": "corps-boule-a-tuyaux",
+"categorie": "personnages",
+"fichier": "personnages/corps-boule-a-tuyaux.glb",
+"triangles": 18000,
+"hauteur": 1.86,
+"octets": 2038908,
+"actions": [
+{
+"nom": "attente",
+"images": 101
+},
+{
+"nom": "danse",
+"images": 529
+}
+],
+"visage": [
+"regard_gauche",
+"regard_droite",
+"regard_haut",
+"regard_bas",
+"mi_clos",
+"fermes",
+"contents"
+],
+"quoi": "corps du Danseur : boule a tuyaux"
+},
+{
+"nom": "corps-compact",
+"categorie": "personnages",
+"fichier": "personnages/corps-compact.glb",
+"triangles": 17998,
+"hauteur": 1.84,
+"octets": 2208360,
+"actions": [
+{
+"nom": "attente",
+"images": 101
+},
+{
+"nom": "danse",
+"images": 529
+}
+],
+"visage": [
+"regard_gauche",
+"regard_droite",
+"regard_haut",
+"regard_bas",
+"mi_clos",
+"fermes",
+"contents"
+],
+"quoi": "corps du Danseur : compact"
+},
+{
+"nom": "corps-grosse-tete",
+"categorie": "personnages",
+"fichier": "personnages/corps-grosse-tete.glb",
+"triangles": 18000,
+"hauteur": 1.94,
+"octets": 2153140,
+"actions": [
+{
+"nom": "attente",
+"images": 101
+},
+{
+"nom": "danse",
+"images": 529
+}
+],
+"visage": [
+"regard_gauche",
+"regard_droite",
+"regard_haut",
+"regard_bas",
+"mi_clos",
+"fermes",
+"contents"
+],
+"quoi": "corps du Danseur : grosse tete"
+},
+{
+"nom": "corps-mini",
+"categorie": "personnages",
+"fichier": "personnages/corps-mini.glb",
+"triangles": 18000,
+"hauteur": 1.81,
+"octets": 2188976,
+"actions": [
+{
+"nom": "attente",
+"images": 101
+},
+{
+"nom": "danse",
+"images": 529
+}
+],
+"visage": [
+"regard_gauche",
+"regard_droite",
+"regard_haut",
+"regard_bas",
+"mi_clos",
+"fermes",
+"contents"
+],
+"quoi": "corps du Danseur : mini"
+},
+{
+"nom": "corps-poire",
+"categorie": "personnages",
+"fichier": "personnages/corps-poire.glb",
+"triangles": 18000,
+"hauteur": 1.83,
+"octets": 2072824,
+"actions": [
+{
+"nom": "attente",
+"images": 101
+},
+{
+"nom": "danse",
+"images": 529
+}
+],
+"visage": [
+"regard_gauche",
+"regard_droite",
+"regard_haut",
+"regard_bas",
+"mi_clos",
+"fermes",
+"contents"
+],
+"quoi": "corps du Danseur : poire"
+},
+{
+"nom": "corps-teckel",
+"categorie": "personnages",
+"fichier": "personnages/corps-teckel.glb",
+"triangles": 17910,
+"hauteur": 1.85,
+"octets": 2132816,
+"actions": [
+{
+"nom": "attente",
+"images": 101
+},
+{
+"nom": "danse",
+"images": 529
+}
+],
+"visage": [
+"regard_gauche",
+"regard_droite",
+"regard_haut",
+"regard_bas",
+"mi_clos",
+"fermes",
+"contents"
+],
+"quoi": "corps du Danseur : teckel"
+},
+{
+"nom": "crete-rose",
+"categorie": "personnages",
+"fichier": "personnages/crete-rose.glb",
+"triangles": 15802,
+"hauteur": 1.58,
+"octets": 2299332,
+"actions": [
+{
+"nom": "attente",
+"images": 101
+},
+{
+"nom": "marche",
+"images": 26
+},
+{
+"nom": "salut",
+"images": 76
+},
+{
+"nom": "garde_a_vous",
+"images": 61
+},
+{
+"nom": "trinque",
+"images": 61
+},
+{
+"nom": "danse",
+"images": 67
+}
+],
+"visage": [
+"regard_gauche",
+"regard_droite",
+"regard_haut",
+"regard_bas",
+"mi_clos",
+"fermes",
+"contents",
+"parle",
+"ouverte",
+"rond"
+],
+"quoi": "crête rose"
+},
+{
+"nom": "cuisinier-toque",
+"categorie": "personnages",
+"fichier": "personnages/cuisinier-toque.glb",
+"triangles": 15802,
+"hauteur": 1.53,
+"octets": 2444708,
+"actions": [
+{
+"nom": "attente",
+"images": 101
+},
+{
+"nom": "marche",
+"images": 26
+},
+{
+"nom": "salut",
+"images": 76
+},
+{
+"nom": "garde_a_vous",
+"images": 61
+},
+{
+"nom": "trinque",
+"images": 61
+},
+{
+"nom": "danse",
+"images": 67
+}
+],
+"visage": [
+"regard_gauche",
+"regard_droite",
+"regard_haut",
+"regard_bas",
+"mi_clos",
+"fermes",
+"contents",
+"parle",
+"ouverte",
+"rond"
+],
+"quoi": "cuisinier toque"
+},
+{
+"nom": "danseur-canotier",
+"categorie": "personnages",
+"fichier": "personnages/danseur-canotier.glb",
+"triangles": 15676,
+"hauteur": 1.59,
+"octets": 2371428,
+"actions": [
+{
+"nom": "attente",
+"images": 101
+},
+{
+"nom": "marche",
+"images": 26
+},
+{
+"nom": "salut",
+"images": 76
+},
+{
+"nom": "garde_a_vous",
+"images": 61
+},
+{
+"nom": "trinque",
+"images": 61
+},
+{
+"nom": "danse",
+"images": 67
+}
+],
+"visage": [
+"regard_gauche",
+"regard_droite",
+"regard_haut",
+"regard_bas",
+"mi_clos",
+"fermes",
+"contents",
+"parle",
+"ouverte",
+"rond"
+],
+"quoi": "un danseur en canotier"
+},
+{
+"nom": "dj-viteau",
+"categorie": "personnages",
+"fichier": "personnages/dj-viteau.glb",
+"triangles": 15698,
+"hauteur": 1.68,
+"octets": 2592728,
+"actions": [
+{
+"nom": "attente",
+"images": 101
+},
+{
+"nom": "marche",
+"images": 26
+},
+{
+"nom": "salut",
+"images": 76
+},
+{
+"nom": "garde_a_vous",
+"images": 61
+},
+{
+"nom": "trinque",
+"images": 61
+},
+{
+"nom": "danse",
+"images": 67
+}
+],
+"visage": [
+"regard_gauche",
+"regard_droite",
+"regard_haut",
+"regard_bas",
+"mi_clos",
+"fermes",
+"contents",
+"parle",
+"ouverte",
+"rond"
+],
+"quoi": "le DJ Viteau"
+},
+{
+"nom": "enfant-1",
+"categorie": "personnages",
+"fichier": "personnages/enfant-1.glb",
+"triangles": 15732,
+"hauteur": 1.08,
+"octets": 2358936,
+"actions": [
+{
+"nom": "attente",
+"images": 101
+},
+{
+"nom": "marche",
+"images": 26
+},
+{
+"nom": "salut",
+"images": 76
+},
+{
+"nom": "garde_a_vous",
+"images": 61
+},
+{
+"nom": "trinque",
+"images": 61
+},
+{
+"nom": "danse",
+"images": 67
+}
+],
+"visage": [
+"regard_gauche",
+"regard_droite",
+"regard_haut",
+"regard_bas",
+"mi_clos",
+"fermes",
+"contents",
+"parle",
+"ouverte",
+"rond"
+],
+"quoi": "enfant 1"
+},
+{
+"nom": "enfant-2",
+"categorie": "personnages",
+"fichier": "personnages/enfant-2.glb",
+"triangles": 15677,
+"hauteur": 1.26,
+"octets": 2328228,
+"actions": [
+{
+"nom": "attente",
+"images": 101
+},
+{
+"nom": "marche",
+"images": 26
+},
+{
+"nom": "salut",
+"images": 76
+},
+{
+"nom": "garde_a_vous",
+"images": 61
+},
+{
+"nom": "trinque",
+"images": 61
+},
+{
+"nom": "danse",
+"images": 67
+}
+],
+"visage": [
+"regard_gauche",
+"regard_droite",
+"regard_haut",
+"regard_bas",
+"mi_clos",
+"fermes",
+"contents",
+"parle",
+"ouverte",
+"rond"
+],
+"quoi": "enfant 2"
+},
+{
+"nom": "fetard-bombers-noir",
+"categorie": "personnages",
+"fichier": "personnages/fetard-bombers-noir.glb",
+"triangles": 18000,
+"hauteur": 1.61,
+"octets": 2700768,
+"actions": [
+{
+"nom": "attente",
+"images": 101
+},
+{
+"nom": "marche",
+"images": 26
+},
+{
+"nom": "salut",
+"images": 76
+},
+{
+"nom": "garde_a_vous",
+"images": 61
+},
+{
+"nom": "trinque",
+"images": 61
+},
+{
+"nom": "danse",
+"images": 67
+}
+],
+"visage": [
+"regard_gauche",
+"regard_droite",
+"regard_haut",
+"regard_bas",
+"mi_clos",
+"fermes",
+"contents",
+"parle",
+"ouverte",
+"rond"
+],
+"quoi": "jeune fêtard : bombers noir"
+},
+{
+"nom": "fetard-lunettes-rouge",
+"categorie": "personnages",
+"fichier": "personnages/fetard-lunettes-rouge.glb",
+"triangles": 17993,
+"hauteur": 1.54,
+"octets": 2528620,
+"actions": [
+{
+"nom": "attente",
+"images": 101
+},
+{
+"nom": "marche",
+"images": 26
+},
+{
+"nom": "salut",
+"images": 76
+},
+{
+"nom": "garde_a_vous",
+"images": 61
+},
+{
+"nom": "trinque",
+"images": 61
+},
+{
+"nom": "danse",
+"images": 67
+}
+],
+"visage": [
+"regard_gauche",
+"regard_droite",
+"regard_haut",
+"regard_bas",
+"mi_clos",
+"fermes",
+"contents",
+"parle",
+"ouverte",
+"rond"
+],
+"quoi": "jeune fêtard : lunettes rouge"
+},
+{
+"nom": "fetard-robe-electrique",
+"categorie": "personnages",
+"fichier": "personnages/fetard-robe-electrique.glb",
+"triangles": 17965,
+"hauteur": 1.54,
+"octets": 2573028,
+"actions": [
+{
+"nom": "attente",
+"images": 101
+},
+{
+"nom": "marche",
+"images": 26
+},
+{
+"nom": "salut",
+"images": 76
+},
+{
+"nom": "garde_a_vous",
+"images": 61
+},
+{
+"nom": "trinque",
+"images": 61
+},
+{
+"nom": "danse",
+"images": 67
+}
+],
+"visage": [
+"regard_gauche",
+"regard_droite",
+"regard_haut",
+"regard_bas",
+"mi_clos",
+"fermes",
+"contents",
+"parle",
+"ouverte",
+"rond"
+],
+"quoi": "jeune fêtard : robe electrique"
+},
+{
+"nom": "fetard-robe-fluo",
+"categorie": "personnages",
+"fichier": "personnages/fetard-robe-fluo.glb",
+"triangles": 17965,
+"hauteur": 1.54,
+"octets": 2434168,
+"actions": [
+{
+"nom": "attente",
+"images": 101
+},
+{
+"nom": "marche",
+"images": 26
+},
+{
+"nom": "salut",
+"images": 76
+},
+{
+"nom": "garde_a_vous",
+"images": 61
+},
+{
+"nom": "trinque",
+"images": 61
+},
+{
+"nom": "danse",
+"images": 67
+}
+],
+"visage": [
+"regard_gauche",
+"regard_droite",
+"regard_haut",
+"regard_bas",
+"mi_clos",
+"fermes",
+"contents",
+"parle",
+"ouverte",
+"rond"
+],
+"quoi": "jeune fêtard : robe fluo"
+},
+{
+"nom": "fetard-robe-soleil",
+"categorie": "personnages",
+"fichier": "personnages/fetard-robe-soleil.glb",
+"triangles": 17998,
+"hauteur": 1.22,
+"octets": 2668956,
+"actions": [
+{
+"nom": "attente",
+"images": 101
+},
+{
+"nom": "marche",
+"images": 26
+},
+{
+"nom": "salut",
+"images": 76
+},
+{
+"nom": "garde_a_vous",
+"images": 61
+},
+{
+"nom": "trinque",
+"images": 61
+},
+{
+"nom": "danse",
+"images": 67
+}
+],
+"visage": [
+"regard_gauche",
+"regard_droite",
+"regard_haut",
+"regard_bas",
+"mi_clos",
+"fermes",
+"contents",
+"parle",
+"ouverte",
+"rond"
+],
+"quoi": "jeune fêtard : robe soleil"
+},
+{
+"nom": "fetard-robe-violette",
+"categorie": "personnages",
+"fichier": "personnages/fetard-robe-violette.glb",
+"triangles": 17961,
+"hauteur": 1.64,
+"octets": 2388084,
+"actions": [
+{
+"nom": "attente",
+"images": 101
+},
+{
+"nom": "marche",
+"images": 26
+},
+{
+"nom": "salut",
+"images": 76
+},
+{
+"nom": "garde_a_vous",
+"images": 61
+},
+{
+"nom": "trinque",
+"images": 61
+},
+{
+"nom": "danse",
+"images": 67
+}
+],
+"visage": [
+"regard_gauche",
+"regard_droite",
+"regard_haut",
+"regard_bas",
+"mi_clos",
+"fermes",
+"contents",
+"parle",
+"ouverte",
+"rond"
+],
+"quoi": "jeune fêtard : robe violette"
+},
+{
+"nom": "fetard-satin-argent",
+"categorie": "personnages",
+"fichier": "personnages/fetard-satin-argent.glb",
+"triangles": 17994,
+"hauteur": 1.6,
+"octets": 2817936,
+"actions": [
+{
+"nom": "attente",
+"images": 101
+},
+{
+"nom": "marche",
+"images": 26
+},
+{
+"nom": "salut",
+"images": 76
+},
+{
+"nom": "garde_a_vous",
+"images": 61
+},
+{
+"nom": "trinque",
+"images": 61
+},
+{
+"nom": "danse",
+"images": 67
+}
+],
+"visage": [
+"regard_gauche",
+"regard_droite",
+"regard_haut",
+"regard_bas",
+"mi_clos",
+"fermes",
+"contents",
+"parle",
+"ouverte",
+"rond"
+],
+"quoi": "jeune fêtard : satin argent"
+},
+{
+"nom": "fetard-satin-violet",
+"categorie": "personnages",
+"fichier": "personnages/fetard-satin-violet.glb",
+"triangles": 17998,
+"hauteur": 1.53,
+"octets": 3075504,
+"actions": [
+{
+"nom": "attente",
+"images": 101
+},
+{
+"nom": "marche",
+"images": 26
+},
+{
+"nom": "salut",
+"images": 76
+},
+{
+"nom": "garde_a_vous",
+"images": 61
+},
+{
+"nom": "trinque",
+"images": 61
+},
+{
+"nom": "danse",
+"images": 67
+}
+],
+"visage": [
+"regard_gauche",
+"regard_droite",
+"regard_haut",
+"regard_bas",
+"mi_clos",
+"fermes",
+"contents",
+"parle",
+"ouverte",
+"rond"
+],
+"quoi": "jeune fêtard : satin violet"
+},
+{
+"nom": "fetard-treillis-afro",
+"categorie": "personnages",
+"fichier": "personnages/fetard-treillis-afro.glb",
+"triangles": 18000,
+"hauteur": 1.69,
+"octets": 2329500,
+"actions": [
+{
+"nom": "attente",
+"images": 101
+},
+{
+"nom": "marche",
+"images": 26
+},
+{
+"nom": "salut",
+"images": 76
+},
+{
+"nom": "garde_a_vous",
+"images": 61
+},
+{
+"nom": "trinque",
+"images": 61
+},
+{
+"nom": "danse",
+"images": 67
+}
+],
+"visage": [
+"regard_gauche",
+"regard_droite",
+"regard_haut",
+"regard_bas",
+"mi_clos",
+"fermes",
+"contents",
+"parle",
+"ouverte",
+"rond"
+],
+"quoi": "jeune fêtard : treillis afro"
+},
+{
+"nom": "fetard-tshirt-jaune",
+"categorie": "personnages",
+"fichier": "personnages/fetard-tshirt-jaune.glb",
+"triangles": 17996,
+"hauteur": 1.71,
+"octets": 2377808,
+"actions": [
+{
+"nom": "attente",
+"images": 101
+},
+{
+"nom": "marche",
+"images": 26
+},
+{
+"nom": "salut",
+"images": 76
+},
+{
+"nom": "garde_a_vous",
+"images": 61
+},
+{
+"nom": "trinque",
+"images": 61
+},
+{
+"nom": "danse",
+"images": 67
+}
+],
+"visage": [
+"regard_gauche",
+"regard_droite",
+"regard_haut",
+"regard_bas",
+"mi_clos",
+"fermes",
+"contents",
+"parle",
+"ouverte",
+"rond"
+],
+"quoi": "jeune fêtard : tshirt jaune"
+},
+{
+"nom": "fetard-tshirt-turquoise",
+"categorie": "personnages",
+"fichier": "personnages/fetard-tshirt-turquoise.glb",
+"triangles": 18000,
+"hauteur": 1.07,
+"octets": 2464580,
+"actions": [
+{
+"nom": "attente",
+"images": 101
+},
+{
+"nom": "marche",
+"images": 26
+},
+{
+"nom": "salut",
+"images": 76
+},
+{
+"nom": "garde_a_vous",
+"images": 61
+},
+{
+"nom": "trinque",
+"images": 61
+},
+{
+"nom": "danse",
+"images": 67
+}
+],
+"visage": [
+"regard_gauche",
+"regard_droite",
+"regard_haut",
+"regard_bas",
+"mi_clos",
+"fermes",
+"contents",
+"parle",
+"ouverte",
+"rond"
+],
+"quoi": "jeune fêtard : tshirt turquoise"
+},
+{
+"nom": "fetard-veste-jean",
+"categorie": "personnages",
+"fichier": "personnages/fetard-veste-jean.glb",
+"triangles": 18000,
+"hauteur": 1.56,
+"octets": 2529192,
+"actions": [
+{
+"nom": "attente",
+"images": 101
+},
+{
+"nom": "marche",
+"images": 26
+},
+{
+"nom": "salut",
+"images": 76
+},
+{
+"nom": "garde_a_vous",
+"images": 61
+},
+{
+"nom": "trinque",
+"images": 61
+},
+{
+"nom": "danse",
+"images": 67
+}
+],
+"visage": [
+"regard_gauche",
+"regard_droite",
+"regard_haut",
+"regard_bas",
+"mi_clos",
+"fermes",
+"contents",
+"parle",
+"ouverte",
+"rond"
+],
+"quoi": "jeune fêtard : veste jean"
+},
+{
+"nom": "garde-kepi",
+"categorie": "personnages",
+"fichier": "personnages/garde-kepi.glb",
+"triangles": 15800,
+"hauteur": 1.55,
+"octets": 2408436,
+"actions": [
+{
+"nom": "attente",
+"images": 101
+},
+{
+"nom": "marche",
+"images": 26
+},
+{
+"nom": "salut",
+"images": 76
+},
+{
+"nom": "garde_a_vous",
+"images": 61
+},
+{
+"nom": "trinque",
+"images": 61
+},
+{
+"nom": "danse",
+"images": 67
+}
+],
+"visage": [
+"regard_gauche",
+"regard_droite",
+"regard_haut",
+"regard_bas",
+"mi_clos",
+"fermes",
+"contents",
+"parle",
+"ouverte",
+"rond"
+],
+"quoi": "garde kepi"
+},
+{
+"nom": "gobelin-bleu",
+"categorie": "personnages",
+"fichier": "personnages/gobelin-bleu.glb",
+"triangles": 15704,
+"hauteur": 1.07,
+"octets": 2366596,
+"actions": [
+{
+"nom": "attente",
+"images": 101
+},
+{
+"nom": "marche",
+"images": 26
+},
+{
+"nom": "salut",
+"images": 76
+},
+{
+"nom": "garde_a_vous",
+"images": 61
+},
+{
+"nom": "trinque",
+"images": 61
+},
+{
+"nom": "danse",
+"images": 67
+}
+],
+"visage": [
+"regard_gauche",
+"regard_droite",
+"regard_haut",
+"regard_bas",
+"mi_clos",
+"fermes",
+"contents",
+"parle",
+"ouverte",
+"rond"
+],
+"quoi": "gobelin bleu"
+},
+{
+"nom": "gobelin-ocre",
+"categorie": "personnages",
+"fichier": "personnages/gobelin-ocre.glb",
+"triangles": 15798,
+"hauteur": 1.01,
+"octets": 2381332,
+"actions": [
+{
+"nom": "attente",
+"images": 101
+},
+{
+"nom": "marche",
+"images": 26
+},
+{
+"nom": "salut",
+"images": 76
+},
+{
+"nom": "garde_a_vous",
+"images": 61
+},
+{
+"nom": "trinque",
+"images": 61
+},
+{
+"nom": "danse",
+"images": 67
+}
+],
+"visage": [
+"regard_gauche",
+"regard_droite",
+"regard_haut",
+"regard_bas",
+"mi_clos",
+"fermes",
+"contents",
+"parle",
+"ouverte",
+"rond"
+],
+"quoi": "gobelin ocre"
+},
+{
+"nom": "gobelin-rouge",
+"categorie": "personnages",
+"fichier": "personnages/gobelin-rouge.glb",
+"triangles": 15686,
+"hauteur": 0.94,
+"octets": 2364232,
+"actions": [
+{
+"nom": "attente",
+"images": 101
+},
+{
+"nom": "marche",
+"images": 26
+},
+{
+"nom": "salut",
+"images": 76
+},
+{
+"nom": "garde_a_vous",
+"images": 61
+},
+{
+"nom": "trinque",
+"images": 61
+},
+{
+"nom": "danse",
+"images": 67
+}
+],
+"visage": [
+"regard_gauche",
+"regard_droite",
+"regard_haut",
+"regard_bas",
+"mi_clos",
+"fermes",
+"contents",
+"parle",
+"ouverte",
+"rond"
+],
+"quoi": "gobelin rouge"
+},
+{
+"nom": "hiver-beret-gris",
+"categorie": "personnages",
+"fichier": "personnages/hiver-beret-gris.glb",
+"triangles": 15736,
+"hauteur": 1.44,
+"octets": 2500760,
+"actions": [
+{
+"nom": "attente",
+"images": 101
+},
+{
+"nom": "marche",
+"images": 26
+},
+{
+"nom": "salut",
+"images": 76
+},
+{
+"nom": "garde_a_vous",
+"images": 61
+},
+{
+"nom": "trinque",
+"images": 61
+},
+{
+"nom": "danse",
+"images": 67
+}
+],
+"visage": [
+"regard_gauche",
+"regard_droite",
+"regard_haut",
+"regard_bas",
+"mi_clos",
+"fermes",
+"contents",
+"parle",
+"ouverte",
+"rond"
+],
+"quoi": "en tenue d'hiver : beret gris"
+},
+{
+"nom": "hiver-bonnet-vert",
+"categorie": "personnages",
+"fichier": "personnages/hiver-bonnet-vert.glb",
+"triangles": 15710,
+"hauteur": 1.4,
+"octets": 2279332,
+"actions": [
+{
+"nom": "attente",
+"images": 101
+},
+{
+"nom": "marche",
+"images": 26
+},
+{
+"nom": "salut",
+"images": 76
+},
+{
+"nom": "garde_a_vous",
+"images": 61
+},
+{
+"nom": "trinque",
+"images": 61
+},
+{
+"nom": "danse",
+"images": 67
+}
+],
+"visage": [
+"regard_gauche",
+"regard_droite",
+"regard_haut",
+"regard_bas",
+"mi_clos",
+"fermes",
+"contents",
+"parle",
+"ouverte",
+"rond"
+],
+"quoi": "en tenue d'hiver : bonnet vert"
+},
+{
+"nom": "hiver-chapka",
+"categorie": "personnages",
+"fichier": "personnages/hiver-chapka.glb",
+"triangles": 15668,
+"hauteur": 1.58,
+"octets": 2450852,
+"actions": [
+{
+"nom": "attente",
+"images": 101
+},
+{
+"nom": "marche",
+"images": 26
+},
+{
+"nom": "salut",
+"images": 76
+},
+{
+"nom": "garde_a_vous",
+"images": 61
+},
+{
+"nom": "trinque",
+"images": 61
+},
+{
+"nom": "danse",
+"images": 67
+}
+],
+"visage": [
+"regard_gauche",
+"regard_droite",
+"regard_haut",
+"regard_bas",
+"mi_clos",
+"fermes",
+"contents",
+"parle",
+"ouverte",
+"rond"
+],
+"quoi": "en tenue d'hiver : chapka"
+},
+{
+"nom": "hiver-enfant",
+"categorie": "personnages",
+"fichier": "personnages/hiver-enfant.glb",
+"triangles": 15718,
+"hauteur": 1.07,
+"octets": 2393444,
+"actions": [
+{
+"nom": "attente",
+"images": 101
+},
+{
+"nom": "marche",
+"images": 26
+},
+{
+"nom": "salut",
+"images": 76
+},
+{
+"nom": "garde_a_vous",
+"images": 61
+},
+{
+"nom": "trinque",
+"images": 61
+},
+{
+"nom": "danse",
+"images": 67
+}
+],
+"visage": [
+"regard_gauche",
+"regard_droite",
+"regard_haut",
+"regard_bas",
+"mi_clos",
+"fermes",
+"contents",
+"parle",
+"ouverte",
+"rond"
+],
+"quoi": "en tenue d'hiver : enfant"
+},
+{
+"nom": "hiver-grande-chapka",
+"categorie": "personnages",
+"fichier": "personnages/hiver-grande-chapka.glb",
+"triangles": 15690,
+"hauteur": 1.68,
+"octets": 2489540,
+"actions": [
+{
+"nom": "attente",
+"images": 101
+},
+{
+"nom": "marche",
+"images": 26
+},
+{
+"nom": "salut",
+"images": 76
+},
+{
+"nom": "garde_a_vous",
+"images": 61
+},
+{
+"nom": "trinque",
+"images": 61
+},
+{
+"nom": "danse",
+"images": 67
+}
+],
+"visage": [
+"regard_gauche",
+"regard_droite",
+"regard_haut",
+"regard_bas",
+"mi_clos",
+"fermes",
+"contents",
+"parle",
+"ouverte",
+"rond"
+],
+"quoi": "en tenue d'hiver : grande chapka"
+},
+{
+"nom": "hiver-moustache",
+"categorie": "personnages",
+"fichier": "personnages/hiver-moustache.glb",
+"triangles": 15714,
+"hauteur": 1.87,
+"octets": 2304056,
+"actions": [
+{
+"nom": "attente",
+"images": 101
+},
+{
+"nom": "marche",
+"images": 26
+},
+{
+"nom": "salut",
+"images": 76
+},
+{
+"nom": "garde_a_vous",
+"images": 61
+},
+{
+"nom": "trinque",
+"images": 61
+},
+{
+"nom": "danse",
+"images": 67
+}
+],
+"visage": [
+"regard_gauche",
+"regard_droite",
+"regard_haut",
+"regard_bas",
+"mi_clos",
+"fermes",
+"contents",
+"parle",
+"ouverte",
+"rond"
+],
+"quoi": "en tenue d'hiver : moustache"
+},
+{
+"nom": "hiver-robe-bleue",
+"categorie": "personnages",
+"fichier": "personnages/hiver-robe-bleue.glb",
+"triangles": 15623,
+"hauteur": 1.5,
+"octets": 2701396,
+"actions": [
+{
+"nom": "attente",
+"images": 101
+},
+{
+"nom": "marche",
+"images": 26
+},
+{
+"nom": "salut",
+"images": 76
+},
+{
+"nom": "garde_a_vous",
+"images": 61
+},
+{
+"nom": "trinque",
+"images": 61
+},
+{
+"nom": "danse",
+"images": 67
+}
+],
+"visage": [
+"regard_gauche",
+"regard_droite",
+"regard_haut",
+"regard_bas",
+"mi_clos",
+"fermes",
+"contents",
+"parle",
+"ouverte",
+"rond"
+],
+"quoi": "en tenue d'hiver : robe bleue"
+},
+{
+"nom": "kevin-ranga",
+"categorie": "personnages",
+"fichier": "personnages/kevin-ranga.glb",
+"triangles": 15826,
+"hauteur": 1.56,
+"octets": 3042592,
+"actions": [
+{
+"nom": "attente",
+"images": 101
+},
+{
+"nom": "marche",
+"images": 26
+},
+{
+"nom": "salut",
+"images": 76
+},
+{
+"nom": "garde_a_vous",
+"images": 61
+},
+{
+"nom": "trinque",
+"images": 61
+},
+{
+"nom": "danse",
+"images": 67
+},
+{
+"nom": "ranga_style",
+"images": 529
+}
+],
+"visage": [
+"regard_gauche",
+"regard_droite",
+"regard_haut",
+"regard_bas",
+"mi_clos",
+"fermes",
+"contents",
+"parle",
+"ouverte",
+"rond"
+],
+"quoi": "Kevin Ranga, le chef des Ranga Boyz, en or"
+},
+{
+"nom": "martin-plaisir",
+"categorie": "personnages",
+"fichier": "personnages/martin-plaisir.glb",
+"triangles": 17997,
+"hauteur": 2.14,
+"octets": 2189612,
+"actions": [
+{
+"nom": "attente",
+"images": 101
+},
+{
+"nom": "danse",
+"images": 529
+}
+],
+"visage": [
+"regard_gauche",
+"regard_droite",
+"regard_haut",
+"regard_bas",
+"mi_clos",
+"fermes",
+"contents"
+],
+"quoi": "Martin Plaisir, le danseur légendaire, 1,90 m"
+},
+{
+"nom": "notable-haut-de-forme",
+"categorie": "personnages",
+"fichier": "personnages/notable-haut-de-forme.glb",
+"triangles": 15802,
+"hauteur": 1.66,
+"octets": 2413172,
+"actions": [
+{
+"nom": "attente",
+"images": 101
+},
+{
+"nom": "marche",
+"images": 26
+},
+{
+"nom": "salut",
+"images": 76
+},
+{
+"nom": "garde_a_vous",
+"images": 61
+},
+{
+"nom": "trinque",
+"images": 61
+},
+{
+"nom": "danse",
+"images": 67
+}
+],
+"visage": [
+"regard_gauche",
+"regard_droite",
+"regard_haut",
+"regard_bas",
+"mi_clos",
+"fermes",
+"contents",
+"parle",
+"ouverte",
+"rond"
+],
+"quoi": "notable haut de forme"
+},
+{
+"nom": "ranga-bleu-ciel",
+"categorie": "personnages",
+"fichier": "personnages/ranga-bleu-ciel.glb",
+"triangles": 15802,
+"hauteur": 1.67,
+"octets": 3098572,
+"actions": [
+{
+"nom": "attente",
+"images": 101
+},
+{
+"nom": "marche",
+"images": 26
+},
+{
+"nom": "salut",
+"images": 76
+},
+{
+"nom": "garde_a_vous",
+"images": 61
+},
+{
+"nom": "trinque",
+"images": 61
+},
+{
+"nom": "danse",
+"images": 67
+},
+{
+"nom": "ranga_style",
+"images": 529
+}
+],
+"visage": [
+"regard_gauche",
+"regard_droite",
+"regard_haut",
+"regard_bas",
+"mi_clos",
+"fermes",
+"contents",
+"parle",
+"ouverte",
+"rond"
+],
+"quoi": "Ranga Boyz, costume bleu ciel"
+},
+{
+"nom": "ranga-canard",
+"categorie": "personnages",
+"fichier": "personnages/ranga-canard.glb",
+"triangles": 15802,
+"hauteur": 1.58,
+"octets": 3108192,
+"actions": [
+{
+"nom": "attente",
+"images": 101
+},
+{
+"nom": "marche",
+"images": 26
+},
+{
+"nom": "salut",
+"images": 76
+},
+{
+"nom": "garde_a_vous",
+"images": 61
+},
+{
+"nom": "trinque",
+"images": 61
+},
+{
+"nom": "danse",
+"images": 67
+},
+{
+"nom": "ranga_style",
+"images": 529
+}
+],
+"visage": [
+"regard_gauche",
+"regard_droite",
+"regard_haut",
+"regard_bas",
+"mi_clos",
+"fermes",
+"contents",
+"parle",
+"ouverte",
+"rond"
+],
+"quoi": "Ranga Boyz, costume canard"
+},
+{
+"nom": "ranga-nacre",
+"categorie": "personnages",
+"fichier": "personnages/ranga-nacre.glb",
+"triangles": 15802,
+"hauteur": 1.61,
+"octets": 2898168,
+"actions": [
+{
+"nom": "attente",
+"images": 101
+},
+{
+"nom": "marche",
+"images": 26
+},
+{
+"nom": "salut",
+"images": 76
+},
+{
+"nom": "garde_a_vous",
+"images": 61
+},
+{
+"nom": "trinque",
+"images": 61
+},
+{
+"nom": "danse",
+"images": 67
+},
+{
+"nom": "ranga_style",
+"images": 529
+}
+],
+"visage": [
+"regard_gauche",
+"regard_droite",
+"regard_haut",
+"regard_bas",
+"mi_clos",
+"fermes",
+"contents",
+"parle",
+"ouverte",
+"rond"
+],
+"quoi": "Ranga Boyz, costume nacre"
+},
+{
+"nom": "ranga-rose",
+"categorie": "personnages",
+"fichier": "personnages/ranga-rose.glb",
+"triangles": 15800,
+"hauteur": 1.64,
+"octets": 3071912,
+"actions": [
+{
+"nom": "attente",
+"images": 101
+},
+{
+"nom": "marche",
+"images": 26
+},
+{
+"nom": "salut",
+"images": 76
+},
+{
+"nom": "garde_a_vous",
+"images": 61
+},
+{
+"nom": "trinque",
+"images": 61
+},
+{
+"nom": "danse",
+"images": 67
+},
+{
+"nom": "ranga_style",
+"images": 529
+}
+],
+"visage": [
+"regard_gauche",
+"regard_droite",
+"regard_haut",
+"regard_bas",
+"mi_clos",
+"fermes",
+"contents",
+"parle",
+"ouverte",
+"rond"
+],
+"quoi": "Ranga Boyz, costume rose"
+},
+{
+"nom": "ranga-rouge",
+"categorie": "personnages",
+"fichier": "personnages/ranga-rouge.glb",
+"triangles": 15819,
+"hauteur": 1.72,
+"octets": 3166832,
+"actions": [
+{
+"nom": "attente",
+"images": 101
+},
+{
+"nom": "marche",
+"images": 26
+},
+{
+"nom": "salut",
+"images": 76
+},
+{
+"nom": "garde_a_vous",
+"images": 61
+},
+{
+"nom": "trinque",
+"images": 61
+},
+{
+"nom": "danse",
+"images": 67
+},
+{
+"nom": "ranga_style",
+"images": 529
+}
+],
+"visage": [
+"regard_gauche",
+"regard_droite",
+"regard_haut",
+"regard_bas",
+"mi_clos",
+"fermes",
+"contents",
+"parle",
+"ouverte",
+"rond"
+],
+"quoi": "Ranga Boyz, costume rouge"
+},
+{
+"nom": "ranga-violet",
+"categorie": "personnages",
+"fichier": "personnages/ranga-violet.glb",
+"triangles": 15762,
+"hauteur": 1.47,
+"octets": 3326292,
+"actions": [
+{
+"nom": "attente",
+"images": 101
+},
+{
+"nom": "marche",
+"images": 26
+},
+{
+"nom": "salut",
+"images": 76
+},
+{
+"nom": "garde_a_vous",
+"images": 61
+},
+{
+"nom": "trinque",
+"images": 61
+},
+{
+"nom": "danse",
+"images": 67
+},
+{
+"nom": "ranga_style",
+"images": 529
+}
+],
+"visage": [
+"regard_gauche",
+"regard_droite",
+"regard_haut",
+"regard_bas",
+"mi_clos",
+"fermes",
+"contents",
+"parle",
+"ouverte",
+"rond"
+],
+"quoi": "Ranga Boyz, costume violet"
+},
+{
+"nom": "robe-rayee-violette",
+"categorie": "personnages",
+"fichier": "personnages/robe-rayee-violette.glb",
+"triangles": 15640,
+"hauteur": 1.53,
+"octets": 2443608,
+"actions": [
+{
+"nom": "attente",
+"images": 101
+},
+{
+"nom": "marche",
+"images": 26
+},
+{
+"nom": "salut",
+"images": 76
+},
+{
+"nom": "garde_a_vous",
+"images": 61
+},
+{
+"nom": "trinque",
+"images": 61
+},
+{
+"nom": "danse",
+"images": 67
+}
+],
+"visage": [
+"regard_gauche",
+"regard_droite",
+"regard_haut",
+"regard_bas",
+"mi_clos",
+"fermes",
+"contents",
+"parle",
+"ouverte",
+"rond"
+],
+"quoi": "robe rayée violette"
+},
+{
+"nom": "serveur-canotier",
+"categorie": "personnages",
+"fichier": "personnages/serveur-canotier.glb",
+"triangles": 15713,
+"hauteur": 1.5,
+"octets": 2822836,
+"actions": [
+{
+"nom": "attente",
+"images": 101
+},
+{
+"nom": "marche",
+"images": 26
+},
+{
+"nom": "salut",
+"images": 76
+},
+{
+"nom": "garde_a_vous",
+"images": 61
+},
+{
+"nom": "trinque",
+"images": 61
+},
+{
+"nom": "danse",
+"images": 67
+}
+],
+"visage": [
+"regard_gauche",
+"regard_droite",
+"regard_haut",
+"regard_bas",
+"mi_clos",
+"fermes",
+"contents",
+"parle",
+"ouverte",
+"rond"
+],
+"quoi": "serveur canotier"
+},
+{
+"nom": "sportif-bandeau",
+"categorie": "personnages",
+"fichier": "personnages/sportif-bandeau.glb",
+"triangles": 15698,
+"hauteur": 1.67,
+"octets": 2426268,
+"actions": [
+{
+"nom": "attente",
+"images": 101
+},
+{
+"nom": "marche",
+"images": 26
+},
+{
+"nom": "salut",
+"images": 76
+},
+{
+"nom": "garde_a_vous",
+"images": 61
+},
+{
+"nom": "trinque",
+"images": 61
+},
+{
+"nom": "danse",
+"images": 67
+}
+],
+"visage": [
+"regard_gauche",
+"regard_droite",
+"regard_haut",
+"regard_bas",
+"mi_clos",
+"fermes",
+"contents",
+"parle",
+"ouverte",
+"rond"
+],
+"quoi": "sportif bandeau"
+},
+{
+"nom": "applique-lanterne",
+"categorie": "rue",
+"fichier": "rue/applique-lanterne.glb",
+"quoi": "lanterne de façade sur sa potence de fer (dos au mur, à y = 0)",
+"triangles": 44896,
+"dimensions": [
+0.368,
+0.779,
+0.69
+],
+"octets": 1768364,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "balle-de-foin",
+"categorie": "rue",
+"fichier": "rue/balle-de-foin.glb",
+"quoi": "balle de foin ronde, ficelée : 1,40 m",
+"triangles": 106792,
+"dimensions": [
+1.476,
+1.6,
+1.583
+],
+"octets": 7922100,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "banc-public",
+"categorie": "rue",
+"fichier": "rue/banc-public.glb",
+"quoi": "le banc que la mairie a remis un peu plus loin : lames de bois, piétements de fonte",
+"triangles": 388250,
+"dimensions": [
+1.802,
+0.641,
+0.898
+],
+"octets": 13294388,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "bonhomme-de-neige",
+"categorie": "rue",
+"fichier": "rue/bonhomme-de-neige.glb",
+"quoi": "le bonhomme de neige, un porc : neige tassée à la main, écharpe tricotée, boutons de charbon, couronne de laiton",
+"triangles": 264932,
+"dimensions": [
+1.445,
+1.524,
+2.345
+],
+"octets": 11478484,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "caddie-ecossais",
+"categorie": "rue",
+"fichier": "rue/caddie-ecossais.glb",
+"quoi": "caddie de marché en tissu écossais",
+"triangles": 26108,
+"dimensions": [
+0.404,
+0.402,
+1.016
+],
+"octets": 1353940,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "candelabre",
+"categorie": "rue",
+"fichier": "rue/candelabre.glb",
+"quoi": "un candélabre de la Place du Porc, remodelé",
+"triangles": 309012,
+"dimensions": [
+1.395,
+1.343,
+7.467
+],
+"octets": 9978260,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "cloture-pre",
+"categorie": "rue",
+"fichier": "rue/cloture-pre.glb",
+"quoi": "clôture de pré : piquets de châtaignier et trois fils de fer, 4 m",
+"triangles": 7344,
+"dimensions": [
+4.0,
+0.149,
+1.417
+],
+"octets": 605096,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "enseigne-geante",
+"categorie": "rue",
+"fichier": "rue/enseigne-geante.glb",
+"quoi": "l'enseigne « TOUJOURS PLUS » du boulevard : deux pylônes en treillis, ampoules une à une, cadre de néon rose",
+"triangles": 253363,
+"dimensions": [
+23.0,
+3.586,
+27.534
+],
+"octets": 9093636,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "guerite",
+"categorie": "rue",
+"fichier": "rue/guerite.glb",
+"quoi": "la guérite des gardes, remodelée",
+"triangles": 494838,
+"dimensions": [
+2.003,
+2.105,
+3.449
+],
+"octets": 17625308,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "lampadaire-douzi",
+"categorie": "rue",
+"fichier": "rue/lampadaire-douzi.glb",
+"quoi": "un lampadaire de l'avenue, remodelé",
+"triangles": 128102,
+"dimensions": [
+1.231,
+0.522,
+5.391
+],
+"octets": 4673280,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "mat-drapeau",
+"categorie": "rue",
+"fichier": "rue/mat-drapeau.glb",
+"quoi": "un mât de l'esplanade : socle de pierre, fût laqué, drisse nouée et drapeau bordeaux à bande d'or",
+"triangles": 248481,
+"dimensions": [
+2.615,
+0.721,
+7.431
+],
+"octets": 6620140,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "muret-moellons",
+"categorie": "rue",
+"fichier": "rue/muret-moellons.glb",
+"quoi": "muret de jardin en moellons, chaperon de pierre moussu : 4 m",
+"triangles": 369342,
+"dimensions": [
+4.015,
+0.586,
+1.292
+],
+"octets": 20363412,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "panier-osier",
+"categorie": "rue",
+"fichier": "rue/panier-osier.glb",
+"quoi": "panier de marché en osier tressé",
+"triangles": 154368,
+"dimensions": [
+0.452,
+0.312,
+0.387
+],
+"octets": 7299664,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "panneau-arpagnon",
+"categorie": "rue",
+"fichier": "rue/panneau-arpagnon.glb",
+"quoi": "le panneau d'entrée de la ville",
+"triangles": 2150,
+"dimensions": [
+1.5,
+0.086,
+1.98
+],
+"octets": 649292,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "poteau-electrique",
+"categorie": "rue",
+"fichier": "rue/poteau-electrique.glb",
+"quoi": "poteau électrique de béton ajouré, ferrure et isolateurs : 9 m",
+"triangles": 22676,
+"dimensions": [
+1.5,
+0.297,
+9.124
+],
+"octets": 846884,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "reverbere-neige",
+"categorie": "rue",
+"fichier": "rue/reverbere-neige.glb",
+"quoi": "un réverbère de la rue enneigée, remodelé",
+"triangles": 124856,
+"dimensions": [
+0.692,
+0.451,
+4.775
+],
+"octets": 4420296,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "tribune-officielle",
+"categorie": "rue",
+"fichier": "rue/tribune-officielle.glb",
+"quoi": "la tribune officielle de la Grande Parade : tentures bordeaux, dais rayé, potelets dorés, « PORKONIA » en lettres",
+"triangles": 588403,
+"dimensions": [
+16.3,
+8.642,
+5.522
+],
+"octets": 23299552,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "boule-a-facettes",
+"categorie": "scene",
+"fichier": "scene/boule-a-facettes.glb",
+"quoi": "boule à facettes : plus de deux mille miroirs collés un à un, chaîne et platine de laiton",
+"triangles": 167179,
+"dimensions": [
+1.101,
+1.101,
+1.705
+],
+"octets": 9073892,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "enceinte-bal",
+"categorie": "scene",
+"fichier": "scene/enceinte-bal.glb",
+"quoi": "une enceinte du Bal des Neiges, remodelée",
+"triangles": 200894,
+"dimensions": [
+1.389,
+1.049,
+2.614
+],
+"octets": 6843848,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "platines-dj",
+"categorie": "scene",
+"fichier": "scene/platines-dj.glb",
+"quoi": "la console et les deux platines du Bal des Neiges, remodelées",
+"triangles": 350366,
+"dimensions": [
+2.963,
+0.923,
+0.959
+],
+"octets": 11438368,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "bordure-usee",
+"categorie": "sol",
+"fichier": "sol/bordure-usee.glb",
+"quoi": "bordure de trottoir en grès usé, 4 m selon y ; le trottoir est du côté x négatif, 8,5 cm plus haut",
+"triangles": 3928,
+"dimensions": [
+0.199,
+3.978,
+0.208
+],
+"octets": 2485180,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "grille-egout",
+"categorie": "sol",
+"fichier": "sol/grille-egout.glb",
+"quoi": "grille d'égout de fonte, un peu d'eau dessous",
+"triangles": 40044,
+"dimensions": [
+0.57,
+0.416,
+0.089
+],
+"octets": 2804396,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "paves",
+"categorie": "sol",
+"fichier": "sol/paves.glb",
+"quoi": "sol de pavés de granit (module de 2 m x 2 m), à tourner pour varier",
+"triangles": 119998,
+"dimensions": [
+2.01,
+2.011,
+0.09
+],
+"octets": 5678652,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "paves-caniveau",
+"categorie": "sol",
+"fichier": "sol/paves-caniveau.glb",
+"quoi": "dalle de vieux pavés de 4 m, creusée en caniveau le long de son bord x négatif, au pied de la bordure",
+"triangles": 159674,
+"dimensions": [
+4.254,
+4.059,
+0.206
+],
+"octets": 8542288,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "paves-uses",
+"categorie": "sol",
+"fichier": "sol/paves-uses.glb",
+"quoi": "dalle de vieux pavés de 4 m x 4 m, rangs ondulés selon x ; se raccorde à elle-même et aux deux autres",
+"triangles": 159782,
+"dimensions": [
+4.241,
+4.054,
+0.167
+],
+"octets": 8546096,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "paves-uses-2",
+"categorie": "sol",
+"fichier": "sol/paves-uses-2.glb",
+"quoi": "la même dalle de 4 m, autres pierres : à alterner pour varier",
+"triangles": 159664,
+"dimensions": [
+4.249,
+4.057,
+0.174
+],
+"octets": 8507360,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "plaque-egout",
+"categorie": "sol",
+"fichier": "sol/plaque-egout.glb",
+"quoi": "plaque d'égout ronde de la ville d'Arpagnon",
+"triangles": 86115,
+"dimensions": [
+0.644,
+0.644,
+0.043
+],
+"octets": 4073700,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "trottoir",
+"categorie": "sol",
+"fichier": "sol/trottoir.glb",
+"quoi": "trottoir : bordure de granit, caniveau, petits pavés (module de 2 m, 1,20 m de profondeur)",
+"triangles": 294416,
+"dimensions": [
+2.008,
+1.406,
+0.232
+],
+"octets": 10788620,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "affiche-mille-chopes",
+"categorie": "taverne",
+"fichier": "taverne/affiche-mille-chopes.glb",
+"quoi": "affiche « Nuit des Mille Chopes », papier piqué, un coin qui rebique (dos au mur)",
+"triangles": 49800,
+"dimensions": [
+0.4,
+0.056,
+0.57
+],
+"octets": 1754800,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "ardoise",
+"categorie": "taverne",
+"fichier": "taverne/ardoise.glb",
+"quoi": "ardoise du jour, cadre de bois",
+"triangles": 188494,
+"dimensions": [
+0.491,
+0.062,
+0.69
+],
+"octets": 6952800,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "assiette-etain",
+"categorie": "taverne",
+"fichier": "taverne/assiette-etain.glb",
+"quoi": "assiette d'étain cabossée, bord mouluré",
+"triangles": 84480,
+"dimensions": [
+0.242,
+0.244,
+0.028
+],
+"octets": 2809232,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "balai-de-brindilles",
+"categorie": "taverne",
+"fichier": "taverne/balai-de-brindilles.glb",
+"quoi": "balai de brindilles liées à la corde, manche de travers",
+"triangles": 83176,
+"dimensions": [
+0.308,
+0.202,
+1.321
+],
+"octets": 6207320,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "banc",
+"categorie": "taverne",
+"fichier": "taverne/banc.glb",
+"quoi": "banc de taverne, assise creusée par l'usage, pieds écartés",
+"triangles": 94192,
+"dimensions": [
+1.245,
+0.285,
+0.377
+],
+"octets": 3336736,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "bol-de-soupe",
+"categorie": "taverne",
+"fichier": "taverne/bol-de-soupe.glb",
+"quoi": "bol de terre vernissée, soupe épaisse, cuillère d'étain",
+"triangles": 174364,
+"dimensions": [
+0.262,
+0.201,
+0.107
+],
+"octets": 8860244,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "bougeoir",
+"categorie": "taverne",
+"fichier": "taverne/bougeoir.glb",
+"quoi": "bougeoir d'étain, bougie qui coule",
+"triangles": 33526,
+"dimensions": [
+0.141,
+0.11,
+0.261
+],
+"octets": 1328292,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "bougie",
+"categorie": "taverne",
+"fichier": "taverne/bougie.glb",
+"quoi": "bougie de suif allumée, coulures épaisses, sa flaque de cire",
+"triangles": 56625,
+"dimensions": [
+0.103,
+0.091,
+0.198
+],
+"octets": 1708884,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "bougies-fondues",
+"categorie": "taverne",
+"fichier": "taverne/bougies-fondues.glb",
+"quoi": "trois bougies qui se sont fondues ensemble, allumées",
+"triangles": 176466,
+"dimensions": [
+0.175,
+0.164,
+0.216
+],
+"octets": 6150408,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "bouteille-ambree",
+"categorie": "taverne",
+"fichier": "taverne/bouteille-ambree.glb",
+"quoi": "bouteille de Douzi Ambrée, verre brun",
+"triangles": 35158,
+"dimensions": [
+0.069,
+0.069,
+0.254
+],
+"octets": 1048324,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "bouteille-eau-de-vie",
+"categorie": "taverne",
+"fichier": "taverne/bouteille-eau-de-vie.glb",
+"quoi": "bouteille d'eau-de-vie de mirabelle",
+"triangles": 33238,
+"dimensions": [
+0.072,
+0.073,
+0.254
+],
+"octets": 1029460,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "cadre-brassefort",
+"categorie": "taverne",
+"fichier": "taverne/cadre-brassefort.glb",
+"quoi": "gravure de la forteresse de Brassefort sous cadre de bois (dos au mur)",
+"triangles": 36419,
+"dimensions": [
+0.431,
+0.033,
+0.311
+],
+"octets": 2408592,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "cadre-carte",
+"categorie": "taverne",
+"fichier": "taverne/cadre-carte.glb",
+"quoi": "vieille carte de Porkonia sous cadre de bois (dos au mur)",
+"triangles": 50412,
+"dimensions": [
+0.631,
+0.033,
+0.428
+],
+"octets": 2697760,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "capsule-de-biere",
+"categorie": "taverne",
+"fichier": "taverne/capsule-de-biere.glb",
+"quoi": "la capsule géante de Douzi Ambrée, vingt et une dents, imprimée et un peu cabossée",
+"triangles": 87600,
+"dimensions": [
+7.13,
+7.146,
+1.819
+],
+"octets": 3963916,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "cartes-et-mise",
+"categorie": "taverne",
+"fichier": "taverne/cartes-et-mise.glb",
+"quoi": "partie de cartes abandonnée : neuf cartes, sept pièces de mise",
+"triangles": 54445,
+"dimensions": [
+0.303,
+0.206,
+0.017
+],
+"octets": 1688064,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "chaise-paillee",
+"categorie": "taverne",
+"fichier": "taverne/chaise-paillee.glb",
+"quoi": "chaise de campagne à assise de paille tressée",
+"triangles": 111583,
+"dimensions": [
+0.381,
+0.418,
+0.846
+],
+"octets": 6377292,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "chaudron-cremaillere",
+"categorie": "taverne",
+"fichier": "taverne/chaudron-cremaillere.glb",
+"quoi": "chaudron de fonte plein de potée, pendu à sa chaîne (accroche en haut)",
+"triangles": 234807,
+"dimensions": [
+0.391,
+0.364,
+1.053
+],
+"octets": 11581832,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "chope-douzi-entamee",
+"categorie": "taverne",
+"fichier": "taverne/chope-douzi-entamee.glb",
+"quoi": "la Douzi Ambrée, entamée",
+"triangles": 26000,
+"dimensions": [
+0.16,
+0.12,
+0.169
+],
+"octets": 904324,
+"actions": [],
+"source": "moteur-3d/chope.h",
+"note": "taille réelle 16,5 cm ; échelle 1,5 à 2,4 près d'un citoyen"
+},
+{
+"nom": "chope-douzi-pleine",
+"categorie": "taverne",
+"fichier": "taverne/chope-douzi-pleine.glb",
+"quoi": "la Douzi Ambrée, pleine, la mousse qui déborde",
+"triangles": 26000,
+"dimensions": [
+0.16,
+0.12,
+0.205
+],
+"octets": 957608,
+"actions": [],
+"source": "moteur-3d/chope.h",
+"note": "taille réelle 16,5 cm ; échelle 1,5 à 2,4 près d'un citoyen"
+},
+{
+"nom": "chope-douzi-vide",
+"categorie": "taverne",
+"fichier": "taverne/chope-douzi-vide.glb",
+"quoi": "la chope vide",
+"triangles": 16000,
+"dimensions": [
+0.15,
+0.1,
+0.165
+],
+"octets": 339084,
+"actions": [],
+"source": "moteur-3d/chope.h",
+"note": "taille réelle 16,5 cm ; échelle 1,5 à 2,4 près d'un citoyen"
+},
+{
+"nom": "chope-gres",
+"categorie": "taverne",
+"fichier": "taverne/chope-gres.glb",
+"quoi": "chope de grès gris au sel, décor bleu de cobalt, bord ébréché (vide)",
+"triangles": 288380,
+"dimensions": [
+0.21,
+0.177,
+0.227
+],
+"octets": 10915484,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "chope-gres-brune",
+"categorie": "taverne",
+"fichier": "taverne/chope-gres-brune.glb",
+"quoi": "chope de grès brun, frise tracée au noir (vide)",
+"triangles": 288407,
+"dimensions": [
+0.21,
+0.177,
+0.227
+],
+"octets": 9985632,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "chope-gres-pleine",
+"categorie": "taverne",
+"fichier": "taverne/chope-gres-pleine.glb",
+"quoi": "chope de grès à décor bleu, pleine, la mousse qui déborde",
+"triangles": 189455,
+"dimensions": [
+0.21,
+0.178,
+0.262
+],
+"octets": 7631032,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "comptoir",
+"categorie": "taverne",
+"fichier": "taverne/comptoir.glb",
+"quoi": "comptoir à panneaux, plateau épais et barre de pied en laiton (modules de 2,40 m)",
+"triangles": 330055,
+"dimensions": [
+2.423,
+0.653,
+0.804
+],
+"octets": 13066720,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "comptoir-de-douves",
+"categorie": "taverne",
+"fichier": "taverne/comptoir-de-douves.glb",
+"quoi": "comptoir de taverne monté dans de vieilles douves de tonneau cerclées de fer, plateau épais marqué par les chopes, rondin pour les pieds (2,40 m)",
+"triangles": 651369,
+"dimensions": [
+2.423,
+0.805,
+0.814
+],
+"octets": 22461492,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "enseigne-taverne",
+"categorie": "taverne",
+"fichier": "taverne/enseigne-taverne.glb",
+"quoi": "enseigne pendue à sa potence de fer forgé, le porc de marche en or",
+"triangles": 293218,
+"dimensions": [
+0.048,
+0.836,
+0.707
+],
+"octets": 11182264,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "etagere",
+"categorie": "taverne",
+"fichier": "taverne/etagere.glb",
+"quoi": "étagère murale à deux planches, consoles de fer forgé",
+"triangles": 208625,
+"dimensions": [
+1.202,
+0.177,
+0.54
+],
+"octets": 7947108,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "fut-perpetuel",
+"categorie": "taverne",
+"fichier": "taverne/fut-perpetuel.glb",
+"quoi": "le Fût Perpétuel couché sur ses chantiers : cochon couronné au fer, robinet, étiquette",
+"triangles": 462506,
+"dimensions": [
+0.846,
+0.869,
+0.996
+],
+"octets": 16762440,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "grill-a-saucisses",
+"categorie": "taverne",
+"fichier": "taverne/grill-a-saucisses.glb",
+"quoi": "le grill du Bal : cuve de tôle, braises sous la grille, cinq saucisses marquées au feu",
+"triangles": 405228,
+"dimensions": [
+1.762,
+0.86,
+0.893
+],
+"octets": 17355916,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "guirlande-houblon",
+"categorie": "taverne",
+"fichier": "taverne/guirlande-houblon.glb",
+"quoi": "guirlande de houblon sec, 1,20 m, à courir le long d’une poutre (accroche en haut)",
+"triangles": 253802,
+"dimensions": [
+1.227,
+0.142,
+0.16
+],
+"octets": 14764876,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "horloge-coucou",
+"categorie": "taverne",
+"fichier": "taverne/horloge-coucou.glb",
+"quoi": "horloge à coucou : c'est un porc doré qui sort",
+"triangles": 299079,
+"dimensions": [
+0.381,
+0.232,
+0.923
+],
+"octets": 11245936,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "lanterne",
+"categorie": "taverne",
+"fichier": "taverne/lanterne.glb",
+"quoi": "lanterne de fer forgé martelé, vitres soufflées, bougie qui coule",
+"triangles": 206829,
+"dimensions": [
+0.143,
+0.144,
+0.367
+],
+"octets": 8322636,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "lustre-roue",
+"categorie": "taverne",
+"fichier": "taverne/lustre-roue.glb",
+"quoi": "lustre fait d’une roue de charrette, huit bougies qui coulent, trois chaînes (1,10 m de large, accroche en haut)",
+"triangles": 529099,
+"dimensions": [
+1.077,
+1.078,
+0.728
+],
+"octets": 19321104,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "petite-table",
+"categorie": "taverne",
+"fichier": "taverne/petite-table.glb",
+"quoi": "petite table pour une seule personne, celle du Cochon Pensif",
+"triangles": 155213,
+"dimensions": [
+0.632,
+0.559,
+0.613
+],
+"octets": 6339608,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "poele-cuivre",
+"categorie": "taverne",
+"fichier": "taverne/poele-cuivre.glb",
+"quoi": "poêle de cuivre patinée à queue de fer, pendue à son clou (dos au mur)",
+"triangles": 82333,
+"dimensions": [
+0.22,
+0.057,
+0.458
+],
+"octets": 2538432,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "rideau-dentelle",
+"categorie": "taverne",
+"fichier": "taverne/rideau-dentelle.glb",
+"quoi": "paire de rideaux de dentelle jaunie sur leur tringle de laiton (dos au mur)",
+"triangles": 79260,
+"dimensions": [
+1.006,
+0.062,
+0.492
+],
+"octets": 1651424,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "seau-de-zinc",
+"categorie": "taverne",
+"fichier": "taverne/seau-de-zinc.glb",
+"quoi": "seau de zinc cabossé, un fond de bière",
+"triangles": 97103,
+"dimensions": [
+0.267,
+0.243,
+0.288
+],
+"octets": 4163716,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "table-taverne",
+"categorie": "taverne",
+"fichier": "taverne/table-taverne.glb",
+"quoi": "table de taverne en vieilles planches grasses, tréteaux chevillés, ronds de chope et coups de couteau",
+"triangles": 241159,
+"dimensions": [
+1.418,
+0.7,
+0.635
+],
+"octets": 9836744,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "tabouret",
+"categorie": "taverne",
+"fichier": "taverne/tabouret.glb",
+"quoi": "tabouret à trois pieds tournés, assise creusée par des années de service",
+"triangles": 171056,
+"dimensions": [
+0.347,
+0.352,
+0.347
+],
+"octets": 7810028,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "tabouret-rondin",
+"categorie": "taverne",
+"fichier": "taverne/tabouret-rondin.glb",
+"quoi": "tabouret taillé dans une tranche de rondin, écorce comprise, trois pieds de branche",
+"triangles": 89287,
+"dimensions": [
+0.369,
+0.38,
+0.408
+],
+"octets": 3977720,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "tas-de-bois",
+"categorie": "taverne",
+"fichier": "taverne/tas-de-bois.glb",
+"quoi": "tas de bûches, moitié rondins sous écorce, moitié quartiers fendus",
+"triangles": 420021,
+"dimensions": [
+0.777,
+0.544,
+0.539
+],
+"octets": 16736764,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "tireuse",
+"categorie": "taverne",
+"fichier": "taverne/tireuse.glb",
+"quoi": "tireuse à bière en laiton, trois becs, poignées de porcelaine et porc doré",
+"triangles": 140785,
+"dimensions": [
+0.49,
+0.307,
+0.586
+],
+"octets": 5940780,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "tisonnier-et-pelle",
+"categorie": "taverne",
+"fichier": "taverne/tisonnier-et-pelle.glb",
+"quoi": "tisonnier et pelle à cendres en fer forgé, contre un mur (dos au mur)",
+"triangles": 34780,
+"dimensions": [
+0.284,
+0.219,
+1.036
+],
+"octets": 1226948,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "toile-araignee",
+"categorie": "taverne",
+"fichier": "taverne/toile-araignee.glb",
+"quoi": "toile d'araignée d'angle, à glisser dans un coin de poutre (accroche en haut à gauche)",
+"triangles": 32916,
+"dimensions": [
+0.44,
+0.068,
+0.421
+],
+"octets": 2860304,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "tonneau",
+"categorie": "taverne",
+"fichier": "taverne/tonneau.glb",
+"quoi": "tonneau debout : vingt douves sculptées, cercles de fer rivetés, fond au pochoir « DOUZI AMBRÉE »",
+"triangles": 244424,
+"dimensions": [
+0.571,
+0.584,
+0.744
+],
+"octets": 10573988,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "tonneau-en-perce",
+"categorie": "taverne",
+"fichier": "taverne/tonneau-en-perce.glb",
+"quoi": "tonneau de Douzi Ambrée couché sur son chantier, douves de chêne, cercles rivetés, robinet de laiton",
+"triangles": 319910,
+"dimensions": [
+0.61,
+0.886,
+0.695
+],
+"octets": 13572952,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "tresse-ail",
+"categorie": "taverne",
+"fichier": "taverne/tresse-ail.glb",
+"quoi": "tresse d'ail violet, treize têtes (accroche en haut)",
+"triangles": 206695,
+"dimensions": [
+0.14,
+0.127,
+0.593
+],
+"octets": 7960744,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "tresse-oignons",
+"categorie": "taverne",
+"fichier": "taverne/tresse-oignons.glb",
+"quoi": "tresse d'oignons dorés, dix têtes (accroche en haut)",
+"triangles": 161202,
+"dimensions": [
+0.164,
+0.161,
+0.485
+],
+"octets": 7072292,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "vaisselier",
+"categorie": "taverne",
+"fichier": "taverne/vaisselier.glb",
+"quoi": "vaisselier de taverne tout de travers : buffet à deux portes, trois étages pour les chopes (1,90 x 2,10 m, dos au mur)",
+"triangles": 609994,
+"dimensions": [
+2.006,
+0.461,
+2.128
+],
+"octets": 20457056,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "collecteur-robinets",
+"categorie": "tuyaux",
+"fichier": "tuyaux/collecteur-robinets.glb",
+"quoi": "rampe de six robinets sur collecteur, chacun son étiquette de cave",
+"triangles": 109370,
+"dimensions": [
+1.966,
+0.386,
+1.72
+],
+"octets": 4897988,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "manometre",
+"categorie": "tuyaux",
+"fichier": "tuyaux/manometre.glb",
+"quoi": "manomètre de brasserie sur son siphon, cadran 0 à 6 bars",
+"triangles": 19284,
+"dimensions": [
+0.16,
+0.057,
+0.38
+],
+"octets": 1203004,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "nappe-de-tuyaux",
+"categorie": "tuyaux",
+"fichier": "tuyaux/nappe-de-tuyaux.glb",
+"quoi": "pont de tuyaux : six conduites de tailles différentes sur deux portiques, 4 m",
+"triangles": 71280,
+"dimensions": [
+4.002,
+1.6,
+1.509
+],
+"octets": 5438720,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "pompe-a-biere",
+"categorie": "tuyaux",
+"fichier": "tuyaux/pompe-a-biere.glb",
+"quoi": "pompe centrifuge et son moteur vert sur châssis à roulettes",
+"triangles": 93713,
+"dimensions": [
+0.944,
+0.422,
+0.635
+],
+"octets": 3792696,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "robinet-laiton",
+"categorie": "tuyaux",
+"fichier": "tuyaux/robinet-laiton.glb",
+"quoi": "robinet de brassin en laiton à volant, bec vers le bas",
+"triangles": 32545,
+"dimensions": [
+0.417,
+0.165,
+0.436
+],
+"octets": 2337964,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "support-tuyaux",
+"categorie": "tuyaux",
+"fichier": "tuyaux/support-tuyaux.glb",
+"quoi": "console murale à deux étages pour porter les conduites",
+"triangles": 11404,
+"dimensions": [
+0.097,
+0.862,
+1.242
+],
+"octets": 1406188,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "tuyau-calorifuge-coude",
+"categorie": "tuyaux",
+"fichier": "tuyaux/tuyau-calorifuge-coude.glb",
+"quoi": "gros tuyau calorifugé d'aluminium, coude à 90 degrés",
+"triangles": 43444,
+"dimensions": [
+0.883,
+0.513,
+0.883
+],
+"octets": 2555324,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "tuyau-calorifuge-court",
+"categorie": "tuyaux",
+"fichier": "tuyaux/tuyau-calorifuge-court.glb",
+"quoi": "gros tuyau calorifugé d'aluminium, droit, 1 m",
+"triangles": 7696,
+"dimensions": [
+1.006,
+0.515,
+0.533
+],
+"octets": 796652,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "tuyau-calorifuge-long",
+"categorie": "tuyaux",
+"fichier": "tuyaux/tuyau-calorifuge-long.glb",
+"quoi": "gros tuyau calorifugé d'aluminium, droit, 3 m",
+"triangles": 23088,
+"dimensions": [
+3.006,
+0.515,
+0.533
+],
+"octets": 1539296,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "tuyau-calorifuge-te",
+"categorie": "tuyaux",
+"fichier": "tuyaux/tuyau-calorifuge-te.glb",
+"quoi": "gros tuyau calorifugé d'aluminium, té",
+"triangles": 47200,
+"dimensions": [
+1.252,
+0.527,
+0.882
+],
+"octets": 2372288,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "tuyau-inox-coude",
+"categorie": "tuyaux",
+"fichier": "tuyaux/tuyau-inox-coude.glb",
+"quoi": "tuyau à bière en inox, coude à 90 degrés",
+"triangles": 17723,
+"dimensions": [
+0.404,
+0.241,
+0.449
+],
+"octets": 852544,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "tuyau-inox-court",
+"categorie": "tuyaux",
+"fichier": "tuyaux/tuyau-inox-court.glb",
+"quoi": "tuyau à bière en inox, droit, 1 m",
+"triangles": 11400,
+"dimensions": [
+1.02,
+0.241,
+0.294
+],
+"octets": 653656,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "tuyau-inox-long",
+"categorie": "tuyaux",
+"fichier": "tuyaux/tuyau-inox-long.glb",
+"quoi": "tuyau à bière en inox, droit, 3 m",
+"triangles": 15628,
+"dimensions": [
+3.02,
+0.241,
+0.294
+],
+"octets": 609044,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "tuyau-inox-te",
+"categorie": "tuyaux",
+"fichier": "tuyaux/tuyau-inox-te.glb",
+"quoi": "tuyau à bière en inox, té",
+"triangles": 54250,
+"dimensions": [
+0.62,
+0.241,
+0.467
+],
+"octets": 1854660,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "tuyau-laiton-coude",
+"categorie": "tuyaux",
+"fichier": "tuyaux/tuyau-laiton-coude.glb",
+"quoi": "tuyau de laiton, coude à 90 degrés",
+"triangles": 9534,
+"dimensions": [
+0.281,
+0.154,
+0.278
+],
+"octets": 1117496,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "tuyau-laiton-court",
+"categorie": "tuyaux",
+"fichier": "tuyaux/tuyau-laiton-court.glb",
+"quoi": "tuyau de laiton, droit, 1 m",
+"triangles": 3328,
+"dimensions": [
+1.026,
+0.154,
+0.154
+],
+"octets": 951760,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "tuyau-laiton-long",
+"categorie": "tuyaux",
+"fichier": "tuyaux/tuyau-laiton-long.glb",
+"quoi": "tuyau de laiton, droit, 3 m",
+"triangles": 9274,
+"dimensions": [
+3.026,
+0.176,
+0.154
+],
+"octets": 711232,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "tuyau-laiton-te",
+"categorie": "tuyaux",
+"fichier": "tuyaux/tuyau-laiton-te.glb",
+"quoi": "tuyau de laiton, té",
+"triangles": 35422,
+"dimensions": [
+0.426,
+0.154,
+0.303
+],
+"octets": 1967084,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "tuyau-rouille-coude",
+"categorie": "tuyaux",
+"fichier": "tuyaux/tuyau-rouille-coude.glb",
+"quoi": "conduite d'acier rouillée à brides, coude à 90 degrés",
+"triangles": 18900,
+"dimensions": [
+0.634,
+0.421,
+0.634
+],
+"octets": 3214608,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "tuyau-rouille-court",
+"categorie": "tuyaux",
+"fichier": "tuyaux/tuyau-rouille-court.glb",
+"quoi": "conduite d'acier rouillée à brides, droit, 1 m",
+"triangles": 13204,
+"dimensions": [
+1.0,
+0.421,
+0.421
+],
+"octets": 2575256,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "tuyau-rouille-long",
+"categorie": "tuyaux",
+"fichier": "tuyaux/tuyau-rouille-long.glb",
+"quoi": "conduite d'acier rouillée à brides, droit, 3 m",
+"triangles": 14932,
+"dimensions": [
+3.0,
+0.421,
+0.421
+],
+"octets": 1681900,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "tuyau-rouille-te",
+"categorie": "tuyaux",
+"fichier": "tuyaux/tuyau-rouille-te.glb",
+"quoi": "conduite d'acier rouillée à brides, té",
+"triangles": 52538,
+"dimensions": [
+0.84,
+0.421,
+0.631
+],
+"octets": 4648276,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "tuyau-souple",
+"categorie": "tuyaux",
+"fichier": "tuyaux/tuyau-souple.glb",
+"quoi": "tuyau de caoutchouc armé enroulé au sol, raccords de laiton",
+"triangles": 99134,
+"dimensions": [
+1.319,
+1.363,
+0.254
+],
+"octets": 4546788,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "vanne-a-volant",
+"categorie": "tuyaux",
+"fichier": "tuyaux/vanne-a-volant.glb",
+"quoi": "grosse vanne à volant rouge, pour la conduite rouillée : 60 cm",
+"triangles": 93393,
+"dimensions": [
+0.56,
+0.462,
+1.209
+],
+"octets": 5068760,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "vanne-papillon",
+"categorie": "tuyaux",
+"fichier": "tuyaux/vanne-papillon.glb",
+"quoi": "vanne papillon à manette rouge, pour le tuyau inox",
+"triangles": 18040,
+"dimensions": [
+0.36,
+0.374,
+0.294
+],
+"octets": 954844,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "armoire-electrique",
+"categorie": "usine",
+"fichier": "usine/armoire-electrique.glb",
+"quoi": "armoire électrique de commande des pompes, boutons et voyants",
+"triangles": 58842,
+"dimensions": [
+0.804,
+0.379,
+2.702
+],
+"octets": 2642512,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "cheminee-usine",
+"categorie": "usine",
+"fichier": "usine/cheminee-usine.glb",
+"quoi": "cheminée de tôle rivetée, encrassée, plate-forme et haubans : 14 m",
+"triangles": 168071,
+"dimensions": [
+2.282,
+2.474,
+14.0
+],
+"octets": 9621508,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "extracteur-toit",
+"categorie": "usine",
+"fichier": "usine/extracteur-toit.glb",
+"quoi": "extracteur de toiture à chapeau, sur costière",
+"triangles": 19457,
+"dimensions": [
+1.142,
+1.145,
+1.086
+],
+"octets": 2129504,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "hublot-etanche",
+"categorie": "usine",
+"fichier": "usine/hublot-etanche.glb",
+"quoi": "hublot étanche grillagé, allumé",
+"triangles": 24420,
+"dimensions": [
+0.262,
+0.125,
+0.588
+],
+"octets": 1521832,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "lampe-sodium",
+"categorie": "usine",
+"fichier": "usine/lampe-sodium.glb",
+"quoi": "lampe d'usine au sodium sur bras, lumière orange",
+"triangles": 25620,
+"dimensions": [
+0.484,
+1.043,
+0.33
+],
+"octets": 1471148,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "porc-suspendu",
+"categorie": "usine",
+"fichier": "usine/porc-suspendu.glb",
+"quoi": "porc entier suspendu par les pattes arrière, prêt à sécher",
+"triangles": 41715,
+"dimensions": [
+0.439,
+0.371,
+1.943
+],
+"octets": 2078192,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "rail-de-porcs",
+"categorie": "usine",
+"fichier": "usine/rail-de-porcs.glb",
+"quoi": "rail de séchoir avec cinq porcs suspendus, module de 2,6 m",
+"triangles": 215225,
+"dimensions": [
+2.6,
+0.436,
+2.443
+],
+"octets": 8135664,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "tube-fluorescent",
+"categorie": "usine",
+"fichier": "usine/tube-fluorescent.glb",
+"quoi": "réglette fluorescente jaunie de 1,3 m, à deux tubes",
+"triangles": 2156,
+"dimensions": [
+1.28,
+0.173,
+0.442
+],
+"octets": 535436,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "arbre",
+"categorie": "vegetation",
+"fichier": "vegetation/arbre.glb",
+"quoi": "tilleul de la place, 7 m",
+"triangles": 475111,
+"dimensions": [
+4.034,
+5.09,
+6.32
+],
+"octets": 27044720,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "arbre-roux",
+"categorie": "vegetation",
+"fichier": "vegetation/arbre-roux.glb",
+"quoi": "arbre d'octobre, feuillage roux clairsemé : 8 m",
+"triangles": 183571,
+"dimensions": [
+7.343,
+6.211,
+8.66
+],
+"octets": 11337180,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "buisson",
+"categorie": "vegetation",
+"fichier": "vegetation/buisson.glb",
+"quoi": "buisson rond et touffu : 2 m",
+"triangles": 184501,
+"dimensions": [
+2.676,
+2.638,
+2.051
+],
+"octets": 11126044,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "chene",
+"categorie": "vegetation",
+"fichier": "vegetation/chene.glb",
+"quoi": "grand chêne de campagne, couronne large : 13 m",
+"triangles": 550194,
+"dimensions": [
+13.363,
+13.542,
+13.348
+],
+"octets": 24731412,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "haie",
+"categorie": "vegetation",
+"fichier": "vegetation/haie.glb",
+"quoi": "haie champêtre, module de 4 m, 1,80 m de haut",
+"triangles": 324706,
+"dimensions": [
+4.869,
+1.632,
+2.104
+],
+"octets": 16359292,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "lierre",
+"categorie": "vegetation",
+"fichier": "vegetation/lierre.glb",
+"quoi": "pan de lierre à plaquer sur un mur (dos à y = 0, 2 m de haut)",
+"triangles": 294685,
+"dimensions": [
+1.68,
+0.236,
+2.212
+],
+"octets": 14982720,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "peuplier",
+"categorie": "vegetation",
+"fichier": "vegetation/peuplier.glb",
+"quoi": "peuplier d'Italie, tout en hauteur : 18 m",
+"triangles": 432424,
+"dimensions": [
+4.993,
+4.813,
+19.002
+],
+"octets": 20271784,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "sapin",
+"categorie": "vegetation",
+"fichier": "vegetation/sapin.glb",
+"quoi": "sapin sombre, étages de branches qui retombent : 12 m",
+"triangles": 559203,
+"dimensions": [
+5.281,
+5.508,
+12.1
+],
+"octets": 39887392,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "tilleul-rond",
+"categorie": "vegetation",
+"fichier": "vegetation/tilleul-rond.glb",
+"quoi": "tilleul de bord de champ, couronne ovale : 10 m",
+"triangles": 367849,
+"dimensions": [
+8.302,
+7.377,
+10.759
+],
+"octets": 17841836,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "fourgonnette",
+"categorie": "vehicules",
+"fichier": "vehicules/fourgonnette.glb",
+"quoi": "fourgonnette grise des années 2000, un peu crottée",
+"triangles": 407469,
+"dimensions": [
+2.17,
+4.264,
+2.376
+],
+"octets": 14415668,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "fourgonnette-boucherie",
+"categorie": "vehicules",
+"fichier": "vehicules/fourgonnette-boucherie.glb",
+"quoi": "la fourgonnette blanche du boucher d'Arpagnon",
+"triangles": 407469,
+"dimensions": [
+2.17,
+4.264,
+2.376
+],
+"octets": 14490580,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "gras-fond-2",
+"categorie": "vehicules",
+"fichier": "vehicules/gras-fond-2.glb",
+"quoi": "le sous-marin de croisière « LE GRAS-FOND II » : coque rivetée bordeaux, liseré d’or, hublots allumés, hélice de bronze",
+"triangles": 461778,
+"dimensions": [
+9.6,
+37.004,
+11.87
+],
+"octets": 15444544,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "tram",
+"categorie": "vehicules",
+"fichier": "vehicules/tram.glb",
+"quoi": "le tram de Douzi City, ligne de la Place du Porc : caisse à rivets, vitres allumées, voyageurs, perche et câble",
+"triangles": 421363,
+"dimensions": [
+2.685,
+14.62,
+5.458
+],
+"octets": 15598108,
+"actions": [],
+"source": "atelier",
+"finition": "loupe"
+},
+{
+"nom": "vaisseau-cochon-3000",
+"categorie": "vehicules",
+"fichier": "vehicules/vaisseau-cochon-3000.glb",
+"quoi": "le vaisseau-cochon de l'habillage 3000",
+"triangles": 174113,
+"dimensions": [
+4.881,
+5.133,
+5.124
+],
+"octets": 14528032,
+"actions": [],
+"source": "atelier",
+"origine": "habillage 3000"
+}
+]

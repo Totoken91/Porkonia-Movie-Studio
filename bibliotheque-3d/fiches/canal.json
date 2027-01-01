@@ -1,0 +1,16 @@
+{
+ "nom": "canal",
+ "categorie": "eau",
+ "fichier": "eau/canal.glb",
+ "quoi": "un bout du canal de la Mousse : deux quais de pierre et l'eau (module de 2 m de long, 2,60 m de large, l'eau à 82 cm sous la rue)",
+ "triangles": 330437,
+ "dimensions": [
+  2.034,
+  3.28,
+  1.4
+ ],
+ "octets": 18006788,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

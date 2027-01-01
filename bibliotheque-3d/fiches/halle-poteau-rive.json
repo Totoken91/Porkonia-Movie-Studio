@@ -1,0 +1,16 @@
+{
+ "nom": "halle-poteau-rive",
+ "categorie": "halle",
+ "fichier": "halle/halle-poteau-rive.glb",
+ "quoi": "poteau de rive de la halle, trois jambes de force (rien vers -y)",
+ "triangles": 5398,
+ "dimensions": [
+  2.506,
+  1.632,
+  3.301
+ ],
+ "octets": 2345436,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

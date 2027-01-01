@@ -1,0 +1,16 @@
+{
+ "nom": "fromage",
+ "categorie": "charcuterie",
+ "fichier": "charcuterie/fromage.glb",
+ "quoi": "meule de fromage entamée, un quartier à côté",
+ "triangles": 49367,
+ "dimensions": [
+  0.411,
+  0.374,
+  0.09
+ ],
+ "octets": 3177436,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

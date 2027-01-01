@@ -1,0 +1,16 @@
+{
+ "nom": "facade-fenetre",
+ "categorie": "facades",
+ "fichier": "facades/facade-fenetre.glb",
+ "quoi": "façade de béton, fenêtre d'atelier à petits carreaux, éteinte",
+ "triangles": 12287,
+ "dimensions": [
+  4.0,
+  0.392,
+  3.5
+ ],
+ "octets": 1779372,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

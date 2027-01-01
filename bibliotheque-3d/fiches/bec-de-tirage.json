@@ -1,0 +1,16 @@
+{
+ "nom": "bec-de-tirage",
+ "categorie": "arriere-service",
+ "fichier": "arriere-service/bec-de-tirage.glb",
+ "quoi": "robinet de tirage en inox à longue poignée noire, celui qui dépasse de la poutre ; le dos est à y = 0",
+ "triangles": 49126,
+ "dimensions": [
+  0.129,
+  0.085,
+  0.288
+ ],
+ "octets": 1674988,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

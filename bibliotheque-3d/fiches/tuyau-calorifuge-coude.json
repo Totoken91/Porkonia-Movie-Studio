@@ -1,0 +1,16 @@
+{
+ "nom": "tuyau-calorifuge-coude",
+ "categorie": "tuyaux",
+ "fichier": "tuyaux/tuyau-calorifuge-coude.glb",
+ "quoi": "gros tuyau calorifugé d'aluminium, coude à 90 degrés",
+ "triangles": 43444,
+ "dimensions": [
+  0.883,
+  0.513,
+  0.883
+ ],
+ "octets": 2555324,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

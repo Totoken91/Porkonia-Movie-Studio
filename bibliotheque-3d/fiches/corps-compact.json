@@ -1,0 +1,1 @@
+{"nom": "corps-compact", "categorie": "personnages", "fichier": "personnages/corps-compact.glb", "triangles": 17998, "hauteur": 1.84, "octets": 2208360, "actions": [{"nom": "attente", "images": 101}, {"nom": "danse", "images": 529}], "visage": ["regard_gauche", "regard_droite", "regard_haut", "regard_bas", "mi_clos", "fermes", "contents"]}

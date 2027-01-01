@@ -1,0 +1,16 @@
+{
+ "nom": "sapin",
+ "categorie": "vegetation",
+ "fichier": "vegetation/sapin.glb",
+ "quoi": "sapin sombre, étages de branches qui retombent : 12 m",
+ "triangles": 559203,
+ "dimensions": [
+  5.281,
+  5.508,
+  12.1
+ ],
+ "octets": 39887392,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

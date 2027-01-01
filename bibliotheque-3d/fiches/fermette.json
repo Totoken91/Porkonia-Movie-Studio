@@ -1,0 +1,16 @@
+{
+ "nom": "fermette",
+ "categorie": "maisons",
+ "fichier": "maisons/fermette.glb",
+ "quoi": "fermette de plain-pied, grand toit de tuiles rouges, deux lucarnes",
+ "triangles": 561714,
+ "dimensions": [
+  12.428,
+  9.251,
+  8.654
+ ],
+ "octets": 26742040,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

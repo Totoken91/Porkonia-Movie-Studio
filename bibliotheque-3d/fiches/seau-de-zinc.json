@@ -1,0 +1,16 @@
+{
+ "nom": "seau-de-zinc",
+ "categorie": "taverne",
+ "fichier": "taverne/seau-de-zinc.glb",
+ "quoi": "seau de zinc cabossé, un fond de bière",
+ "triangles": 97103,
+ "dimensions": [
+  0.267,
+  0.243,
+  0.288
+ ],
+ "octets": 4163716,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

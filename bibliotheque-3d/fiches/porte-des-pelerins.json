@@ -1,0 +1,16 @@
+{
+ "nom": "porte-des-pelerins",
+ "categorie": "monuments",
+ "fichier": "monuments/porte-des-pelerins.glb",
+ "quoi": "la porte des pèlerins du Cube, « COMPTEZ VOS PROCHES » : piles appareillées, linteau, corniche et deux globes",
+ "triangles": 195856,
+ "dimensions": [
+  18.68,
+  3.78,
+  12.506
+ ],
+ "octets": 8584524,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

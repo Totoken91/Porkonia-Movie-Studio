@@ -1,0 +1,16 @@
+{
+ "nom": "diable-a-futs",
+ "categorie": "futs",
+ "fichier": "futs/diable-a-futs.glb",
+ "quoi": "diable de brasseur chargé de deux fûts",
+ "triangles": 119409,
+ "dimensions": [
+  0.56,
+  1.112,
+  1.257
+ ],
+ "octets": 4723440,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

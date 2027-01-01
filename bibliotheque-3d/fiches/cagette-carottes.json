@@ -1,0 +1,16 @@
+{
+ "nom": "cagette-carottes",
+ "categorie": "marche",
+ "fichier": "marche/cagette-carottes.glb",
+ "quoi": "cagette de carottes et leurs fanes",
+ "triangles": 570688,
+ "dimensions": [
+  0.547,
+  0.466,
+  0.227
+ ],
+ "octets": 24049920,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

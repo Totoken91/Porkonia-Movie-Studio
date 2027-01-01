@@ -1,0 +1,16 @@
+{
+ "nom": "caisse-enregistreuse",
+ "categorie": "grec",
+ "fichier": "grec/caisse-enregistreuse.glb",
+ "quoi": "vieille caisse enregistreuse beige, touches rondes, manivelle",
+ "triangles": 123739,
+ "dimensions": [
+  0.465,
+  0.436,
+  0.487
+ ],
+ "octets": 4797400,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

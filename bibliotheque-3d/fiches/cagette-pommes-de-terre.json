@@ -1,0 +1,16 @@
+{
+ "nom": "cagette-pommes-de-terre",
+ "categorie": "marche",
+ "fichier": "marche/cagette-pommes-de-terre.glb",
+ "quoi": "cagette de pommes de terre",
+ "triangles": 640933,
+ "dimensions": [
+  0.5,
+  0.364,
+  0.202
+ ],
+ "octets": 22881028,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

@@ -1,0 +1,16 @@
+{
+ "nom": "galerie-vitree",
+ "categorie": "facades",
+ "fichier": "facades/galerie-vitree.glb",
+ "quoi": "galerie vitrée d'usine, allumée, allège de tôle ondulée : 4 m",
+ "triangles": 90642,
+ "dimensions": [
+  4.08,
+  2.4,
+  2.771
+ ],
+ "octets": 4711888,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

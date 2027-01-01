@@ -1,0 +1,1 @@
+{"nom": "corps-poire", "categorie": "personnages", "fichier": "personnages/corps-poire.glb", "triangles": 18000, "hauteur": 1.83, "octets": 2072824, "actions": [{"nom": "attente", "images": 101}, {"nom": "danse", "images": 529}], "visage": ["regard_gauche", "regard_droite", "regard_haut", "regard_bas", "mi_clos", "fermes", "contents"]}

@@ -1,0 +1,16 @@
+{
+ "nom": "poele-cuivre",
+ "categorie": "taverne",
+ "fichier": "taverne/poele-cuivre.glb",
+ "quoi": "poêle de cuivre patinée à queue de fer, pendue à son clou (dos au mur)",
+ "triangles": 82333,
+ "dimensions": [
+  0.22,
+  0.057,
+  0.458
+ ],
+ "octets": 2538432,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

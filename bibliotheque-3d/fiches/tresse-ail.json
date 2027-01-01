@@ -1,0 +1,16 @@
+{
+ "nom": "tresse-ail",
+ "categorie": "taverne",
+ "fichier": "taverne/tresse-ail.glb",
+ "quoi": "tresse d'ail violet, treize têtes (accroche en haut)",
+ "triangles": 206695,
+ "dimensions": [
+  0.14,
+  0.127,
+  0.593
+ ],
+ "octets": 7960744,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

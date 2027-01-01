@@ -1,0 +1,16 @@
+{
+ "nom": "bordure-usee",
+ "categorie": "sol",
+ "fichier": "sol/bordure-usee.glb",
+ "quoi": "bordure de trottoir en grès usé, 4 m selon y ; le trottoir est du côté x négatif, 8,5 cm plus haut",
+ "triangles": 3928,
+ "dimensions": [
+  0.199,
+  3.978,
+  0.208
+ ],
+ "octets": 2485180,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

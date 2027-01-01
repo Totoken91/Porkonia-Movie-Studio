@@ -1,0 +1,16 @@
+{
+ "nom": "faux-plafond-taches",
+ "categorie": "arriere-service",
+ "fichier": "arriere-service/faux-plafond-taches.glb",
+ "quoi": "faux plafond qui a pris l’eau : auréoles brunes et dalles gondolées, module de 4 m sur 4",
+ "triangles": 74504,
+ "dimensions": [
+  4.012,
+  4.008,
+  0.063
+ ],
+ "octets": 3244132,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

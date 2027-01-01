@@ -1,0 +1,16 @@
+{
+ "nom": "pont-pierre",
+ "categorie": "eau",
+ "fichier": "eau/pont-pierre.glb",
+ "quoi": "le petit pont de pierre en dos d’âne du passage du lavoir (franchit le canal selon y, 2 m de large)",
+ "triangles": 292177,
+ "dimensions": [
+  2.07,
+  4.234,
+  1.342
+ ],
+ "octets": 16757292,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

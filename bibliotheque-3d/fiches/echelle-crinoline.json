@@ -1,0 +1,16 @@
+{
+ "nom": "echelle-crinoline",
+ "categorie": "acier",
+ "fichier": "acier/echelle-crinoline.glb",
+ "quoi": "échelle murale à crinoline, module de 4 m",
+ "triangles": 9608,
+ "dimensions": [
+  0.728,
+  0.904,
+  4.0
+ ],
+ "octets": 1446032,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

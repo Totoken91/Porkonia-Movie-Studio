@@ -1,0 +1,16 @@
+{
+ "nom": "tuyau-rouille-coude",
+ "categorie": "tuyaux",
+ "fichier": "tuyaux/tuyau-rouille-coude.glb",
+ "quoi": "conduite d'acier rouillée à brides, coude à 90 degrés",
+ "triangles": 18900,
+ "dimensions": [
+  0.634,
+  0.421,
+  0.634
+ ],
+ "octets": 3214608,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

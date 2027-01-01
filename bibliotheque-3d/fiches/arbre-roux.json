@@ -1,0 +1,16 @@
+{
+ "nom": "arbre-roux",
+ "categorie": "vegetation",
+ "fichier": "vegetation/arbre-roux.glb",
+ "quoi": "arbre d'octobre, feuillage roux clairsemé : 8 m",
+ "triangles": 183571,
+ "dimensions": [
+  7.343,
+  6.211,
+  8.66
+ ],
+ "octets": 11337180,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

@@ -1,0 +1,16 @@
+{
+ "nom": "cagette-choux",
+ "categorie": "marche",
+ "fichier": "marche/cagette-choux.glb",
+ "quoi": "cagette de choux verts frisés",
+ "triangles": 539244,
+ "dimensions": [
+  0.57,
+  0.404,
+  0.295
+ ],
+ "octets": 20684064,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

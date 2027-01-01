@@ -1,0 +1,16 @@
+{
+ "nom": "plancher",
+ "categorie": "decor",
+ "fichier": "decor/plancher.glb",
+ "quoi": "vieux plancher de larges lames clouées, usé au passage (module de 2 m x 2 m) ; retourné, il sert de plafond",
+ "triangles": 405900,
+ "dimensions": [
+  2.003,
+  1.997,
+  0.046
+ ],
+ "octets": 14186312,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

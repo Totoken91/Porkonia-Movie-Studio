@@ -1,0 +1,16 @@
+{
+ "nom": "neon-ouvert",
+ "categorie": "arriere-service",
+ "fichier": "arriere-service/neon-ouvert.glb",
+ "quoi": "pavé fluorescent sans diffuseur : trois tubes sur quatre, un seul grillé",
+ "triangles": 34537,
+ "dimensions": [
+  1.321,
+  0.655,
+  0.132
+ ],
+ "octets": 1392868,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

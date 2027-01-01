@@ -1,0 +1,16 @@
+{
+ "nom": "etal-vert",
+ "categorie": "marche",
+ "fichier": "marche/etal-vert.glb",
+ "quoi": "étal de marché, toile rayée verte et crème",
+ "triangles": 371545,
+ "dimensions": [
+  2.7,
+  1.52,
+  2.666
+ ],
+ "octets": 11931692,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

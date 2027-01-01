@@ -1,0 +1,16 @@
+{
+ "nom": "panneau-arpagnon",
+ "categorie": "rue",
+ "fichier": "rue/panneau-arpagnon.glb",
+ "quoi": "le panneau d'entrée de la ville",
+ "triangles": 2150,
+ "dimensions": [
+  1.5,
+  0.086,
+  1.98
+ ],
+ "octets": 649292,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

@@ -1,0 +1,16 @@
+{
+ "nom": "parapet-lichens",
+ "categorie": "facades",
+ "fichier": "facades/parapet-lichens.glb",
+ "quoi": "couronnement de parapet en vieux béton couvert de lichens blancs, gris et orangés : 4 m",
+ "triangles": 400315,
+ "dimensions": [
+  4.0,
+  0.645,
+  0.297
+ ],
+ "octets": 16296236,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

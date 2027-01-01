@@ -1,0 +1,16 @@
+{
+ "nom": "enduit-descente",
+ "categorie": "facades",
+ "fichier": "facades/enduit-descente.glb",
+ "quoi": "mur d'usine enduit de crème, descente de zinc et câbles",
+ "triangles": 17076,
+ "dimensions": [
+  4.0,
+  0.471,
+  3.5
+ ],
+ "octets": 1696512,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

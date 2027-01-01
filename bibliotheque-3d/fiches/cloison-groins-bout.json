@@ -1,0 +1,16 @@
+{
+ "nom": "cloison-groins-bout",
+ "categorie": "arriere-service",
+ "fichier": "arriere-service/cloison-groins-bout.glb",
+ "quoi": "cloison à groins qui s’arrête net au milieu de la pièce : 1 m, le bout à droite",
+ "triangles": 2240,
+ "dimensions": [
+  1.012,
+  0.223,
+  2.5
+ ],
+ "octets": 719448,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

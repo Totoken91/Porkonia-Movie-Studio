@@ -1,0 +1,16 @@
+{
+ "nom": "couvert-dresse",
+ "categorie": "arriere-service",
+ "fichier": "arriere-service/couvert-dresse.glb",
+ "quoi": "le couvert complet d’une seule personne : deux assiettes, serviette en chapeau, fourchette, couteau, deux verres ; à poser sur une table",
+ "triangles": 185311,
+ "dimensions": [
+  0.47,
+  0.312,
+  0.217
+ ],
+ "octets": 4378004,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

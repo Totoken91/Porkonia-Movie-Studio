@@ -1,0 +1,16 @@
+{
+ "nom": "cadre-brassefort",
+ "categorie": "taverne",
+ "fichier": "taverne/cadre-brassefort.glb",
+ "quoi": "gravure de la forteresse de Brassefort sous cadre de bois (dos au mur)",
+ "triangles": 36419,
+ "dimensions": [
+  0.431,
+  0.033,
+  0.311
+ ],
+ "octets": 2408592,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

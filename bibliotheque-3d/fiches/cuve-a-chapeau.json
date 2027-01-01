@@ -1,0 +1,16 @@
+{
+ "nom": "cuve-a-chapeau",
+ "categorie": "cuves",
+ "fichier": "cuves/cuve-a-chapeau.glb",
+ "quoi": "cuve inox à toit conique et chapeau de ventilation : 5,6 m",
+ "triangles": 48317,
+ "dimensions": [
+  2.4,
+  2.731,
+  5.562
+ ],
+ "octets": 2530284,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

@@ -1,0 +1,16 @@
+{
+ "nom": "passerelle",
+ "categorie": "acier",
+ "fichier": "acier/passerelle.glb",
+ "quoi": "passerelle de caillebotis à deux garde-corps, module de 2 m",
+ "triangles": 11484,
+ "dimensions": [
+  2.102,
+  1.102,
+  1.241
+ ],
+ "octets": 2079228,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

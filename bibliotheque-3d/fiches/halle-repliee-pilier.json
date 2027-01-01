@@ -1,0 +1,16 @@
+{
+ "nom": "halle-repliee-pilier",
+ "categorie": "arriere-service",
+ "fichier": "arriere-service/halle-repliee-pilier.glb",
+ "quoi": "pilier carré de la Halle repliée, calcaire taillé à la pointe, base et chapiteau : 2,40 m",
+ "triangles": 264222,
+ "dimensions": [
+  0.564,
+  0.564,
+  2.407
+ ],
+ "octets": 11909020,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

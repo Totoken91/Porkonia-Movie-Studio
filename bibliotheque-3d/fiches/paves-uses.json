@@ -1,0 +1,16 @@
+{
+ "nom": "paves-uses",
+ "categorie": "sol",
+ "fichier": "sol/paves-uses.glb",
+ "quoi": "dalle de vieux pavés de 4 m x 4 m, rangs ondulés selon x ; se raccorde à elle-même et aux deux autres",
+ "triangles": 159782,
+ "dimensions": [
+  4.241,
+  4.054,
+  0.167
+ ],
+ "octets": 8546096,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

@@ -1,0 +1,16 @@
+{
+ "nom": "machine-a-jetons-vide",
+ "categorie": "arriere-service",
+ "fichier": "arriere-service/machine-a-jetons-vide.glb",
+ "quoi": "la même machine, goulotte vide et levier baissé vers le client",
+ "triangles": 286535,
+ "dimensions": [
+  0.314,
+  0.299,
+  0.406
+ ],
+ "octets": 10214732,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

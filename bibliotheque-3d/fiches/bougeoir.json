@@ -1,0 +1,16 @@
+{
+ "nom": "bougeoir",
+ "categorie": "taverne",
+ "fichier": "taverne/bougeoir.glb",
+ "quoi": "bougeoir d'étain, bougie qui coule",
+ "triangles": 33526,
+ "dimensions": [
+  0.141,
+  0.11,
+  0.261
+ ],
+ "octets": 1328292,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

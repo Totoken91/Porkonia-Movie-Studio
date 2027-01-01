@@ -1,0 +1,16 @@
+{
+ "nom": "charpente",
+ "categorie": "acier",
+ "fichier": "acier/charpente.glb",
+ "quoi": "travée de charpente d'acier contreventée : 4 m sur 3,5 m",
+ "triangles": 7360,
+ "dimensions": [
+  4.4,
+  0.361,
+  3.501
+ ],
+ "octets": 1607544,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

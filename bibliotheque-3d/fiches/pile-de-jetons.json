@@ -1,0 +1,16 @@
+{
+ "nom": "pile-de-jetons",
+ "categorie": "arriere-service",
+ "fichier": "arriere-service/pile-de-jetons.glb",
+ "quoi": "trois jetons de consigne empilés, comme sur la photo du Guichet Zéro",
+ "triangles": 353930,
+ "dimensions": [
+  0.172,
+  0.169,
+  0.142
+ ],
+ "octets": 13771116,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

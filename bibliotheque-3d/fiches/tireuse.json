@@ -1,0 +1,16 @@
+{
+ "nom": "tireuse",
+ "categorie": "taverne",
+ "fichier": "taverne/tireuse.glb",
+ "quoi": "tireuse à bière en laiton, trois becs, poignées de porcelaine et porc doré",
+ "triangles": 140785,
+ "dimensions": [
+  0.49,
+  0.307,
+  0.586
+ ],
+ "octets": 5940780,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

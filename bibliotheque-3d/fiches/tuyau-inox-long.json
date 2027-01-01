@@ -1,0 +1,16 @@
+{
+ "nom": "tuyau-inox-long",
+ "categorie": "tuyaux",
+ "fichier": "tuyaux/tuyau-inox-long.glb",
+ "quoi": "tuyau à bière en inox, droit, 3 m",
+ "triangles": 15628,
+ "dimensions": [
+  3.02,
+  0.241,
+  0.294
+ ],
+ "octets": 609044,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

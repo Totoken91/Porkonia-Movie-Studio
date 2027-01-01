@@ -1,0 +1,16 @@
+{
+ "nom": "vanne-papillon",
+ "categorie": "tuyaux",
+ "fichier": "tuyaux/vanne-papillon.glb",
+ "quoi": "vanne papillon à manette rouge, pour le tuyau inox",
+ "triangles": 18040,
+ "dimensions": [
+  0.36,
+  0.374,
+  0.294
+ ],
+ "octets": 954844,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

@@ -1,0 +1,16 @@
+{
+ "nom": "etal-rouge",
+ "categorie": "marche",
+ "fichier": "marche/etal-rouge.glb",
+ "quoi": "étal de marché, toile rayée rouge et crème (plateau à 82 cm, vide : on le garnit de cagettes)",
+ "triangles": 371545,
+ "dimensions": [
+  2.7,
+  1.52,
+  2.666
+ ],
+ "octets": 11943380,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

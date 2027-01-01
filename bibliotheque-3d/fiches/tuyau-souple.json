@@ -1,0 +1,16 @@
+{
+ "nom": "tuyau-souple",
+ "categorie": "tuyaux",
+ "fichier": "tuyaux/tuyau-souple.glb",
+ "quoi": "tuyau de caoutchouc armé enroulé au sol, raccords de laiton",
+ "triangles": 99134,
+ "dimensions": [
+  1.319,
+  1.363,
+  0.254
+ ],
+ "octets": 4546788,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

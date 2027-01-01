@@ -1,0 +1,16 @@
+{
+ "nom": "passerelle-ronde",
+ "categorie": "acier",
+ "fichier": "acier/passerelle-ronde.glb",
+ "quoi": "passerelle circulaire qui ceinture une cuve de 2,3 m, plancher de caillebotis",
+ "triangles": 67418,
+ "dimensions": [
+  4.042,
+  4.042,
+  1.828
+ ],
+ "octets": 5013752,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

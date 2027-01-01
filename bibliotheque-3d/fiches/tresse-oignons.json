@@ -1,0 +1,16 @@
+{
+ "nom": "tresse-oignons",
+ "categorie": "taverne",
+ "fichier": "taverne/tresse-oignons.glb",
+ "quoi": "tresse d'oignons dorés, dix têtes (accroche en haut)",
+ "triangles": 161202,
+ "dimensions": [
+  0.164,
+  0.161,
+  0.485
+ ],
+ "octets": 7072292,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

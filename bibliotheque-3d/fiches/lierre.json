@@ -1,0 +1,16 @@
+{
+ "nom": "lierre",
+ "categorie": "vegetation",
+ "fichier": "vegetation/lierre.glb",
+ "quoi": "pan de lierre à plaquer sur un mur (dos à y = 0, 2 m de haut)",
+ "triangles": 294685,
+ "dimensions": [
+  1.68,
+  0.236,
+  2.212
+ ],
+ "octets": 14982720,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

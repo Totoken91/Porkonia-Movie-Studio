@@ -1,0 +1,16 @@
+{
+ "nom": "enduit-plein",
+ "categorie": "facades",
+ "fichier": "facades/enduit-plein.glb",
+ "quoi": "mur d'usine enduit de crème, module plein de 4 m sur 3,5 m",
+ "triangles": 11828,
+ "dimensions": [
+  4.0,
+  0.31,
+  3.5
+ ],
+ "octets": 1183592,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

@@ -1,0 +1,16 @@
+{
+ "nom": "cloison-groins",
+ "categorie": "arriere-service",
+ "fichier": "arriere-service/cloison-groins.glb",
+ "quoi": "cloison au papier peint à groins en relief, module droit de 2 m, 2,50 m de haut, deux faces",
+ "triangles": 2614,
+ "dimensions": [
+  2.0,
+  0.222,
+  2.5
+ ],
+ "octets": 936952,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

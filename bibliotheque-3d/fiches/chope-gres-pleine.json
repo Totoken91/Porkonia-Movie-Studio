@@ -1,0 +1,16 @@
+{
+ "nom": "chope-gres-pleine",
+ "categorie": "taverne",
+ "fichier": "taverne/chope-gres-pleine.glb",
+ "quoi": "chope de grès à décor bleu, pleine, la mousse qui déborde",
+ "triangles": 189455,
+ "dimensions": [
+  0.21,
+  0.178,
+  0.262
+ ],
+ "octets": 7631032,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

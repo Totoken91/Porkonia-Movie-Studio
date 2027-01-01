@@ -1,0 +1,16 @@
+{
+ "nom": "caisse-jaune-vide",
+ "categorie": "futs",
+ "fichier": "futs/caisse-jaune-vide.glb",
+ "quoi": "casier jaune, vide",
+ "triangles": 15879,
+ "dimensions": [
+  0.413,
+  0.312,
+  0.284
+ ],
+ "octets": 1455564,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

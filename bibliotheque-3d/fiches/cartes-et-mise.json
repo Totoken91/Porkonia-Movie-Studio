@@ -1,0 +1,16 @@
+{
+ "nom": "cartes-et-mise",
+ "categorie": "taverne",
+ "fichier": "taverne/cartes-et-mise.glb",
+ "quoi": "partie de cartes abandonnée : neuf cartes, sept pièces de mise",
+ "triangles": 54445,
+ "dimensions": [
+  0.303,
+  0.206,
+  0.017
+ ],
+ "octets": 1688064,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

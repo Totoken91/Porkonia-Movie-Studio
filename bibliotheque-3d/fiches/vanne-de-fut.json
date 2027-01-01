@@ -1,0 +1,16 @@
+{
+ "nom": "vanne-de-fut",
+ "categorie": "arriere-service",
+ "fichier": "arriere-service/vanne-de-fut.glb",
+ "quoi": "les deux vannes debout au pied du fût : tige, chapeau, papillon",
+ "triangles": 17565,
+ "dimensions": [
+  0.104,
+  0.033,
+  0.116
+ ],
+ "octets": 784044,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

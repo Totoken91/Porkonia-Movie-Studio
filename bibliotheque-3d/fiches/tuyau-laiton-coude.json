@@ -1,0 +1,16 @@
+{
+ "nom": "tuyau-laiton-coude",
+ "categorie": "tuyaux",
+ "fichier": "tuyaux/tuyau-laiton-coude.glb",
+ "quoi": "tuyau de laiton, coude à 90 degrés",
+ "triangles": 9534,
+ "dimensions": [
+  0.281,
+  0.154,
+  0.278
+ ],
+ "octets": 1117496,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

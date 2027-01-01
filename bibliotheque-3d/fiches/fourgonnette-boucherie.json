@@ -1,0 +1,16 @@
+{
+ "nom": "fourgonnette-boucherie",
+ "categorie": "vehicules",
+ "fichier": "vehicules/fourgonnette-boucherie.glb",
+ "quoi": "la fourgonnette blanche du boucher d'Arpagnon",
+ "triangles": 407469,
+ "dimensions": [
+  2.17,
+  4.264,
+  2.376
+ ],
+ "octets": 14490580,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

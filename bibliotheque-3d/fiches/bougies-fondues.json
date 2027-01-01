@@ -1,0 +1,16 @@
+{
+ "nom": "bougies-fondues",
+ "categorie": "taverne",
+ "fichier": "taverne/bougies-fondues.glb",
+ "quoi": "trois bougies qui se sont fondues ensemble, allumées",
+ "triangles": 176466,
+ "dimensions": [
+  0.175,
+  0.164,
+  0.216
+ ],
+ "octets": 6150408,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

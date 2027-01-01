@@ -1,0 +1,16 @@
+{
+ "nom": "halle-repliee-entrait",
+ "categorie": "arriere-service",
+ "fichier": "arriere-service/halle-repliee-entrait.glb",
+ "quoi": "entrait de châtaignier de la Halle repliée, 7,66 m : se loge entre deux poteaux ; dessous à z = 0",
+ "triangles": 1780,
+ "dimensions": [
+  7.667,
+  0.292,
+  0.292
+ ],
+ "octets": 504764,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

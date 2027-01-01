@@ -1,0 +1,16 @@
+{
+ "nom": "porc-suspendu",
+ "categorie": "usine",
+ "fichier": "usine/porc-suspendu.glb",
+ "quoi": "porc entier suspendu par les pattes arrière, prêt à sécher",
+ "triangles": 41715,
+ "dimensions": [
+  0.439,
+  0.371,
+  1.943
+ ],
+ "octets": 2078192,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

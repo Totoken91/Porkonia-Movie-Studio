@@ -1,0 +1,16 @@
+{
+ "nom": "paves-caniveau",
+ "categorie": "sol",
+ "fichier": "sol/paves-caniveau.glb",
+ "quoi": "dalle de vieux pavés de 4 m, creusée en caniveau le long de son bord x négatif, au pied de la bordure",
+ "triangles": 159674,
+ "dimensions": [
+  4.254,
+  4.059,
+  0.206
+ ],
+ "octets": 8542288,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}

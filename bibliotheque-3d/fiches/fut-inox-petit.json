@@ -1,0 +1,16 @@
+{
+ "nom": "fut-inox-petit",
+ "categorie": "futs",
+ "fichier": "futs/fut-inox-petit.glb",
+ "quoi": "petit fût de bière en inox de 20 litres",
+ "triangles": 39793,
+ "dimensions": [
+  0.312,
+  0.311,
+  0.46
+ ],
+ "octets": 1581852,
+ "actions": [],
+ "source": "atelier",
+ "finition": "loupe"
+}
