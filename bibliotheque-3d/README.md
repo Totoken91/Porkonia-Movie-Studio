@@ -42,6 +42,12 @@ Couennefort (`outils/couennefort_vue.py`, plan dans `outils/couennefort_plan.py`
 
 ![Couennefort](apercus/couennefort.jpg)
 
+La ville entière (`outils/ville.py`, visite « Couennefort entière » dans La loupe) :
+
+![Couennefort entière](apercus/couennefort-entiere-ciel.jpg)
+
+Autres vues dans `apercus/` : `couennefort-entiere-ficelles.jpg` (la cour aux cordes à linge), `-toits`, `-quais`, `-valide` (la vue de l'usine, dans la ville), `-traversee`, `-cuisine`, `-bar`.
+
 - **Tuyaux** : quatre familles (`calorifuge`, `inox`, `laiton`, `rouille`), chacune en `court` (1 m), `long` (3 m), `coude` et `te`. Un tuyau part de l'origine vers +x ; le coude entre par +x et sort vers le haut. La fonction `tuyau(famille, point, point, …)` de la scène pose droits et coudes toute seule.
 - **Façades** : modules de 4 m sur 3,5 m, face vers -y, le bas à z = 0. `bloc(x, y, z, 'pf Fp pp')` monte un bâtiment, une lettre par module, du haut vers le bas.
 - **Passerelles** : modules de 2 m, plancher à z = 0. Charpente de 4 m sur 3,5 m. Rails de monte-charge de 3,5 m.
