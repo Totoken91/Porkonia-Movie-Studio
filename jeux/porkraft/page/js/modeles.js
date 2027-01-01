@@ -3,6 +3,7 @@ import * as THREE from './three.module.min.js';
 import { TEX as X } from './textures.js';
 import { ETAGE, AXE, PROF, PENTE, PIECES, DX, DZ } from './donnees.js';
 import { cle } from './monde.js';
+import { machineEntiere, tapis, lit } from './machines.js';
 const V = (x, y, z) => new THREE.Vector3(x, y, z), B = [1, 1, 1];
 
 export class Maille {
@@ -69,6 +70,7 @@ export function mur(M, m, key, w, apercu) {
     const bois = (x0, y0, x1, y1, e, fil = 1, c = 1) => M.boite(x0, y0, -e, x1, y1, e, X.poutre, { fil, c: gris(c) });
     const E = .15;
     const voisin = s => m.murs.get((d ? i : i + s) + ',' + (d ? j - s : j) + ',' + d + ',' + k)?.t;
+    if (w.t === 'portillon') { M.boite(-.07, -.4, -.07, .07, 1.3, .07, X.poutre); M.boite(1.93, -.4, -.07, 2.07, 1.3, .07, X.poutre); if (apercu) M.boite(.15, .3, -.03, 1.85, 1, .03, X.planche, { fil: 0 }); return; }
     if (w.t === 'cloture') { M.boite(-.07, -.4, -.07, .07, 1.15, .07, X.poutre); M.boite(1.93, -.4, -.07, 2.07, 1.12, .07, X.poutre); const h0 = 0; M.boite(0, .42 + h0, -.04, 2, .56, .04, X.poutre, { fil: 0, c: [1.1, 1.1, 1.1] }); M.boite(0, .82, -.04, 2, .95, .04, X.poutre, { fil: 0, c: [1.1, 1.1, 1.1] }); return; }
     if (w.t === 'pierre') face(0, 0, 2, ETAGE, E, X.pierre);
     if (w.t === 'colombage') { face(0, 0, 2, ETAGE, .1, X.torchis, { c: [1, .98, .92] }); bois(0, 0, 2, .18, .15, 0); bois(0, 1.2, 2, 1.36, .14, 0); bois(0, .1, .16, 2.5, .15); bois(1.84, .1, 2, 2.5, .15); bois(.93, .1, 1.07, 2.5, .135);
@@ -83,8 +85,8 @@ export function mur(M, m, key, w, apercu) {
 }
 /** poteau d'angle là où deux murs se croisent ou changent */
 export function poteau(M, m, i, j, k) {
-  const g = (a, b, d) => m.murs.get(a + ',' + b + ',' + d + ',' + k), e = g(i, j, 0), o = g(i - 1, j, 0), s = g(i, j, 1), n = g(i, j - 1, 1), l = [e, o, s, n].filter(w => w && w.t !== 'cloture'); if (!l.length) return;
-  const droit = l.length === 2 && ((e && o && e.t !== 'cloture' && o.t !== 'cloture') || (s && n && s.t !== 'cloture' && n.t !== 'cloture')), dur = t => t !== 'colombage' && t !== 'arche';
+  const g = (a, b, d) => m.murs.get(a + ',' + b + ',' + d + ',' + k), e = g(i, j, 0), o = g(i - 1, j, 0), s = g(i, j, 1), n = g(i, j - 1, 1), l = [e, o, s, n].filter(w => w && w.t !== 'cloture' && w.t !== 'portillon'); if (!l.length) return;
+  const droit = l.length === 2 && ((l.includes(e) && l.includes(o)) || (l.includes(s) && l.includes(n))), dur = t => t !== 'colombage' && t !== 'arche';
   if (droit && (l[0].t === l[1].t || (dur(l[0].t) && dur(l[1].t)))) return; const y = l[0].L + k * ETAGE; M.boite(2 * i - .2, y, 2 * j - .2, 2 * i + .2, y + ETAGE, 2 * j + .2, X.poutre, { bas: .8 });
 }
 export function sol(M, m, key, f) {
@@ -107,7 +109,7 @@ export function toit(M, m, i, j) {
     for (const [w, bord, sens] of [[w0, !s0, 0], [w1, !s1, 1]]) if (bord) {
       const e = [P(A, H(A) - .2, w), P(Bb, H(Bb) - .2, w), P(Bb, H(Bb) + .02, w), P(A, H(A) + .02, w)]; sens ? q(...e, X.poutre, [0, 0, .12, 1], B) : q(e[1], e[0], e[3], e[2], X.poutre, [0, 0, .12, 1], B);
       // pignon
-      const ww2 = sens ? 2 : 0, cote = r.o ? [i, j + (sens ? 1 : 0), 0] : [i + (sens ? 1 : 0), j, 1], sous = m.murs.get([...cote, r.k - 1].join()); if (!sous || sous.t === 'cloture') continue; const l = sous.t === 'colombage' ? X.torchis : X.pierre;
+      const ww2 = sens ? 2 : 0, cote = r.o ? [i, j + (sens ? 1 : 0), 0] : [i + (sens ? 1 : 0), j, 1], sous = m.murs.get([...cote, r.k - 1].join()); if (!sous || sous.t === 'cloture' || sous.t === 'portillon') continue; const l = sous.t === 'colombage' ? X.torchis : X.pierre;
       for (const [dec, sn, col] of [[sens ? .12 : -.12, sens, 1], [sens ? -.1 : .1, !sens, .5]]) { const z = ww2 + dec, f = [P(a, -.02, z), P(b, -.02, z), P(b, H(b) - .1, z), P(a, H(a) - .1, z)], n = inv ? V(sn ? 1 : -1, 0, 0) : V(0, 0, sn ? 1 : -1), ids = f.map((p, qq) => M.s(p, n, [a, b, b, a][qq] / 2, [0, 0, H(b), H(a)][qq] / 2, l, gris(col), 0)); (!!sn !== inv) ? M.i.push(ids[0], ids[1], ids[2], ids[0], ids[2], ids[3]) : M.i.push(ids[0], ids[2], ids[1], ids[0], ids[3], ids[2]); }
       const pz = ww2 + (sens ? .15 : -.15), bo = (u, h0, h1, g) => { const p = P(u, 0, pz); M.boite(p.x - (inv ? .05 : g), t.y + h0, p.z - (inv ? g : .05), p.x + (inv ? .05 : g), t.y + h1, p.z + (inv ? g : .05), X.poutre); }; if (Math.abs(a - mil) < .01 || (g === 0 && coupes.length === 3)) bo(mil, 0, H(mil) - .15, .11); if (a > .01 && a < W && Math.abs(a - mil) > .5) bo(a, 0, H(a) - .15, .09);
     }
@@ -120,6 +122,7 @@ export function tonneau(M, x, y, z, e = 1, couche = 0) { const h = .95 * e, r = 
 export function meuble(M, t, x, y, z, r, allume, c = .9) {
   const g = gris(c); M.avec(mat(x + .5, y, z + .5, r * Math.PI / 2), () => {
     if (t === 'comptoir') { M.boite(-.5, 0, -.28, .5, .95, .28, X.planche, { c: g.map(v => v * .8) }); M.boite(-.5, .95, -.38, .5, 1.04, .38, X.poutre, { fil: 0, c: g }); M.tube([V(0, 1.04, 0), V(0, 1.36, 0), V(0, 1.42, .18), V(0, 1.34, .22)], .045, 6, X.cuivre, { c: laiton }); M.boite(-.3, 1.04, .08, -.18, 1.2, .2, X.biere); M.boite(-.3, 1.2, .08, -.18, 1.25, .2, X.mousse); }
+    if (t === 'lit') lit(M);
     if (t === 'table') { M.boite(-.48, .7, -.34, .48, .78, .34, X.planche, { fil: 0, c: g }); for (const a of [-.38, .38]) M.boite(a - .05, 0, -.26, a + .05, .7, .26, X.poutre, { c: g }); for (const s of [-.46, .46]) M.boite(-.45, .38, s - .09, .45, .44, s + .09, X.planche, { fil: 0, c: g }); M.boite(.1, .78, -.1, .2, .92, 0, X.biere); M.boite(.1, .92, -.1, .2, .96, 0, X.mousse); }
     if (t === 'lampadaire') { M.boite(-.13, 0, -.13, .13, .22, .13, X.metal, { c: gris(.6) }); M.tube([V(0, .2, 0), V(0, 2.5, 0)], .045, 6, X.metal, { c: gris(.5) }); M.boite(-.13, 2.5, -.13, .13, 2.82, .13, X.fenetre, { plein: 1, e: allume ? 3 : 0 }); M.tube([V(0, 2.82, 0), V(0, 3, 0)], [.2, .02], 4, X.metal, { c: gris(.5) }); }
   }); if (t === 'tonneau') tonneau(M, x + .5, y, z + .5);
@@ -163,6 +166,7 @@ export const PILES = {
   bois: M => { for (let k = 0; k < 4; k++) for (let a = 0; a < 3; a++) M.boite(-.45 + a * .31, k * .13, -.7, -.17 + a * .31, k * .13 + .11, .7, X.planche, { fil: 2 }); },
   pierre: M => { for (const [a, b, c, e] of [[-.3, 0, -.2, .36], [.15, 0, -.25, .4], [-.1, 0, .25, .38], [.33, 0, .2, .3], [0, .34, 0, .34]]) M.boite(a - e / 2, b, c - e / 2, a + e / 2, b + e * .85, c + e / 2, X.pierre, { c: gris(1.05) }); },
   tuiles: M => { for (let k = 0; k < 4; k++) for (const a of [-.25, .25]) M.boite(a - .22, k * .13, -.35, a + .22, k * .13 + .1, .35, X.toit, { c: gris(k % 2 ? 1 : .85) }); },
+  dreches: M => { M.tube([V(0, 0, 0), V(0, .25, 0), V(0, .6, 0)], [.75, .5, .08], 9, X.paille, { c: [.75, .52, .3], tour: 2 }); },
   jambons: M => { for (const [a, b] of [[-.25, 0], [.1, .1], [.3, -.2]]) M.avec(mat(a, .2, b, a * 5, 1, 1.4), () => jambon(M, 0, .4, 0, 1)); },
 };
 
@@ -209,13 +213,18 @@ export const OUTILS = {
 /** forme d'une pièce pour l'aperçu et les icônes, dans un petit monde factice */
 export function apercu(m, v) {
   const M = new Maille(), P = PIECES[v.t];
-  if (v.t === 'pelle') { const y = m.terrain(v.x + .5, v.z + .5) + .03; M.boite(v.x + .03, y - .05, v.z + .03, v.x + .97, y + .05, v.z + .97, X.neutre); }
+  if (v.t === 'pelle' && v.fond) { const y = m.terrain(v.x + .5, v.z + .5); M.boite(v.x + .03, y - .95, v.z + .03, v.x + .97, y + .03, v.z + .97, X.neutre); }
+  else if (v.t === 'pelle') { const y = m.terrain(v.x + .5, v.z + .5) + .03; M.boite(v.x + .03, y - .05, v.z + .03, v.x + .97, y + .05, v.z + .97, X.neutre); }
   else if (P.reseau) tuyau(M, m, v);
   else if (P.bati === 'mur') mur(M, m, v.i + ',' + v.j + ',' + v.d + ',' + v.k, v, true);
   else if (P.bati === 'sol') M.boite(2 * v.i, v.L - .16, 2 * v.j, 2 * v.i + 2, v.L + .01, 2 * v.j + 2, X.pave);
   else if (P.bati === 'plancher') M.boite(2 * v.i, v.L + v.k * ETAGE - .12, 2 * v.j, 2 * v.i + 2, v.L + v.k * ETAGE, 2 * v.j + 2, X.planche);
   else if (P.bati === 'escalier') escalier(M, v.i, v.j, v.k, v.L, v.r);
   else if (P.bati === 'toit') { const y = v.L + v.k * ETAGE, x = 2 * v.i, z = 2 * v.j, T = [V(x, y, z + 2), V(x + 2, y, z + 2), V(x + 2, y + .9, z + 1), V(x, y + .9, z + 1)], S = [V(x + 2, y, z), V(x, y, z), T[3], T[2]]; M.quad(...T, X.toit, [0, 1, 1, .5]); M.quad(...S, X.toit, [0, 1, 1, .5]); }
+  else if (P.machine) machineEntiere(M, v.t, 2 * v.i + 1, v.L, 2 * v.j + 1, v.r);
+  else if (P.tapis) tapis(M, m, v, true);
+  else if (P.champ === 'houblon') M.avec(mat(v.x + .5, v.y, v.z + .5), () => { M.boite(-.05, 0, -.05, .05, 2.4, .05, X.poutre); for (let k = 0; k < 3; k++) M.croix(0, .2 + k * .7, 0, .9, .9, X.feuillage, { r: k, n: 2, c: [.95, 1.25, .6] }); });
+  else if (P.champ) M.avec(mat(v.x + .5, v.y, v.z + .5), () => { M.boite(-.47, -.03, -.47, .47, .05, .47, X.terre); M.croix(0, 0, 0, .9, .8, X.ble, { n: 2, r: .5 }); });
   else if (P.meuble) meuble(M, v.t, v.x, v.y, v.z, v.r);
   return M;
 }

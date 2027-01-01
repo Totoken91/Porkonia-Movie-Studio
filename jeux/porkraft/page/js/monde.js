@@ -1,5 +1,5 @@
 // Le monde : terrain, tranchées, pièces posées. Aucun affichage ici, tout se teste avec node.
-import { T, ETAGE, PROF, AXE, PIECES, DX, DZ, EQUILIBRE, alea } from './donnees.js';
+import { T, ETAGE, PROF, AXE, PIECES, DX, DZ, EQUILIBRE, VILLES, alea } from './donnees.js';
 
 export const cle = (x, z) => x + ',' + z;
 export const tourne = (m, r) => ((m << r) | (m >> (4 - r))) & 15;
@@ -15,6 +15,7 @@ export class Monde {
     this.tuyaux = new Map(); this.sols = new Map(); this.murs = new Map(); this.toits = new Map(); this.escaliers = new Map(); this.meubles = new Map();
     this.niveaux = new Map();          // niveau de dalle par case de 2 m
     this.decors = []; this.obstacles = []; this.ble = new Map(); this.ateliers = {}; this.lieux = {};
+    this.houblon = new Map(); this.champs = new Set(); this.machines = new Map(); this.tapis = new Map(); this.perdus = [];
     this.ecoute = () => {};            // (x, z, quoi) : une zone a changé
     this.version = 0;
   }
@@ -39,8 +40,18 @@ export class Monde {
       const e = this.escaliers.get(i + ',' + j + ',' + k);
       if (e) { const u = [1 - (z / 2 - j), x / 2 - i, z / 2 - j, 1 - (x / 2 - i)][e.r]; const ye = yy + Math.min(1, Math.max(0, u * 1.08)) * ETAGE; if (ye <= y + Math.max(pas, .8) && ye > best) best = ye; }
     }
+    if (this.tapis.size && !t) { const T = this.tapis.get(cle(Math.floor(x), Math.floor(z))); if (T) { const yy = this.ySol(x, z) + .36; if (yy <= y + pas && yy > best) best = yy; } }
     return best;
   }
+  /** dalle ou terre, pour ce qui se pose dehors comme dedans */
+  ySol(x, z) { return this.niveaux.get(cle(Math.floor(x / 2), Math.floor(z / 2))) ?? this.terrain(x, z); }
+  machine(x, z) { return this.machines.get(cle(Math.floor(x / 2), Math.floor(z / 2))); }
+  yMachine(i, j) { const L = this.niveaux.get(cle(i, j)); if (L !== undefined) return L; let y = -1e9; for (const [a, b] of [[0, 0], [2, 0], [0, 2], [2, 2], [1, 1]]) y = Math.max(y, this.terrain(2 * i + a, 2 * j + b)); return y + .04; }
+  poseMachine(t, i, j, r = 0, plus = {}) { const M = { t, i, j, r, ent: {}, sor: {}, lots: [], ...plus }; this.machines.set(cle(i, j), M); for (let a = 0; a < 2; a++) for (let b = 0; b < 2; b++) this.arrache(2 * i + a, 2 * j + b); this.marque(2 * i + 1, 2 * j + 1, 'bati'); return M; }
+  poseTapis(t, x, z, r, plus = {}) { const T = { t, x, z, r, it: [], ...plus }; this.arrache(x, z); this.tapis.set(cle(x, z), T); this.marque(x, z, 'bati'); return T; }
+  arrache(x, z) { const k = cle(x, z); if (this.ble.delete(k) | this.houblon.delete(k)) this.plants = true; this.champs.delete(k); }
+  seme(quoi, x, z, t) { const k = cle(x, z); this[quoi].set(k, t); if (quoi === 'ble') this.champs.add(k); this.plants = true; }
+  occupe(x, z) { if (this.machine(x, z)) return 'Une machine gêne'; if (this.tapis.has(cle(x, z))) return 'Un tapis gêne'; return null; }
   marque(x, z, quoi) { this.version++; this.ecoute(x, z, quoi); }
 
   // --- tranchées
@@ -50,9 +61,9 @@ export class Monde {
     if (this.roc[z * this.n + x] === 2) return 'Racines';
     const i = x >> 1, j = z >> 1;
     if (this.sols.has(i + ',' + j + ',0')) return 'Il y a une dalle';
-    return null;
+    return this.occupe(x, z);
   }
-  creuse(x, z) { if (this.creusable(x, z) || this.trou[z * this.n + x]) return false; this.trou[z * this.n + x] = 1; this.ble.delete(cle(x, z)); this.marque(x, z, 'sol'); return true; }
+  creuse(x, z) { if (this.creusable(x, z) || this.trou[z * this.n + x]) return false; this.trou[z * this.n + x] = 1; this.arrache(x, z); this.marque(x, z, 'sol'); return true; }
   rebouche(x, z) { if (!this.dans(x, z) || !this.trou[z * this.n + x]) return false; this.trou[z * this.n + x] = 0; this.remue[z * this.n + x] = 1; this.marque(x, z, 'sol'); return true; }
 
   // --- tuyaux
@@ -86,7 +97,7 @@ export class Monde {
       if (L === null) L = Math.max(m, this.ruisseau ? this.ruisseau(2 * i + 1, 2 * j + 1) + .35 : -1e9) + .1;
       if (!this.niveaux.has(cle(i, j))) this.niveaux.set(cle(i, j), L); L = this.niveaux.get(cle(i, j));
       for (let a = 0; a < 3; a++) for (let b = 0; b < 3; b++) { const q = (2 * j + b) * (this.n + 1) + 2 * i + a; if (this.h[q] > L - .06) { this.h[q] = L - .06; this.nivele = this.nivele || {}; this.nivele[q] = this.h[q]; } }
-      for (let a = 0; a < 2; a++) for (let b = 0; b < 2; b++) this.ble.delete(cle(2 * i + a, 2 * j + b));
+      for (let a = 0; a < 2; a++) for (let b = 0; b < 2; b++) this.arrache(2 * i + a, 2 * j + b);
     }
     this.sols.set(i + ',' + j + ',' + k, { t }); this.marque(2 * i + 1, 2 * j + 1, 'bati');
   }
@@ -116,7 +127,7 @@ export class Monde {
       if (this.sols.get(key).t !== 'sol') continue;
       const cases = [], pile = [[i0, j0]]; vu.add(cle(i0, j0));
       while (pile.length) { const [i, j] = pile.pop(); cases.push([i, j]); for (const [a, b] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const c = cle(i + a, j + b); if (!vu.has(c) && this.sols.get(c + ',0')?.t === 'sol') { vu.add(c); pile.push([i + a, j + b]); } } }
-      const m = { cases, murs: 0, portes: 0, toits: 0, charme: new Set(), robinets: [], id: null, comptoir: false };
+      const m = { cases, murs: 0, portes: 0, toits: 0, charme: new Set(), robinets: [], id: null, comptoir: false, lit: false, machines: [] };
       const dans = new Set(cases.map(c => cle(...c)));
       for (const [i, j] of cases) {
         const top = this.haut(i, j); if (!this.toits.has(cle(i, j))) m.toits++;
@@ -127,11 +138,12 @@ export class Monde {
             else if (!this.sols.has((i + v[0]) + ',' + (j + v[1]) + ',' + k)) m.murs++;
           }); }
         for (let a = -1; a < 3; a++) for (let b = -1; b < 3; b++) { if ((a < 0 || a > 1) && (b < 0 || b > 1)) continue; const p = this.tuyau(2 * i + a, 2 * j + b); if (p && p.t === 'robinet' && !m.robinets.includes(p)) m.robinets.push(p); }
-        for (let a = 0; a < 2; a++) for (let b = 0; b < 2; b++) for (let k = 0; k <= top; k++) { const f = this.meubles.get((2 * i + a) + ',' + (2 * j + b) + ',' + k); if (f) { m.charme.add(f.t); if (f.t === 'comptoir') m.comptoir = true; } }
+        for (let a = 0; a < 2; a++) for (let b = 0; b < 2; b++) for (let k = 0; k <= top; k++) { const f = this.meubles.get((2 * i + a) + ',' + (2 * j + b) + ',' + k); if (f) { m.charme.add(f.t); if (f.t === 'comptoir') m.comptoir = true; if (f.t === 'lit') m.lit = true; } }
+        const ma = this.machines.get(cle(i, j)); if (ma) m.machines.push(ma);
       }
       cases.sort((a, b) => a[0] - b[0] || a[1] - b[1]); m.id = cle(...cases[0]); m.complet = !m.murs && !m.toits && m.portes > 0;
       m.atelier = Object.values(this.ateliers).some(a => dans.has(cle(a.x >> 1, a.z >> 1))) || (this.lieux.brasserie && dans.has(cle(this.lieux.brasserie.x >> 1, this.lieux.brasserie.z >> 1)));
-      m.habitants = m.atelier ? 0 : Math.max(1, Math.min(6, Math.round(cases.length / 4)));
+      m.usine = m.machines.length > 0; m.habitants = m.atelier || m.usine || m.lit ? 0 : Math.max(1, Math.min(6, Math.round(cases.length / 4)));
       m.x = cases.reduce((s, c) => s + c[0] * 2 + 1, 0) / cases.length; m.z = cases.reduce((s, c) => s + c[1] * 2 + 1, 0) / cases.length;
       out.push(m);
     }
@@ -146,6 +158,8 @@ export class Monde {
     else if (c.g === 'toit') { t = 'toit'; this.toits.delete(c.k); const [i, j] = c.k.split(',').map(Number); this.marque(2 * i + 1, 2 * j + 1, 'toit'); }
     else if (c.g === 'escalier') { t = 'escalier'; this.escaliers.delete(c.k); const [i, j] = c.k.split(',').map(Number); this.marque(2 * i, 2 * j, 'bati'); }
     else if (c.g === 'meuble') { t = this.meubles.get(c.k)?.t; this.meubles.delete(c.k); const [x, z] = c.k.split(',').map(Number); this.marque(x, z, 'bati'); }
+    else if (c.g === 'machine') { const M = this.machines.get(c.k); if (!M || M.fixe) return null; t = M.t; for (const q of [M.ent, M.sor]) for (const r in q) this.perdus.push([r, Math.floor(q[r]), 2 * M.i + 1, 2 * M.j + 1]); this.machines.delete(c.k); this.marque(2 * M.i + 1, 2 * M.j + 1, 'bati'); }
+    else if (c.g === 'tapis') { const T = this.tapis.get(c.k); if (!T) return null; t = T.t; for (const q of T.it) this.perdus.push([q.r, 1, T.x + .5, T.z + .5]); this.tapis.delete(c.k); this.marque(T.x, T.z, 'bati'); }
     else if (c.g === 'sol') {
       const [i, j, k] = c.k.split(',').map(Number); if (this.portePar(i, j, k)) return null;
       t = this.sols.get(c.k)?.t; this.sols.delete(c.k); if (k === 0) this.niveaux.delete(cle(i, j)); this.marque(2 * i + 1, 2 * j + 1, 'bati');
@@ -158,6 +172,7 @@ export class Monde {
     for (const [a, b, d] of this.aretes(i, j)) if (this.murs.has(a + ',' + b + ',' + d + ',' + k)) { const autre = [[a, b], d ? [a - 1, b] : [a, b - 1]].some(([p, q]) => (p !== i || q !== j) && this.sols.has(p + ',' + q + ',' + k)); if (!autre) return 'un mur'; }
     if (this.escaliers.has(i + ',' + j + ',' + k)) return 'l\u2019escalier';
     for (let a = 0; a < 2; a++) for (let b = 0; b < 2; b++) if (this.meubles.has((2 * i + a) + ',' + (2 * j + b) + ',' + k)) return 'un meuble';
+    if (k === 0) { if (this.machines.has(cle(i, j))) return 'la machine'; for (let a = 0; a < 2; a++) for (let b = 0; b < 2; b++) if (this.tapis.has(cle(2 * i + a, 2 * j + b))) return 'le tapis'; }
     for (let q = k + 1; q < 4; q++) if (this.sols.has(i + ',' + j + ',' + q)) return 'l\u2019étage';
     return null;
   }
@@ -167,15 +182,17 @@ export class Monde {
     const o = m => Object.fromEntries(m);
     return { v: 1, graine: this.graine, mode: this.mode, trou: paquet(this.trou), remue: paquet(this.remue), nivele: this.nivele || {},
       tuyaux: [...this.tuyaux.values()].map(p => [p.t, p.x, p.z, p.r, +p.plein.toFixed(2), (p.ferme ? 1 : 0) | (p.fissure ? 2 : 0) | (p.fixe ? 4 : 0) | (p.ouvert ? 8 : 0), p.lieu || 0]),
-      sols: o(this.sols), niveaux: o(this.niveaux), murs: o(this.murs), toits: o(this.toits), escaliers: o(this.escaliers), meubles: o(this.meubles), ble: [...this.ble].filter(b => b[1] > 0) };
+      sols: o(this.sols), niveaux: o(this.niveaux), murs: o(this.murs), toits: o(this.toits), escaliers: o(this.escaliers), meubles: o(this.meubles), ble: [...this.ble].filter(b => b[1] > 0),
+      champs: [...this.champs], houblon: [...this.houblon], machines: [...this.machines.values()].map(M => ({ ...M, abri: undefined, vap: undefined })), tapis: [...this.tapis.values()].map(({ t, x, z, r, it, filtre }) => ({ t, x, z, r, it: it.map(q => ({ r: q.r, p: +q.p.toFixed(3) })), ...(filtre && { filtre }) })) };
   }
   importe(s) {
     if (s.v !== 1) throw new Error('version de sauvegarde inconnue');
     deballe(s.trou, this.trou); deballe(s.remue, this.remue); this.nivele = { ...s.nivele }; for (const q in s.nivele) this.h[q] = s.nivele[q];
     const m = a => new Map(Object.entries(a)); this.sols = m(s.sols); this.niveaux = m(s.niveaux); this.murs = m(s.murs); this.toits = m(s.toits); this.escaliers = m(s.escaliers); this.meubles = m(s.meubles);
     this.tuyaux = new Map(s.tuyaux.map(([t, x, z, r, plein, f, lieu]) => [cle(x, z), { t, x, z, r, plein, ...(f & 1 && { ferme: true }), ...(f & 2 && { fissure: true }), ...(f & 4 && { fixe: true }), ...(f & 8 && { ouvert: true }), ...(lieu && { lieu }) }]));
+    if (s.machines) { this.machines = new Map(s.machines.map(M => [cle(M.i, M.j), { ...M, ent: { ...M.ent }, sor: { ...M.sor }, lots: [...M.lots] }])); this.tapis = new Map(s.tapis.map(T => [cle(T.x, T.z), { ...T, it: T.it.map(q => ({ ...q })) }])); this.houblon = new Map(s.houblon); this.champs = new Set(s.champs); for (const k of s.champs) this.ble.set(k, 0); }
     for (const [k, v] of s.ble) if (this.ble.has(k)) this.ble.set(k, v);
-    for (const k of [...this.ble.keys()]) { const [x, z] = k.split(',').map(Number); if (this.trou[z * this.n + x] || this.niveaux.has(cle(x >> 1, z >> 1))) this.ble.delete(k); }
+    for (const k of [...this.ble.keys()]) { const [x, z] = k.split(',').map(Number); if (this.trou[z * this.n + x] || this.niveaux.has(cle(x >> 1, z >> 1)) || this.occupe(x, z)) this.ble.delete(k); }
     this.version++;
   }
 }
@@ -234,9 +251,9 @@ export function creeBourg(graine = 1999) {
   maison(m, 19, 41, 2, 2, 0, { s: [A, A], n: [F, P] }); m.ateliers.tuiles = { x: 39, z: 83, cx: 40, cz: 86.9 };
   // enclos
   for (let a = 0; a < 7; a++) { if (a !== 3) m.poseMur(42 + a, 42, 0, 0, 'cloture'); m.poseMur(42 + a, 36, 0, 0, 'cloture'); } for (let b = 0; b < 6; b++) { m.poseMur(42, 36 + b, 1, 0, 'cloture'); m.poseMur(49, 36 + b, 1, 0, 'cloture'); }
-  m.poseMur(45, 42, 0, 0, 'cloture'); m.lieux.enclos = { x0: 84.8, z0: 72.8, x1: 97.2, z1: 83.2 };
+  m.poseMur(45, 42, 0, 0, 'portillon'); m.lieux.enclos = { x0: 84.8, z0: 72.8, x1: 97.2, z1: 83.2 };
   // pont, lavoir, place
-  m.decors.push({ t: 'pont', x: 105.5, z: 92.5 }, { t: 'lavoir', x: 97, z: 104 }, { t: 'puits', x: 63, z: 94 }, { t: 'charrette', x: 75, z: 83, r: .5 }, { t: 'poutres', x: 67.6, z: 92.5, r: .9 }, { t: 'panneau', x: 64.6, z: 100.5, r: 0 }, { t: 'bois', x: 77, z: 76.8 }, { t: 'auge', x: 92, z: 74 });
+  m.decors.push({ t: 'pont', x: 105.5, z: 92.5 }, { t: 'lavoir', x: 97, z: 104 }, { t: 'puits', x: 63, z: 94 }, { t: 'charrette', x: 75, z: 83, r: .5 }, { t: 'poutres', x: 67.6, z: 92.5, r: .9 }, { t: 'panneau', x: 64.6, z: 100.5, r: 0 }, { t: 'bois', x: 77, z: 76.8 });
   m.lieux.pont = { x0: 99.5, x1: 111.5, z0: 90.8, z1: 94.2, y: .55 }; m.lieux.lavoir = { x: 97, z: 104 }; m.lieux.place = { x: 63, z: 97 }; m.lieux.panneau = { x: 64.6, z: 100.5 };
   m.obstacles.push({ x: 63, z: 94, r: 1.25 }, { x: 97, z: 104, r: 2.1 }, { x: 75, z: 83, r: 1 }, { x: 69, z: 71, r: 1.45 }, { x: 77.2, z: 76.8, r: .6 });
   // réseau de départ : la tranchée laissée en plan
@@ -256,6 +273,10 @@ export function creeBourg(graine = 1999) {
     const t = z < 50 && al() < .7 || al() < .12 ? 'sapin' : 'arbre', e = .8 + al() * .6; m.decors.push({ t, x, z, e, r: al() * 6 }); m.obstacles.push({ x, z, r: .35 * e }); m.roc[Math.floor(z) * n + Math.floor(x)] = 2;
   }
   for (let q = 0; q < 900; q++) { const x = 2 + al() * (n - 4), z = 2 + al() * (n - 4); if (!libre(x, z, 1)) continue; const u = al(); if (u < .12) { m.decors.push({ t: 'buisson', x, z, e: .7 + al() * .7, r: al() * 6 }); } else if (u < .16 && Math.hypot(x - 64, z - 82) > 13) { const xi = Math.floor(x), zi = Math.floor(z); m.roc[zi * n + xi] = 1; m.decors.push({ t: 'rocher', x: xi + .5, z: zi + .5, e: .7 + al() * .5, r: al() * 6 }); m.obstacles.push({ x: xi + .5, z: zi + .5, r: .5 }); } else m.decors.push({ t: 'herbes', x, z, e: .5 + al() * .6, r: al() * 6 }); }
+  // la filière du bourg : auge, charcuterie, drêches, dépôts des villes. Après les tirages, pour ne pas déplacer les arbres des anciennes parties.
+  m.poseMachine('auge', 46, 37, 0, { fixe: true }); m.poseMachine('billot', 41, 39, 0, { fixe: true }); m.ateliers.dreches = { x: 69, z: 74, cx: 73.6, cz: 79.6 };
+  const vide = (x, z, r) => { const g = o => ['arbre', 'sapin', 'rocher', 'buisson', 'herbes'].includes(o.t) && Math.hypot(o.x - x, o.z - z) < r; m.decors = m.decors.filter(o => !g(o)); m.obstacles = m.obstacles.filter(o => Math.hypot(o.x - x, o.z - z) >= r); for (let a = -Math.ceil(r); a <= r; a++) for (let b = -Math.ceil(r); b <= r; b++) { const X = Math.floor(x) + a, Z = Math.floor(z) + b; if (m.dans(X, Z) && Math.hypot(a, b) <= r) m.roc[Z * n + X] = 0; } };
+  vide(83, 79, 1.8); for (const [k, v] of Object.entries(VILLES)) { vide(v.x, v.z, 5); m.decors.push({ t: 'depot', x: v.x, z: v.z, ville: k }); m.obstacles.push({ x: v.x + 2.1, z: v.z, r: .35 }); }
   m.depart = { x: 71.5, z: 96.5, a: .12, b: -.13 };
   m.version++; return m;
 }
